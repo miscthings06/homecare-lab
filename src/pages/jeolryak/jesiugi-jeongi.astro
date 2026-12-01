@@ -1,129 +1,47 @@
-﻿---
+---
 import Layout from '../../layouts/Layout.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
+const sources = [
+  {
+    "label": "한국에너지공단 제습기 신고항목 예시",
+    "url": "https://eep.energy.or.kr/certification/certi_view_145.aspx?no=283240186"
+  },
+  {
+    "label": "LG전자 제습기 더운 바람 안내",
+    "url": "https://www.lge.co.kr/support/solutions-1433294473229"
+  },
+  {
+    "label": "한국에너지공단 효율등급 제품검색",
+    "url": "https://eep.energy.or.kr/certification/certi_intro.aspx"
+  }
+];
 ---
-<Layout
-  title="제습기 전기요금과 적정 용량 확인법"
-  description="제습기 전기요금이 얼마나 나오는지, 집 크기에 맞는 적정 용량은 어떻게 고르는지 정리했습니다. 제습기 효율적으로 사용하는 방법도 함께 안내합니다."
-  noindex
->
+<Layout title="제습기 전기요금과 용량 — L/일·L/kWh를 구분해 비교" description="제습량, 물통 크기, 제습효율의 차이를 설명하고 사용 시간으로 전력량을 계산합니다. 에어컨과의 차이와 방에 맞는 선택 기준을 확인하세요." noindex>
 <div class="article-wrap">
-  <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a><span>›</span><strong>제습기 전기요금</strong></div>
-  <div class="article-meta"><span class="badge badge-teal">생활비절감</span> &nbsp;최종 수정: 2026년 5월</div>
-  <ArticleInfoCard publishDate="2026년 5월 27일" publishTime="오후" reviewDate="2026년 5월 26일" reviewCriteria="한국전력공사 가전 소비전력 데이터, 한국에너지공단 에너지소비효율등급 기준" />
-
-  <h1>제습기 전기요금과 적정 용량 확인법</h1>
-
-  <p>장마철이나 여름철에 제습기를 하루 종일 틀어두면 전기요금이 얼마나 나올지 걱정되는 분들이 많습니다. 제습기는 에어컨보다 소비전력이 낮지만, 장시간 가동하면 전기요금에 영향을 줍니다. 이 글에서는 제습기 소비전력과 전기요금, 집 크기에 맞는 적정 용량 선택 기준을 정리합니다.</p>
-
-  <h2>1. 제습기 소비전력과 전기요금</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>제습 용량</th><th>소비전력</th><th>하루 8시간 사용 시 월 요금</th></tr></thead>
-      <tbody>
-        <tr><td>6~8L/일 (소형)</td><td>200~300W</td><td>약 8,000~12,000원</td></tr>
-        <tr><td>10~12L/일 (중형)</td><td>300~450W</td><td>약 12,000~18,000원</td></tr>
-        <tr><td>16~20L/일 (대형)</td><td>400~600W</td><td>약 16,000~24,000원</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <figure style="margin:20px 0">
-    <img src="/images/charts/jesiugi-jeongi-cost.svg" alt="제습기 용량별 월 전기요금 그래프 — 6~8L 소형 약 10,000원, 10~12L 중형 약 15,000원, 16~20L 대형 약 20,000원 (하루 8시간 기준)" loading="lazy" width="720" height="450" style="width:100%;height:auto;display:block" />
-  </figure>
-  <p style="font-size:0.85rem;color:var(--text-muted)">※ kWh당 약 165원 기준 추정값. 실제 누진 구간, 사용 환경에 따라 달라집니다.</p>
-
-  <p>에어컨(1,000~2,000W)에 비하면 소비전력이 낮지만, 하루 종일 틀어두는 경우가 많아 월 전기요금에 영향을 줄 수 있습니다. 특히 누진제 구간에 이미 근접해 있다면 제습기 가동이 누진 단계를 올릴 수 있으므로 주의가 필요합니다.</p>
-
-  <h2>2. 집 크기에 맞는 적정 제습 용량</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>공간 크기</th><th>권장 제습 용량</th><th>특징</th></tr></thead>
-      <tbody>
-        <tr><td>원룸·10평 이하</td><td>6~8L/일</td><td>소형, 이동 편리</td></tr>
-        <tr><td>20~30평 아파트</td><td>10~12L/일</td><td>중형, 일반 가정용</td></tr>
-        <tr><td>30~40평 아파트</td><td>14~16L/일</td><td>넓은 공간용</td></tr>
-        <tr><td>40평 이상 또는 습도 심각</td><td>18~20L/일 이상</td><td>대형, 업소용도 가능</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p>용량이 너무 작은 제습기를 고르면 오랫동안 가동해도 습도가 잘 내려가지 않아 오히려 전기요금만 더 나올 수 있습니다. 집 크기보다 약간 여유 있는 용량을 선택하는 것이 효율적입니다.</p>
-
-  <h2>3. 제습기 전기요금 줄이는 사용법</h2>
-
-  <ul>
-    <li><strong>목표 습도 설정</strong> — 60% 정도로 설정하면 쾌적한 수준을 유지하면서 과도한 가동을 방지</li>
-    <li><strong>문 닫고 사용</strong> — 제습하는 공간의 문을 닫고 사용하면 효율이 올라감</li>
-    <li><strong>물통 자주 비우기</strong> — 물통이 가득 차면 자동 정지되므로 자주 비워야 연속 가동 가능</li>
-    <li><strong>낮 시간대 집중 가동</strong> — 심야 시간보다 건조한 낮 시간에 가동하는 것이 제습 효율 높음</li>
-    <li><strong>에어컨과 병행 사용 피하기</strong> — 에어컨 자체에 제습 기능이 있으므로 중복 가동 불필요</li>
-  </ul>
-
-  <h2>4. 제습기 에너지 효율 등급과 구매 기준</h2>
-
-  <p>제습기도 냉장고·에어컨처럼 에너지 소비효율 등급 라벨이 부착됩니다. 같은 제습 용량이라도 1등급 제품과 5등급 제품의 연간 소비전력 차이가 20~40kWh 이상 날 수 있습니다. 장마철에 집중적으로 사용하더라도 장기적으로는 고효율 제품이 유리합니다.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>구매 기준</th><th>확인 방법</th><th>중요도</th></tr></thead>
-      <tbody>
-        <tr><td>에너지 효율 등급</td><td>제품 라벨 또는 한국에너지공단 조회</td><td>높음</td></tr>
-        <tr><td>소비전력 (W)</td><td>제품 스펙에서 확인</td><td>높음</td></tr>
-        <tr><td>하루 제습 용량 (L/일)</td><td>집 크기에 맞는 용량 선택</td><td>높음</td></tr>
-        <tr><td>물통 용량</td><td>클수록 자주 비울 필요 없음</td><td>중간</td></tr>
-        <tr><td>자동 습도 조절 기능</td><td>목표 습도 설정 후 자동 작동</td><td>중간</td></tr>
-        <tr><td>소음 수준 (dB)</td><td>침실 사용 시 40dB 이하 권장</td><td>중간</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>5. 계절별 제습기 활용 전략</h2>
-
-  <ul>
-    <li><strong>장마철 (6~7월)</strong> — 가장 집중적으로 사용하는 시기. 하루 종일 가동하기보다 목표 습도(60%)를 설정해 간헐 작동하는 것이 전기요금 절약에 효과적입니다.</li>
-    <li><strong>여름철 에어컨과 병행</strong> — 에어컨 냉방 모드에도 제습 효과가 있으므로 에어컨을 켠 상태에서는 제습기를 중복 가동할 필요가 없습니다.</li>
-    <li><strong>봄·가을 환절기</strong> — 기온 변화가 크고 결로(이슬 맺힘)가 생기는 시기. 창문 주변이나 욕실 환기가 어려운 공간에 제한적으로 사용하면 곰팡이 예방에 도움이 됩니다.</li>
-    <li><strong>겨울철 보관</strong> — 장기 미사용 시 물통을 비우고 필터를 청소한 뒤 통풍이 잘 되는 곳에 보관합니다. 습한 창고나 베란다에 그냥 두면 내부에 곰팡이가 생길 수 있습니다.</li>
-  </ul>
-
-  <h2>체크리스트</h2>
-  <ul class="checklist">
-    <li>집 크기에 맞는 제습 용량 확인 후 구매</li>
-    <li>목표 습도 60% 내외로 설정</li>
-    <li>제습하는 공간 문 닫고 사용</li>
-    <li>물통 정기적으로 비우기</li>
-    <li>에어컨 가동 중 중복 사용 피하기</li>
-    <li>장마철 이후 필터 청소</li>
-  </ul>
-
-  <h2>자주 묻는 질문</h2>
-  <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q">에어컨 제습 모드와 제습기 중 어느 것이 전기요금이 낮나요?</div>
-      <div class="faq-a">에어컨 제습 모드는 냉방과 함께 작동하므로 소비전력이 제습기보다 높습니다. 온도를 낮출 필요 없이 습도만 낮추고 싶다면 제습기가 더 효율적입니다. 덥고 습한 환경이라면 에어컨 냉방 모드로 온도와 습도를 함께 낮추는 것이 전기요금 면에서 유리할 수 있습니다.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">제습기를 24시간 틀어둬도 되나요?</div>
-      <div class="faq-a">목표 습도 설정 기능이 있는 제품이라면 설정 습도에 도달하면 자동으로 절전 모드로 전환됩니다. 24시간 연속 가동보다 목표 습도를 설정해두는 것이 전기요금과 제품 수명 면에서 좋습니다.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">제습기 필터는 얼마나 자주 청소해야 하나요?</div>
-      <div class="faq-a">2주에 한 번 정도 청소하는 것이 권장됩니다. 먼지가 쌓이면 제습 효율이 떨어지고 소비전력이 증가합니다. 장마철 사용 후에는 필터를 꼭 청소하고 보관하세요.</div>
-    </div>
-  </div>
-
-  <h2>정리</h2>
-  <p>제습기는 하루 8시간 기준 월 1~2만원 수준의 전기요금이 추가됩니다. 집 크기에 맞는 용량을 선택하고 목표 습도를 60%로 설정해 사용하면 전기요금을 줄이면서도 쾌적한 실내 환경을 유지할 수 있습니다.</p>
-<div class="related-posts">
-    <h3>관련 글</h3>
-    <div class="related-grid">
-      <a href="/jeolryak/aircon-jeongi/" class="related-item">⚡ 에어컨 전기요금 계산법</a>
-      <a href="/jeolryak/jeongi-nujin/" class="related-item">📊 전기요금 누진제 기준</a>
-      <a href="/jeolryak/naengjangg-jeongi/" class="related-item">❄️ 냉장고 전기요금 절약</a>
-      <a href="/jeolryak/daegi-jeonryok/" class="related-item">🔌 대기전력 차단 절약</a>
-    </div>
-  </div>
+  <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a></div>
+  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
+  <ArticleInfoCard publishDate="2026년 5월 27일" publishTime="오후" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="한국에너지공단 제습기 신고정보의 제습효율·능력·전력량 항목, LG전자 제습기 작동 안내" sources={sources} sourceNote="모든 평형에 맞는 용량이나 월 요금을 정한 글이 아닙니다. 가상 계산과 공식 시험값의 용도를 구분했으며 실제 습도 변화·소비량은 측정하지 않았습니다." />
+  <h1>제습기 전기요금과 용량 — L/일·L/kWh를 구분해 비교</h1>
+  <p>제습기의 ‘16L’는 물통에 한 번에 16L가 들어간다는 뜻이 아닐 수 있습니다. 하루 제습능력, 물통 크기, 전기 사용량은 서로 다른 숫자입니다. 이 세 가지를 구분하면 큰 제품과 작은 제품을 더 공정하게 비교할 수 있습니다.</p>
+<h2>1. 용량 세 가지를 분리해서 읽기</h2>
+<div class="table-wrap"><table><caption>제습기 사양의 뜻</caption><thead><tr><th>표시</th><th>의미</th><th>주의점</th></tr></thead><tbody>
+<tr><td>제습능력 L/일</td><td>정해진 시험 조건에서 하루 제거하는 수분량</td><td>집에서 매일 이만큼 물이 모인다는 보장 아님</td></tr>
+<tr><td>물통 용량 L</td><td>물을 보관하는 통의 크기</td><td>제습 성능과 별개. 만수 정지·비우기 편의 확인</td></tr>
+<tr><td>제습효율 L/kWh</td><td>전기 1kWh로 제거하는 수분량</td><td>같은 시험 조건에서 비교. 큰 숫자가 같은 전기량으로 더 많은 물 제거</td></tr>
+<tr><td>소비전력 W</td><td>운전 중 전기를 쓰는 속도</td><td>낮은 W만으로 동일한 일을 더 적은 전기로 끝낸다고 결론 내리지 않음</td></tr></tbody></table></div>
+<p><a href="https://eep.energy.or.kr/certification/certi_view_145.aspx?no=283240186">공단에 등록된 쿠쿠 DH-YNL1652FEB 사례</a>에는 제습효율 2.47L/kWh, 정격제습능력 16.9L, 1시간소비전력량 285Wh가 따로 나옵니다. 이는 등록된 시험값을 읽는 예시이며 판매가격·실사용 성능 비교나 추천 순위가 아닙니다.</p>
+<h2>2. 목표가 같아야 효율 비교가 됩니다</h2>
+<p>가상의 동일 시험 조건에서 수분 10L를 제거하고 효율이 A제품 2L/kWh, B제품 2.5L/kWh라면 산술상 필요한 전기는 A 5kWh, B 4kWh입니다. 이 계산은 단위의 뜻을 설명할 뿐, 실제 방의 습기 유입과 온도 변화까지 재현하지 않습니다.</p>
+<p>실제 선택에서는 방의 면적만 아니라 빨래 건조 여부, 외부 습기 유입, 닫힌 문, 누수·결로 원인, 배수 방식을 확인하세요. 계속 습해지는 원인이 누수라면 큰 제습기를 사는 것만으로 해결되지 않습니다.</p>
+<h2>3. 하루 몇 시간 쓰는지에 따른 전력량</h2>
+<p><strong>가상 평균 300W × 하루 6시간 × 월 20일 ÷ 1,000 = 36kWh</strong>입니다. 같은 조건에서 30일이면 54kWh입니다. 이 300W는 특정 브랜드 측정값이 아닙니다. 설정 습도에 도달해 압축기가 멈추는 시간과 송풍 상태까지 포함한 평균을 구해야 실제에 가까워집니다.</p>
+<p>원화는 집 전체 사용량을 기준으로 <a href="/jeolryak/jeongi-nujin/">추가 전·후 요금 차이</a>로 계산하세요. 제습기 라벨의 월간에너지비용을 그대로 내 청구액에 더하지 않습니다.</p>
+<h2>4. 더운 방에서는 에어컨과 목적을 먼저 구분합니다</h2>
+<p>일반적인 압축식 제습기는 물을 제거하면서 방 안에 따뜻한 바람을 내보냅니다. <a href="https://www.lge.co.kr/support/solutions-1433294473229">LG 공식 설명</a>도 더운 바람을 정상 작동 특성으로 안내합니다. 따라서 무더운 방에서 냉방을 대신할 기기로 보아서는 안 됩니다.</p>
+<p>이미 냉방이 필요한 상황인지, 온도는 괜찮고 습도만 높은지 먼저 판단하세요. 에어컨 제습모드가 언제나 더 저렴하다거나 제습기와 에어컨을 함께 쓰면 항상 낭비라고 단정할 수 없습니다. 같은 공간의 온습도와 목표 도달 시간, 합산 kWh로 비교해야 합니다.</p>
+<h2>5. 구입 전·사용 중 확인할 것</h2>
+<ul><li>설명서의 사용 가능 온도와 설치 간격을 확인합니다.</li><li>물통을 비우기 쉬운지, 연속 배수 호스를 안전하게 둘 수 있는지 봅니다.</li><li>실내 습도계를 함께 보고 목표보다 과도하게 낮추는 운전을 피합니다.</li><li>배수 호스가 빠지거나 꺾이지 않았는지 확인하고, 물이 전원부에 닿지 않게 합니다.</li><li>필터 청소와 물통 관리는 해당 모델의 방법을 따릅니다.</li></ul>
+<h3>소음이 낮은 모드가 전기도 적게 쓸까요?</h3><p>순간 전력이 낮아도 필요한 제습 시간이 늘 수 있습니다. 같은 목표 습도에 도달한 후의 누적 사용량으로 비교해야 합니다. 일률적인 평형별 용량표·절감률 대신 이 비교 기준을 사용하세요.</p>
+  <div class="related-posts"><h2>이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
 </div>
 </Layout>

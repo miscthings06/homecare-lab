@@ -10,7 +10,7 @@ const popular = [
   { href: '/cheongso/ipju-cheongso-biyong/', img: '/images/covers/ipju-cheongso-biyong.jpg', title: '입주청소 견적 비교 항목표' },
   { href: '/jeolryak/aircon-jeongi/', img: '/images/covers/aircon-jeongi.jpg', title: '에어컨 전기요금 계산법' },
   { href: '/isa-junbi/homeservice-dday/', img: '/images/covers/homeservice-dday.jpg', title: '이사 홈서비스 D-30 준비표' },
-  { href: '/rental/jeongsugi-rental/', img: '/images/covers/jeongsugi-rental.jpg', title: '정수기 렌탈 5년 총비용 비교' },
+  { href: '/rental/jeongsugi-rental/', img: '/images/covers/jeongsugi-rental.jpg', title: '정수기·생수 비용 비교 기준' },
   { href: '/cheongso/yoksil-gompalgi/', img: '/images/covers/yoksil-gompalgi.jpg', title: '욕실 곰팡이 제거 방법' },
   { href: '/rental/rental-vs-purchase/', img: '/images/covers/rental-vs-purchase.jpg', title: '렌탈 vs 구매, 어느 쪽이 유리?' },
   { href: '/jeolryak/nanbangbi-jeollyak/', img: '/images/covers/nanbangbi-jeollyak.jpg', title: '겨울 난방비 줄이는 보일러 설정' },
@@ -40,7 +40,7 @@ const recent = [
 ---
 <aside class="side">
   <section class="side-box">
-    <h2 class="side-title side-title-live">많이 본 가이드<span class="live-badge"><span class="live-dot"></span>실시간</span></h2>
+    <h2 class="side-title">먼저 읽을 가이드</h2>
     <ol class="side-rank">
       {popular.map((p, i) => (
         <li>
@@ -49,7 +49,7 @@ const recent = [
         </li>
       ))}
     </ol>
-    <p class="live-time"><span id="popularTime"></span> 기준 집계</p>
+    <p class="live-time">홈케어랩 편집 선정 · 조회수 순위가 아닙니다</p>
   </section>
 
   {related.length > 0 && (
@@ -66,7 +66,7 @@ const recent = [
   )}
 
   <section class="side-box">
-    <h2 class="side-title">인기 태그</h2>
+    <h2 class="side-title">주제별 바로가기</h2>
     <div class="side-tags">
       {tags.map((t) => (
         <a href={t.href} class="side-tag">#{t.label}</a>
@@ -75,7 +75,7 @@ const recent = [
   </section>
 
   <section class="side-box">
-    <h2 class="side-title">최근 업데이트</h2>
+    <h2 class="side-title">함께 읽을 글</h2>
     <ul class="side-recent">
       {recent.map((r) => (
         <li>
@@ -84,7 +84,7 @@ const recent = [
             <span class="side-recent-body">
               <span class="side-cat">{r.cat}</span>
               <span class="side-clip side-recent-title">{r.title}</span>
-              <span class="side-recent-date">{r.date}</span>
+              <span class="side-recent-date">발행 {r.date}</span>
             </span>
           </a>
         </li>
@@ -93,15 +93,6 @@ const recent = [
   </section>
 
 </aside>
-
-<script is:inline>
-  (function () {
-    var el = document.getElementById('popularTime');
-    if (!el) return;
-    var d = new Date();
-    el.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
-  })();
-</script>
 
 <style>
   .side { display: flex; flex-direction: column; gap: 16px; }

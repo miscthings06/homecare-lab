@@ -1,326 +1,72 @@
-﻿---
-import Layout from '../../layouts/Layout.astro';
 ---
-<Layout
-  title="생활비 절감 가이드 — 전기요금·인터넷·렌탈 비용 줄이는 방법"
-  description="에어컨 전기요금 계산부터 인터넷 가입 혜택, 가전렌탈 손익분기점까지. 매달 집에서 나가는 고정비를 줄이는 실용 정보를 정리했습니다."
->
-  <!-- 카테고리 히어로 배너 -->
-  <section class="category-hero">
-    <div class="container">
-      <div class="breadcrumb" style="margin-bottom:14px"><a href="/">홈</a><span>›</span><strong>생활비절감</strong></div>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-        <span class="badge badge-purple">생활비절감</span>
-        <span style="font-size:0.8rem;color:var(--text-muted)">최종 수정: 2026년 5월</span>
+import Layout from '../../layouts/Layout.astro';
+const groups = [
+  { title: '고지서부터 이해하기', description: '납부액이 늘어난 이유를 사용량·단가·기간으로 나눠 확인합니다.', articles: [
+    { slug: 'jeongi-nujin', title: '전기요금 누진제', text: '구간별 합산, 저압·고압, 여름 구간과 추가 비용 계산' },
+    { slug: 'nanbangbi-jeollyak', title: '난방비와 고지서', text: '가스 부피·열량을 구분하고 설정 변경의 효과 기록' },
+    { slug: 'sudo-jeollyak', title: '수도요금과 누수', text: '지역 요금체계, 샤워 유량 계산, 누수 의심 신호 확인' },
+  ]},
+  { title: '가전별 사용 비용', description: '등급이나 평형만으로 요금을 단정하지 않고, 단위와 실제 사용 조건을 맞춥니다.', articles: [
+    { slug: 'aircon-jeongi', title: '에어컨', text: '냉방능력과 소비전력을 구분해 월 kWh 계산' },
+    { slug: 'naengjangg-jeongi', title: '냉장고', text: '월간 라벨·실측 사용량과 교체비의 회수 조건' },
+    { slug: 'gonggi-jeongi', title: '공기청정기', text: '사용 면적·운전 모드·필터비를 함께 비교' },
+    { slug: 'jesiugi-jeongi', title: '제습기', text: '제습량·물통·제습효율이 뜻하는 차이' },
+    { slug: 'saetakgi-jeongi', title: '세탁기', text: '1회 소비전력량과 온수·건조 비용의 구분' },
+    { slug: 'tv-jeongi', title: 'TV', text: '시청 시간과 주변 기기, OLED 전원 관리' },
+    { slug: 'daegi-jeonryok', title: '대기전력', text: '차단 가능한 기기를 찾고 스마트플러그 비용까지 계산' },
+  ]},
+  { title: '계절 관리와 지원 제도', description: '건강·안전과 필요한 사용을 지키면서, 지원의 자격과 최신 접수 상태를 확인합니다.', articles: [
+    { slug: 'yeorim-jeongi', title: '여름 냉방 관리', text: '켜기 전·운전 중·끈 뒤의 점검 순서' },
+    { slug: 'boiler-oechul-mode', title: '보일러 외출·예약', text: '우리 조절기 설명서로 모드와 동파 보호 조건 확인' },
+    { slug: 'energy-voucher', title: '2026 에너지바우처', text: '소득·세대원 조건, 신청·사용 기간과 이용 방식' },
+    { slug: 'gogoyul-hwanbul', title: '고효율 가전 구매지원', text: '2026 한전 지원과 2025 으뜸효율 사업 구분' },
+  ]},
+];
+---
+<Layout title="생활비 절감 — 고지서부터 가전 사용 비용까지" description="전기·가스·수도 고지서를 읽고 가전별 사용량을 비교합니다. 공식 자료, 계산 가정, 확인이 필요한 조건을 구분한 생활비 안내입니다.">
+<div class="article-wrap savings-hub">
+  <div class="breadcrumb"><a href="/">홈</a><span>›</span><strong>생활비절감</strong></div>
+  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> · 목록 검토: 2026년 12월 2일</div>
+  <h1>우리 집 비용, 먼저 이해하고 줄이세요.</h1>
+  <p class="hub-intro">무조건 아끼기보다 어디에서 얼마나 쓰는지부터.<br />고지서와 제품의 숫자를 읽고, 우리 집에 맞는 방법을 찾는 안내입니다.</p>
+  <aside class="hub-start">
+    <h2>처음이라면 이 세 가지만 준비하세요</h2>
+    <ol><li>최근 고지서의 <strong>사용량과 검침 기간</strong></li><li>비교할 가전의 <strong>정확한 모델명과 소비전력량 단위</strong></li><li>실제로 사용하는 <strong>시간·횟수·설정</strong></li></ol>
+    <p>납부액만 비교하거나 라벨의 예상 비용을 그대로 더하지 않습니다. 계산 예시는 가상의 조건임을 표시하고, 실제 청구액·지원금은 공식 조회로 확인합니다.</p>
+  </aside>
+  {groups.map(group => (
+    <section class="hub-section">
+      <h2>{group.title}</h2>
+      <p>{group.description}</p>
+      <div class="hub-grid">
+        {group.articles.map(article => (
+          <a class="hub-card" href={`/jeolryak/${article.slug}/`}>
+            <h3>{article.title}<span aria-hidden="true"> →</span></h3>
+            <p>{article.text}</p>
+          </a>
+        ))}
       </div>
-      <h1 style="font-size:clamp(1.5rem,3.5vw,2.1rem);font-weight:800;color:var(--primary);margin-bottom:12px;line-height:1.3">생활비 절감 가이드</h1>
-      <p style="max-width:600px;color:var(--text-muted);font-size:1rem;line-height:1.7;margin-bottom:0">전기요금·인터넷 요금·가전렌탈 비용까지. 매달 고정적으로 나가는 집 관련 비용을 구체적으로 줄이는 방법과 수치 기준을 정리했습니다. 계산기를 함께 활용하면 내 상황에 맞는 절감액을 바로 확인할 수 있습니다.</p>
-      <div class="cat-stats">
-        <span class="cat-stat">⚡ 전기요금 계산기</span>
-        <span class="cat-stat">📡 인터넷 혜택 비교</span>
-        <span class="cat-stat">🧮 렌탈 손익분기 계산</span>
-      </div>
-    </div>
+    </section>
+  ))}
+  <section class="hub-method">
+    <h2>이 자료를 읽는 기준</h2>
+    <p>각 글에는 공식 근거와 최종 검토일을 표시합니다. 제조사 시험값과 가상 계산, 실제 측정은 구분하며 직접 사용하거나 절감액을 실측한 것처럼 표현하지 않습니다. 기존 글은 URL을 유지하고 내용을 보완했습니다.</p>
+    <p>가구마다 다른 연간 절약액을 합산해 보장하지 않습니다. 지원 제도는 대상·기간·예산이 달라질 수 있고, 안전·위생에 필요한 냉난방이나 기기 기능을 무리하게 줄이지 않는 것을 우선합니다.</p>
+    <p>구입 비용 자체를 비교하려면 <a href="/rental/">가전 구매·렌탈 안내</a>에서 계약기간·유지비까지 함께 살펴보세요.</p>
   </section>
-
-  <div class="container" style="padding-top:40px;padding-bottom:80px">
-
-    <!-- 절감 항목 요약 박스 -->
-    <div style="background:var(--bg-gray);border-radius:12px;padding:24px 28px;margin-bottom:40px">
-      <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:16px;color:var(--primary)">💡 항목별 연간 절감 가능 금액 기준</h2>
-      <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
-          <thead>
-            <tr style="background:var(--primary);color:#fff">
-              <th style="padding:10px 14px;text-align:left">절감 항목</th>
-              <th style="padding:10px 14px;text-align:left">절감 방법</th>
-              <th style="padding:10px 14px;text-align:left">예상 절감액</th>
-              <th style="padding:10px 14px;text-align:left">난이도</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td style="padding:9px 14px;border-bottom:1px solid var(--border)">에어컨 전기요금</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">설정 온도 1~2도 조정, 필터 청소</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">월 1~3만원</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">쉬움</td></tr>
-            <tr style="background:#f9fafb"><td style="padding:9px 14px;border-bottom:1px solid var(--border)">인터넷 요금</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">이사 시 신규가입 혜택 활용</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">최대 49만원 (1회)</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">쉬움</td></tr>
-            <tr><td style="padding:9px 14px;border-bottom:1px solid var(--border)">가전렌탈 비용</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">비교 채널 경유 가입</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">최대 31만원 (1회)</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">쉬움</td></tr>
-            <tr style="background:#f9fafb"><td style="padding:9px 14px;border-bottom:1px solid var(--border)">냉난방 요금</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">고효율 가전 교체, 단열 개선</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">연 5~15만원</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">보통</td></tr>
-            <tr><td style="padding:9px 14px">렌탈 vs 구매</td><td style="padding:9px 14px">손익분기점 계산 후 유리한 방법 선택</td><td style="padding:9px 14px">5년 기준 수십~100만원</td><td style="padding:9px 14px">보통</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:10px">※ 위 금액은 가구 상황·사용 환경에 따라 크게 달라집니다. 계산기를 통해 본인 상황에 맞는 수치를 확인하세요.</p>
-    </div>
-
-    <!-- 내 상황에 맞는 가이드 -->
-    <div class="scenario-section">
-      <span class="scenario-eyebrow">내 상황에 맞는 가이드</span>
-      <h2 class="scenario-heading">어떤 상황인지 확인해보세요</h2>
-      <div class="scenario-grid">
-        <div class="scenario-card">
-          <span class="scenario-icon">⚡</span>
-          <p class="scenario-q">에어컨 켰더니 전기요금이 갑자기 많이 나왔어요</p>
-          <p class="scenario-tip">소비전력·사용 시간·누진제 구간으로 요금을 미리 계산하는 방법을 확인하세요</p>
-          <a href="/jeolryak/aircon-jeongi/" class="guide-btn">에어컨 전기요금 계산법</a>
-        </div>
-        <div class="scenario-card">
-          <span class="scenario-icon">📡</span>
-          <p class="scenario-q">인터넷 약정이 곧 끝나는데 어떻게 해야 하나요?</p>
-          <p class="scenario-tip">약정 만료 후 비교 채널 경유 신규가입 시 최대 49만원 혜택 조건을 확인하세요</p>
-          <a href="/isa-junbi/internet-isa/" class="guide-btn">인터넷 비교 기준 보기</a>
-        </div>
-        <div class="scenario-card">
-          <span class="scenario-icon">💧</span>
-          <p class="scenario-q">정수기 렌탈과 생수 구매 중 뭐가 더 저렴한가요?</p>
-          <p class="scenario-tip">가족 수에 따라 달라지는 월 비용을 5년 기준으로 비교해보세요</p>
-          <a href="/rental/jeongsugi-rental/" class="guide-btn">정수기 렌탈 비용 비교</a>
-        </div>
-        <div class="scenario-card">
-          <span class="scenario-icon">🔄</span>
-          <p class="scenario-q">렌탈 vs 구매 중 어느 쪽이 유리한지 모르겠어요</p>
-          <p class="scenario-tip">월 렌탈료·약정 기간·구매가를 입력하면 손익분기점을 바로 계산합니다</p>
-          <a href="/calculator/#rental" class="guide-btn">손익분기점 계산기</a>
-        </div>
-        <div class="scenario-card">
-          <span class="scenario-icon">🔥</span>
-          <p class="scenario-q">겨울에 난방비가 너무 많이 나와요</p>
-          <p class="scenario-tip">보일러 설정 온도·외출 모드·단열 개선으로 실질적인 절감 방법을 확인하세요</p>
-          <a href="/jeolryak/nanbangbi-jeollyak/" class="guide-btn">난방비 절감법 보기</a>
-        </div>
-        <div class="scenario-card">
-          <span class="scenario-icon">🎟️</span>
-          <p class="scenario-q">에너지바우처 신청 자격이 되는지 확인하고 싶어요</p>
-          <p class="scenario-tip">2026년 사업의 소득·세대원 기준과 제외 조건을 공식 안내로 확인하세요. 차상위라는 이유만으로 대상이 되는 것은 아닙니다.</p>
-          <a href="/jeolryak/energy-voucher/" class="guide-btn">신청 자격 확인</a>
-        </div>
-        <div class="scenario-card">
-          <span class="scenario-icon">🧮</span>
-          <p class="scenario-q">청소·렌탈·전기요금을 한번에 계산해보고 싶어요</p>
-          <p class="scenario-tip">입주청소 예상비용, 렌탈 손익분기, 전기요금 계산기를 한 곳에서 제공합니다</p>
-          <a href="/calculator/" class="guide-btn">홈케어 비용 계산기</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 주제별 절감 가이드 카드 -->
-    <h2 class="section-title" style="margin-bottom:20px">주제별 절감 가이드</h2>
-    <div class="card-grid" style="margin-bottom:40px">
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">⚡</div>
-        <div class="card-tag">전기요금</div>
-        <h3>에어컨 전기요금 계산법</h3>
-        <p>소비전력·사용 시간·누진제 구간으로 월 전기요금을 미리 계산하는 방법. 설정 온도와 필터 청소가 전기요금에 미치는 실제 수치 효과를 정리했습니다.</p>
-        <a href="/jeolryak/aircon-jeongi/" class="guide-btn">계산법 보기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">📡</div>
-        <div class="card-tag">인터넷 요금</div>
-        <h3>인터넷 이전 vs 신규가입 비용 비교</h3>
-        <p>이사할 때 기존 인터넷을 이전할지 새로 가입할지에 따라 비용 차이가 납니다. 통신사 3사 비교 기준과 신규가입 혜택 조건을 안내합니다.</p>
-        <a href="/isa-junbi/internet-isa/" class="guide-btn">비교 기준 보기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">🔄</div>
-        <div class="card-tag">렌탈 vs 구매</div>
-        <h3>가전렌탈 손익분기점 계산</h3>
-        <p>정수기·공기청정기·비데의 렌탈 총비용과 직접 구매 후 자가 관리 총비용을 비교. 손익분기점을 계산기로 바로 확인합니다.</p>
-        <a href="/rental/" class="guide-btn">렌탈 가이드 보기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">🧮</div>
-        <div class="card-tag">비용 계산기</div>
-        <h3>홈케어 비용 계산기</h3>
-        <p>입주청소 예상비용, 렌탈 vs 구매 손익분기점, 에어컨 전기요금을 한 곳에서 계산. 탭 전환으로 세 가지 항목을 바로 확인할 수 있습니다.</p>
-        <a href="/calculator/" class="guide-btn">계산기 열기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">💧</div>
-        <div class="card-tag">정수기 비용</div>
-        <h3>정수기 렌탈 vs 생수 구매 vs 직접 구매</h3>
-        <p>가족 수에 따라 달라지는 월 생수 구매 비용과 정수기 렌탈 월 요금 비교. 필터 관리 비용까지 포함한 5년 총비용 기준으로 정리했습니다.</p>
-        <a href="/rental/jeongsugi-rental/" class="guide-btn">비용 기준 보기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">🌬️</div>
-        <div class="card-tag">공기청정기 비용</div>
-        <h3>공기청정기 렌탈 vs 구매 총비용 비교</h3>
-        <p>헤파 필터 자가 교체 비용과 렌탈 월 요금을 4년 기준으로 비교. 공간 면적별 적정 용량 선택 기준도 함께 확인합니다.</p>
-        <a href="/rental/gonggi-rental/" class="guide-btn">비용 기준 보기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">🔥</div>
-        <div class="card-tag">난방비 절감</div>
-        <h3>겨울 난방비 줄이는 보일러 설정법</h3>
-        <p>설정 온도 1도 낮추면 연료비 약 7% 절감. 외출 모드 활용법, 뽁뽁이·문풍지 단열 팁, 콘덴싱 보일러 교체 효과까지 수치 기준으로 정리했습니다.</p>
-        <a href="/jeolryak/nanbangbi-jeollyak/" class="guide-btn">절감법 보기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">📊</div>
-        <div class="card-tag">전기요금</div>
-        <h3>전기요금 누진제 구간 기준 완전 정리</h3>
-        <p>200kWh, 400kWh 경계에서 단가가 크게 달라지는 누진제 구조. 구간별 단가·기본요금 계산 예시와 월 중반 사용량 관리 방법을 정리했습니다.</p>
-        <a href="/jeolryak/jeongi-nujin/" class="guide-btn">기준 보기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">🎟️</div>
-        <div class="card-tag">정부 지원</div>
-        <h3>2026년 에너지바우처 확인 안내</h3>
-        <p>해당 연도의 지원 대상·세대별 총액·신청 및 사용 기간을 구분하고, 행정복지센터에 확인할 항목을 정리했습니다.</p>
-        <a href="/jeolryak/energy-voucher/" class="guide-btn">신청 방법 보기</a>
-      </div>
-      <div class="card" style="display:flex;flex-direction:column">
-        <div class="card-icon">🏷️</div>
-        <div class="card-tag">가전 환급</div>
-        <h3>고효율 가전 환급 신청 방법</h3>
-        <p>에너지 1등급 냉장고·에어컨·세탁기 구매 시 최대 30만원 환급. 한국에너지공단 환급 대상 제품, 신청 방법, 예산 소진 전 신청 팁을 안내합니다.</p>
-        <a href="/jeolryak/gogoyul-hwanbul/" class="guide-btn">환급 신청 보기</a>
-      </div>
-    </div>
-
-    <!-- 빠른 절감 팁 -->
-    <div style="background:var(--bg-gray);border-radius:14px;padding:28px;margin-bottom:40px">
-      <p style="font-size:0.8rem;font-weight:600;color:var(--accent-dark);margin-bottom:8px">오늘 바로 실천 가능한 절감 방법</p>
-      <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:20px;color:var(--primary)">집 고정비를 줄이는 4가지 핵심 방법</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:20px">
-        <div style="background:#fff;border-radius:10px;padding:18px;border-left:3px solid var(--accent)">
-          <p style="font-size:1.3rem;font-weight:900;color:var(--accent-dark);margin-bottom:6px">①</p>
-          <p style="font-size:0.95rem;font-weight:700;margin-bottom:6px;color:var(--primary)">에어컨 설정 온도 +2도</p>
-          <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.6">26~28도 설정 시 25도 대비 전기요금 약 14% 절감. 선풍기 동시 사용 시 체감 온도 2~3도 낮아져 같은 시원함 유지 가능.</p>
-        </div>
-        <div style="background:#fff;border-radius:10px;padding:18px;border-left:3px solid var(--accent)">
-          <p style="font-size:1.3rem;font-weight:900;color:var(--accent-dark);margin-bottom:6px">②</p>
-          <p style="font-size:0.95rem;font-weight:700;margin-bottom:6px;color:var(--primary)">인터넷 약정 만료 시 비교 가입</p>
-          <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.6">기존 약정 만료 후 비교 채널을 통해 신규가입하면 최대 49만원 혜택 가능. 통신사 3사를 동시에 비교하는 것이 핵심.</p>
-        </div>
-        <div style="background:#fff;border-radius:10px;padding:18px;border-left:3px solid var(--accent)">
-          <p style="font-size:1.3rem;font-weight:900;color:var(--accent-dark);margin-bottom:6px">③</p>
-          <p style="font-size:0.95rem;font-weight:700;margin-bottom:6px;color:var(--primary)">렌탈 가입 경로 확인</p>
-          <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.6">정수기·공기청정기 등 렌탈 가입 시 비교 채널 경유 가입하면 설치 당일 최대 31만원 혜택. 직접 가입보다 조건 비교가 먼저.</p>
-        </div>
-        <div style="background:#fff;border-radius:10px;padding:18px;border-left:3px solid var(--accent)">
-          <p style="font-size:1.3rem;font-weight:900;color:var(--accent-dark);margin-bottom:6px">④</p>
-          <p style="font-size:0.95rem;font-weight:700;margin-bottom:6px;color:var(--primary)">손익분기점 계산 후 결정</p>
-          <p style="font-size:0.82rem;color:var(--text-muted);line-height:1.6">렌탈과 구매 중 어느 쪽이 유리한지 계산기로 확인. 약정 기간·월 요금·구매가·유지비 입력만으로 손익분기월을 즉시 계산.</p>
-        </div>
-      </div>
-      <div style="text-align:center">
-        <a href="/calculator/" class="cta-btn-pill" style="display:inline-block;padding:0.75rem 2rem;font-size:0.95rem">비용 계산기 바로 사용 →</a>
-      </div>
-    </div>
-
-    <!-- FAQ -->
-    <h2 class="section-title" style="margin-bottom:20px">생활비 절감 자주 묻는 질문</h2>
-    <div class="faq-list" style="margin-bottom:40px">
-      <div class="faq-item">
-        <div class="faq-q">에어컨 설정 온도를 1도 올리면 전기요금이 얼마나 줄어드나요?</div>
-        <div class="faq-a">에너지 전문기관 기준으로 에어컨 설정 온도를 1도 올리면 소비전력이 약 7% 줄어드는 것으로 알려져 있습니다. 예를 들어 소비전력 1.4kW 에어컨을 하루 8시간, 한 달 사용한다면 설정 온도 2도 상향 시 월 전기요금을 약 1~2만원 줄일 수 있습니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">인터넷 약정이 만료됐을 때 그냥 유지하는 것과 새로 가입하는 것 중 어느 쪽이 유리한가요?</div>
-        <div class="faq-a">약정 만료 후 비교 채널을 통해 신규가입하면 현금·상품권 등 최대 49만원의 혜택을 받을 수 있습니다. 기존 통신사에 그대로 유지하면 이 혜택을 받지 못합니다. 단, 신규가입 시 새 약정(2~3년)이 생기므로 향후 이사 계획을 먼저 고려하는 것이 좋습니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">정수기 렌탈과 생수 구매 중 어느 쪽이 더 저렴한가요?</div>
-        <div class="faq-a">가족 수에 따라 달라집니다. 4인 가족 기준 월 생수 구매 비용은 2~4만원 수준인데, 정수기 렌탈 월 요금도 비슷한 2.5~5만원 범위입니다. 1~2인 가구는 생수 구매가 저렴할 수 있고, 3인 이상 가구는 정수기 렌탈이 비용과 편의성 측면에서 유리한 경우가 많습니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">전기요금 누진제는 어떻게 적용되나요?</div>
-        <div class="faq-a">가정용 전기요금은 월 사용량에 따라 구간별로 다른 단가가 적용됩니다. 200kWh 이하는 1구간, 201~400kWh는 2구간, 400kWh 초과는 3구간이 적용됩니다. 여름철 에어컨 사용으로 누진 구간을 초과하면 단가가 급격히 올라 요금이 크게 증가합니다.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">가전렌탈 비교 채널을 이용하면 어떤 혜택이 있나요?</div>
-        <div class="faq-a">비교 채널을 통해 가입하면 설치 당일 현금·상품권 지급, 가입비 면제 등이 제공되는 경우가 있습니다. 정수기·공기청정기·비데 등 여러 제품을 동시에 비교할 수 있어 조건을 꼼꼼히 따진 후 결정하기 유리합니다. 단, 월 렌탈 요금 자체는 동일 조건이므로 혜택 외 약정 조건도 함께 비교하는 것이 중요합니다.</div>
-      </div>
-    </div>
-
-    <!-- 홈서비스 비용 한눈에 보기 섹션 -->
-    <div style="background:var(--bg-gray);border-radius:14px;padding:28px;margin-bottom:40px">
-      <p style="font-size:0.8rem;font-weight:600;color:var(--accent-dark);margin-bottom:8px">항목별 평균 비용 범위</p>
-      <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:16px;color:var(--primary)">💡 홈서비스 비용 기준 한눈에 보기</h2>
-      <div style="overflow-x:auto;margin-bottom:12px">
-        <table style="width:100%;border-collapse:collapse;font-size:0.88rem">
-          <thead>
-            <tr style="background:var(--primary);color:#fff">
-              <th style="padding:10px 14px;text-align:left">서비스</th>
-              <th style="padding:10px 14px;text-align:left">비용 범위</th>
-              <th style="padding:10px 14px;text-align:left">주요 변수</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td style="padding:9px 14px;border-bottom:1px solid var(--border)">입주청소 (20평)</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">15~25만원</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">평수·오염도·포함 항목</td></tr>
-            <tr style="background:#f9fafb"><td style="padding:9px 14px;border-bottom:1px solid var(--border)">에어컨 청소 (벽걸이)</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">6~12만원</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">분해 여부·오염도</td></tr>
-            <tr><td style="padding:9px 14px;border-bottom:1px solid var(--border)">정수기 렌탈</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">3~6만원/월</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">약정 기간·필터 포함 여부</td></tr>
-            <tr style="background:#f9fafb"><td style="padding:9px 14px;border-bottom:1px solid var(--border)">인터넷 (기가)</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">2~4만원/월</td><td style="padding:9px 14px;border-bottom:1px solid var(--border)">통신사·결합 상품</td></tr>
-            <tr><td style="padding:9px 14px">에어컨 전기요금</td><td style="padding:9px 14px">월 5~10만원</td><td style="padding:9px 14px">소비전력·사용 시간·누진제</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px">※ 지역·오염도·약정 조건에 따라 달라집니다. 성수기에는 비용이 높아질 수 있습니다.</p>
-      <p style="text-align:right;margin:0"><a href="/homeservice-biyong/" style="font-size:0.85rem;color:var(--accent-dark);font-weight:600">전체 홈서비스 비용 기준표 →</a></p>
-    </div>
-
-    <!-- 최신글 -->
-    <div class="related-posts">
-      <h3>최신글</h3>
-      <div class="related-card-grid">
-        <div class="related-card" style="position:relative">
-          <span class="new-badge" data-pub="2026-06-08" style="position:absolute;top:8px;right:8px;background:#e53e3e;color:#fff;font-size:0.68rem;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:0.05em">NEW</span>
-          <p class="related-card-title">TV 전기요금 크기·종류별 월 요금 계산</p>
-          <p class="related-card-desc">TV 화면 크기와 LCD·OLED·QLED 패널 종류별 소비전력과 월 전기요금 기준. 하루 5시간 사용 시 실제 요금과 절약법을 정리했습니다.</p>
-          <a href="/jeolryak/tv-jeongi/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card">
-          <p class="related-card-title">세탁기 전기요금 절약 방법</p>
-          <p class="related-card-desc">세탁 온도·탈수 설정별 전기요금 차이와 드럼·통돌이 비교. 냉수 세탁 습관화만으로 월 수천 원 절약하는 방법을 정리했습니다.</p>
-          <a href="/jeolryak/saetakgi-jeongi/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card" style="position:relative">
-          <span class="new-badge" data-pub="2026-06-02" style="position:absolute;top:8px;right:8px;background:#e53e3e;color:#fff;font-size:0.68rem;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:0.05em">NEW</span>
-          <p class="related-card-title">공기청정기 전기요금 계산법</p>
-          <p class="related-card-desc">용량별 공기청정기 소비전력과 월 전기요금 기준. 전기요금 절약을 위한 설정법과 효율적인 사용 방법을 정리했습니다.</p>
-          <a href="/jeolryak/gonggi-jeongi/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card" style="position:relative">
-          <span class="new-badge" data-pub="2026-06-02" style="position:absolute;top:8px;right:8px;background:#e53e3e;color:#fff;font-size:0.68rem;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:0.05em">NEW</span>
-          <p class="related-card-title">수도요금 절약 방법</p>
-          <p class="related-card-desc">가정에서 실천할 수 있는 수도요금 절약 방법과 절약 효과 수치. 샤워·세탁·설거지 습관 개선으로 절약하는 기준을 안내합니다.</p>
-          <a href="/jeolryak/sudo-jeollyak/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card" style="position:relative">
-          <span class="new-badge" data-pub="2026-06-01" style="position:absolute;top:8px;right:8px;background:#e53e3e;color:#fff;font-size:0.68rem;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:0.05em">NEW</span>
-          <p class="related-card-title">여름철 전기요금 줄이는 방법</p>
-          <p class="related-card-desc">에어컨·선풍기·냉장고 등 여름철 가전 전기요금 절약 방법. 누진제 구간 관리와 사용 시간 조정으로 절약하는 기준을 정리했습니다.</p>
-          <a href="/jeolryak/yeorim-jeongi/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card">
-          <p class="related-card-title">제습기 전기요금과 적정 용량 확인법</p>
-          <p class="related-card-desc">집 크기에 맞는 제습기 용량 선택 기준과 하루 8시간 기준 월 전기요금. 효율적으로 사용하는 목표 습도 설정법을 안내합니다.</p>
-          <a href="/jeolryak/jesiugi-jeongi/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card">
-          <p class="related-card-title">보일러 외출모드와 예약모드 차이</p>
-          <p class="related-card-desc">보일러 외출모드·예약모드 작동 방식과 상황별 권장 설정. 난방비 절약을 위한 보일러 설정 가이드를 정리했습니다.</p>
-          <a href="/jeolryak/boiler-oechul-mode/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card">
-          <p class="related-card-title">대기전력 차단하면 실제로 얼마나 절약될까?</p>
-          <p class="related-card-desc">가전별 대기전력 소비량과 멀티탭 차단 시 실제 절약 금액 수치. 셋톱박스 등 대기전력이 큰 제품 중심으로 정리했습니다.</p>
-          <a href="/jeolryak/daegi-jeonryok/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card">
-          <p class="related-card-title">냉장고 전기요금 줄이는 온도 설정 기준</p>
-          <p class="related-card-desc">냉장고 용량별 월 전기요금과 냉장 3~5°C 설정으로 절약하는 방법. 오래된 냉장고 교체 효과도 수치로 정리했습니다.</p>
-          <a href="/jeolryak/naengjangg-jeongi/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card">
-          <p class="related-card-title">고효율 가전 환급 신청 방법</p>
-          <p class="related-card-desc">에너지 1등급 냉장고·에어컨·세탁기 구매 시 최대 30만원 환급. 한국에너지공단 환급 대상 제품과 예산 소진 전 신청 팁.</p>
-          <a href="/jeolryak/gogoyul-hwanbul/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-        <div class="related-card">
-          <p class="related-card-title">에너지바우처 신청 방법 완전 정리</p>
-          <p class="related-card-desc">2026년 일반 에너지바우처의 소득·세대원 조건, 총 지원액과 신청·사용 기간을 공식 안내로 확인합니다.</p>
-          <a href="/jeolryak/energy-voucher/" class="related-card-btn">자세히 보기 →</a>
-        </div>
-      </div>
-    </div>
-  </div>
+</div>
+<style>
+  .hub-intro { font-size: 1.12rem; color: var(--text-muted, #526574); line-height: 1.9; }
+  .hub-start { padding: 22px 26px; margin: 28px 0 36px; border: 1px solid var(--border, #dce5de); border-radius: 12px; background: #f4f8f5; }
+  .hub-start h2 { margin-top: 0; font-size: 1.15rem; }
+  .hub-start p { margin-bottom: 0; }
+  .hub-section { margin: 40px 0; }
+  .hub-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+  .hub-card { display: block; padding: 22px; border: 1px solid var(--border, #dce5de); border-radius: 12px; text-decoration: none; background: #fff; transition: border-color .15s ease; }
+  .hub-card:hover, .hub-card:focus-visible { border-color: var(--primary, #245c4f); }
+  .hub-card h3 { margin: 0 0 8px; font-size: 1.03rem; color: var(--primary, #245c4f); }
+  .hub-card p { margin: 0; color: var(--text-muted, #526574); font-size: .94rem; line-height: 1.7; }
+  .hub-method { padding-top: 12px; border-top: 1px solid var(--border, #dce5de); }
+  @media(max-width: 600px) { .hub-grid { grid-template-columns: 1fr; } .hub-start { padding: 18px; } }
+</style>
 </Layout>

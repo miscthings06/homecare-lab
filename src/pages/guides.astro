@@ -17,7 +17,7 @@ const topics = [
     <p class="breadcrumb"><a href="/">홈</a><span>›</span><strong>생활비 가이드</strong></p>
     <h1>어떤 생활비가 궁금하세요?</h1><p class="lead">필요한 주제를 고르면 기존 가이드 전체를 볼 수 있습니다.</p>
     <div class="topic-grid">{topics.map(topic=><section><h2><a href={topic.href}>{topic.title} <span aria-hidden="true">↗</span></a></h2><p>{topic.description}</p><ul>{topic.links.map(([href,label])=><li><a href={href}>{label} →</a></li>)}</ul><details><summary>전체 글 목록 ({articles.filter(a=>a.href.startsWith(topic.href)).length}편)</summary><ul>{articles.filter(a=>a.href.startsWith(topic.href)).map(article=><li><a href={article.href}>{article.title}</a></li>)}</ul></details><a class="all-link" href={topic.href}>{topic.title} 주제 안내 →</a></section>)}</div>
-    <aside class="tools"><h2>내 조건으로 계산하고 싶다면</h2><p>정수기는 전용 비교 도구에서, 입주청소·전기요금은 생활비 계산기에서 확인하세요. 입력값과 가정에 따른 참고 결과이며 실제 견적·고지서와 다를 수 있습니다.</p><div><a href="/calculator/water-purifier/">정수기 총비용 비교 →</a><a href="/calculator/">생활비 계산기 →</a></div></aside>
+    <aside class="tools"><h2>내 조건으로 계산하고 싶다면</h2><p>정수기는 전용 비교 도구에서, 받은 청소 견적 합산·가전 전기 사용량은 생활비 계산기에서 확인하세요. 시세나 실제 전기요금 청구액을 예측하는 도구는 아닙니다.</p><div><a href="/calculator/water-purifier/">정수기 총비용 비교 →</a><a href="/calculator/">생활비 계산기 →</a></div></aside>
     <p class="note">가격·지원제도·계약 조건은 바뀔 수 있습니다. 각 글의 검토일과 출처를 확인하고 실제 신청·계약 전에는 해당 기관이나 업체의 최신 안내를 확인하세요.</p>
   </div>
 </Layout>

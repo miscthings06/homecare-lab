@@ -2,129 +2,53 @@
 import Layout from '../../layouts/Layout.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
-<Layout
-  title="에어컨 렌탈 vs 구매 — 5년 총비용과 선택 기준"
-  description="에어컨 렌탈과 구매 중 어느 쪽이 유리한지 5년 총비용으로 비교했습니다. 관리비·설치비·전기요금을 포함한 실질 비용 기준과 선택 가이드를 정리했습니다."
->
+<Layout title="에어컨 렌탈 vs 구매 — 설치비와 관리 범위부터 비교하기" description="에어컨 구매·렌탈 견적에서 배관, 실외기, 분해세척, 이전 설치를 분리하는 방법입니다. 여름 사용 개월과 계약 납부 개월을 혼동하지 않는 비교표를 제공합니다.">
 <div class="article-wrap">
-  <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>에어컨 렌탈 vs 구매</strong></div>
-  <div class="article-meta"><span class="badge badge-green">가전렌탈</span> &nbsp;최종 수정: 2026년 6월</div>
-  <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오전" reviewDate="2026년 6월 2일" reviewCriteria="한국소비자원 가전렌탈 계약 정보, 렌탈 브랜드 공개 요금 기준, 한국에너지공단 에어컨 효율 데이터" />
-
-  <h1>에어컨 렌탈 vs 구매 — 5년 총비용과 선택 기준</h1>
-
-  <p>에어컨은 냉장고·세탁기와 달리 여름철 한정으로 집중 사용하는 가전입니다. 가격대가 높고 설치·청소 비용도 추가로 발생해 렌탈로 해결할지, 직접 구매할지 고민하는 분들이 많습니다. 이 글에서는 에어컨 렌탈과 구매의 5년 총비용을 비교하고, 각자의 상황에 맞는 선택 기준을 정리합니다.</p>
-
-  <h2>1. 에어컨 렌탈 vs 구매 — 비용 구조 비교</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>항목</th><th>렌탈</th><th>구매</th></tr></thead>
-      <tbody>
-        <tr><td>초기 비용</td><td>설치비 (0~3만원)</td><td>제품가 + 설치비 (60~200만원+)</td></tr>
-        <tr><td>월 비용</td><td>렌탈료 3~6만원</td><td>없음 (단, 수리비 별도)</td></tr>
-        <tr><td>연간 청소 비용</td><td>포함 (정기 관리 서비스)</td><td>별도 (6~12만원/년)</td></tr>
-        <tr><td>고장 수리비</td><td>포함 (약정 내 무상)</td><td>자비 부담 (부품·출장비)</td></tr>
-        <tr><td>5년 후 제품 소유</td><td>없음 (반납)</td><td>있음</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>2. 5년 총비용 시뮬레이션</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>구분</th><th>렌탈 (5년 약정)</th><th>구매 (중형 벽걸이)</th></tr></thead>
-      <tbody>
-        <tr><td>초기 비용</td><td>0~3만원 (설치비)</td><td>70~90만원 (제품+설치)</td></tr>
-        <tr><td>월 렌탈료 × 60개월</td><td>180~300만원</td><td>—</td></tr>
-        <tr><td>연간 청소비 × 5년</td><td>포함</td><td>30~60만원</td></tr>
-        <tr><td>수리비 (평균)</td><td>포함</td><td>15~30만원 (추정)</td></tr>
-        <tr><td><strong>5년 총비용</strong></td><td><strong>183~303만원</strong></td><td><strong>115~180만원</strong></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <figure style="margin:20px 0">
-    <img src="/images/charts/aircon-rental-5year.svg" alt="에어컨 5년 총비용 렌탈 vs 구매 비교 그래프 — 렌탈 약 243만원, 구매 약 148만원" loading="lazy" width="720" height="450" style="width:100%;height:auto;display:block" />
-  </figure>
-  <p style="font-size:0.85rem;color:var(--text-muted)">※ 중형 벽걸이 에어컨 기준 추정값. 시스템 에어컨은 별도 기준 적용.</p>
-
-  <p>단순 비용만 보면 5년 기준 <strong>구매가 렌탈보다 대체로 저렴합니다.</strong> 그러나 초기에 70~90만원의 목돈이 필요하고, 청소와 수리를 직접 관리해야 한다는 부담이 있습니다. 렌탈은 초기 비용 없이 월 단위 지출로 분산할 수 있고, 관리 서비스가 포함되어 있다는 장점이 있습니다.</p>
-
-  <h2>3. 에어컨 렌탈이 유리한 경우</h2>
-
+  <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>에어컨 렌탈</strong></div>
+  <div class="article-meta">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
+  <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="LG 공식 설치 FAQ·에어컨 케어서비스의 포함 범위 대조, 가상 납부액 검산" sources={[
+    {label:'LG 에어컨 설치 FAQ',url:'https://www.lge.co.kr/story/faq/air-conditioners-faq'},
+    {label:'LG 제품별 케어서비스',url:'https://www.lge.co.kr/care-solutions/rentalService-aboutcare'},
+  ]} sourceNote="LG의 공개 안내를 다른 제조사 계약에 적용하지 않습니다. 실제 제품 가격·설치 견적을 조사한 글이 아니며, 계산 예시는 가상입니다." />
+  <h1>에어컨 렌탈과 구매, 설치비와 관리 범위부터 맞추세요</h1>
+  <p>에어컨 견적은 본체 가격만 같아도 설치 조건에 따라 달라집니다. 먼저 <strong>실내기·실외기 모델, 배관 방식, 기본 설치 범위</strong>를 맞추고 그다음 납부액을 비교하세요. ‘렌탈이면 청소와 이전 설치까지 무료’라고 전제하면 실제 지출을 놓칠 수 있습니다.</p>
+  <p>기존의 근거 없는 월 요금 범위, 평균 수리비, ‘5년 후 무조건 반납’ 설명을 제거했습니다. 이 글은 업체 순위가 아니라 두 견적의 빠진 항목을 찾는 안내입니다.</p>
+  <h2>1. 같은 에어컨인지 확인하는 네 가지</h2>
   <ul>
-    <li><strong>초기 비용 부담이 큰 경우</strong> — 이사 직후나 신혼 초기에 가전 구입비가 많이 나가는 시기라면 렌탈로 분산하는 것이 자금 흐름에 유리</li>
-    <li><strong>이사 가능성이 있는 경우</strong> — 이사 시 이전 설치 서비스를 이용하면 새 집에서도 그대로 사용 가능. 단, 이전 설치 비용 확인 필요</li>
-    <li><strong>에어컨 직접 관리가 어려운 경우</strong> — 연 1~2회 정기 청소와 필터 관리가 렌탈에 포함되어 관리 편의성이 높음</li>
-    <li><strong>고가 시스템 에어컨이 필요한 경우</strong> — 200만원 이상의 시스템 에어컨은 초기 구매 부담이 크므로 렌탈이 현실적인 선택이 될 수 있음</li>
+    <li><strong>구성:</strong> 벽걸이·스탠드·2in1을 구분하고 실외기 포함 여부와 모델 조합을 기록합니다.</li>
+    <li><strong>설치:</strong> 일반 배관인지 매립 배관인지, 실외기를 어디에 놓는지 확인합니다.</li>
+    <li><strong>기능:</strong> 냉방 전용과 냉난방 제품, 표시 냉방면적·에너지 정보를 따로 비교합니다.</li>
+    <li><strong>서비스:</strong> 필터 관리, 부분 세척, 분해세척, 고장 수리를 각각 나눕니다.</li>
   </ul>
-
-  <h2>4. 에어컨 구매가 유리한 경우</h2>
-
-  <ul>
-    <li><strong>장기 거주 계획이 있는 경우</strong> — 5년 이상 같은 집에 거주할 예정이라면 구매 후 자가 관리가 총비용 면에서 유리</li>
-    <li><strong>이미 소유한 에어컨이 있는 경우</strong> — 기존 제품 성능에 문제가 없다면 굳이 렌탈로 전환할 필요 없음</li>
-    <li><strong>청소·관리를 직접 할 수 있는 경우</strong> — 자가 필터 청소와 연 1회 전문 청소를 직접 챙길 수 있다면 구매가 경제적</li>
-    <li><strong>고효율 가전 환급 혜택을 활용할 수 있는 경우</strong> — 에너지 1등급 에어컨 구매 시 한국에너지공단 환급 제도를 활용하면 실구매 부담이 낮아짐</li>
-  </ul>
-
-  <h2>5. 에어컨 렌탈 계약 전 반드시 확인할 조건</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>확인 항목</th><th>왜 중요한가</th></tr></thead>
-      <tbody>
-        <tr><td>정기 청소 포함 여부</td><td>청소 미포함 상품은 연 6~12만원 청소비 추가 발생</td></tr>
-        <tr><td>에어컨 형태 (벽걸이/스탠드/시스템)</td><td>형태에 따라 렌탈료와 청소 비용 차이가 큼</td></tr>
-        <tr><td>이전 설치 가능 여부·비용</td><td>이사 시 이전 불가 지역이면 위약금 발생 가능</td></tr>
-        <tr><td>약정 종료 후 처리</td><td>자동 재약정 여부 및 반납 절차 확인</td></tr>
-        <tr><td>고장 시 대여 제품 제공 여부</td><td>여름 성수기 수리 기간 중 임시 대여 가능한지 확인</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>6. 에어컨 렌탈 브랜드 선택 기준</h2>
-
-  <p>에어컨 렌탈은 정수기·공기청정기보다 취급 브랜드와 모델 수가 제한적입니다. 렌탈 전문 업체(코웨이·SK매직·교원 등)보다 제조사 직접 렌탈(삼성·LG 등)이나 비교 채널을 통한 가입이 조건 면에서 유리한 경우가 있습니다. 청소 서비스 포함 여부, 약정 기간별 월 요금 차이를 반드시 비교하세요.</p>
-
-  <h2>체크리스트</h2>
+  <h2>2. ‘설치 포함’을 항목별 금액으로 바꾸세요</h2>
+  <p>LG 공식 설치 FAQ도 기본 설치와 배관 연장·추가 타공·실외기 앵글·배수 펌프 등 현장 추가 작업을 구분합니다. 아래는 그 비용 구조를 참고한 <strong>견적 요청표</strong>이며, 모든 집에서 각 작업이 필요하다는 뜻은 아닙니다.</p>
+  <div class="table-wrap"><table><thead><tr><th>견적 항목</th><th>확인할 수량·조건</th><th>구매 / 렌탈에 각각 기록</th></tr></thead><tbody>
+    <tr><td>기본 배관·타공</td><td>포함 길이와 횟수, 매립 여부</td><td>포함 / 별도 / 현장 확인</td></tr>
+    <tr><td>추가 배관·자재</td><td>추가 길이, 자재 종류, 단가</td><td>수량 × 단가, 부가세 포함 여부</td></tr>
+    <tr><td>실외기 설치</td><td>거치대·앵글, 접근과 작업 가능 여부</td><td>자재비와 작업비 구분</td></tr>
+    <tr><td>배수·장비</td><td>배수 경로, 펌프·사다리차 필요 여부</td><td>확정 금액 또는 미확인</td></tr>
+    <tr><td>기존 제품 철거</td><td>철거·운반·수거의 담당자와 범위</td><td>새 제품 설치비와 별도 기록</td></tr>
+  </tbody></table></div>
+  <p>외벽·배관 공사가 필요한 경우 임대인이나 관리사무소와 필요한 동의 절차도 먼저 확인하세요. 제품을 주문했다는 사실만으로 설치 가능 여부가 확정되지는 않습니다.</p>
+  <h2>3. 방문 횟수와 분해세척 횟수는 다릅니다</h2>
+  <p>2026-12-02 확인한 LG 스탠드형 에어컨 케어서비스 안내는 프리미엄의 방문 주기와 분해 케어 주기를 구분합니다. <strong>12개월 주기 방문, 36개월마다 분해 케어</strong>라는 설명이 있어 ‘매년 방문 = 매년 분해세척’으로 바꾸어 읽으면 안 됩니다. 실제 모델·가입 시점·서비스 유형의 계약 내용이 우선입니다.</p>
   <ul class="checklist">
-    <li>5년 기준 렌탈 총비용 vs 구매+청소비 계산 후 비교</li>
-    <li>초기 비용 여유 여부 확인</li>
-    <li>거주 기간 및 이사 계획 고려</li>
-    <li>렌탈 계약 시 정기 청소 포함 여부 확인</li>
-    <li>이전 설치 가능 여부·비용 사전 확인</li>
-    <li>약정 종료 후 자동 재약정 조건 확인</li>
+    <li>어떤 부품을 분해하고, 실외기 관리는 포함되는가?</li>
+    <li>비교 기간 안에 실제 제공되는 세척은 몇 회인가?</li>
+    <li>방문을 미루거나 계약을 일찍 끝내면 예정 서비스는 어떻게 처리되는가?</li>
+    <li>수리의 보장 기간과 유상 처리 사유는 무엇인가?</li>
   </ul>
-
-  <h2>자주 묻는 질문</h2>
-  <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q">에어컨 렌탈은 어떤 브랜드 제품을 제공하나요?</div>
-      <div class="faq-a">렌탈 업체에 따라 다릅니다. 코웨이·SK매직 등은 자사 브랜드 에어컨을 렌탈하고, 일부 비교 채널에서는 삼성·LG 등 주요 브랜드 에어컨을 렌탈 방식으로 계약할 수 있습니다. 원하는 브랜드와 모델이 있다면 해당 브랜드의 렌탈 프로그램을 먼저 확인하세요.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">에어컨 렌탈에 청소 서비스가 항상 포함되나요?</div>
-      <div class="faq-a">포함되지 않는 상품도 있습니다. 렌탈 계약 전 정기 청소(연 1~2회)가 포함된 상품인지 반드시 확인하세요. 청소가 미포함이라면 매년 6~12만원의 외부 청소 비용이 추가됩니다. 청소 포함 상품이 월 렌탈료가 높더라도 총비용 면에서는 유리할 수 있습니다.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">에어컨 렌탈 약정 기간 중 해지하면 어떻게 되나요?</div>
-      <div class="faq-a">중도 해지 시 잔여 약정 기간에 해당하는 위약금이 발생합니다. 잔여 월 요금의 50~80% 수준인 경우가 많습니다. 이사의 경우 이전 설치 서비스를 먼저 확인하고, 이전이 불가능할 때만 해지를 검토하세요.</div>
-    </div>
-  </div>
-
-  <h2>정리</h2>
-  <p>5년 기준 총비용은 구매가 렌탈보다 대체로 저렴합니다. 그러나 초기 비용 부담, 관리 편의성, 이사 가능성을 함께 고려하면 렌탈이 합리적인 선택이 되는 경우도 있습니다. 렌탈을 선택한다면 정기 청소 포함 여부와 이전 설치 조건을 반드시 먼저 확인하세요.</p>
-
-  <div class="related-posts">
-    <h3>관련 글</h3>
-    <div class="related-grid">
-      <a href="/rental/rental-vs-purchase/" class="related-item">🔄 렌탈 vs 구매 손익분기점</a>
-      <a href="/cheongso/aircon-cheongso/" class="related-item">❄️ 에어컨 청소 비용 기준</a>
-      <a href="/rental/rental-yakjeong/" class="related-item">📅 렌탈 약정 기간 비교</a>
-      <a href="/jeolryak/aircon-jeongi/" class="related-item">⚡ 에어컨 전기요금 계산법</a>
-    </div>
-  </div>
+  <h2>4. 여름에만 써도 계약 기간의 납부액을 계산합니다</h2>
+  <p><strong>설명용 가상 계약:</strong> 월 36,000원을 60개월 내는 조건이라면 납부액은 36,000 × 60 = <strong>2,160,000원</strong>입니다. 매년 3개월 냉방한다고 36,000 × 3 × 5 = 540,000원으로 계산하지 않습니다. 사용을 멈춘 기간의 납부 유예는 별도 계약 조건이 확인된 경우에만 반영합니다.</p>
+  <p>구매 쪽에는 본체 실결제액과 설치비, 선택한 관리비를 더합니다. 동일 모델·동일 운전 조건이면 전기 사용은 계약 방식이 아니라 제품 사용에 따른 항목이므로 <strong>구매에만 전기요금을 더하거나 렌탈에서 빼지 않습니다.</strong></p>
+  <p>수리비·이전 설치비가 아직 없으면 ‘0원’ 대신 ‘미확인’으로 남기세요. 이사 계획이 있다면 남은 월 요금까지 포함한 유지안과 해지 정산액·대체 냉방비를 포함한 종료안을 비교합니다.</p>
+  <h2>계약 전 남길 질문</h2>
+  <blockquote>이 견적의 실내기·실외기 모델과 기본 설치 범위를 적어주세요. 현장 추가비용, 계약기간 안의 분해세척 회차, 수리 제외 사유, 만료 후 소유권과 철거 조건도 각각 확인하고 싶습니다.</blockquote>
+  <div class="related-posts"><h3>함께 확인하기</h3><div class="related-grid">
+    <a href="/rental/rental-isa-transfer/" class="related-item">이사할 때 철거·운송·재설치 구분</a>
+    <a href="/rental/rental-chunga-biyong/" class="related-item">월 요금 외 청구 항목</a>
+    <a href="/rental/rental-vs-purchase/" class="related-item">같은 기간의 총비용 비교 방법</a>
+    <a href="/calculator/water-purifier/" class="related-item">정수기 전용 비교 도구</a>
+  </div></div>
 </div>
 </Layout>

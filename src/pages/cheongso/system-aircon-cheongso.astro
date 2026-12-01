@@ -1,169 +1,45 @@
-﻿---
+---
 import Layout from '../../layouts/Layout.astro';
-import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
-<Layout
-  title="시스템 에어컨 청소 전 확인해야 할 것 — 비용과 주의사항"
-  description="천장형·덕트형 시스템 에어컨은 일반 에어컨보다 청소 비용이 높고 전문 장비가 필요합니다. 청소 전 확인해야 할 모델·설치 조건과 비용 기준을 정리했습니다."
->
+<Layout title="시스템 에어컨 청소 — 실내기별 범위와 현장 조건 확인" description="천장형 시스템 에어컨의 실내기 목록, 고소 접근, 공용 전원·배수 조건을 확인하고 청소와 점검 견적을 구분합니다.">
 <div class="article-wrap">
-  <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/cheongso/">청소비용</a><span>›</span><strong>시스템 에어컨 청소 확인사항</strong></div>
-  <div class="article-meta"><span class="badge badge-blue">청소비용</span> &nbsp;최종 수정: 2026년 7월</div>
-  <AffiliateDisclosure />
-  <ArticleInfoCard
-    publishDate="2026년 5월 28일"
-    publishTime="오후"
-    reviewDate="2026년 7월 16일"
-    reviewCriteria="LG전자 천장형 에어컨 공식 점검·필터 관리 안내와 수도권 청소업체 공개 견적 범위"
-    sources={[{label:'LG전자 천장형 에어컨 사전점검 안내',url:'https://www.lge.co.kr/support/solutions-20154434042899'}]}
-    sourceNote="제조사 자료는 필터 관리와 안전 점검 범위에 적용했습니다. 비용표는 공식 표준요금이 아니라 업체별 공개 견적을 유형별 참고 범위로 재구성한 값이며, 실제 금액은 대수·설치 높이·접근 조건에 따라 달라집니다."
-  />
-
-  <h1>시스템 에어컨 청소 전 확인해야 할 것</h1>
-
-  <p>천장 카세트형·덕트형 시스템 에어컨은 일반 벽걸이나 스탠드형보다 구조가 복잡합니다. 청소 비용이 높고 전문 장비가 필요한 경우도 있습니다. 청소를 맡기기 전에 설치 유형, 모델, 접근 가능 여부를 확인해야 견적이 정확해집니다.</p>
-
-  <h2>1. 시스템 에어컨 종류별 청소 비용</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>유형</th><th>청소 비용 (대당)</th><th>청소 난이도</th></tr></thead>
-      <tbody>
-        <tr><td>천장 카세트형 (4방향)</td><td>150,000~250,000원</td><td>높음</td></tr>
-        <tr><td>천장 카세트형 (1·2방향)</td><td>100,000~180,000원</td><td>중간</td></tr>
-        <tr><td>천장 덕트형</td><td>200,000~350,000원 이상</td><td>매우 높음</td></tr>
-        <tr><td>벽형 시스템 에어컨</td><td>80,000~130,000원</td><td>중간</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <figure style="margin:20px 0">
-    <img src="/images/charts/system-aircon-cost.svg" alt="시스템 에어컨 종류별 청소 비용 그래프 — 카세트 4방향 약 20만원, 카세트 1·2방향 약 14만원, 덕트형 약 28만원 이상, 벽형 약 10만원 (대당 기준)" loading="lazy" width="720" height="460" style="width:100%;height:auto;display:block" />
-  </figure>
-  <p style="font-size:0.85rem;color:var(--text-muted)">※ 유닛 수, 오염도, 접근 조건에 따라 크게 달라집니다. 반드시 사전 현장 견적 권장.</p>
-
-  <h2>2. 청소 전 반드시 확인해야 할 항목</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>확인 항목</th><th>확인 내용</th><th>이유</th></tr></thead>
-      <tbody>
-        <tr><td>에어컨 유형</td><td>카세트/덕트/벽형 구분</td><td>청소 방식·비용이 다름</td></tr>
-        <tr><td>실내기 수량</td><td>방마다 유닛 수 확인</td><td>견적은 대당 산정</td></tr>
-        <tr><td>설치 위치·높이</td><td>천장 높이, 접근 경로</td><td>사다리·장비 비용 추가 여부</td></tr>
-        <tr><td>마감 여부</td><td>천장 마감으로 덕트 접근 불가 여부</td><td>청소 불가 구간 발생 가능</td></tr>
-        <tr><td>마지막 청소 시점</td><td>1년 이상 미청소라면 오염도 높음</td><td>추가 비용 발생 가능</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>3. 시스템 에어컨 청소 주기 기준</h2>
-
-  <ul>
-    <li><strong>필터 청소</strong> — 2~4주에 1회. 카세트형은 필터를 내려 세척 가능</li>
-    <li><strong>분해 청소</strong> — 연 1회 이상 권장. 오염이 심하면 반기 1회</li>
-    <li><strong>덕트 청소</strong> — 3~5년에 1회. 먼지 누적이 많은 환경이라면 더 짧게</li>
-    <li>새로 입주한 공간이라면 이전 거주자의 사용 기간과 관계없이 청소 후 사용 권장</li>
-  </ul>
-
-  <h2>4. 셀프 청소 vs 전문 업체 비교</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>구분</th><th>셀프</th><th>전문 업체</th></tr></thead>
-      <tbody>
-        <tr><td>필터 세척</td><td>가능</td><td>포함</td></tr>
-        <tr><td>내부 팬·코일 세척</td><td>불가능</td><td>가능</td></tr>
-        <tr><td>드레인팬 청소</td><td>불가능</td><td>포함</td></tr>
-        <tr><td>냄새 제거</td><td>제한적</td><td>탈취 처리 포함 여부 확인</td></tr>
-        <tr><td>추천 상황</td><td>필터만 관리 시</td><td>분해·전체 청소 필요 시</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>5. 시스템 에어컨 청소 비용을 높이는 요인</h2>
-
-  <p>시스템 에어컨 청소는 일반 에어컨보다 기본 비용이 높을 뿐 아니라, 아래 조건이 추가되면 견적이 크게 높아질 수 있습니다. 현장 방문 견적을 받을 경우에는 아래 사항을 미리 업체에 알려주면 보다 정확한 견적을 받을 수 있습니다.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>비용 상승 요인</th><th>내용</th><th>영향 정도</th></tr></thead>
-      <tbody>
-        <tr><td>천장 높이 3m 이상</td><td>고소 작업 장비 필요</td><td>10~30% 추가</td></tr>
-        <tr><td>오염도 심각 (3년 이상 미청소)</td><td>세척 시간·약품 증가</td><td>20~50% 추가</td></tr>
-        <tr><td>유닛 수 다수 (3대 이상)</td><td>대당 단가 낮아지나 총비용 상승</td><td>대수 비례</td></tr>
-        <tr><td>덕트 접근 제한</td><td>천장 마감으로 접근 불가 시 공사 필요</td><td>별도 협의</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>6. 청소 완료 후 확인해야 할 사항</h2>
-
-  <p>청소 후에는 반드시 현장에서 시운전을 통해 아래 항목을 직접 확인해야 합니다. 청소 업체가 자리를 떠난 후 문제가 발견되면 책임 소재가 불분명해질 수 있습니다.</p>
-
-  <ul>
-    <li><strong>냉기 정상 여부</strong> — 냉방 가동 후 5분 내 냉기가 나오는지 확인</li>
-    <li><strong>이상한 소음 여부</strong> — 청소 전과 다른 소음이 발생하는지 점검</li>
-    <li><strong>누수 여부</strong> — 드레인팬 연결 부위에서 물이 새지 않는지 확인</li>
-    <li><strong>냄새 여부</strong> — 세제 잔여물 냄새가 너무 심하다면 재확인 요청</li>
-    <li><strong>필터 재장착 확인</strong> — 필터가 올바르게 장착되어 있는지 직접 확인</li>
-  </ul>
-
-  <h2>7. 시스템 에어컨 청소 업체 찾는 방법</h2>
-
-  <p>시스템 에어컨은 일반 가정용 에어컨과 청소 방식이 달라 전문 업체를 찾는 것이 중요합니다. 일반 에어컨 청소만 하는 업체에 의뢰했다가 청소가 제대로 이루어지지 않는 경우가 있습니다. 견적 요청 시 "천장 카세트형" 또는 "덕트형 시스템 에어컨" 청소 경험 여부를 명확히 확인하세요.</p>
-
-  <p>비교 채널이나 청소 플랫폼을 통해 여러 업체의 견적을 동시에 요청하면 적정 비용 기준을 파악하는 데 도움이 됩니다. 청소 비용만 보지 말고, 포함 항목(드레인팬, 덕트, 탈취 처리 여부)과 A/S 정책을 함께 비교하는 것이 중요합니다.</p>
-
-  <h2>체크리스트</h2>
-  <ul class="checklist">
-    <li>에어컨 유형과 유닛 수 파악 후 견적 요청</li>
-    <li>천장 높이·접근 경로 업체에 사전 안내</li>
-    <li>덕트 청소 포함 여부 견적서에서 확인</li>
-    <li>청소 후 냄새·누수 점검 기준 확인</li>
-    <li>필터 청소 주기 2~4주 습관 들이기</li>
-  </ul>
-
-  <h2>자주 묻는 질문</h2>
-  <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q">시스템 에어컨 청소 시 집을 비워야 하나요?</div>
-      <div class="faq-a">분해 청소 시 약품 사용과 물 작업이 있으므로 청소 중 자리를 비워주는 것이 편합니다. 청소 완료 후 환기 30분 이상 권장합니다. 일반적으로 청소 시간은 유닛 당 1.5~2.5시간 정도입니다.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">덕트형 에어컨 청소가 불가능한 경우도 있나요?</div>
-      <div class="faq-a">천장 마감 시공으로 덕트 접근구가 없는 경우 내부 청소가 어렵거나 추가 공사가 필요할 수 있습니다. 견적 전 업체에 천장 마감 상태를 알려주면 가능 여부를 사전에 확인할 수 있습니다.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">시스템 에어컨 청소 업체는 어떻게 찾나요?</div>
-      <div class="faq-a">시스템 에어컨 청소는 전문 장비가 필요해 일반 가정 에어컨 청소 업체와 다를 수 있습니다. 견적 요청 시 시스템 에어컨 유형을 명확히 알리고, 해당 유형의 청소 경험이 있는 업체인지 확인하세요.</div>
-    </div>
-  </div>
-
-  <h2>정리</h2>
-  <p>시스템 에어컨 청소는 유형에 따라 비용과 방법이 크게 다릅니다. 견적 전 에어컨 유형, 유닛 수, 설치 높이를 파악해 업체에 정확히 알려주세요. 덕트형의 경우 접근 가능 여부를 먼저 확인하고 견적을 진행해야 합니다.</p>
-
-  <div class="cta-block" data-variant="article">
-    <p class="cta-intro">시스템 에어컨 청소 조건 비교하기</p>
-    <ul class="cta-chips">
-      <li class="cta-chip cta-chip-cash">무료 견적 비교</li>
-      <li class="cta-chip cta-chip-gift">전국 서비스</li>
-      <li class="cta-chip cta-chip-shield">조건 사전 안내</li>
-    </ul>
-    <a class="cta-btn-pill" href="https://ajd.co.kr" rel="nofollow sponsored noopener" data-partner-cta="true">
-      조건 비교하기 →
-    </a>
-    <p class="cta-subcopy">상담·계약은 아정당 및 각 업체를 통해 진행됩니다 · <a href="/affiliate-disclosure/" style="color:inherit;text-decoration:underline">제휴 고지</a></p>
-  </div>
-
-  <div class="related-posts">
-    <h3>관련 글</h3>
-    <div class="related-grid">
-      <a href="/cheongso/aircon-cheongso/" class="related-item">❄️ 에어컨 청소 셀프 vs 업체</a>
-      <a href="/cheongso/aircon-type-cheongso/" class="related-item">🆚 벽걸이 vs 스탠드 청소 차이</a>
-      <a href="/cheongso/cheongso-gyeonjeok-checklist/" class="related-item">📋 청소 견적 전 체크리스트</a>
-      <a href="/cheongso/ipju-cheongso-biyong/" class="related-item">🏠 입주청소 비용 기준</a>
-    </div>
-  </div>
+<div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/cheongso/">청소비용</a><span>›</span><strong>시스템 에어컨 청소</strong></div>
+<div class="article-meta"><span class="badge badge-blue">청소비용</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+<ArticleInfoCard publishDate="2026년 5월 28일" publishTime="오후" reviewDate="2026년 12월 2일" author="홈케어랩 편집"
+ reviewCriteria="삼성 시스템 에어컨 관리·세척 안내와 소비자원 계약 전 확인사항 대조"
+ sources={[{"label":"삼성전자서비스 시스템 에어컨 사용 전 확인","url":"https://www.samsungsvc.co.kr/solution/28742"},{"label":"삼성전자서비스 에어컨 일반세척·전문세척 안내","url":"https://www.samsungsvc.co.kr/solution/39637"},{"label":"한국소비자원 청소서비스 피해예방주의보 (2026-08-05)","url":"https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1004542692"}]}
+ sourceNote="공식 자료를 검토한 편집 가이드입니다. 직접 시공·실사용 후기나 청소업체의 실제 견적 조사 결과가 아닙니다. 아래 기록표는 홈케어랩이 작성한 비교 양식입니다." />
+<h1>시스템 에어컨 청소 — 실내기별 범위와 현장 조건 확인</h1>
+<p>시스템 에어컨은 ‘방이 몇 개인가’보다 <strong>실내기가 어디에 몇 대 설치되어 있는지</strong>가 견적의 출발점입니다. 천장형 카세트, 덕트 연결형, 벽걸이 구성의 접근 방식은 같지 않습니다. ‘시스템 전체 청소’라는 표현만으로 실외기·덕트·배수관까지 모두 포함됐다고 해석하지 마세요.</p>
+<h2>예약 전 실내기 목록을 만드세요</h2>
+<div class="table-wrap"><table><thead><tr><th>위치</th><th>모델·형식</th><th>설치 조건</th><th>기존 증상</th></tr></thead><tbody>
+<tr><td>거실</td><td>______</td><td>천장 높이 / 아래 가구 ______</td><td>______</td></tr>
+<tr><td>안방</td><td>______</td><td>침대·옷장 / 접근 공간 ______</td><td>______</td></tr>
+<tr><td>작은방·기타</td><td>______</td><td>점검구 / 가구 ______</td><td>______</td></tr>
+</tbody></table></div>
+<p>설치 내역이 없으면 안전한 위치에서 외관과 리모컨 사진을 찍어 업체에 보내세요. 제품을 열거나 천장 위로 들어가 모델명을 찾지 않습니다. 대수, 실내기 형식, 청소할 부위를 확인한 뒤 견적을 요청합니다.</p>
+<h2>건물 관리 조건이 먼저인 경우</h2>
+<p><a href="https://www.samsungsvc.co.kr/solution/28742" target="_blank" rel="noopener">삼성전자서비스 시스템 에어컨 안내</a>는 상가·학교 등 공동 관리 환경에서 전용 분전반으로 전원을 관리하는 경우를 설명합니다. 우리 건물의 전원 차단·복구 권한, 출입 시간, 중앙 제어 여부는 관리주체에 확인하세요. 청소자가 임의로 공용 설비를 조작할 수 있다는 의미가 아닙니다.</p>
+<ul><li>천장·점검구를 열어도 되는지, 작업 허가나 관리실 동행이 필요한지</li><li>전원 차단 대상과 영향을 받는 구역, 차단·복구 담당자</li><li>사다리·작업대 등 안전한 접근 방법과 가구 이동 담당</li><li>작업수·배수 처리, 바닥·가구·천장 마감 보양 방법</li><li>기존 누수나 천장 얼룩, 배수펌프 이상 등의 점검 이력</li></ul>
+<p>천장 높이만으로 추가금 비율을 일률 계산하지 않습니다. 필요한 장비와 작업 인원, 접근 조건을 업체가 확인한 뒤 금액을 제시하도록 요청하세요.</p>
+<h2>청소·배수 점검·덕트 작업을 분리해서 질문</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>확인 질문</th></tr></thead><tbody>
+<tr><td>실내기 세척</td><td>패널·필터·팬·열교환기·드레인 부위 중 실제 작업 범위는?</td></tr>
+<tr><td>누수·배수 확인</td><td>작동 확인만인지, 배수관·펌프 점검이나 수리가 포함되는지?</td></tr>
+<tr><td>덕트</td><td>연결 덕트가 있는 경우 어느 구간까지 별도 작업 가능한지?</td></tr>
+<tr><td>실외기</td><td>포함 여부와 안전하게 접근 가능한 위치인지?</td></tr>
+<tr><td>고장·부품 교체</td><td>이상 발견 시 진단·교체비는 누가 승인하는지?</td></tr>
+</tbody></table></div>
+<p><a href="https://www.samsungsvc.co.kr/solution/39637" target="_blank" rel="noopener">삼성의 일반세척·전문세척 설명</a>처럼 작업 이름과 범위를 나눠 묻는 것이 도움이 됩니다. 다만 그 문서는 홈멀티 서비스 안내이므로 시스템 에어컨 요금이나 모든 업체의 포함 범위로 옮겨 적용하지 않습니다.</p>
+<h2>직접 관리할 수 있는 범위</h2>
+<p>설명서에 사용자용 필터 관리가 있어도 높은 천장에 안전하게 접근할 수 없다면 직접 작업하지 않습니다. 정확한 모델의 전원 차단 방식과 물세척 가능 필터를 확인해야 하며, 필터 교체형인지도 구분하세요. 천장 안 배선·펌프·배수관 분해나 내부 약품 분사는 일반 사용자 관리로 안내하지 않습니다.</p>
+<p>필터 알림을 해제하는 동작은 청소가 완료됐음을 대신하지 않습니다. 또한 주기적으로 켜지는 알림만으로 모든 내부를 분해할 필요가 있다는 뜻은 아닙니다. 사용 환경·설명서·오염 및 작동 상태를 함께 보고 관리 계획을 정하세요.</p>
+<h2>단가보다 전체 작업 명세로 비교</h2>
+<p>업체별로 실내기 목록을 같은 순서로 보내고 각 기기의 작업비, 고소 접근·보양·출장비, 세금, 제외 항목을 받습니다. 여러 대 할인은 실제 적용 대수와 조건이 확인된 경우에만 차감하세요. 동일 모델·현장 조건의 공식 공통 가격을 확인하지 못해 형태별 평균 금액과 고정 작업 시간은 제시하지 않습니다.</p>
+<p>한국소비자원의 <a href="https://www.kca.go.kr/home/sub.do?menukey=4005&amp;mode=view&amp;no=1004542692" target="_blank" rel="noopener">청소서비스 피해예방 안내</a>를 참고해 추가금 조건을 계약 전에 정하고, 현장에서 바뀌는 항목은 작업 사진과 변경 금액을 먼저 받습니다.</p>
+<h2>완료 검수는 기기별로</h2>
+<p>각 실내기별 작업 여부, 기존·새 누수 흔적, 조립된 패널 상태, 담당자가 수행한 작동·배수 확인 결과를 기록합니다. 사용자가 천장에 올라가 확인할 필요는 없습니다. 천장 마감 손상과 남은 문제를 함께 사진으로 남기고, 재사용 조건·사후 접수 창구를 받으세요. 모든 공간이 일정 시간 뒤 안전하게 사용 가능하다는 획일적인 안내는 하지 않습니다.</p>
+<p>함께 보기: <a href="/cheongso/aircon-type-cheongso/">벽걸이·스탠드 견적 비교</a> · <a href="/cheongso/cheongso-checklist-all/">작업 완료 기록표</a></p>
 </div>
 </Layout>

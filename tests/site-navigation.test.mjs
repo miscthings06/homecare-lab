@@ -6,7 +6,8 @@ import { resolve } from 'node:path';
 const audit = JSON.parse(readFileSync('docs/content-audit-2026-10-21.json', 'utf8'));
 const revisions = JSON.parse(readFileSync('docs/content-revisions-2026-10-21.json', 'utf8'));
 const december = JSON.parse(readFileSync('docs/content-revisions-2026-12-01.json', 'utf8'));
-const latestRevisions = new Map([...revisions.articles, ...december.articles].map(article => [article.path, article]));
+const fullReview = JSON.parse(readFileSync('docs/content-revisions-2026-12-02.json', 'utf8'));
+const latestRevisions = new Map([...revisions.articles, ...december.articles, ...fullReview.articles].map(article => [article.path, article]));
 const built = { skip: !existsSync('dist/index.html') };
 test('home is an introduction, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
@@ -43,7 +44,14 @@ test('all 62 URLs and indexing choices remain; only explicitly reviewed article 
   assert.equal(new Set(revisions.articles.map(a => a.path)).size, 4);
   assert.equal(december.articles.length, 4);
   assert.equal(new Set(december.articles.map(a => a.path)).size, 4);
-  assert.equal(latestRevisions.size, 7);
+  assert.equal(fullReview.articles.length, 55);
+  assert.equal(new Set(fullReview.articles.map(a => a.path)).size, 55);
+  assert.equal(latestRevisions.size, 62);
+  for (const revised of fullReview.articles) {
+    const source = readFileSync(revised.path, 'utf8');
+    assert.equal(source.match(/publishDate="([^"]+)"/)?.[1] ?? null, revised.publishDate, revised.path);
+    assert.equal(source.match(/publishTime="([^"]+)"/)?.[1] ?? null, revised.publishTime, revised.path);
+  }
   for (const revision of latestRevisions.values()) assert.ok(audit.articles.some(a => a.path === revision.path));
   for (const article of audit.articles) {
     const source = readFileSync(article.path, 'utf8');
