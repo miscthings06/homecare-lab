@@ -4,10 +4,9 @@ import Layout from '../../layouts/Layout.astro';
 <Layout title="생활비 계산기 — 받은 견적 합산·가전 사용량" description="실제 받은 청소 견적을 합산하고 가전 사용량을 계산하세요. 근거 없는 시세와 평균 소비전력을 자동 입력하지 않습니다.">
 <div class="article-wrap tools-page">
 <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/guides/">생활비 가이드</a><span>›</span><strong>계산기</strong></div>
-<h1>내 숫자로 확인하는 생활비</h1>
-<p>받은 견적과 측정·확인한 사용량을 입력하세요. <strong>시세나 실제 전기요금 청구액을 예측하는 도구는 아닙니다.</strong></p>
-<p class="review-note">2026년 12월 2일 정정: 조사 근거가 없는 청소 평균 단가와 가전별 소비전력 프리셋, 누진요금 추정값을 제거했습니다. 기존 링크는 그대로 이용할 수 있습니다.</p>
-<nav class="tool-links" aria-label="계산기 바로가기"><a href="#ipju">견적 합산</a><a href="#rental">정수기 비교</a><a href="#jeongi">전기 사용량</a></nav>
+<h1>생활비 계산기</h1>
+<p class="page-lead">받은 견적은 합산하고, 가전 사용량은 직접 계산하세요.</p>
+<nav class="tool-links" aria-label="계산기 바로가기"><a href="#ipju" class="selected"><span aria-hidden="true">₩</span><strong>청소 견적</strong><small>입력 금액 합산</small></a><a href="/calculator/water-purifier/#quote-panel"><span aria-hidden="true">⇄</span><strong>정수기 계산</strong><small>렌탈과 구매 비교</small></a><a href="#jeongi"><span aria-hidden="true">kWh</span><strong>전기 사용량</strong><small>사용 조건별 계산</small></a></nav>
 <noscript><p>계산하려면 자바스크립트를 활성화하세요. 아래 산식을 이용해 직접 계산할 수도 있습니다.</p></noscript>
 
 <section id="ipju" class="tool-card">
@@ -26,13 +25,13 @@ import Layout from '../../layouts/Layout.astro';
 <p id="quote-result" class="result" role="status" aria-live="polite" hidden></p>
 </form>
 <p class="formula">산식: 기본 견적 + 추가 작업비 + 방문·운반비 − 확정 할인</p>
-<p><a href="/cheongso/cheongso-gyeonjeok-checklist/">견적 범위 체크리스트 →</a> · <a href="/homeservice-biyong/">비교표 작성 방법 →</a></p>
+<div class="related-actions"><a href="/cheongso/cheongso-gyeonjeok-checklist/">견적 범위 체크리스트 →</a><a href="/homeservice-biyong/">비교표 작성 방법 →</a></div>
 </section>
 
 <section id="rental" class="tool-card">
 <h2>정수기 렌탈 vs 구매</h2>
 <p>공식 확인 가격, 필터·관리비, 할인 기간과 미확인 비용을 구분하는 전용 비교 도구입니다. 제품마다 가격 확인일과 적용 조건이 다릅니다.</p>
-<a class="tool-button" href="/calculator/water-purifier/">정수기 총비용 비교하기 →</a>
+<a class="tool-button" href="/calculator/water-purifier/#quote-panel">정수기 계산기 열기 →</a>
 </section>
 
 <section id="jeongi" class="tool-card">
@@ -55,12 +54,15 @@ import Layout from '../../layouts/Layout.astro';
 <h3>실제 요금은 왜 다른가요?</h3>
 <p>실제 청구에는 계약종별·계절·가구 전체 사용량·누진 구간·기본요금·조정요금·세금·기금·할인 등이 영향을 줍니다. 기기 추가 전후의 전체 가구 요금을 같은 조건으로 계산한 차이가 실제 증가분에 더 가깝습니다. 기기별 단순 곱셈 결과를 합쳐 청구액으로 볼 수 없습니다.</p>
 <p>대기전력은 가동 전력에 더해 같은 시간으로 곱하지 않습니다. 가동 시간과 대기 시간을 나눠 계산하고, 냉방처럼 계절에 따라 달라지는 사용량을 무조건 12배로 연간 환산하지 않습니다.</p>
-<p><a href="/jeolryak/jeongi-nujin/">누진요금과 청구서 읽는 법 →</a> · <a href="/jeolryak/daegi-jeonryok/">대기전력 계산 →</a></p>
+<div class="related-actions"><a href="/jeolryak/jeongi-nujin/">누진요금과 청구서 읽는 법 →</a><a href="/jeolryak/daegi-jeonryok/">대기전력 계산 →</a></div>
 </section>
+<details class="review-record"><summary>계산 범위·정정 기록 확인</summary><p><strong>시세나 실제 전기요금 청구액을 예측하는 도구는 아닙니다.</strong></p><p class="review-note">2026년 12월 2일 정정: 조사 근거가 없는 청소 평균 단가와 가전별 소비전력 프리셋, 누진요금 추정값을 제거했습니다. 기존 링크는 그대로 이용할 수 있습니다.</p></details>
 <p class="small">입력값은 이 페이지 안에서 계산하며 계산 기능이 별도로 서버에 전송하거나 저장하지 않습니다. 사이트의 일반 접속 통계 안내는 <a href="/privacy/">개인정보처리방침</a>을 확인하세요.</p>
 </div>
 <style>
+.tools-page{padding-top:16px;max-width:960px}.tools-page>h1{font-size:clamp(1.7rem,4vw,2.2rem);margin-top:10px}.tools-page>.page-lead{font-size:.95rem;color:#52665c;margin-bottom:16px}.tools-page .tool-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 22px}.tools-page .tool-links a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 10px;border:1px solid #a3b9ae;border-radius:12px;background:#fff;min-height:74px;padding:12px 14px;color:#235e50;box-shadow:0 3px 9px #1f2d3d08;text-decoration:none}.tool-links a>span{grid-row:span 2;font-size:1.2rem;font-weight:800}.tool-links strong{font-size:.95rem}.tool-links small{font-size:.74rem;color:#52665c}.tools-page .tool-links .selected{background:#235e50;color:#fff;border-color:#235e50}.tool-links .selected small{color:#e5f1e9}.tool-links a:hover{box-shadow:0 4px 13px #1f2d3d18;transform:translateY(-1px)}.tools-page .tool-card{background:#fff;box-shadow:0 6px 22px #1f2d3d08;border-color:#cfdbd3}.tool-card>h2{border-left:0;padding-left:0;font-size:1.25rem}.tool-card>p{font-size:.9rem;color:#52665c}.tool-card .field-grid{background:#f3f6f2;border:1px solid #dce5dd;border-radius:10px;padding:12px 16px;margin:18px 0}.tool-card input,.tool-card select{min-height:48px;font-size:16px}.tool-card button,.tool-card .tool-button{min-height:48px}.related-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.related-actions a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border:1px solid #a3b9ae;border-radius:8px;color:#235e50;background:#f3f7f3;font-size:.82rem;font-weight:700}.review-record{margin:24px 0;border:1px solid #ccd9d0;border-radius:10px;background:#fff;padding:0 16px}.review-record summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:700;font-size:.88rem}.review-record p{font-size:.85rem}.review-record summary:focus-visible{outline:3px solid #369783;outline-offset:3px}@media(max-width:600px){.tools-page{padding:12px 16px 50px}.tools-page .tool-links{gap:7px}.tools-page .tool-links a{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 4px;min-height:76px}.tool-links a>span{font-size:.95rem}.tool-links strong{font-size:.82rem}.tool-links small{display:none}.tools-page .tool-card{margin:20px 0}.tool-card .field-grid{padding:8px 12px}.related-actions a{width:100%;justify-content:space-between}}
 .tool-links{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.tool-links a{border:1px solid var(--border);border-radius:8px;padding:9px 15px}.tool-card{border:1px solid var(--border);border-radius:14px;padding:26px;margin:26px 0;scroll-margin-top:100px}.tool-card h2{margin-top:0}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tool-card label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:.9rem;margin:12px 0}.tool-card input,.tool-card select{width:100%;min-width:0;box-sizing:border-box;border:1px solid #8da99c;border-radius:7px;padding:11px;font:inherit;background:#fff;color:var(--text)}.tool-card .check{flex-direction:row;align-items:flex-start;font-weight:400}.check input{width:18px;height:18px;flex-shrink:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button,.tool-button{border:0;border-radius:8px;padding:12px 20px;background:#235e50;color:#fff;font:inherit;font-weight:700;cursor:pointer;display:inline-block}.secondary{background:#eef3ef;color:#235e50;border:1px solid #8da99c}.result{border-left:4px solid #235e50;background:#edf4ef;padding:18px;font-weight:600;white-space:pre-line}.small,.formula,.review-note{font-size:.85rem;line-height:1.8;color:#52665c}.formula{background:#f4f5f2;padding:14px;border-radius:8px}.review-note{border-left:3px solid #8da99c;padding-left:14px}[hidden]{display:none!important}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #369783;outline-offset:3px}@media(max-width:600px){.field-grid{grid-template-columns:1fr;gap:0}.tool-card{padding:20px 16px}}
+.tools-page .tool-card input,.tools-page .tool-card select{font-size:16px}.tools-page .tool-card .check input{min-height:18px}.tool-card button:hover,.tool-button:hover{filter:brightness(.94);text-decoration:none}.tool-card button:disabled{cursor:not-allowed;opacity:.55}
 </style>
 <script>
 import { sumQuote, estimateEnergy } from '../../lib/household-cost.mjs';

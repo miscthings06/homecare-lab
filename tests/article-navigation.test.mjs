@@ -55,6 +55,7 @@ test('FAQ and no-JS calculator controls do not depend on click-only or native fo
   assert.ok(!cleaning.includes('<div class="faq-q">'));
   const water=readFileSync('src/components/WaterComparison.astro','utf8');
   assert.match(water,/<button[^>]*id="water-calc-btn"[^>]*disabled/);
+  assert.match(water,/<button[^>]*id="water-quick-calc"[^>]*disabled/);
   const legacy=readFileSync('src/pages/calculator/index.astro','utf8');
   for(const id of ['ipju-calc-btn','jeongi-calc-btn'])assert.match(legacy,new RegExp(`<button[^>]*id="${id}"[^>]*disabled`));
 });

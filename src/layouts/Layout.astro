@@ -137,11 +137,12 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   </header>
 
   <!-- 카테고리 탭 내비 -->
-  <nav class="cat-nav" aria-label="카테고리 메뉴">
+  <nav class="cat-nav clear-nav" aria-label="주요 메뉴">
     <div class="container cat-nav-inner">
-      <a href="/calculator/water-purifier/" class={Astro.url.pathname.startsWith('/calculator/water-purifier') ? 'active' : ''}>정수기 비교</a>
-      <a href="/guides/" class={Astro.url.pathname === '/guides/' || _cats.includes(_segs[0]) || Astro.url.pathname === '/calculator/' ? 'active' : ''}>생활비 가이드</a>
-      <a href="/about/" class={Astro.url.pathname === '/about/' ? 'active' : ''}>소개·비교 기준</a>
+      <a href="/calculator/water-purifier/#quote-panel" class:list={['nav-calculator', { active: Astro.url.pathname.startsWith('/calculator/') }]}>계산기 <span aria-hidden="true">↗</span></a>
+      <a href="/calculator/water-purifier/#official-products">브랜드 비교</a>
+      <a href="/guides/" class={Astro.url.pathname === '/guides/' || _cats.includes(_segs[0]) || ['homeservice-biyong', 'bumonim-homecare'].includes(_segs[0]) ? 'active' : ''}>생활비 가이드</a>
+      <a href="/about/" class={Astro.url.pathname === '/about/' ? 'active' : ''}>소개</a>
     </div>
   </nav>
 
@@ -196,3 +197,7 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   </script>
 </body>
 </html>
+
+<style>
+  .clear-nav{background:#fff;border-bottom:1px solid #d1ddd4;box-shadow:0 3px 9px #203d3308}.clear-nav .cat-nav-inner{gap:8px;padding-top:9px;padding-bottom:9px;align-items:center}.clear-nav a{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:44px;padding:9px 18px;border:1px solid #bdcfc4;border-radius:8px;background:#f7faf7;color:#244b3b;font-size:.85rem;font-weight:700;line-height:1.4;transition:background .15s}.clear-nav a:hover{background:#e8f1eb;color:#244b3b;border-color:#7e9b88}.clear-nav a.active{background:#e8f1eb;color:#244b3b;border-color:#668e77}.clear-nav .nav-calculator,.clear-nav .nav-calculator.active{background:#235e50;color:#fff;border-color:#235e50;box-shadow:0 2px 0 #143e33}.clear-nav .nav-calculator:hover{background:#194b3f;color:#fff}.clear-nav a:focus-visible{outline:3px solid #29836e;outline-offset:3px}@media(max-width:650px){.clear-nav .cat-nav-inner{gap:5px;display:grid;grid-template-columns:1fr 1.2fr 1.4fr .7fr;padding:7px 12px}.clear-nav a{padding:8px 5px;font-size:.72rem;gap:3px;min-width:0;min-height:44px;letter-spacing:-.035em}.clear-nav .nav-calculator span{display:none}}@media(prefers-reduced-motion:reduce){.clear-nav a{transition:none}}
+</style>

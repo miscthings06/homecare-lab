@@ -1283,8 +1283,8 @@ footer {
 .article-toc { margin: 18px 0 26px; padding: 16px 18px; background: #f3f6f4; border: 1px solid #d4dfd8; border-radius: 10px; }
 .article-quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .9rem; }
 .article-quick-links > span { font-weight: 700; margin-right: 4px; color: var(--primary); }
-.article-quick-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 7px 12px; background: #fff; border: 1px solid #b6cfc3; border-radius: 7px; color: #235e50; font-weight: 700; }
-.article-toc summary { cursor: pointer; padding: 8px 0; font-size: .95rem; font-weight: 700; color: var(--primary); }
+.article-quick-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; background: #fff; border: 1px solid #91b19f; border-radius: 7px; color: #235e50; font-weight: 700; box-shadow: 0 2px 0 #e2eae4; }
+.article-toc summary { cursor: pointer; padding: 10px 12px; min-height: 44px; border: 1px solid #a8c0b2; border-radius: 7px; background: #fff; font-size: .9rem; font-weight: 700; color: var(--primary); }
 .article-toc summary span { font-size: .85rem; font-weight: 400; color: var(--text-muted); margin-left: 6px; }
 .article-toc ol { padding-left: 22px; margin: 12px 0 4px; }
 .article-toc li { padding: 3px 0; }

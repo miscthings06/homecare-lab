@@ -11,21 +11,22 @@ const latestRevisions = new Map([...revisions.articles, ...december.articles, ..
 const layoutReview = JSON.parse(readFileSync('docs/content-layout-revisions-2026-12-02.json', 'utf8'));
 const latestLayout = new Map(layoutReview.articles.map(article=>[article.path,article]));
 const built = { skip: !existsSync('dist/index.html') };
-test('home is an introduction, while calculator retains both comparison tables', built, () => {
+test('home exposes calculation and articles, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
   for (const id of ['water-form', 'brand-comparison', 'self-care-comparison']) assert.ok(!home.includes(`id="${id}"`));
-  assert.ok(home.includes('href="/calculator/water-purifier/"'));
+  assert.ok(home.includes('href="/calculator/water-purifier/#quote-panel"'));
+  assert.ok(home.includes('href="/calculator/water-purifier/#official-products"'));
   assert.ok(home.includes('href="/guides/"'));
   assert.equal((home.match(/<h1[\s>]/g) || []).length, 1);
   const tool = readFileSync('dist/calculator/water-purifier/index.html', 'utf8');
   for (const id of ['water-form', 'brand-comparison', 'self-care-comparison']) assert.ok(tool.includes(`id="${id}"`));
 });
-test('new hub and navigation have valid links and three primary choices', built, () => {
+test('hub and navigation expose four direct destinations with valid internal links', built, () => {
   for (const path of ['index.html', 'guides/index.html', 'about/index.html', 'calculator/water-purifier/index.html', ...audit.articles.map(a=>`${a.url.slice(1)}index.html`)]) {
     const html = readFileSync(resolve('dist', path), 'utf8');
-    const nav = html.match(/<nav class="cat-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
-    assert.equal((nav.match(/<a\s/g) || []).length, 3, path);
-    for (const target of ['/calculator/water-purifier/', '/guides/', '/about/']) assert.ok(nav.includes(`href="${target}"`));
+    const nav = html.match(/<nav class="[^"]*\bcat-nav\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    assert.equal((nav.match(/<a\s/g) || []).length, 4, path);
+    for (const target of ['/calculator/water-purifier/#quote-panel', '/calculator/water-purifier/#official-products', '/guides/', '/about/']) assert.ok(nav.includes(`href="${target}"`));
   }
   for (const path of ['index.html', 'guides/index.html', 'about/index.html']) {
     const html = readFileSync(resolve('dist', path), 'utf8');
@@ -39,6 +40,7 @@ test('new hub and navigation have valid links and three primary choices', built,
   }
   const hub = readFileSync('dist/guides/index.html', 'utf8');
   for (const category of ['cheongso', 'rental', 'isa-junbi', 'jeolryak']) assert.ok(hub.includes(`href="/${category}/"`));
+  for (const article of ['/homeservice-biyong/', '/bumonim-homecare/']) assert.ok(hub.includes(`href="${article}"`));
 });
 test('all 62 URLs, dates and indexing choices remain; content and layout revisions are recorded separately', built, () => {
   assert.equal(audit.articles.length, 62);

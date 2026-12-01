@@ -1,50 +1,46 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { articleTopics, buildArticleCatalog } from '../lib/article-catalog.mjs';
 const articleSources = import.meta.glob('./{cheongso,rental,isa-junbi,jeolryak}/*.astro', { eager: true, query: '?raw', import: 'default' });
-const articles = Object.entries(articleSources).filter(([path]) => !path.endsWith('/index.astro')).map(([path, source]) => ({
-  href: path.replace(/^\./, '').replace(/\.astro$/, '/'),
-  title: String(source).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() || path,
-  searchText: [String(source).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '', ...[...String(source).matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(match=>match[1])].join(' ').replace(/<[^>]*>/g,' '),
-})).sort((a,b) => a.title.localeCompare(b.title, 'ko'));
-const topics = [
-  {href:'/cheongso/', title:'청소비용', description:'청소 범위와 추가 항목을 정리하고, 같은 조건으로 견적을 비교하세요.', links:[['/cheongso/cheongso-gyeonjeok-checklist/','견적 요청 전 체크리스트'],['/cheongso/ipju-cheongso-chukaiyogeum/','추가요금 확인 항목']]},
-  {href:'/rental/', title:'가전렌탈', description:'월 요금 외에 약정 기간, 관리 범위와 계약 종료 조건을 확인하세요.', links:[['/rental/rental-vs-purchase/','렌탈과 구매 계산 방법'],['/rental/rental-chunga-biyong/','월 요금 외 청구 항목']]},
-  {href:'/isa-junbi/', title:'이사준비', description:'시기별 할 일부터 입주 전 공간 점검까지 준비할 내용을 찾아보세요.', links:[['/isa-junbi/isa-checklist/','이사 전후 체크리스트'],['/isa-junbi/gwanrisauso-hwakyin/','관리사무소 확인 항목']]},
-  {href:'/jeolryak/', title:'생활비 절감', description:'전기·수도·난방 사용 조건과 비용에 영향을 주는 항목을 살펴보세요.', links:[['/jeolryak/daegi-jeonryok/','대기전력 확인하기'],['/jeolryak/sudo-jeollyak/','생활 속 물 사용 점검']]},
-];
+const generalSources = import.meta.glob('./{homeservice-biyong,bumonim-homecare}.astro', { eager: true, query: '?raw', import: 'default' });
+const articles = buildArticleCatalog({ ...articleSources, ...generalSources });
 ---
-<Layout title="생활비 가이드 — 청소·렌탈·이사·절약" description="청소비용, 가전렌탈, 이사준비, 생활비 절감 가이드를 한곳에서 찾아보세요. 기존 글은 각 주제별 목록에서 모두 확인할 수 있습니다.">
+<Layout title="생활비 가이드 전체 글 — 청소·렌탈·이사·절약" description="홈케어랩의 생활비 가이드 64편을 제목과 요약으로 한눈에 살펴보세요. 청소, 가전렌탈, 이사, 생활비 절감 정보를 검색하고 내 조건으로 계산할 수 있습니다.">
   <div class="container guide-hub">
     <p class="breadcrumb"><a href="/">홈</a><span>›</span><strong>생활비 가이드</strong></p>
-    <h1>어떤 생활비가 궁금하세요?</h1><p class="lead">처음이라면 주제별 시작 가이드부터, 궁금한 것이 있다면 검색으로 찾아보세요.</p>
+    <header class="news-masthead"><div><p class="edition">HOMECARE LAB · GUIDES</p><h1>생활비 가이드</h1><p class="lead">알아두면 달라지는 우리 집 생활비.</p></div><span class="article-count">전체 <strong>{articles.length}</strong>편</span></header>
     <section id="guide-search" class="guide-search" aria-label="가이드 검색과 주제 선택" hidden>
-      <form id="guide-search-form" role="search">
-        <label for="guide-query">가이드 검색</label>
-        <div class="search-row"><input id="guide-query" type="search" maxlength="100" placeholder="예: 정수기 필터, 이사, 전기요금" autocomplete="off" aria-controls="guide-results" /><button type="submit">찾기</button></div>
-      </form>
-      <div class="search-topics" role="group" aria-label="검색 주제"><button type="button" data-guide-topic="all" aria-pressed="true">전체</button>{topics.map(topic=><button type="button" data-guide-topic={topic.href} aria-pressed="false">{topic.title}</button>)}</div>
-      <div class="search-status-row"><p id="guide-search-status" role="status" aria-live="polite">전체 {articles.length}편에서 찾아보세요.</p><button type="button" id="guide-search-clear" hidden>검색·필터 초기화</button></div>
-      <p class="search-privacy">검색어는 이 화면에서만 사용하며 별도로 전송·저장하지 않습니다.</p>
+      <form id="guide-search-form" role="search"><label class="search-label" for="guide-query">궁금한 주제 찾기</label><div class="search-row"><input id="guide-query" type="search" maxlength="100" placeholder="정수기 필터, 이사, 전기요금" autocomplete="off" aria-controls="guide-results" /><button class="hub-button solid" type="submit">검색</button></div></form>
+      <div class="search-topics" role="group" aria-label="검색 주제"><button type="button" data-guide-topic="all" aria-pressed="true">전체 <span>{articles.length}</span></button>{articleTopics.map(topic=><button type="button" data-guide-topic={topic.key} aria-pressed="false">{topic.label} <span>{articles.filter(article=>article.category===topic.key).length}</span></button>)}</div>
     </section>
-    <noscript><p class="note">아래 주제별 ‘전체 글 목록’을 펼치면 모든 글을 볼 수 있습니다. 검색 기능은 JavaScript를 켜면 이용할 수 있습니다.</p></noscript>
-    <section id="guide-results" class="guide-results" aria-labelledby="guide-results-title" hidden>
-      <h2 id="guide-results-title">조건에 맞는 가이드</h2>
-      <ul>{articles.map(article=><li data-guide-path={article.href} data-guide-search={article.searchText}><a href={article.href}><span>{topics.find(topic=>article.href.startsWith(topic.href))?.title}</span>{article.title}<b aria-hidden="true">→</b></a></li>)}</ul>
-      <p id="guide-search-empty" hidden>검색 결과가 없어요. ‘필터’처럼 짧은 단어로 다시 찾아보거나 주제 선택을 바꿔보세요.</p>
-    </section>
-    <div class="topic-grid" id="guide-topics">{topics.map(topic=><section><h2><a href={topic.href}>{topic.title} <span aria-hidden="true">↗</span></a></h2><p>{topic.description}</p><ul>{topic.links.map(([href,label])=><li><a href={href}>{label} →</a></li>)}</ul><details><summary>전체 글 목록 ({articles.filter(a=>a.href.startsWith(topic.href)).length}편)</summary><ul>{articles.filter(a=>a.href.startsWith(topic.href)).map(article=><li><a href={article.href}>{article.title}</a></li>)}</ul></details><a class="all-link" href={topic.href}>{topic.title} 주제 안내 →</a></section>)}</div>
-    <aside class="tools"><h2>내 조건으로 계산하고 싶다면</h2><p>정수기는 전용 비교 도구에서, 받은 청소 견적 합산·가전 전기 사용량은 생활비 계산기에서 확인하세요. 시세나 실제 전기요금 청구액을 예측하는 도구는 아닙니다.</p><div><a href="/calculator/water-purifier/">정수기 총비용 비교 →</a><a href="/calculator/">생활비 계산기 →</a></div></aside>
-    <p class="note">가격·지원제도·계약 조건은 바뀔 수 있습니다. 각 글의 검토일과 출처를 확인하고 실제 신청·계약 전에는 해당 기관이나 업체의 최신 안내를 확인하세요.</p>
+    <noscript><p class="no-script-note">모든 글이 아래에 펼쳐져 있습니다. 검색·주제 필터는 JavaScript를 켜면 사용할 수 있습니다.</p></noscript>
+    <div class="news-layout">
+      <section id="guide-results" class="guide-results" aria-labelledby="guide-results-title">
+        <div class="list-heading"><div><h2 id="guide-results-title">전체 글</h2><p id="guide-search-status" role="status" aria-live="polite">{articles.length}편 · 검토일순</p></div><button type="button" class="hub-button outline" id="guide-search-clear" hidden>초기화</button></div>
+        <ul class="article-list">{articles.map(article=><li data-guide-path={article.href} data-guide-category={article.category} data-guide-search={article.searchText}>
+          <article class="news-article">
+            <div class="article-copy"><div class="article-kicker"><span class="category-tag">{article.categoryLabel}</span>{article.reviewIso && <span class="review-date">검토 <time datetime={article.reviewIso}>{article.reviewIso.replaceAll('-', '.')}</time></span>}</div><h3><a href={article.href}>{article.title}</a></h3><p class="article-excerpt">{article.excerpt}</p><a class="read-button" href={article.href} aria-label={`${article.title} 읽기`}>글 읽기 <span aria-hidden="true">↗</span></a></div>
+            <a class:list={['article-thumb', { 'category-art': !article.cover }]} data-category={article.category} href={article.href} aria-hidden="true" tabindex="-1">{article.cover ? <img src={article.cover} alt="" width="240" height="180" loading="lazy" decoding="async" /> : <><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="16" y="12" width="40" height="49" rx="5" /><path d="M26 25h20M26 33h20M26 41h11M26 51l5 5 13-13" /></svg><span>{article.categoryLabel}</span></>}</a>
+          </article>
+        </li>)}</ul>
+        <div id="guide-search-empty" class="empty-card" hidden><h3>일치하는 글이 없어요.</h3><p>‘필터’처럼 짧은 단어를 입력하거나 다른 주제를 선택해보세요.</p></div>
+      </section>
+      <aside class="news-sidebar" aria-label="계산 도구와 주제 안내">
+        <section class="tool-card"><span class="side-eyebrow">내 조건으로 직접 비교</span><h2>읽었다면,<br />이제 계산해보세요.</h2><p>월 요금이 아닌 같은 기간의 총비용으로 확인하세요.</p><a class="hub-button solid" href="/calculator/water-purifier/#quote-panel">정수기 계산기 열기 <span aria-hidden="true">↗</span></a><a class="hub-button outline" href="/calculator/">청소·전기 계산기 <span aria-hidden="true">↗</span></a></section>
+        <section class="topic-card" id="guide-topics"><h2>주제별 안내</h2><nav aria-label="주제별 시작 페이지">{articleTopics.filter(topic=>topic.key!=='/general/').map(topic=><a href={topic.href}><strong>{topic.label}</strong><span aria-hidden="true">↗</span></a>)}</nav></section>
+        <section class="reading-note"><h2>정보를 읽는 기준</h2><p>검토일은 글을 확인한 날짜입니다. 모든 가격의 확인일을 뜻하지는 않습니다.</p><p>최종 계약·신청 전에는 각 글의 공식 출처와 현재 조건을 확인하세요.</p><a class="hub-button outline" href="/about/#comparison-method">비교 기준 보기</a></section>
+      </aside>
+    </div>
+    <p class="search-privacy">검색어는 이 화면에서만 사용하며 별도로 전송·저장하지 않습니다.</p>
   </div>
 </Layout>
 <script>
-  import {matchesGuide} from '../lib/guide-search.mjs';
+  import { matchesGuide } from '../lib/guide-search.mjs';
   const query = document.querySelector<HTMLInputElement>('#guide-query')!;
-  const searchForm = document.querySelector<HTMLFormElement>('#guide-search-form')!;
-  const resultList = document.querySelector<HTMLElement>('#guide-results')!;
-  const topicGrid = document.querySelector<HTMLElement>('#guide-topics')!;
+  const form = document.querySelector<HTMLFormElement>('#guide-search-form')!;
   const clear = document.querySelector<HTMLButtonElement>('#guide-search-clear')!;
   const status = document.querySelector<HTMLElement>('#guide-search-status')!;
+  const title = document.querySelector<HTMLElement>('#guide-results-title')!;
   const items = [...document.querySelectorAll<HTMLElement>('[data-guide-path]')];
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-guide-topic]')];
   let selectedTopic = 'all';
@@ -53,17 +49,18 @@ const topics = [
     const active = Boolean(term) || selectedTopic !== 'all';
     let count = 0;
     for (const item of items) {
-      const match = (selectedTopic === 'all' || item.dataset.guidePath!.startsWith(selectedTopic)) && matchesGuide(item.dataset.guideSearch!, term);
+      const match = (selectedTopic === 'all' || item.dataset.guideCategory === selectedTopic) && matchesGuide(item.dataset.guideSearch!, term);
       item.hidden = !match;
       if (match) count++;
     }
-    resultList.hidden = !active; topicGrid.hidden = active; clear.hidden = !active;
+    clear.hidden = !active;
     document.getElementById('guide-search-empty')!.hidden = count !== 0;
-    const topicLabel = buttons.find(button=>button.dataset.guideTopic===selectedTopic)!.textContent!.trim();
-    status.textContent = active ? `${topicLabel} · ${term ? `‘${term}’ ` : ''}${count}편을 찾았습니다.` : `전체 ${items.length}편에서 찾아보세요.`;
+    const label = selectedTopic === 'all' ? '전체 글' : buttons.find(button=>button.dataset.guideTopic===selectedTopic)!.childNodes[0].textContent!.trim();
+    title.textContent = term ? `‘${term}’ 검색 결과` : label;
+    status.textContent = `${count}편 · 검토일순`;
     buttons.forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.guideTopic===selectedTopic)));
   }
-  searchForm.addEventListener('submit', event=>{event.preventDefault();updateSearch();});
+  form.addEventListener('submit', event=>{event.preventDefault();updateSearch();});
   query.addEventListener('input', updateSearch);
   query.addEventListener('search', updateSearch);
   buttons.forEach(button=>button.addEventListener('click',()=>{selectedTopic=button.dataset.guideTopic!;updateSearch();}));
@@ -72,7 +69,8 @@ const topics = [
   updateSearch();
 </script>
 <style>
-  [hidden]{display:none!important}.guide-search{padding:22px;margin-bottom:28px;border:1px solid #c8d9ce;border-radius:12px;background:#edf3ed}.guide-search label{display:block;font-weight:700;margin-bottom:10px}.search-row{display:flex;gap:8px}.search-row input{min-width:0;width:100%;padding:12px;border:1px solid #8ea99c;border-radius:8px;font:inherit;background:#fff;color:#233e3b}.guide-search button{font:inherit;cursor:pointer;min-height:44px}.search-row button{border:0;border-radius:8px;padding:10px 18px;background:#235e50;color:#fff;white-space:nowrap;font-weight:700}.search-topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.search-topics button{border:1px solid #9bb6a8;border-radius:24px;padding:8px 14px;background:#fff;color:#235e50;font-size:.88rem}.search-topics button[aria-pressed=true]{background:#235e50;color:#fff}.search-status-row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px}.search-status-row p{font-size:.85rem;color:#405c4f;margin:0}.search-status-row button{background:none;border:0;color:#235e50;text-decoration:underline;font-size:.82rem;padding:4px}.search-privacy{font-size:.75rem;color:#52685c;margin-top:6px}.guide-results{padding:0;margin-bottom:30px}.guide-results h2{font-size:1.2rem;margin:0 0 12px}.guide-results ul{margin:0;padding:0;list-style:none}.guide-results li{border-bottom:1px solid #d4dfd8}.guide-results a{display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 4px;line-height:1.6;gap:3px 12px;word-break:keep-all;overflow-wrap:anywhere}.guide-results a span{grid-column:1/-1;color:#386b57;font-size:.75rem}.guide-results a b{font-weight:400}#guide-search-empty{padding:22px;background:#f2f4ef;border-radius:10px;line-height:1.8}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #29836e;outline-offset:4px}@media(max-width:640px){.guide-search{padding:16px}.search-row input{font-size:16px}.search-topics{gap:6px}.search-topics button{font-size:.81rem;padding:8px 12px}}
-  details{border-top:1px solid #d4dfd8;padding:14px 0;margin-bottom:8px;font-size:.85rem}summary{cursor:pointer;color:#235e50;font-weight:600}details li{line-height:1.7}
-  .guide-hub{padding-top:18px;padding-bottom:48px;max-width:1050px}h1{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.04em;margin:24px 0 14px}.lead{color:#617568;margin-bottom:30px}.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.topic-grid section{border:1px solid #d4dfd8;border-radius:12px;padding:26px;background:#fffef9;display:flex;flex-direction:column}.topic-grid h2{font-size:1.3rem;margin:0 0 14px}.topic-grid h2 a{display:flex;justify-content:space-between;color:#235e50}.topic-grid p{font-size:.9rem;line-height:1.8;color:#617568}.topic-grid ul{list-style:none;padding:0;margin:18px 0}.topic-grid li{margin:10px 0;font-size:.88rem}.all-link{font-size:.82rem;font-weight:700;margin-top:auto}.tools{margin-top:30px;padding:26px;background:#edf2eb;border-radius:12px}.tools h2{font-size:1.15rem;margin:0 0 12px}.tools p,.note{font-size:.85rem;line-height:1.8;color:#617568}.tools div{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;font-weight:700;margin-top:16px}.note{margin-top:24px}a:focus-visible{outline:3px solid #29836e;outline-offset:4px}@media(max-width:640px){.topic-grid{grid-template-columns:1fr}.topic-grid section{padding:22px}}
+  [hidden]{display:none!important}.guide-hub{max-width:1200px;padding-top:8px;padding-bottom:52px}.news-masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0 24px;border-bottom:3px solid #233e3b}.edition{font-size:.68rem;letter-spacing:.14em;font-weight:800;color:#347460;margin:0 0 8px}h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.2;letter-spacing:-.055em;margin:0}.lead{font-size:.95rem;color:#566a60;margin:9px 0 0}.article-count{display:flex;align-items:center;gap:7px;white-space:nowrap;background:#edf4ef;border:1px solid #c5d8ce;border-radius:10px;padding:11px 15px;color:#315d4d;font-size:.8rem}.article-count strong{font-size:1.5rem}.guide-search{padding:20px 0 16px;margin:0;border-bottom:1px solid #dce5df}.search-label{font-weight:700;display:block;font-size:.86rem;margin-bottom:8px}.search-row{display:flex;gap:8px;max-width:680px}.search-row input{min-width:0;width:100%;padding:12px 14px;border:1px solid #9bb4a7;border-radius:9px;font:inherit;font-size:1rem;background:#fff;color:#203e31}.hub-button{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:44px;border-radius:8px;padding:10px 17px;font:inherit;font-size:.88rem;font-weight:750;text-align:center;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}.hub-button.solid{background:#235e50;border-color:#235e50;color:#fff;box-shadow:0 2px 4px #183d3020}.hub-button.solid:hover{background:#193f36}.hub-button.outline{background:#fff;border-color:#a9c0b3;color:#235e50}.hub-button.outline:hover{background:#edf4ef;border-color:#235e50}.search-topics{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.search-topics button{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 13px;border:1px solid #b8cbbf;border-radius:8px;background:#fff;color:#314c40;font:inherit;font-size:.83rem;font-weight:700;cursor:pointer}.search-topics button span{font-size:.72rem;opacity:.75}.search-topics button:hover{border-color:#235e50;background:#f0f5ef}.search-topics button[aria-pressed=true]{background:#235e50;border-color:#235e50;color:#fff;box-shadow:0 2px 4px #193f3620}.news-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:34px;margin-top:24px;align-items:start}.guide-results{padding:0;min-width:0}.list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:2px solid #2c4a3c}.list-heading>div{display:flex;align-items:baseline;gap:12px}.list-heading h2{font-size:1.15rem;margin:0;word-break:keep-all}.list-heading p{margin:0;color:#69796e;font-size:.77rem;white-space:nowrap}.article-list{list-style:none;padding:0;margin:0;display:grid;gap:14px;padding-top:16px}.article-list>li{list-style:none;margin:0;min-width:0}.news-article{display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:center;gap:20px;border:1px solid #dce5dd;background:#fff;border-radius:12px;padding:22px;box-shadow:0 3px 10px #263c3105}.article-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}.category-tag{display:inline-block;font-size:.72rem;font-weight:800;color:#235e50;background:#e9f2eb;padding:4px 8px;border-radius:5px}.review-date{font-size:.71rem;color:#6b7a70}.news-article h3{font-size:1.17rem;line-height:1.48;letter-spacing:-.035em;font-weight:800;margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere}.news-article h3 a{color:#243c30;text-decoration:none}.news-article h3 a:hover{text-decoration:underline;text-underline-offset:4px}.article-excerpt{font-size:.86rem;color:#617064;line-height:1.75;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}.read-button{display:inline-flex;align-items:center;gap:25px;min-height:44px;border:1px solid #a9c0b3;border-radius:7px;padding:8px 13px;margin-top:15px;background:#f4f8f2;color:#235e50;font-size:.8rem;font-weight:750;text-decoration:none}.read-button:hover{background:#e6f0e8;border-color:#235e50;text-decoration:none}.article-thumb{display:block;align-self:start;margin-top:5px;border-radius:9px;overflow:hidden;aspect-ratio:4/3;background:#f0f3ec}.article-thumb img{display:block;width:100%;height:100%;object-fit:cover}.category-art{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e5eee6;color:#3f6e58;gap:1px}.category-art svg{width:58px;height:58px;opacity:.8}.category-art>span{font-size:.7rem;font-weight:750}.category-art[data-category='/cheongso/']{background:#e3edf1;color:#3a6575}.category-art[data-category='/isa-junbi/']{background:#f3eadc;color:#8b6534}.category-art[data-category='/jeolryak/']{background:#ece8f3;color:#69538b}.category-art[data-category='/general/']{background:#e8ebe9;color:#4f685c}.news-sidebar{display:grid;gap:18px}.news-sidebar section{padding:23px;border:1px solid #d2dfd4;border-radius:12px;background:#fff}.news-sidebar h2{font-size:1.1rem;line-height:1.5;margin:0 0 12px;letter-spacing:-.035em}.news-sidebar p{font-size:.84rem;color:#5a6d60;line-height:1.8;margin:0 0 14px}.news-sidebar .hub-button{width:100%;font-size:.82rem;padding-left:10px;padding-right:10px;margin-top:8px;white-space:normal}.news-sidebar .tool-card{background:#eaf2eb;border-top:4px solid #235e50}.side-eyebrow{display:block;font-size:.7rem;font-weight:800;color:#347460;margin-bottom:12px}.tool-card h2{font-size:1.45rem}.topic-card nav{display:grid;gap:8px}.topic-card nav a{display:flex;justify-content:space-between;align-items:center;min-height:44px;border:1px solid #d4e1d6;background:#f8faf5;border-radius:7px;padding:10px 12px;font-size:.84rem;color:#2c5140;text-decoration:none}.topic-card nav a:hover{background:#eaf2eb;border-color:#8fae99}.reading-note{background:#f7f7ef!important}.empty-card{padding:26px;border:1px solid #d4e1d6;border-radius:12px;background:#f4f7ef;margin-top:18px}.empty-card h3{font-size:1.1rem;margin:0 0 10px}.empty-card p,.no-script-note{font-size:.88rem;line-height:1.8;color:#5b6e61}.search-privacy{font-size:.76rem;color:#6b7a70;margin-top:28px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #29836e;outline-offset:4px}
+  @media(max-width:1000px){.news-layout{grid-template-columns:minmax(0,1fr) 250px;gap:22px}.news-article{grid-template-columns:minmax(0,1fr) 100px;padding:18px;gap:14px}.news-sidebar section{padding:18px}}
+  @media(max-width:760px){.guide-hub{padding-top:4px}.news-masthead{padding:12px 0 18px;gap:10px}.edition{font-size:.6rem;margin-bottom:7px}.article-count{font-size:.68rem;padding:8px 10px;gap:4px}.article-count strong{font-size:1.25rem}.lead{font-size:.82rem;margin-top:8px}.guide-search{padding:16px 0}.search-label{font-size:.8rem}.search-topics{gap:6px;margin-top:10px}.search-topics button{font-size:.76rem;padding:8px 10px;gap:5px}.search-topics button span{font-size:.68rem}.news-layout{display:block;margin-top:20px}.list-heading{padding-bottom:12px}.list-heading>div{gap:8px;flex-wrap:wrap}.list-heading h2{font-size:1.05rem}.list-heading p{font-size:.73rem}.article-list{gap:12px;padding-top:12px}.news-article{grid-template-columns:minmax(0,1fr) 82px;padding:17px;gap:12px}.article-kicker{gap:7px;margin-bottom:8px}.category-tag{font-size:.67rem}.review-date{font-size:.66rem}.news-article h3{font-size:1.02rem;line-height:1.55;margin-bottom:8px}.article-excerpt{font-size:.79rem;line-height:1.7}.read-button{margin-top:12px;min-height:44px;font-size:.75rem;padding:8px 12px;gap:20px}.article-thumb{margin-top:35px;aspect-ratio:1}.category-art svg{width:46px;height:46px}.category-art>span{font-size:.59rem}.news-sidebar{margin-top:28px;grid-template-columns:1fr}.news-sidebar section{padding:22px}.tool-card h2 br{display:none}.news-sidebar .hub-button{font-size:.9rem}.news-sidebar .tool-card{display:none}.no-script-note{margin:14px 0}.hub-button{padding:10px 15px}.guide-hub .breadcrumb{font-size:.75rem;padding:10px 0}}
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
