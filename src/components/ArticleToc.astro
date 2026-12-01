@@ -22,6 +22,19 @@ const quickLinks = [
       <summary>이 글의 목차 <span>{headings.length}개 항목</span></summary>
       <ol>{headings.map((heading) => <li><a href={`#${heading.id}`}>{heading.label}</a></li>)}</ol>
     </details>
+    <div class="article-print-actions"><button type="button" data-article-print hidden>본문·확인표 인쇄 / PDF 저장</button><span>출처와 주의사항을 함께 담습니다.</span></div>
   </nav>
 )}
-{cover && <div class="article-support-cover" aria-hidden="true"><img src={cover} alt="" width="1200" height="630" loading="lazy" decoding="async" /></div>}
+{cover && <figure class="article-support-cover"><img src={cover} alt="" width="1200" height="630" loading="lazy" decoding="async" /><figcaption>AI로 만든 주제 이미지 · 실제 시공·제품 사진이 아닙니다.</figcaption></figure>}
+<script>
+  import { createArticlePrintController } from '../lib/article-print.mjs';
+  const button = document.querySelector<HTMLButtonElement>('[data-article-print]');
+  const article = button?.closest('.article-wrap');
+  if (button && article && typeof window.print === 'function') {
+    const printing = createArticlePrintController(article);
+    window.addEventListener('beforeprint', printing.prepare);
+    window.addEventListener('afterprint', printing.restore);
+    button.addEventListener('click', () => window.print());
+    button.hidden = false;
+  }
+</script>

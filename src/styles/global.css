@@ -1289,8 +1289,15 @@ footer {
 .article-toc ol { padding-left: 22px; margin: 12px 0 4px; }
 .article-toc li { padding: 3px 0; }
 .article-toc li a { display: block; padding: 6px 0; font-size: .95rem; line-height: 1.65; text-decoration: underline; text-underline-offset: 3px; }
+.article-print-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+.article-print-actions button { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 13px; border: 1px solid #235e50; border-radius: 8px; background: #235e50; color: #fff; font: inherit; font-size: .83rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 #173e35; }
+.article-print-actions button[hidden] { display: none; }
+.article-print-actions button:hover { background: #193f35; }
+.article-print-actions > span { font-size: .75rem; color: #596f61; }
+.article-print-actions:has(button[hidden]) { display: none; }
 .article-support-cover { margin: 0 0 26px; overflow: hidden; border-radius: 10px; }
 .article-support-cover img { width: 100%; height: auto; aspect-ratio: 1200 / 630; max-height: 220px; object-fit: cover; }
+.article-support-cover figcaption { padding: 9px 12px; background: #f2f5f0; border: 1px solid #dce5da; border-top: 0; font-size: .74rem; color: #52675a; line-height: 1.6; }
 .article-layout aside.side { top: 78px; }
 details.faq-item > summary.faq-q { list-style: none; }
 details.faq-item > summary.faq-q::-webkit-details-marker { display: none; }
@@ -1308,4 +1315,29 @@ details.faq-item > summary.faq-q::after { flex: 0 0 auto; margin-left: 16px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .card:hover, .related-card:hover { transform: none; }
+}
+
+/* Print only the selected article, keeping its evidence, caveats and worksheets. */
+@media print {
+  body:has(.article-toc) { background: #fff !important; color: #000 !important; font-size: 10pt; }
+  body:has(.article-toc) > :is(header, nav, footer, .skip-link),
+  body:has(.article-toc) :is(aside.side, .article-toc, .article-support-cover, .related-posts, .cta-block, .affiliate-inline-box, .breadcrumb, .article-meta-duplicate),
+  body:has(.article-toc) :is(button, iframe, ins.adsbygoogle, [data-ad-slot]) { display: none !important; }
+  body:has(.article-toc) :is(.container, .article-layout, .article-col, .article-wrap) { display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  body:has(.article-toc) .article-wrap { overflow: visible !important; }
+  body:has(.article-toc) :is(.article-wrap p, .article-wrap li, .ai-detail-body p, .ai-sources li) { font-size: 10pt !important; line-height: 1.6 !important; }
+  body:has(.article-toc) .article-wrap h1 { font-size: 19pt !important; margin: 0 0 14pt !important; }
+  body:has(.article-toc) .article-wrap :is(h2, h3, h4) { break-after: avoid; color: #000 !important; }
+  body:has(.article-toc) .article-wrap h2 { font-size: 13pt !important; margin-top: 20pt !important; }
+  body:has(.article-toc) .article-wrap :is(.table-wrap, .table-scroll) { overflow: visible !important; width: 100% !important; max-width: none !important; }
+  body:has(.article-toc) .article-wrap table { width: 100% !important; min-width: 0 !important; table-layout: fixed; border-collapse: collapse; }
+  body:has(.article-toc) .article-wrap :is(th, td) { color: #000 !important; background: #fff !important; border: 1px solid #999 !important; padding: 6pt !important; white-space: normal !important; overflow-wrap: anywhere; font-size: 9pt !important; }
+  body:has(.article-toc) .article-wrap thead { display: table-header-group; }
+  body:has(.article-toc) .article-wrap tr { break-inside: avoid; }
+  body:has(.article-toc) .article-wrap details::details-content { display: block !important; content-visibility: visible !important; height: auto !important; block-size: auto !important; overflow: visible !important; }
+  body:has(.article-toc) .article-wrap details > :not(summary) { display: block !important; }
+  body:has(.article-toc) .article-wrap details > summary { border: 0 !important; padding: 4pt 0 !important; min-height: 0 !important; background: #fff !important; box-shadow: none !important; }
+  body:has(.article-toc) .article-wrap :is(.article-info-card, .ai-detail-body, .checklist, blockquote, .affiliate-notice) { background: #fff !important; color: #000 !important; box-shadow: none !important; border-color: #999 !important; }
+  body:has(.article-toc) .article-wrap a { color: #000 !important; text-decoration: underline; overflow-wrap: anywhere; }
+  body:has(.article-toc) .article-wrap a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; font-weight: 400; overflow-wrap: anywhere; }
 }

@@ -1,7 +1,6 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
 
-# 색인 제외 권장 페이지
-Disallow: /404
-
+# Crawlers must be able to read noindex directives on excluded pages.
+# Missing URLs return HTTP 404; the error template also declares noindex.
 Sitemap: https://www.homecare-lab.co.kr/sitemap-index.xml

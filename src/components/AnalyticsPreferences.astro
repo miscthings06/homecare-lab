@@ -1,0 +1,108 @@
+<details id="analytics-preferences" class="analytics-preferences">
+  <summary>분석 쿠키 설정</summary>
+  <div class="preferences-body">
+    <p>방문 통계용 Google Analytics는 허용한 경우에만 불러옵니다. 거부해도 글과 계산기는 그대로 이용할 수 있어요.</p>
+    <p>선택은 이 브라우저에 최대 180일 저장됩니다. 언제든 이곳에서 변경할 수 있습니다. <a href="/privacy/">개인정보처리방침</a></p>
+    <p id="analytics-choice-status" role="status" aria-live="polite">Google Analytics 기본 설정: 사용 안 함</p>
+    <div class="preference-actions"><button type="button" id="analytics-deny" disabled>거부·동의 철회</button><button type="button" id="analytics-allow" disabled>분석 쿠키 허용</button></div>
+    <noscript><p>JavaScript가 꺼져 있어 방문 통계는 작동하지 않습니다.</p></noscript>
+  </div>
+</details>
+<script>
+  import { ANALYTICS_KEY, readAnalyticsPreference, analyticsPreference, measurementUrl } from '../lib/analytics-preference.mjs';
+  const measurementId = 'G-CCT0XXDJE0';
+  const scope = window as unknown as Record<string, any>;
+  const status = document.getElementById('analytics-choice-status')!;
+  const allow = document.getElementById('analytics-allow') as HTMLButtonElement;
+  const deny = document.getElementById('analytics-deny') as HTMLButtonElement;
+  let choice: string | null = null;
+  let started = false;
+  scope[`ga-disable-${measurementId}`] = true;
+  function storedChoice() {
+    try {
+      const raw = localStorage.getItem(ANALYTICS_KEY);
+      const record = readAnalyticsPreference(raw);
+      if (raw !== null && !record) localStorage.removeItem(ANALYTICS_KEY);
+      return record?.choice ?? null;
+    }
+    catch { return null; }
+  }
+  function updateStatus(saved = true) {
+    status.textContent = (choice === 'allow' ? 'Google Analytics: 허용' : 'Google Analytics: 사용 안 함')
+      + (saved ? '' : ' · 브라우저 저장이 차단되어 이 페이지에서만 적용됩니다.');
+    allow.setAttribute('aria-pressed', String(choice === 'allow'));
+    deny.setAttribute('aria-pressed', String(choice === 'deny'));
+  }
+  function clearAnalyticsCookies() {
+    // Remove only first-party GA cookies; do not touch unrelated preferences.
+    const domains = ['', location.hostname, '.' + location.hostname, '.homecare-lab.co.kr'];
+    for (const part of document.cookie.split(';')) {
+      const name = part.trim().split('=')[0];
+      if (name !== '_ga' && !name.startsWith('_ga_')) continue;
+      for (const domain of domains) document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domain ? `; Domain=${domain}` : ''}`;
+    }
+  }
+  function startAnalytics() {
+    if (choice !== 'allow') return;
+    scope[`ga-disable-${measurementId}`] = false;
+    if (started) return;
+    started = true;
+    scope.dataLayer = scope.dataLayer || [];
+    function gtag(..._args: unknown[]) { scope.dataLayer.push(arguments); }
+    scope.gtag = gtag;
+    gtag('consent', 'default', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('consent', 'update', {analytics_storage:'granted'});
+    gtag('js', new Date());
+    gtag('config', measurementId, {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_expires: 15552000, cookie_flags: 'SameSite=Lax;Secure',
+      page_location: measurementUrl(location.href), page_referrer: measurementUrl(document.referrer),
+    });
+    const script = document.createElement('script');
+    script.id = 'homecare-analytics-tag'; script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.append(script);
+  }
+  function setChoice(next: 'allow' | 'deny') {
+    choice = next;
+    let saved = true;
+    try { localStorage.setItem(ANALYTICS_KEY, JSON.stringify(analyticsPreference(next))); }
+    catch { saved = false; }
+    updateStatus(saved);
+    if (next === 'allow') startAnalytics();
+    else {
+      scope[`ga-disable-${measurementId}`] = true;
+      clearAnalyticsCookies();
+      // If updating storage fails, remove any old opt-in before reloading.
+      let safeToReload = saved;
+      if (!saved) {
+        try { localStorage.removeItem(ANALYTICS_KEY); safeToReload = true; }
+        catch { status.textContent += ' 이전 허용 기록은 브라우저의 사이트 데이터에서 삭제해주세요.'; }
+      }
+      if (started && safeToReload) location.reload();
+    }
+  }
+  allow.addEventListener('click', () => setChoice('allow'));
+  deny.addEventListener('click', () => setChoice('deny'));
+  window.addEventListener('storage', event => {
+    if (event.key !== ANALYTICS_KEY && event.key !== null) return;
+    choice = storedChoice(); updateStatus();
+    if (choice === 'allow') startAnalytics();
+    else { scope[`ga-disable-${measurementId}`] = true; clearAnalyticsCookies(); if (started) location.reload(); }
+  });
+  choice = storedChoice(); updateStatus();
+  if (choice === 'allow') startAnalytics(); else clearAnalyticsCookies();
+  allow.disabled = false; deny.disabled = false;
+  function revealPreferences() {
+    if (location.hash !== '#analytics-preferences') return;
+    const panel = document.getElementById('analytics-preferences') as HTMLDetailsElement;
+    panel.open = true;
+    panel.querySelector('summary')!.focus({preventScroll:true});
+    panel.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  window.addEventListener('hashchange', revealPreferences);
+  revealPreferences();
+</script>
+<style>
+  .analytics-preferences{margin-top:16px;max-width:740px;scroll-margin-top:90px}.analytics-preferences>summary{width:fit-content;min-height:44px;padding:10px 14px;cursor:pointer;border:1px solid #91a99e;border-radius:8px;background:#f3f7f4;color:#234c3c;font-size:.83rem;font-weight:700}.preferences-body{margin-top:10px;padding:18px;background:#fff;border:1px solid #c5d4ca;border-radius:10px;color:#415b4d;font-size:.84rem;line-height:1.8}.preferences-body p{margin:0 0 10px}.preferences-body a{color:#235e50;text-decoration:underline}.preference-actions{display:flex;flex-wrap:wrap;gap:10px}.preference-actions button{min-height:44px;padding:10px 16px;border:1px solid #7e9e8b;border-radius:8px;background:#f2f7f3;color:#234c3c;font:inherit;font-weight:700;cursor:pointer}.preference-actions button[aria-pressed=true]{background:#235e50;color:#fff}.preference-actions button:disabled{opacity:.65;cursor:not-allowed}.preference-actions button:focus-visible,.analytics-preferences>summary:focus-visible{outline:3px solid #40a989;outline-offset:3px}#analytics-choice-status{font-weight:700}@media(max-width:600px){.preferences-body{padding:14px}.preference-actions button{flex:1;font-size:.78rem;padding:10px}}
+</style>

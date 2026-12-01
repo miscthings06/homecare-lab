@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
+import AnalyticsPreferences from '../components/AnalyticsPreferences.astro';
 
 interface Props {
   title: string;
@@ -28,6 +29,7 @@ const _isRasterCover = !!cover && /\.(jpe?g|png|webp)$/i.test(cover);
 const _ogSrc = _isRasterCover ? cover : ogImage;
 // og:image는 반드시 절대 URL이어야 소셜/구글에서 인식됨
 const ogImageURL = _ogSrc.startsWith('http') ? _ogSrc : new URL(_ogSrc, Astro.site).href;
+const ogImageType = /\.jpe?g(?:$|\?)/i.test(_ogSrc) ? 'image/jpeg' : /\.webp(?:$|\?)/i.test(_ogSrc) ? 'image/webp' : 'image/png';
 const pageTitle = title.includes('홈케어랩') ? title : `${title} | 홈케어랩`;
 
 
@@ -84,6 +86,7 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   <link rel="canonical" href={canonicalURL} />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
   <meta name="google-site-verification" content="tIiMK28Yg0Un0owVfo9fp1vNqaQ2sI_ENMYmdR2Xot8" />
+  <meta name="google-adsense-account" content="ca-pub-6351448423579853" />
   <meta name="naver-site-verification" content="a4b0627aceb0db403506dfc1296e39b327975953" />
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
@@ -91,7 +94,7 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={`${ogImageURL}?v=8`} />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:type" content={ogImageType} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content={`${ogImageURL}?v=8`} />
@@ -117,14 +120,7 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
       crossorigin="anonymous"></script>
   )}
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CCT0XXDJE0"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-CCT0XXDJE0');
-  </script>
+  <!-- Analytics is loaded only after an explicit choice in AnalyticsPreferences. -->
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
@@ -181,6 +177,7 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
     <div class="container footer-bottom">
       <p class="footer-disclaimer">홈케어랩은 아정당 파트너스 활동을 통해 일정 수수료를 받을 수 있습니다. 제휴 여부와 관계없이 콘텐츠는 홈서비스 비용 기준과 선택 조건을 설명하기 위해 작성됩니다. 본 사이트는 홈케어 서비스 직접 제공자가 아니며, 상담·계약은 아정당 및 각 업체를 통해 진행됩니다.</p>
       <p class="footer-copy">© 2026 홈케어랩. 본 사이트의 정보는 참고용이며, 실제 비용은 업체마다 다를 수 있습니다.</p>
+      <AnalyticsPreferences />
     </div>
   </footer>
 

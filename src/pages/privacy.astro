@@ -2,55 +2,51 @@
 import Layout from '../layouts/Layout.astro';
 const adsenseEnabled = import.meta.env.PUBLIC_ADSENSE_ENABLED === 'true';
 ---
-<Layout title="개인정보처리방침" description="홈케어랩 개인정보처리방침입니다. 쿠키 사용, Google AdSense·Analytics 데이터 수집 기준, 이용자 권리 및 개인정보 처리 방침을 안내합니다.">
-  <div class="article-wrap">
+<Layout title="개인정보처리방침" description="홈케어랩의 방문 통계 선택, 쿠키·브라우저 저장소, 문의 정보와 외부 서비스 이용에 관한 개인정보처리방침입니다.">
+  <div class="article-wrap privacy-page">
     <h1>개인정보처리방침</h1>
-    <p class="article-meta">최종 수정: 2026년 12월 1일 (광고·분석 도구 사용 상태 정정)</p>
+    <p class="article-meta">최종 수정: 2026년 12월 2일</p>
+    <p>홈케어랩(homecare-lab.co.kr)은 회원가입·예약·결제 없이 정보와 계산 도구를 제공하는 사이트입니다. 이 페이지에서는 사이트 기능과 외부 서비스가 처리하는 정보, 이용자가 선택할 수 있는 방법을 안내합니다.</p>
 
-    <p>홈케어랩(이하 "사이트", homecare-lab.co.kr)은 이용자의 개인정보를 중요시하며, 「개인정보 보호법」을 준수합니다. 본 방침은 사이트가 어떤 정보를 수집하고 어떻게 사용하는지 설명합니다.</p>
+    <div class="privacy-summary"><h2>먼저 확인하세요</h2><ul><li>글 읽기와 계산기 사용에 방문 통계 동의가 필요하지 않습니다.</li><li>Google Analytics는 이용자가 <strong>분석 허용</strong>을 선택한 뒤 불러옵니다.</li><li>계산기에 입력한 견적과 글 검색어를 저장·전송하는 별도 기능은 없습니다.</li><li>분석 동의와 무관하게 페이지 전달·보안·글꼴 제공을 위한 네트워크 요청은 발생합니다.</li></ul><a class="privacy-button" href="#analytics-preferences">분석 쿠키 설정으로 이동 ↓</a></div>
 
-    <h2>1. 수집하는 개인정보 항목</h2>
-    <p>본 사이트는 별도의 회원가입 없이 이용 가능합니다. 문의 이메일을 통해 연락하실 경우 이메일 주소와 문의 내용이 수집됩니다.</p>
+    <h2>1. 기능별 처리 정보</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">기능</th><th scope="col">처리 정보와 목적</th></tr></thead><tbody>
+      <tr><th scope="row">문의 이메일</th><td>보낸 이메일 주소, 문의 내용과 이용자가 첨부한 자료를 답변·정정 요청 확인에 사용합니다. 민감한 개인정보는 보내지 마세요.</td></tr>
+      <tr><th scope="row">계산기·글 검색</th><td>입력값은 브라우저 안에서 처리합니다. 견적 저장 계정이나 서버 제출 기능은 제공하지 않으며, 페이지를 새로고침하거나 닫으면 입력값이 유지되지 않을 수 있습니다.</td></tr>
+      <tr><th scope="row">선택적 방문 통계</th><td>분석 허용 후 Google Analytics가 방문 페이지, 브라우저·기기·방문 관련 정보와 쿠키 식별자 등을 처리해 사이트 이용 통계를 제공합니다. Google 서비스로의 연결 과정에는 IP 주소 등 네트워크 정보가 사용됩니다.</td></tr>
+      <tr><th scope="row">사이트 제공</th><td>Cloudflare를 통해 페이지를 전달합니다. 네트워크 연결·보안·운영 과정에서 IP 주소, 요청 주소와 접속 관련 정보가 처리될 수 있습니다. 브라우저가 지원하는 경우 네트워크 오류 보고(NEL)가 Cloudflare로 전송될 수 있으며, Google Analytics 선택과는 별개입니다.</td></tr>
+      <tr><th scope="row">웹 글꼴</th><td>Google Fonts에서 글꼴 파일을 불러옵니다. 요청 과정에서 IP 주소와 브라우저의 요청 정보가 Google로 전송될 수 있습니다. 방문 통계 허용 여부와는 별개의 글꼴 요청입니다.</td></tr>
+    </tbody></table></div>
 
-    <h2>2. 개인정보 수집 및 이용 목적</h2>
-    <ul>
-      <li>문의 답변 처리</li>
-      <li>서비스 개선을 위한 방문 통계 분석 (구글 애널리틱스 활용)</li>
-      {adsenseEnabled && <li>광고 제공 (Google AdSense 광고 코드 활성화 시)</li>}
-    </ul>
+    <h2>2. 방문 통계 선택과 철회</h2>
+    <p>사이트 하단의 <strong>분석 쿠키 설정</strong>에서 허용 또는 거부를 선택할 수 있습니다. 선택 전과 거부 상태에서는 사이트가 Google Analytics 스크립트를 불러오지 않습니다. 거부해도 본문·검색·계산기 기능을 사용할 수 있습니다.</p>
+    <p>허용 후에도 같은 설정에서 철회할 수 있습니다. 철회 시 분석을 중단하고 이 사이트가 접근할 수 있는 Google Analytics 쿠키를 지웁니다. 설정을 저장하거나 이전 허용 기록을 삭제할 수 있으면 페이지도 새로 불러옵니다. 브라우저가 저장·삭제를 모두 차단하면 현재 페이지에서 분석을 중단하고 사이트 데이터 삭제 안내를 표시합니다. 이전에 외부 서비스로 이미 전송된 정보가 이 동작만으로 모두 삭제되는 것은 아닙니다.</p>
+    <p>다른 브라우저·기기에서는 선택이 공유되지 않습니다. 브라우저가 사이트 저장소를 차단하거나 삭제하면 설정을 다시 선택해야 할 수 있습니다.</p>
 
-    <h2>3. 개인정보의 보유 및 이용기간</h2>
-    <p>문의 처리 완료 후 1년 이내에 파기합니다.</p>
+    <h2>3. 쿠키·브라우저 저장소</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">항목</th><th scope="col">용도·유효기간</th></tr></thead><tbody>
+      <tr><th scope="row"><code>homecare-analytics-consent</code></th><td>분석 허용·거부 선택과 선택 시각을 브라우저의 로컬 저장소에 보관합니다. 선택을 기억하기 위한 항목이며 견적이나 검색어는 넣지 않습니다. 선택 후 180일이 지난 기록은 다음 페이지 접속 때 삭제하고 다시 선택하도록 처리합니다.</td></tr>
+      <tr><th scope="row">Google Analytics 쿠키</th><td>분석을 허용하면 <code>_ga</code> 등 방문 식별용 쿠키가 사용될 수 있습니다. 실제 쿠키와 만료일은 브라우저의 사이트 데이터 화면에서 확인할 수 있습니다. 철회 또는 브라우저 설정으로 삭제할 수 있습니다.</td></tr>
+    </tbody></table></div>
+    <p>브라우저의 개인정보·사이트 데이터 설정에서 쿠키와 로컬 저장소를 삭제할 수 있습니다. 시크릿 모드만으로 모든 외부 네트워크 요청이나 데이터 처리가 차단되는 것은 아닙니다.</p>
 
-    <h2>4. 쿠키(Cookie) 및 광고 사용 안내</h2>
-    <p>본 사이트는 방문 통계 분석을 위해 <strong>Google Analytics</strong>를 사용합니다. 분석 과정에서 쿠키·기기 및 방문 관련 정보가 처리될 수 있습니다. 정수기 비교기에 입력한 견적을 별도로 서버에 저장하거나 전송하는 기능은 제공하지 않습니다.</p>
+    <h2>4. Google 광고 사용 상태</h2>
+    <p>{adsenseEnabled ? '이 배포본은 Google AdSense 광고 코드를 활성화했습니다. 실제 광고 표시 여부는 Google의 심사·광고 제공 상태에 따라 달라집니다.' : '현재 이 배포본은 Google AdSense 광고 코드를 비활성화한 상태이며 애드센스 광고를 게재하지 않습니다.'}</p>
+    <p>광고를 제공하는 경우 Google과 광고 파트너 등 제3자가 쿠키를 읽거나 설정하고, 웹 비콘·IP 주소·기기 관련 식별자 등을 광고 제공·측정에 사용할 수 있습니다. 광고를 활성화하기 전에는 해당 지역과 광고 방식에 필요한 별도의 동의 설정을 확인합니다. 이 사이트의 방문 통계 선택 기능은 Google 인증 광고 동의 관리 플랫폼(CMP)이 아닙니다.</p>
+    <p><a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google이 파트너 사이트에서 데이터를 사용하는 방법</a> · <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google 광고 설정</a></p>
 
-    <h3 style="font-size:1rem;font-weight:700;margin:20px 0 8px">구글 애드센스 광고의 사용 상태</h3>
-    <p>{adsenseEnabled ? '이 배포본은 Google AdSense 광고 코드를 활성화했습니다. 광고가 제공되는 경우 Google과 광고 파트너가 쿠키 등을 사용해 광고를 제공·측정할 수 있습니다.' : '현재 이 배포본은 Google AdSense 광고 코드를 비활성화했습니다. 향후 광고를 활성화할 때 관련 안내와 필요한 동의 설정을 함께 확인합니다.'} Google의 개인 맞춤 광고 설정은 아래에서 관리할 수 있습니다.</p>
-    <ul>
-      <li><a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">구글 광고 설정(Google Ads Settings)</a>에서 개인 맞춤 광고를 비활성화</li>
-      <li><a href="https://www.networkadvertising.org/choices/" target="_blank" rel="noopener">NAI(Network Advertising Initiative) 옵트아웃 도구</a> 이용</li>
-    </ul>
-    <p>자세한 처리 방식은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener">Google 서비스를 사용하는 사이트의 정보 처리 안내</a>와 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    <h2>5. 보관과 삭제 요청</h2>
+    <p>문의 이메일은 문의 처리 완료 후 1년 이내에 파기하는 것을 보유 방침으로 합니다. 개인정보의 열람·정정·삭제 또는 처리 관련 문의는 <a href="/contact/">문의 페이지</a>의 이메일로 보내주세요. 요청 대상과 확인에 필요한 최소 정보만 보내주시고, 신분증이나 결제정보는 먼저 보내지 마세요.</p>
+    <p>분석 선택의 유효기간과 외부 서비스의 데이터 보관 기간은 서로 다릅니다. Google·Cloudflare 등 외부 서비스가 처리하는 데이터에는 해당 서비스의 정책과 설정도 적용됩니다. 분석 동의 철회는 이후 수집을 중단하는 선택이며, 과거 정보의 삭제 요청은 별도로 알려주세요.</p>
 
-    <h3 style="font-size:1rem;font-weight:700;margin:20px 0 8px">쿠키 거부 방법</h3>
-    <p>브라우저 설정에서 쿠키를 거부하거나 삭제할 수 있습니다. 단, 쿠키를 거부할 경우 일부 기능 이용이 제한될 수 있습니다.</p>
-    <ul>
-      <li>Chrome: 설정 → 개인정보 및 보안 → 쿠키 및 기타 사이트 데이터</li>
-      <li>Safari: 환경설정 → 개인정보 보호 → 쿠키 및 웹사이트 데이터</li>
-      <li>Firefox: 설정 → 개인정보 및 보안 → 쿠키와 사이트 데이터</li>
-    </ul>
+    <h2>6. 외부 서비스와 제휴 링크</h2>
+    <p>Google과 Cloudflare는 해외 사업자이며 서비스 제공 과정에서 국외 서버를 통한 정보 처리가 이루어질 수 있습니다. 아래 공식 안내에서 각 서비스의 처리 방식과 이용자 선택권을 확인할 수 있습니다.</p>
+    <ul><li><a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a></li><li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare 개인정보처리방침</a></li><li><a href="https://fonts.google.com/faq" target="_blank" rel="noopener noreferrer">Google Fonts 안내</a></li></ul>
+    <p>제휴 링크를 눌러 외부 업체에서 상담·계약 정보를 입력하면 해당 업체의 개인정보처리방침이 적용됩니다. 홈케어랩의 계산기에 입력한 값을 그 업체에 자동으로 전달하는 기능은 없습니다. <a href="/affiliate-disclosure/">제휴 관계와 수수료 안내</a>도 함께 확인하세요.</p>
 
-    <h2>5. 제3자 제공</h2>
-    <p>방문 통계 분석에 사용되는 Google Analytics 등 외부 서비스의 정보 처리는 위 사용 안내 및 해당 서비스의 정책을 함께 확인해주세요. 제휴 링크를 눌러 외부 업체에서 상담·계약 정보를 입력하는 경우에는 해당 업체의 개인정보처리방침이 적용됩니다.</p>
-
-    <h2>6. 제3자 링크</h2>
-    <p>본 사이트는 외부 사이트로의 링크를 포함할 수 있습니다. 외부 사이트의 개인정보 처리 방식은 해당 사이트의 방침을 따르며, 홈케어랩은 이에 대해 책임을 지지 않습니다.</p>
-
-    <h2>7. 개인정보 보호책임자</h2>
-    <p>개인정보 관련 문의는 <a href="/contact/">문의 페이지</a>를 통해 연락해주세요.</p>
-
-    <h2>8. 변경 고지</h2>
-    <p>개인정보처리방침이 변경될 경우 본 페이지를 통해 공지합니다.</p>
+    <h2>7. 운영자 연락과 변경 안내</h2>
+    <p>개인정보 관련 연락은 홈케어랩 운영자가 받는 <a href="/contact/">문의 창구</a>를 이용해주세요. 처리 방식이나 외부 서비스 구성이 바뀌면 이 페이지의 내용과 수정일을 갱신합니다.</p>
   </div>
 </Layout>
+<style>.privacy-summary{padding:22px;background:#eef5ef;border:1px solid #c7dacb;border-radius:12px;margin:24px 0}.privacy-summary h2{margin-top:0}.privacy-summary ul{margin-bottom:18px}.privacy-button{display:inline-flex;align-items:center;min-height:46px;padding:10px 16px;border:1px solid #235e50;border-radius:8px;background:#235e50;color:#fff;font-weight:700;text-decoration:none}.privacy-button:hover{background:#194b3f}.privacy-button:focus-visible{outline:3px solid #29836e;outline-offset:4px}.privacy-page tbody th{background:#edf3ed;color:#274b3b;font-weight:700;min-width:115px}.privacy-page td{min-width:220px;vertical-align:top}.privacy-page code{overflow-wrap:anywhere;font-size:.85em}.privacy-page .table-wrap{border:1px solid #d1dfd4;border-radius:10px}@media(max-width:600px){.privacy-summary{padding:18px}.privacy-page td{min-width:200px}}</style>
