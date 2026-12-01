@@ -1,5 +1,6 @@
 ---
 import { products, verifiedAt } from '../data/water-products.mjs';
+import { getPriceReview } from '../data/water-price-reviews.mjs';
 import { summarizeProduct, summaryMoney } from '../lib/water-brand-summary.mjs';
 import WaterSelfCareTable from './WaterSelfCareTable.astro';
 const months = 72;
@@ -18,19 +19,20 @@ const rows = products.map(product => ({ product, result: summarizeProduct(produc
   <p class="scroll-hint">작은 화면에서는 표를 좌우로 움직여 확인하세요.</p>
   <div class="comparison-scroll" role="region" aria-label="같은 기간 브랜드별 비용표" tabindex="0">
     <table>
-      <caption><span id="brand-table-period">72개월</span> 사용 기준 · 카드 할인 전 · 공식 가격 확인일 {verifiedAt}</caption>
+      <caption><span id="brand-table-period">72개월</span> 사용 기준 · 카드 할인 전 · 가격 확인일과 재확인 상태는 모델별 표시</caption>
       <thead><tr><th scope="col">브랜드 / 모델</th><th scope="col">선택 계약</th><th scope="col">기간 내 렌탈 납부액</th><th scope="col">제품 구매가</th><th scope="col">기간 내 구매 관리비</th><th scope="col">구매 합계</th></tr></thead>
       <tbody>{rows.map(({ product, result }) => <tr data-summary-product={product.id} class:list={{'care-unknown': result.care === null}}>
-        <th scope="row"><strong>{product.brand}</strong><span>{product.name}</span><small>{product.model}</small><small>{product.option}</small><a href={product.sources[0].url} target="_blank" rel="noopener noreferrer">공식 출처 ↗</a></th>
+        <th scope="row"><strong>{product.brand}</strong><span>{product.name}</span><small>{product.model}</small><small>{product.option}</small><small data-price-status={product.id}>{getPriceReview(product.id).label}</small><a href={product.sources[0].url} target="_blank" rel="noopener noreferrer">공식 출처 ↗</a></th>
         <td><strong>{product.term}개월</strong><small data-summary-field="contractNote">{result.contractNote}</small></td>
         <td><strong data-summary-field="rental">{summaryMoney(result.rental)}</strong><small data-summary-field="rentalNote">{result.rentalNote}</small></td>
         <td><strong>{product.purchase === null ? '구매가 미확인' : summaryMoney(product.purchase)}</strong><small>관리비 별도</small></td>
         <td><span class:list={['care-badge', {unknown: result.care === null}]} data-summary-field="careStatus">{result.careStatus}</span><strong data-summary-field="care">{result.care === null ? '기간 합계 미확인' : summaryMoney(result.care)}</strong><small data-summary-field="careNote">{result.careNote}</small>
           {product.careEvidence && <div class="care-evidence">
             <small class="evidence-title">공식 소모품 조사 · {product.careEvidence.checkedAt}</small>
-            {product.careEvidence.items.map(item => <a href={item.url} target="_blank" rel="noopener noreferrer"><span>{item.label}</span><b>{summaryMoney(item.price)} / 판매 단위 ↗</b></a>)}
+            {product.careEvidence.items.map(item => <a href={item.url} target="_blank" rel="noopener noreferrer"><span>{item.label}</span><b>{summaryMoney(item.price)} / 판매 단위 ↗</b><small>단가 확인 {item.checkedAt ?? product.careEvidence.checkedAt}{item.available === false ? ' · 현재 판매 중 아님 / 과거 가격' : ''}</small></a>)}
             <details><summary>{product.careEvidence.items.length ? '적용 조건·미확인 항목' : '확인 범위·문의 안내'}</summary><p>{product.careEvidence.note}</p>{product.careEvidence.url && <a href={product.careEvidence.url} target="_blank" rel="noopener noreferrer">확인한 공식 필터몰 ↗</a>}</details>
           </div>}
+          {!product.careEvidence && <small>케어십 확인 {product.careCheckedAt ?? verifiedAt}</small>}
         </td>
         <td><strong data-summary-field="purchaseTotal">{summaryMoney(result.purchaseTotal)}</strong><small data-summary-field="purchaseNote">{result.purchaseNote}</small></td>
       </tr>)}</tbody>
@@ -41,7 +43,7 @@ const rows = products.map(product => ({ product, result: summarizeProduct(produc
     <li>공식 소모품 가격은 판매 단위의 부품값이며, 선택 기간의 관리비 합계 또는 멤버십 요금이 아닙니다. 호환 모델·교체 회차·무상 서비스 범위가 모두 확인되기 전에는 구매 합계에 더하지 않습니다. 기간을 바꿔도 부품 단가는 그대로입니다.</li>
     <li>쿠쿠의 5개월 면제는 적용 회차 미확인으로 72개월 만기에서만 반영합니다. 계약이 끝난 이후의 렌탈 관리비는 확인되지 않아 해당 기간의 렌탈 합계를 표시하지 않습니다.</li>
     <li>기본 설치·추가 비용 없음 가정. 추가 설치·해지·수리·전기·수도 비용, 카드·사은품 혜택은 제외합니다. 관리 서비스 범위와 A/S 조건은 브랜드마다 다릅니다.</li>
-    <li>표는 저장된 공식 확인 가격 기준이며 실시간 가격이 아닙니다. 아래 브랜드 필터·개별 견적 입력과 독립적으로 전체 모델을 비교합니다.</li>
+    <li>표는 저장된 공식 확인 가격 기준이며 실시간 가격이 아닙니다. 재확인 필요 모델의 합계는 과거 조건 계산입니다. 코웨이 구매 첫해 무상 서비스는 방문관리 4개월 조건으로 렌탈 자가관리와 다릅니다. 아래 브랜드 필터·개별 견적 입력과 독립적으로 전체 모델을 비교합니다.</li>
   </ul>
   <WaterSelfCareTable />
   <noscript><p>JavaScript가 꺼져 있어 기본 72개월 표와 코웨이 첫해 필터비 제외 예상값을 표시합니다. 기간·가정 변경은 JavaScript가 필요합니다.</p></noscript>

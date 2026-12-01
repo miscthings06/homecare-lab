@@ -1,170 +1,129 @@
-﻿---
+---
 import Layout from '../../layouts/Layout.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
-import CoupangBox from '../../components/CoupangBox.astro';
 ---
 <Layout
-  title="에어컨 청소 셀프와 업체 청소 차이 비교 — 비용과 효과 기준"
-  description="에어컨 청소를 직접 할지 전문업체에 맡길지 고민된다면 비용, 청소 효과, 위험성을 먼저 비교해야 합니다. 상황별 선택 기준과 업체 청소 비용 기준을 정리했습니다."
+  title="에어컨 셀프 청소와 업체 세척 — 안전한 범위와 견적 비교법"
+  description="에어컨 필터 관리와 전문 분해세척의 차이를 제조사 공식 안내로 구분합니다. 세정제 주의사항, 고장 점검이 먼저인 경우, 추가비를 포함한 견적 비교표를 확인하세요."
   cover="/images/covers/aircon-cheongso.jpg"
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/cheongso/">청소비용</a><span>›</span><strong>에어컨 청소 비교</strong></div>
-  <div class="article-meta"><span class="badge badge-blue">청소비용</span> &nbsp;최종 수정: 2026년 5월</div>
+  <div class="article-meta"><span class="badge badge-blue">청소비용</span> &nbsp;최종 수정: 2026년 12월 1일</div>
   <AffiliateDisclosure />
-  <ArticleInfoCard publishDate="2026년 5월 8일" publishTime="오전" reviewDate="2026년 5월 6일" reviewCriteria="한국소비자원 에어컨 청소 가격 정보, 에어컨 제조사 권장 청소 주기 기준" sources={[{label:'한국소비자원',url:'https://www.kca.go.kr/'}]} />
+  <ArticleInfoCard
+    publishDate="2026년 5월 8일" publishTime="오전" reviewDate="2026년 12월 1일" author="홈케어랩 편집"
+    reviewCriteria="삼성전자서비스의 일반·전문세척 구분, LG전자 필터 분리·세정제 주의사항 확인"
+    sources={[
+      { label: '삼성 에어컨 청소·세척서비스 구분', url: 'https://www.samsungsvc.co.kr/solution/39637' },
+      { label: 'LG 에어컨 필터·내부 관리 안내', url: 'https://www.lge.co.kr/support/solutions-20151624946326' },
+      { label: 'LG 내부 약품 분사 주의사항', url: 'https://www.lge.co.kr/support/solutions-20150675275481' },
+    ]}
+    sourceNote="제조사 안내는 해당 제품·서비스에 적용하며 세부 모델의 설명서를 우선합니다. 업체 평균가격이나 직접 받은 견적을 제시하는 글이 아닙니다."
+  />
 
-  <h1>에어컨 청소 셀프와 업체 청소 차이 비교 — 비용과 효과 기준</h1>
+  <h1>에어컨 청소, 필터 관리와 분해세척부터 구분하세요</h1>
+  <p>필터의 먼지를 제거하는 일과 내부 부품을 분해해 씻는 일은 범위가 다릅니다. ‘셀프는 얼마, 업체는 얼마’만 비교하면 필요 없는 서비스를 고르거나, 사용자가 해서는 안 되는 작업을 하게 될 수 있습니다. <strong>증상 확인 → 설명서의 사용자 관리 범위 확인 → 같은 작업 범위로 견적 비교</strong> 순서로 살펴보세요.</p>
+  <p><strong>정정 안내 · 2026-12-01</strong><br />기존 글의 유형별 평균가격·다대 할인율·복수 견적 조사 표현은 원자료를 확인하지 못해 제거했습니다. 연 2회 분해청소, 냄새 완전 제거, 살균 효과를 일괄 보장하는 설명도 삭제했습니다.</p>
 
-  <p>에어컨은 냉방 시즌이 시작되기 전이나 끝난 직후에 청소하는 것이 일반적입니다. 그런데 셀프 청소로 충분한지, 아니면 전문업체에 맡겨야 하는지 판단하기 어려운 경우가 많습니다. 셀프 청소는 비용이 적게 들지만 내부까지 완전히 청소하기 어렵고, 전문업체 청소는 비용이 발생하지만 세균과 곰팡이까지 제거할 수 있습니다. 이 글에서는 셀프 청소와 업체 청소의 범위, 비용, 효과 차이를 비교하고 상황에 따른 선택 기준을 정리합니다.</p>
-
-  <h2>에어컨 청소가 필요한 이유와 청소 주기</h2>
-
-  <p>에어컨 내부는 냉방 과정에서 발생하는 결로 현상으로 인해 습기가 지속적으로 공급됩니다. 이 습기와 먼지, 외부 공기 중 유기물이 결합하면 열교환기(냉각 핀)와 팬에 곰팡이와 세균이 증식하기 좋은 환경이 만들어집니다. 에어컨을 켰을 때 나는 퀴퀴한 냄새는 대부분 이 곰팡이와 세균이 원인입니다. 이 상태에서 에어컨을 계속 사용하면 실내 공기 중에 곰팡이 포자가 퍼지고, 호흡기 건강에 부정적인 영향을 줄 수 있습니다.</p>
-
-  <p>청소 주기는 사용 빈도와 환경에 따라 다르지만, 일반적으로 냉방 시즌이 시작되는 5~6월과 종료되는 9~10월에 각 1회, 연 2회 청소하는 것을 권장합니다. 필터는 2주에 한 번 셀프로 청소할 수 있지만 내부 열교환기는 전문 장비가 필요합니다. 실내에 반려동물이 있거나 흡연 환경이라면 청소 주기를 단축하는 것이 좋습니다.</p>
-
-  <h2>셀프 청소의 범위와 한계</h2>
-
-  <p>셀프 청소는 주로 필터 청소에 집중됩니다. 에어컨 전면 패널을 열어 필터를 꺼내 물로 씻거나 진공청소기로 먼지를 제거하는 방식입니다. 시중에 판매되는 에어컨 청소 스프레이를 열교환기 방향으로 분사하는 방법도 있습니다. 비용은 청소 스프레이 1~2만원이면 충분하고, 시간도 30분 이내로 짧습니다.</p>
-
-  <p>그러나 셀프 청소의 한계는 분명합니다. 시중 스프레이 제품은 냄새를 일시적으로 줄여주는 효과는 있지만, 열교환기 깊숙이 자리 잡은 곰팡이 균을 근본적으로 제거하기 어렵습니다. 팬 날개와 배수 트레이까지 접근하려면 에어컨 본체를 분해해야 하는데, 이를 잘못 진행하면 누수, 냉매 손상, 전기 계통 문제로 이어질 수 있습니다. 특히 설치된 지 3년 이상 지난 에어컨이라면 셀프 청소만으로는 내부 오염을 해결하기 어렵습니다.</p>
-
-  <h2>전문업체 청소의 범위와 비용 기준</h2>
-
-  <p>전문업체는 고압 스팀 세척기나 고압 물 세척을 이용해 열교환기, 팬, 배수 트레이, 내부 케이스까지 분해 청소합니다. 세균 및 곰팡이 제거율이 셀프 청소에 비해 높고, 청소 후 항균 코팅을 제공하는 업체도 있습니다. 청소 후 냄새 제거 효과가 즉각적으로 나타나고 냉방 효율도 개선되는 경우가 많습니다.</p>
-
+  <h2>1. 내가 할 수 있는 관리와 맡겨야 할 작업</h2>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>에어컨 종류</th><th>업체 청소 비용 범위</th><th>소요 시간</th><th>주요 청소 항목</th></tr></thead>
+      <thead><tr><th>구분</th><th>어디까지인가요?</th><th>먼저 확인할 것</th></tr></thead>
       <tbody>
-        <tr><td>벽걸이형 (일반)</td><td>6~10만원</td><td>1~1.5시간</td><td>필터, 열교환기, 팬, 배수 트레이</td></tr>
-        <tr><td>스탠드형</td><td>8~15만원</td><td>1.5~2.5시간</td><td>필터, 열교환기, 팬, 케이스 전체</td></tr>
-        <tr><td>천장형 (시스템에어컨)</td><td>12~25만원</td><td>2~4시간</td><td>필터, 열교환기, 팬, 덕트 점검</td></tr>
-        <tr><td>이동식 에어컨</td><td>3~6만원</td><td>1시간 이내</td><td>필터, 외부 케이스, 팬</td></tr>
+        <tr><td>사용자 관리</td><td>설명서가 허용하는 필터 분리·먼지 제거, 외관 닦기</td><td>정확한 모델의 탈착 방법·물세척 가능 필터·건조 조건</td></tr>
+        <tr><td>서비스 점검·일반세척</td><td>증상을 점검하면서 필요한 부위의 오염을 처리</td><td>고장 점검과 청소의 구분, 출장·점검료, 실제 처리 범위</td></tr>
+        <tr><td>전문 분해세척</td><td>전문 장비를 이용한 내부 주요 부품의 분해·세척</td><td>분해 부품, 세척 제외 부위, 재조립·건조·작동 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>삼성전자서비스는 일반세척과 전문세척을 별도 서비스로 설명하고, 가정집의 실외기는 전문세척 대상에서 제외한다고 안내합니다. 따라서 ‘에어컨 전체 청소’라는 표현만 보고 실외기까지 포함된 것으로 생각하면 안 됩니다. 다른 업체의 포함 범위는 각각 확인하세요. <a href="https://www.samsungsvc.co.kr/solution/39637" target="_blank" rel="noopener">삼성 공식 서비스 구분 →</a></p>
+
+  <h2>2. 셀프 관리 전에 지킬 안전선</h2>
+  <ol>
+    <li><strong>전원부터:</strong> 운전을 멈추고 설명서에 따라 전원을 차단합니다. 플러그를 사용하는 제품은 분리한 뒤 필터를 다룹니다.</li>
+    <li><strong>모델부터:</strong> 모델명을 확인하고 제조사 설명서의 필터 분리 방법을 따릅니다. 다른 제품의 영상만 보고 부품을 당기지 않습니다.</li>
+    <li><strong>필터 종류부터:</strong> 물세척 허용 여부를 확인합니다. 필터를 전부 물로 씻거나 세척제로 처리하지 않습니다.</li>
+    <li><strong>완전 건조:</strong> 물세척 가능한 필터도 설명서의 건조 조건을 지킨 뒤 조립합니다. 모든 필터에 같은 건조 시간을 적용하지 않습니다.</li>
+    <li><strong>여기서 멈추기:</strong> 내부 배선·냉매 배관·설명서에 없는 분해에는 손대지 않습니다. 손이 닿지 않는 천장형이나 실외기는 무리하게 접근하지 않습니다.</li>
+  </ol>
+  <p>LG는 필터를 분리하기 전 전원 차단과 플러그 분리를 안내하며, 모델별 필터 탈착 방향도 구분합니다. 삼성은 실내기 내부에 물을 직접 뿌리거나 임의 분해하지 않도록 안내합니다. <a href="https://www.lge.co.kr/support/solutions-20151624946326" target="_blank" rel="noopener">LG 필터 분리 안내 →</a> · <a href="https://www.samsungsvc.co.kr/solution/39637" target="_blank" rel="noopener">삼성 청소 주의사항 →</a></p>
+  <p><strong>세정 스프레이를 기본 준비물로 권하지 않습니다.</strong> LG는 냄새를 없애려고 화학 약품·방향제·식초·베이킹소다 등을 내부에 직접 분사하면 손상이나 고장의 원인이 될 수 있다고 안내합니다. 사용 중인 모델에서 제조사가 허용한 방법을 먼저 확인하세요. <a href="https://www.lge.co.kr/support/solutions-20150675275481" target="_blank" rel="noopener">LG 약품 분사 주의사항 →</a></p>
+
+  <h2>3. 청소 예약보다 점검이 먼저인 경우도 있습니다</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>관찰한 상태</th><th>다음 행동</th></tr></thead>
+      <tbody>
+        <tr><td>필터에 먼지가 쌓였고 별다른 이상 증상은 없음</td><td>설명서가 허용하는 필터 관리부터 진행하고 상태를 확인합니다.</td></tr>
+        <tr><td>관리 후에도 냄새가 계속됨</td><td>모델명·발생 시점·운전 모드·해본 조치를 정리해 제조사에 점검을 요청합니다.</td></tr>
+        <tr><td>누수·반복 오류·냉방 불량</td><td>청소로 해결된다고 단정하지 말고 고장 점검과 세척 필요 여부를 나눠 확인합니다.</td></tr>
+        <tr><td>타는 냄새·연기 등 안전 이상</td><td>사용을 중지하고 안전을 확보한 뒤 제조사 점검을 요청합니다. 재가동으로 확인하지 않습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>LG는 새 제품의 냄새와 사용 중 오염에 따른 냄새를 별도 문서로 안내합니다. 따라서 냄새만으로 ‘곰팡이가 원인’이라고 판단하거나 전문세척이 모든 냄새를 없앤다고 약속하지 않습니다. 설치 연수만으로 셀프 관리면 충분하다거나 분해세척이 반드시 필요하다고 나누지도 않습니다.</p>
+
+  <h2>4. 업체 가격은 ‘같은 범위의 최종 결제액’으로 비교하세요</h2>
+  <p>이 글에서는 조사 조건이 확인되지 않은 전국 평균가격을 제공하지 않습니다. 먼저 실내기 모델명, 대수, 설치 높이·작업 공간, 증상, 원하는 작업을 같은 내용으로 전달한 뒤 견적을 받으세요. 아래 표를 복사해 빈칸을 채우면 비교할 조건이 분명해집니다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>확인 항목</th><th>업체 A</th><th>업체 B</th></tr></thead>
+      <tbody>
+        <tr><td>모델·대수·작업 주소·견적일</td><td>직접 기록</td><td>직접 기록</td></tr>
+        <tr><td>분해 부품과 제외 부위</td><td>필터·팬·열교환기·배수 부위 등 확인</td><td>같은 항목으로 확인</td></tr>
+        <tr><td>기본 작업비 / 부가세</td><td>금액·세금 포함 여부 기록</td><td>금액·세금 포함 여부 기록</td></tr>
+        <tr><td>출장·높이·특수 설치·주차 등 추가비</td><td>발생 조건과 금액 기록</td><td>발생 조건과 금액 기록</td></tr>
+        <tr><td>여러 대 할인·선택 서비스</td><td>확정된 조건만 기록</td><td>확정된 조건만 기록</td></tr>
+        <tr><td>건조·재조립·작동 및 배수 확인</td><td>포함 범위 기록</td><td>포함 범위 기록</td></tr>
+        <tr><td>파손·재작업·취소 기준</td><td>약관 또는 서면 안내 보관</td><td>약관 또는 서면 안내 보관</td></tr>
+        <tr><td>최종 결제액 / 현장 확인 후 결정되는 비용</td><td>확정 금액과 미확인 항목 분리</td><td>확정 금액과 미확인 항목 분리</td></tr>
       </tbody>
     </table>
   </div>
 
-  <figure style="margin:20px 0">
-    <img src="/images/charts/aircon-cheongso-cost.svg" alt="에어컨 종류별 업체 청소 비용 그래프 — 벽걸이형 약 8만원, 스탠드형 약 12만원, 천장형 약 18만원, 이동식 약 5만원" loading="lazy" width="720" height="450" style="width:100%;height:auto;display:block" />
-  </figure>
-
-  <h2>셀프 청소 vs 업체 청소 비교</h2>
-
+  <h3>가상 계산: 기본요금이 3만원 싸도 실제 차이는 1만원일 수 있습니다</h3>
+  <p><strong>다음은 실제 업체 견적이나 시세가 아닌 계산 설명용 가정입니다.</strong> 같은 제품 1대에 같은 세척 범위를 제공하고, 모두 부가세 포함이며 다른 추가비는 없다고 가정합니다.</p>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>항목</th><th>셀프 청소</th><th>업체 청소</th></tr></thead>
+      <thead><tr><th>항목</th><th>가상 견적 A</th><th>가상 견적 B</th></tr></thead>
       <tbody>
-        <tr><td>비용</td><td>1~2만원 (스프레이)</td><td>6~25만원</td></tr>
-        <tr><td>청소 범위</td><td>필터, 외부 케이스</td><td>필터, 열교환기, 팬, 배수 트레이, 내부 전체</td></tr>
-        <tr><td>곰팡이 제거</td><td>표면 일부만 가능</td><td>심층 제거 가능</td></tr>
-        <tr><td>냄새 제거</td><td>일시적 효과</td><td>근본적 제거</td></tr>
-        <tr><td>소요 시간</td><td>30분 이내</td><td>1~4시간</td></tr>
-        <tr><td>파손 위험</td><td>분해 시 위험 있음</td><td>전문가 작업, 낮음</td></tr>
-        <tr><td>냉방 효율 개선</td><td>미미</td><td>효과적</td></tr>
+        <tr><td>기본 작업비</td><td>100,000원</td><td>130,000원</td></tr>
+        <tr><td>출장비</td><td>20,000원</td><td>기본 작업비에 포함</td></tr>
+        <tr><td>최종 결제액</td><td><strong>120,000원</strong></td><td><strong>130,000원</strong></td></tr>
       </tbody>
     </table>
   </div>
+  <p>기본요금 차이는 3만원이지만 실제 차이는 1만원입니다. B에만 추가 작업이나 재작업 보장이 있다면 같은 상품끼리의 비교가 아니므로 그 내용을 별도로 판단해야 합니다. 현장 추가비가 미정이면 두 금액 모두 확정 총액으로 표시하지 않습니다.</p>
 
-  <h2>실제 청소 비용 예시 (여러 대 할인 포함)</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>구성</th><th>계산</th><th>예상 비용</th></tr></thead>
-      <tbody>
-        <tr><td>벽걸이 1대</td><td>기본 6~10만원</td><td>약 6~10만원</td></tr>
-        <tr><td>스탠드 1대 + 벽걸이 1대</td><td>12만 + 8만 · 2대 할인 약 10%</td><td>약 18~20만원</td></tr>
-        <tr><td>벽걸이 3대</td><td>8만 × 3 · 다대 할인 10~15%</td><td>약 20~22만원</td></tr>
-        <tr><td>천장형 1대 + 항균 코팅</td><td>천장형 12~25만 + 코팅 1~3만</td><td>약 15~28만원</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="font-size:0.85rem;color:var(--text-muted)">※ 2대 이상은 대부분 다대 할인이 적용돼 한 번에 의뢰하는 편이 유리합니다. 항균 코팅·살균은 대당 1~3만원이 추가됩니다.</p>
-
-  <h2>업체 청소가 필요한 경우와 셀프로 충분한 경우</h2>
-
-  <p>업체 청소가 필요한 상황은 다음과 같습니다. 에어컨을 켰을 때 퀴퀴하거나 곰팡이 냄새가 나는 경우, 설치 후 2년 이상 청소를 한 번도 하지 않은 경우, 가족 중 호흡기 질환자나 알레르기 환자가 있는 경우, 냉방 효율이 눈에 띄게 떨어진 경우가 해당합니다. 이런 상황에서 셀프 스프레이만 사용하면 냄새가 일시적으로 줄어드는 것처럼 느껴지지만 실제 오염 원인은 그대로 남아 있습니다.</p>
-
-  <p>반면 필터 청소만으로 충분한 경우도 있습니다. 설치한 지 1년 이내의 신제품이고 냄새가 없는 경우, 시즌 시작 전 간단한 먼지 제거가 목적인 경우에는 셀프 청소로도 충분합니다. 이 경우 2주에 한 번 필터를 꺼내 먼지를 제거하고, 에어컨 주변 환경을 청결하게 유지하는 것만으로도 내부 오염을 늦출 수 있습니다.</p>
-
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>에어컨 상태</th><th>권장</th></tr></thead>
-      <tbody>
-        <tr><td>설치 1년 이내 · 냄새 없음</td><td>셀프 필터 청소로 충분</td></tr>
-        <tr><td>시즌 시작 전 먼지 제거 목적</td><td>셀프 필터 청소</td></tr>
-        <tr><td>곰팡이·퀴퀴한 냄새 발생</td><td>업체 분해 청소</td></tr>
-        <tr><td>2년 이상 미청소 · 냉방효율 저하</td><td>업체 분해 청소</td></tr>
-        <tr><td>호흡기 질환자·영유아 가정</td><td>업체 분해 청소 (주기적)</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2>업체 선택 시 확인해야 할 사항</h2>
-
+  <h2>5. 예약 전·작업 후 확인할 기록</h2>
   <ul class="checklist">
-    <li>고압 스팀 또는 고압 세척 방식 여부 확인</li>
-    <li>분해 청소인지 비분해 청소인지 확인</li>
-    <li>항균 코팅 포함 여부 및 추가 비용 확인</li>
-    <li>청소 후 냄새 지속 시 재방문 보장 여부 확인</li>
-    <li>업체 보험 가입 여부 (파손 시 보상 기준)</li>
-    <li>사용하는 세척제 성분 문의 (화학 성분 민감 가구)</li>
-    <li>청소 완료 후 작동 테스트 진행 여부 확인</li>
+    <li><strong>예약 전:</strong> 모델 라벨, 설치 공간, 기존 파손·오염을 촬영해 전달하고 포함 범위와 최종 금액을 서면으로 받습니다.</li>
+    <li><strong>추가 작업 전:</strong> 현장에서 변경할 항목과 비용을 설명받고 동의 여부를 정합니다.</li>
+    <li><strong>작업 후:</strong> 재조립 상태, 이상 소음·누수 여부, 작동 확인 결과와 재사용 시점을 작업자에게 확인합니다.</li>
+    <li><strong>문제 발생 시:</strong> 견적·작업내역·결제기록과 증상 발생 시점을 함께 보관해 재점검을 요청합니다.</li>
   </ul>
-
-  <CoupangBox item="aircon" title="에어컨 청소 스프레이·셀프 도구" desc="셀프 필터 청소에 쓰는 에어컨 세정 스프레이와 전용 브러시를 확인해보세요." />
 
   <h2>자주 묻는 질문</h2>
   <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q">에어컨 청소 후 언제부터 사용할 수 있나요?</div>
-      <div class="faq-a">고압 세척 청소의 경우 내부가 완전히 건조되어야 합니다. 일반적으로 청소 완료 후 1~2시간 건조 후 사용하도록 안내합니다. 업체에 따라 팬만 30분 가동 후 냉방 모드를 사용하도록 안내하는 경우도 있습니다.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">벽걸이형 에어컨을 셀프로 완전히 분해 청소할 수 있나요?</div>
-      <div class="faq-a">가능하지만 위험성이 따릅니다. 에어컨 내부 팬을 청소하려면 전면 케이스와 일부 부품을 분리해야 하는데, 이 과정에서 냉매관을 건드리거나 전기 배선을 잘못 다루면 누수나 고장으로 이어질 수 있습니다. 분해 경험이 없다면 전문업체에 의뢰하는 것이 안전합니다.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">에어컨 청소 비용은 에어컨 대수당인가요?</div>
-      <div class="faq-a">네, 일반적으로 대수당 별도 비용이 적용됩니다. 2대 이상 의뢰하면 할인을 제공하는 업체가 많으므로, 가정 내 에어컨이 여러 대 있다면 한 번에 의뢰하는 것이 비용 면에서 유리할 수 있습니다.</div>
-    </div>
+    <div class="faq-item"><div class="faq-q">일 년에 두 번 업체 청소를 받아야 하나요?</div><div class="faq-a">모든 제품에 공통으로 적용할 횟수를 제시하지 않습니다. 필터 관리 주기와 내부 분해세척은 별개이며 모델 설명서, 실제 사용 환경과 점검 결과를 기준으로 정하세요.</div></div>
+    <div class="faq-item"><div class="faq-q">여러 대면 자동으로 할인되나요?</div><div class="faq-a">확정할 수 없습니다. 같은 날짜·주소·제품 조합의 할인 여부와 출장비 계산 방법을 견적서에 적어달라고 요청하세요.</div></div>
+    <div class="faq-item"><div class="faq-q">전문세척이면 냄새와 냉방 문제가 모두 해결되나요?</div><div class="faq-a">보장할 수 없습니다. 세척과 고장 수리는 다릅니다. 원인 점검이 필요한지, 세척 후 같은 증상이 남으면 어떻게 대응하는지 미리 확인하세요.</div></div>
   </div>
 
-  <h2>에어컨 청소 방식 선택 기준 정리</h2>
-  <p>에어컨 청소는 단순히 먼지 제거가 아니라 실내 공기질과 직결되는 위생 문제입니다. 냄새가 없고 설치 기간이 짧다면 셀프 필터 청소로 충분하지만, 냄새가 나거나 2년 이상 청소를 하지 않았다면 전문업체의 분해 청소를 권장합니다. 비용을 아끼려다 냉방 효율 저하와 위생 문제가 지속되면 장기적으로 더 큰 비용이 발생할 수 있습니다. 시즌 시작 전 미리 예약하면 성수기 요금을 피하고 원하는 일정에 청소할 수 있습니다.</p>
-
-  <!-- 파트너 CTA -->
-  
-  <div style="background:#f0f7ff;border-left:4px solid #3182ce;border-radius:8px;padding:18px 22px;margin:32px 0 24px">
-    <p style="font-size:0.84rem;font-weight:700;color:#2b6cb0;margin-bottom:8px">📚 이 글의 작성 기준</p>
-    <ul style="font-size:0.81rem;color:#4a5568;line-height:2;margin:0;padding-left:1.2em">
-      <li>삼성·LG 에어컨 사용 설명서 권장 청소 주기 기준</li>
-      <li>수도권 에어컨 청소 전문 업체 복수 견적 비교 (2025~2026년)</li>
-      <li>한국소비자원 가전제품 청소 서비스 관련 소비자 정보 참조</li>
-      <li>에어컨 유형(벽걸이·스탠드·시스템)별 비용 차이는 분해 구조 및 작업 시간 기준</li>
-    </ul>
+  <div class="cta-block" data-variant="article">
+    <p class="cta-intro">모델명과 원하는 청소 범위를 정리했다면</p>
+    <a class="cta-btn-pill" href="https://ajd.co.kr" rel="nofollow sponsored noopener" data-partner-cta="true">제휴 업체 안내 페이지 →</a>
+    <p class="cta-subcopy">상담·계약은 아정당 및 각 업체에서 진행됩니다. 서비스 지역·금액·제공 범위는 직접 확인하세요. · <a href="/affiliate-disclosure/" style="color:inherit;text-decoration:underline">제휴 고지</a></p>
   </div>
-<div class="cta-block" data-variant="article">
-    <p class="cta-intro">에어컨 청소 견적이 필요하다면</p>
-    <ul class="cta-chips">
-      <li class="cta-chip cta-chip-cash">무료 견적 비교</li>
-      <li class="cta-chip cta-chip-gift">벽걸이·스탠드·시스템 전체</li>
-      <li class="cta-chip cta-chip-shield">후기 기반 업체 매칭</li>
-    </ul>
-    <a class="cta-btn-pill" href="https://ajd.co.kr" rel="nofollow sponsored noopener" data-partner-cta="true">
-      업체별 견적받기 →
-    </a>
-    <p class="cta-subcopy">상담·계약은 아정당 및 각 업체를 통해 진행됩니다 · <a href="/affiliate-disclosure/" style="color:inherit;text-decoration:underline">제휴 고지</a></p>
-  </div>
-
   <div class="related-posts">
-    <h3>관련 글</h3>
+    <h3>함께 읽을 글</h3>
     <div class="related-grid">
-      <a href="/cheongso/ipju-cheongso-biyong/" class="related-item">입주청소 비용 평수별 기준</a>
-      <a href="/cheongso/saetak-cheongso/" class="related-item">세탁기 청소 주기와 비용</a>
-      <a href="/jeolryak/aircon-jeongi/" class="related-item">에어컨 전기요금 계산법</a>
-      <a href="/calculator/" class="related-item">홈케어 비용 계산기</a>
+      <a href="/cheongso/ipju-cheongso-biyong/" class="related-item">입주청소 견적의 포함 범위 비교</a>
+      <a href="/cheongso/cheongso-gyeonjeok-checklist/" class="related-item">청소 견적 전 확인할 항목</a>
+      <a href="/rental/gonggi-rental/" class="related-item">공기청정기 필터·관리비 비교법</a>
+      <a href="/guides/" class="related-item">생활비 가이드 전체 보기</a>
     </div>
   </div>
 </div>

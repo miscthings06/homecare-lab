@@ -1,0 +1,21 @@
+{
+  "reviewedAt": "2026-12-01",
+  "purpose": "AdSense 재신청 전 선택한 핵심 글의 공식 근거 보강. 승인 보장·전체 글 검증 완료를 뜻하지 않음.",
+  "articles": [
+    { "path": "src/pages/rental/jeongsugi-filter-rental.astro", "sourceSha256": "186dafe13a9475818bbb7370c31ca5554f1ad60fd0de3b97edb94a53a9c2eff6" },
+    { "path": "src/pages/rental/gonggi-rental.astro", "sourceSha256": "c994e965e2fe09c5716bbdef913b9e7595a8c8e6d99e76b332c9755b9937ef40" },
+    { "path": "src/pages/cheongso/aircon-cheongso.astro", "sourceSha256": "ffb2f4bd4eae90e732086eac19cce7562524a7a24ea4b3ca456036107bee0114" },
+    { "path": "src/pages/jeolryak/energy-voucher.astro", "sourceSha256": "1b90c792535f5b11ab7d09199428effca8fd5b479b17d9ef58a84ee41ac9bfe2" }
+  ],
+  "sourceNotes": [
+    "docs/energy-voucher-sources-2026-12-01.md",
+    "docs/cost-guide-sources-2026-12-01.md",
+    "docs/water-price-recheck-2026-12-01.md"
+  ],
+  "preserved": ["기존 기사 62개 URL", "각 기사의 발행일", "기존 noindex 설정"],
+  "remaining": [
+    "쿠쿠 현재 가격·필터 단가 직접 재확인 실패: 과거 확인일 유지",
+    "코웨이 아이콘3 12개월차 키트 판매 중 아님: 대체 부품·현재 가격 필요",
+    "그 밖의 전기요금·환급·생활비 글 전체는 이번 검증 범위 아님"
+  ]
+}

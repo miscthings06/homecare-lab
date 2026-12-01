@@ -1,5 +1,6 @@
 ---
-import { products, verifiedAt } from '../data/water-products.mjs';
+import { products } from '../data/water-products.mjs';
+import { getPriceReview, priceReviewAttemptedAt } from '../data/water-price-reviews.mjs';
 import WaterBrandTable from './WaterBrandTable.astro';
 const won = (value) => value === null ? '견적 확인 필요' : `${value.toLocaleString('ko-KR')}원`;
 const brands = [...new Set(products.map(product => product.brand))];
@@ -39,9 +40,9 @@ const cards = [
   <section id="official-products" class="official-products" aria-labelledby="official-title">
     <p class="eyebrow">OFFICIAL PRICE CHECK</p>
     <h2 id="official-title">공식 가격부터, 같은 조건으로</h2>
-    <p class="tool-intro">{brands.join('·')} {products.length}개 모델의 공식 가격과 선택 조건을 확인했습니다. 구매가 미확인 모델은 별도로 표시하며, 카드·결합·선납 할인과 사은품은 제외합니다.</p>
-    <p class="price-date">공식몰 확인일 <time datetime={verifiedAt}>{verifiedAt}</time> · 실시간 연동 아님 · 주문 전 가격 재확인</p>
-    <p id="price-stale" class="warning" hidden>확인 후 30일이 지난 가격입니다. 행사 종료·요금 변경 여부를 공식몰에서 확인하고 입력값을 수정해주세요.</p>
+    <p class="tool-intro">{brands.join('·')} {products.length}개 모델의 공식 가격 확인 기록입니다. 모델별 확인일과 재확인 여부를 구분하며, 미확인 구매가·관리비는 별도로 표시합니다. 카드·결합·선납 할인과 조건부 추가 혜택은 제외합니다.</p>
+    <p class="price-date">재확인 점검일 <time datetime={priceReviewAttemptedAt}>{priceReviewAttemptedAt}</time> · 가격 확인일은 모델별 표시 · 실시간 연동 아님</p>
+    <p id="price-stale" class="warning" hidden={!products.some(product => getPriceReview(product.id).needsReview)}>현재 조건을 재확인하지 못했거나 가격 확인 후 30일이 지난 모델이 있습니다. 해당 금액은 과거 기록이며, 현재 견적으로 수정한 뒤 비교해주세요. 제품 가격과 필터 가격의 확인일은 서로 다를 수 있습니다.</p>
     <WaterBrandTable />
     <div class="brand-filter" role="group" aria-label="브랜드 선택">
       {['전체', ...brands].map(brand => <button type="button" data-brand-filter={brand} aria-pressed={brand === '전체' ? 'true' : 'false'}>{brand}</button>)}
@@ -50,15 +51,16 @@ const cards = [
       {products.map(product => <article class="product-card" data-brand={product.brand}>
         <p class="product-brand">{product.brand}</p><h3>{product.name}</h3>
         <p class="model-code">{product.model}</p><p class="product-option">{product.option}</p>
+        <p class="price-date" data-price-status={product.id}>{getPriceReview(product.id).label}</p>
         <dl><div><dt>제품 구매가 · 관리비 별도</dt><dd class:list={{'unverified-price': product.purchase === null}}>{won(product.purchase)}</dd></div>
           <div><dt>렌탈/구독 · {product.term}개월 납부</dt><dd class="rental-price">{product.promoMonths > 0 ? <>첫 {product.promoMonths}개월 월 {won(product.promo)}<span>이후 월 {won(product.rental)}</span></> : <>월 {won(product.rental)}<span>5개월 면제 · 적용 회차 확인 필요</span></>}</dd></div>
           <div><dt>{product.term}개월 렌탈/구독 요금 합계</dt><dd class="contract-total">{won(product.rentalTotal)}</dd></div>
         </dl>
         <p class="product-care">{product.care}</p>
-        <details><summary>가격 조건·출처 확인</summary><p>{product.notes}</p>
+        <details><summary>가격 조건·출처 확인</summary><p>{getPriceReview(product.id).note}</p><p>{product.notes}</p>
           {product.sources.map(source => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
         </details>
-        <button type="button" class="select-product" data-product={product.id} aria-pressed="false">{product.brand} {product.name} 가격 불러오기</button>
+        <button type="button" class="select-product" data-product={product.id} aria-pressed="false">{product.brand} {product.name} {getPriceReview(product.id).needsReview ? '과거 가격 기록' : '확인 가격'} 불러오기</button>
       </article>)}
     </div>
     <p class="privacy-note">각 카드의 계약 기간이 다르므로 합계만으로 브랜드 순위를 매기지 않습니다. 아래에서 동일 모델의 렌탈과 구매를 비교하세요. 공식 출처 링크는 제휴 추적 링크가 아닙니다.</p>
@@ -69,7 +71,7 @@ const cards = [
   <noscript><p class="example-notice">계산하려면 JavaScript를 활성화해주세요. 아래 계산 기준은 JavaScript 없이도 읽을 수 있습니다.</p></noscript>
   <form id="water-form">
     <div id="product-context" class="product-context" hidden><strong id="selected-product-name"></strong><p id="selected-product-notes"></p><p id="selected-product-sources"></p>
-      <label><input id="price-confirmed" type="checkbox" /> 선택 옵션·가격 확인일을 확인했고, 추가 설치비·종료 비용 등 내 견적 조건을 검토했습니다.</label>
+      <label><input id="price-confirmed" type="checkbox" /> 과거 가격·미확인 항목을 현재 견적과 대조했고, 선택 옵션·관리비·추가 설치비·종료 비용을 확인했습니다.</label>
     </div>
     <div class="period-row">
       <label for="water-months">얼마나 사용할 계획인가요?</label>
@@ -137,7 +139,8 @@ const cards = [
 </section>
 <script>
   import { compare, example } from '../lib/water-cost.mjs';
-  import { products, productQuote, verifiedAt } from '../data/water-products.mjs';
+  import { products, productQuote } from '../data/water-products.mjs';
+  import { getPriceReview } from '../data/water-price-reviews.mjs';
   const form = document.querySelector<HTMLFormElement>('#water-form')!;
   const results = document.querySelector<HTMLElement>('#water-results')!;
   const error = document.querySelector<HTMLElement>('#water-error')!;
@@ -154,7 +157,14 @@ const cards = [
       document.querySelectorAll<HTMLElement>('[data-brand]').forEach(card => { card.hidden = button.dataset.brandFilter !== '전체' && card.dataset.brand !== button.dataset.brandFilter; });
     });
   });
-  if (Date.now() - Date.parse(`${verifiedAt}T00:00:00+09:00`) > 30 * 86400000) el('price-stale').hidden = false;
+  el('price-stale').hidden = !products.some(product => getPriceReview(product.id).needsReview);
+  document.querySelectorAll<HTMLElement>('[data-price-status]').forEach(node => {
+    node.textContent = getPriceReview(node.dataset.priceStatus!).label;
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-product]').forEach(button => {
+    const product = products.find(product => product.id === button.dataset.product)!;
+    button.textContent = `${product.brand} ${product.name} ${getPriceReview(product.id).needsReview ? '과거 가격 기록' : '확인 가격'} 불러오기`;
+  });
   function clearProduct() {
     selected = undefined; el('product-context').hidden = true; confirmation.required = false; confirmation.checked = false;
     document.querySelectorAll('[data-product]').forEach(button => button.setAttribute('aria-pressed', 'false'));
@@ -165,15 +175,15 @@ const cards = [
       for (const [key, value] of Object.entries(productQuote(selected))) input(key).value = value === null ? '' : String(value);
       results.hidden = true; error.textContent = ''; isExample = false;
       confirmation.checked = false; confirmation.required = true; el('product-context').hidden = false;
-      el('selected-product-name').textContent = `${selected.brand} ${selected.name} · ${selected.model} · 확인일 ${verifiedAt}`;
-      el('selected-product-notes').textContent = `${selected.option}. ${selected.notes}`;
+      el('selected-product-name').textContent = `${selected.brand} ${selected.name} · ${selected.model} · ${getPriceReview(selected.id).label}`;
+      el('selected-product-notes').textContent = `${getPriceReview(selected.id).note} ${selected.option}. ${selected.notes}`;
       el('selected-product-sources').replaceChildren();
       for (const source of selected.sources) {
         const link = document.createElement('a'); link.href = source.url; link.textContent = `${source.label} ↗ `;
         link.target = '_blank'; link.rel = 'noopener noreferrer'; el('selected-product-sources').append(link);
       }
       document.querySelectorAll<HTMLButtonElement>('[data-product]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      notice.textContent = `공식 확인 가격 불러옴 · ${selected.brand} ${selected.name}. ${selected.purchase === null ? '구매가는 미확인이므로 견적을 받아 입력해주세요. ' : ''}${selected.purchaseAnnual === null ? '구매 후 관리비는 확인되지 않아 비워두었습니다. 무료 관리 기간도 견적서와 확인해주세요.' : '구매 케어십의 기간별 요금도 반영했습니다.'} 추가 비용 0원은 기본 설치·정상 만기 시나리오이므로 견적서와 대조해주세요.${selected.rentalTermDiscount ? ' 면제 회차 미확인 할인은 만기 총액에만 반영합니다.' : ''}`;
+      notice.textContent = `${getPriceReview(selected.id).needsReview ? '과거 가격 기록 불러옴 · 현재 견적 재확인 필요' : '공식 확인 가격 불러옴'} · ${selected.brand} ${selected.name}. ${selected.purchase === null ? '구매가는 미확인이므로 견적을 받아 입력해주세요. ' : ''}${selected.purchaseAnnual === null ? '구매 후 관리비는 확인되지 않아 비워두었습니다. 무료 관리 기간도 견적서와 확인해주세요.' : '구매 케어십의 기간별 요금도 반영했습니다.'} 추가 비용 0원은 기본 설치·정상 만기 시나리오이므로 견적서와 대조해주세요.${selected.rentalTermDiscount ? ' 면제 회차 미확인 할인은 만기 총액에만 반영합니다.' : ''}`;
       el('product-context').scrollIntoView({ block: 'start', behavior: 'instant' });
     });
   });
@@ -253,7 +263,7 @@ const cards = [
       r.series.filter((p: { month: number }) => p.month % 12 === 0 || p.month === values.months)
         .forEach((p: { month: number; rent: number; buy: number }) => addRow(el('timeline'), [`${p.month}개월`, money(p.rent), money(p.buy)]));
       summary = [`홈케어랩 정수기 총비용 비교 · ${isExample ? '가상 예시' : '사용자 입력'}`, `${values.months}개월 · ${headline}`,
-        ...(selected ? [`가격 시작점: ${selected.brand} ${selected.model} (${verifiedAt} 확인). 수정 입력 가능.`, selected.notes, ...selected.sources.map(source => source.url)] : []),
+        ...(selected ? [`가격 시작점: ${selected.brand} ${selected.model} (${getPriceReview(selected.id).label}). 최종 입력값 기준.`, getPriceReview(selected.id).note, selected.notes, ...selected.sources.map(source => source.url)] : []),
         ...(values.rentalTermDiscount > 0 ? ['면제 회차 미확인: 할인은 만기 총액에만 합산. 중간 누적액·카드 시나리오 제외.'] : []),
         ...rows.map(row => `${row[0]}: 렌탈 ${row[1]} / 구매 ${row[2]}`), ...(card.hidden ? [] : [card.textContent!]), el('contract-warning').textContent,
         '입력값 (금액: 원, 기간: 개월, 연간 비용: 원/년):',

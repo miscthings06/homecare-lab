@@ -5,6 +5,8 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 const audit = JSON.parse(readFileSync('docs/content-audit-2026-10-21.json', 'utf8'));
 const revisions = JSON.parse(readFileSync('docs/content-revisions-2026-10-21.json', 'utf8'));
+const december = JSON.parse(readFileSync('docs/content-revisions-2026-12-01.json', 'utf8'));
+const latestRevisions = new Map([...revisions.articles, ...december.articles].map(article => [article.path, article]));
 const built = { skip: !existsSync('dist/index.html') };
 test('home is an introduction, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
@@ -39,10 +41,13 @@ test('all 62 URLs and indexing choices remain; only explicitly reviewed article 
   assert.equal(audit.articles.length, 62);
   assert.equal(revisions.articles.length, 4);
   assert.equal(new Set(revisions.articles.map(a => a.path)).size, 4);
-  for (const revision of revisions.articles) assert.ok(audit.articles.some(a => a.path === revision.path));
+  assert.equal(december.articles.length, 4);
+  assert.equal(new Set(december.articles.map(a => a.path)).size, 4);
+  assert.equal(latestRevisions.size, 7);
+  for (const revision of latestRevisions.values()) assert.ok(audit.articles.some(a => a.path === revision.path));
   for (const article of audit.articles) {
     const source = readFileSync(article.path, 'utf8');
-    const reviewed = revisions.articles.find(a => a.path === article.path);
+    const reviewed = latestRevisions.get(article.path);
     assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), reviewed?.sourceSha256 ?? article.sourceSha256, article.path);
     const output = resolve('dist', `.${article.url}index.html`);
     assert.ok(existsSync(output), article.url);

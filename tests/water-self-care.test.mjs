@@ -7,32 +7,43 @@ const p = id => products.find(product => product.id === id);
 
 test('six-year self care budgets are explicitly estimates separate from official totals', () => {
   const results = products.map(product => summarizeSelfCare(product, 72));
-  assert.deepEqual(results.map(r => r.care), [1500000, 1040000, 774000, 1215000, null]);
-  assert.deepEqual(results.map(r => r.total), [2810000, 2300000, 2184000, 3115000, null]);
-  assert.deepEqual(results.map(r => r.estimated), [true, true, false, true, false]);
-  for (const id of ['coway-icon3', 'coway-icon2', 'cuckoo-ts011ws']) {
+  assert.deepEqual(results.map(r => r.care), [null, 1040000, 774000, 1215000, null]);
+  assert.deepEqual(results.map(r => r.total), [null, 2300000, 2184000, 3115000, null]);
+  assert.deepEqual(results.map(r => r.estimated), [false, true, false, true, false]);
+  for (const id of ['coway-icon2', 'cuckoo-ts011ws']) {
     assert.match(summarizeSelfCare(p(id), 72).status, /예상 비용/);
     assert.equal(summarizeProduct(p(id), 72).purchaseTotal, null);
   }
 });
 test('first free year is an explicit switch affecting Coway only', () => {
-  assert.equal(summarizeSelfCare(p('coway-icon3'), 12).care, 0);
-  assert.equal(summarizeSelfCare(p('coway-icon3'), 12, false).care, 300000);
+  assert.equal(summarizeSelfCare(p('coway-icon2'), 12).care, 0);
   assert.equal(summarizeSelfCare(p('coway-icon2'), 12, false).care, 208000);
-  assert.equal(summarizeSelfCare(p('coway-icon3'), 72, false).total, 3110000);
   assert.equal(summarizeSelfCare(p('coway-icon2'), 72, false).total, 2508000);
   for (const id of ['lg-wd520awb', 'cuckoo-ts011ws', 'skmagic-jac104']) {
     assert.deepEqual(summarizeSelfCare(p(id), 72, true), summarizeSelfCare(p(id), 72, false));
   }
 });
 test('prepaid bundle budget rounds up, without inventing monthly prorated payments', () => {
-  assert.equal(summarizeSelfCare(p('coway-icon3'), 13).care, 300000);
-  assert.equal(summarizeSelfCare(p('coway-icon3'), 24).care, 300000);
-  assert.equal(summarizeSelfCare(p('coway-icon3'), 25).care, 600000);
+  // The general two-kit formula still works for a hypothetical available kit set.
+  const available = structuredClone(p('coway-icon3'));
+  available.careEvidence.items.forEach(item => { item.available = true; });
+  assert.equal(summarizeSelfCare(available, 13).care, 300000);
+  assert.equal(summarizeSelfCare(available, 24).care, 300000);
+  assert.equal(summarizeSelfCare(available, 25).care, 600000);
   assert.equal(summarizeSelfCare(p('coway-icon2'), 18).care, 104000);
   assert.equal(summarizeSelfCare(p('coway-icon2'), 19).care, 208000);
   for (const [months, cost] of [[8, 135000], [9, 270000], [12, 270000], [36, 675000], [60, 1080000], [72, 1215000]]) {
     assert.equal(summarizeSelfCare(p('cuckoo-ts011ws'), months).care, cost);
+  }
+});
+test('a no-longer-sold kit cannot silently fund a current DIY budget', () => {
+  for (const months of [12, 13, 36, 72, 120]) {
+    for (const free of [true, false]) {
+      const result = summarizeSelfCare(p('coway-icon3'), months, free);
+      assert.equal(result.total, null); assert.equal(result.care, null);
+      assert.equal(result.estimated, false);
+      assert.match(result.assumption, /과거 가격/);
+    }
   }
 });
 test('official rental limitations and LG care cutoff remain intact', () => {

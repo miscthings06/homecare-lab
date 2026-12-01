@@ -1,5 +1,6 @@
 ---
 import { products, verifiedAt } from '../data/water-products.mjs';
+import { getPriceReview } from '../data/water-price-reviews.mjs';
 import { summarizeSelfCare } from '../lib/water-self-care.mjs';
 import { summaryMoney } from '../lib/water-brand-summary.mjs';
 const rows = products.map(product => ({ product, result: summarizeSelfCare(product, 72) }));
@@ -13,10 +14,10 @@ const rows = products.map(product => ({ product, result: summarizeSelfCare(produ
   <p id="self-care-status" role="status">72개월 기준 · 코웨이 첫해 필터비 제외 가정</p>
   <div class="self-scroll" role="region" aria-label="직접 필터 교체 예상 비용표" tabindex="0">
     <table>
-      <caption><span id="self-care-period">72개월</span> 기준 · 공식 단가 확인일 {verifiedAt} · 미래 가격 동일 가정</caption>
+      <caption><span id="self-care-period">72개월</span> 기준 · 단가 확인일은 모델별 표시 · 과거 가격 포함 · 미래 가격 동일 가정</caption>
       <thead><tr><th scope="col">브랜드 / 모델</th><th scope="col">렌탈 납부액</th><th scope="col">필터·케어 예산</th><th scope="col">구매 + 필터·케어 합계</th><th scope="col">계산 근거 / 가정</th></tr></thead>
       <tbody>{rows.map(({ product, result }) => <tr data-self-product={product.id}>
-        <th scope="row"><strong>{product.brand}</strong><span>{product.name}</span><small>{product.model}</small><small>제품가: {summaryMoney(product.purchase)}</small></th>
+        <th scope="row"><strong>{product.brand}</strong><span>{product.name}</span><small>{product.model}</small><small>제품가: {summaryMoney(product.purchase)}</small><small data-price-status={product.id}>{getPriceReview(product.id).label}</small><small>필터·케어 조사: {product.careEvidence?.checkedAt ?? product.careCheckedAt ?? verifiedAt}</small></th>
         <td><strong data-self-field="rental">{summaryMoney(result.rental)}</strong><small>{result.rentalNote}</small></td>
         <td><strong data-self-field="care">{summaryMoney(result.care)}</strong><small data-self-field="budgetLabel">{result.estimated ? '필터 구매 예상 예산' : result.care === null ? '단가·조건 확인 필요' : '케어십 요금 합계'}</small></td>
         <td class:list={{estimate: result.estimated}}><span class:list={['badge', {estimated: result.estimated}]}>{result.status}</span><strong data-self-field="total">{summaryMoney(result.total)}</strong><small>방문관리·수리·전기·수도 비용 제외</small></td>
@@ -25,6 +26,7 @@ const rows = products.map(product => ({ product, result: summarizeSelfCare(produ
     </table>
   </div>
   <ul>
+    <li>코웨이 아이콘3의 12개월차 키트는 현재 판매 중인 제품이 아니라고 표시되어, 대체 필터와 현재 단가를 확인할 때까지 직접 교체 총비용을 산출하지 않습니다. 정수기 자체의 판매 중단을 뜻하지는 않습니다.</li>
     <li>필터는 유료 사용 기간을 충당하도록 처음에 필요한 묶음을 확보하는 예산입니다. 남는 개월은 올림하여 한 묶음을 더 잡습니다. 실제 교체·결제 시점이나 남은 재고의 가치는 반영하지 않습니다.</li>
     <li>코웨이 아이콘2·쿠쿠는 정확한 모델 호환도 가정입니다. 예상 금액은 구매·호환 보증이나 공식 견적이 아닙니다. 최초 포함 필터와 무상 범위가 다르면 실제 지출이 달라집니다.</li>
     <li>렌탈은 선택 기간까지의 납부액입니다. 남은 약정·중도해지비는 별도이며, 렌탈에 포함된 관리·A/S와 필터만 직접 사는 조건은 같지 않습니다. 최저가 순위를 매기지 않습니다.</li>

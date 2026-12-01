@@ -5,6 +5,10 @@ export function summarizeSelfCare(product, months, includeCowayFreeYear = true) 
   const official = summarizeProduct(product, months); // also validates the horizon
   const base = { rental: official.rental, rentalNote: official.rentalNote, care: null, total: null,
     status: '견적 필요', formula: '', assumption: '', estimated: false };
+  if (product.careEvidence?.items.some(item => item.available === false)) {
+    return { ...base, status: '현재 필터 가격 재확인 필요',
+      assumption: '12개월차 키트 공식 페이지가 2026-12-01에 판매 중인 제품이 아니라고 표시되었습니다. 160,000원은 과거 가격 기록이며, 현재 구입할 대체 필터와 가격 확인 전에는 직접 교체 총비용을 산출하지 않습니다.' };
+  }
   if (product.id === 'lg-wd520awb') {
     return { ...base, care: official.care, total: official.purchaseTotal,
       status: official.care === null ? '기간 밖 요금 미확인' : '공식 자가교체 케어십',

@@ -32,7 +32,7 @@ test('reviewed pages have one heading, dated review, official links and working 
     const url = article.path.replace('src/pages', '').replace('.astro', '/');
     const html = read(resolve('dist', '.' + url + 'index.html'));
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, url);
-    assert.ok(html.includes('2026년 10월 21일'), url);
+    assert.ok(html.includes(url.includes('jeongsugi-filter-rental') ? '2026년 12월 1일' : '2026년 10월 21일'), url);
     assert.ok(/href="https:\/\/(www\.)?(coway|lge|cuckoo|kca)\./.test(html), url);
     for (const [, link] of html.matchAll(/href="(\/[^"]*)"/g)) {
       const [pathname, anchor] = link.split('#');
