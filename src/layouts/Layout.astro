@@ -127,6 +127,7 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <!-- 헤더(마스트헤드) -->
   <header>
@@ -145,20 +146,10 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   </nav>
 
   <!-- 본문 -->
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class:list={isArticle ? ['article-layout', 'container'] : ['l-pass']}>
-      <div class:list={isArticle ? ['article-col', _isRasterCover && 'has-cover'] : ['l-pass']}>
-        {isArticle && cover && (_isRasterCover ? (
-          <div class="article-hero">
-            <img class="article-cover" src={cover} alt={title} width="1200" height="630" loading="eager" />
-            <div class="article-hero-overlay">
-              {catLabel && <span class="article-hero-cat">{catLabel}</span>}
-              <p class="article-hero-title">{title}</p>
-            </div>
-          </div>
-        ) : (
-          <img class="article-cover" src={cover} alt={title} width="1200" height="630" loading="eager" />
-        ))}
+      <div class:list={isArticle ? ['article-col'] : ['l-pass']}>
+        <!-- ArticleToc places the optional cover after the title, lead and navigation. -->
         <slot />
       </div>
       {isArticle && <Sidebar />}
@@ -193,13 +184,8 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   </footer>
 
   <script>
+    // FAQ uses native details/summary and needs no click-only handler.
 
-    // FAQ 아코디언
-    document.querySelectorAll('.faq-q').forEach(q => {
-      q.addEventListener('click', () => {
-        q.closest('.faq-item')?.classList.toggle('open');
-      });
-    });
 
     // NEW 배지 24시간 자동 숨김
     document.querySelectorAll('.new-badge[data-pub]').forEach(function(el) {

@@ -35,15 +35,34 @@ const cards = [
   ['cardMonths', '카드 할인 적용 기간', '개월', '첫 달부터 연속으로 적용되는 것으로 가정', 0],
   ['cardAnnual', '카드 연회비', '원/년', '새 카드 발급 기준으로 매 12개월 시작 시 반영', 0],
 ];
+const allFields = [...groups.flatMap(group => group.fields), ...extras, ...cards];
+const coreFields = new Set(['rental', 'term', 'purchase', 'purchaseAnnual']);
+const stages = [
+  { id: 'care', title: '초기 관리·설치 비용', note: '무료 관리 기간, 설치비, 렌탈에 별도로 내는 관리비를 확인하세요.', keys: ['purchaseCareMonths', 'purchaseCareMonthly', 'rentalSetup', 'purchaseSetup', 'rentalAnnual'] },
+  { id: 'discount', title: '초기 행사·확정 혜택', note: '초기 행사와 확정 혜택만 반영합니다. 이미 반영한 할인은 중복 입력하지 마세요.', keys: ['promo', 'promoMonths', 'rentalBenefit', 'rentalTermDiscount', 'purchaseBenefit'] },
+  { id: 'ending', title: '종료·이후 사용 조건', note: '조기 종료 시 정산액과 납부 종료 후 관리비를 확인하세요. 모르는 비용은 0원이 아닙니다.', keys: ['endFee', 'exitFee', 'afterRental', 'afterAnnual'] },
+  { id: 'card', title: '제휴카드 할인 시나리오', note: '기본 결과와 별도 계산합니다. 실적을 위한 추가 소비와 다른 카드 혜택의 포기는 제외합니다.', keys: ['card', 'cardMonths', 'cardAnnual'] },
+].map(stage => ({ ...stage, fields: stage.keys.map(key => allFields.find(field => field[0] === key)!) }));
 ---
-<section id="compare" class="water-tool" aria-labelledby="compare-title">
+<section id="compare" class="water-tool" aria-label="정수기 비용 비교 도구">
+  <nav class="mode-switch" aria-label="비교 방식 선택">
+    <a href="#official-products" data-water-mode="brands" aria-controls="official-products"><strong>브랜드별 비교 보기</strong><span>같은 기간의 납부액 · 기본 6년</span></a>
+    <a href="#quote-panel" data-water-mode="quote" aria-controls="quote-panel"><strong>내 견적 입력</strong><span>내 계약의 총비용 · 종료 조건 포함</span></a>
+  </nav>
+  <noscript><p class="privacy-note">JavaScript가 꺼져 있어 두 안내를 모두 표시합니다. 위 링크로 이동하고 접이식 자료를 열어볼 수 있으며, 계산·가격 불러오기는 JavaScript가 필요합니다.</p></noscript>
   <section id="official-products" class="official-products" aria-labelledby="official-title">
     <p class="eyebrow">OFFICIAL PRICE CHECK</p>
-    <h2 id="official-title">공식 가격부터, 같은 조건으로</h2>
-    <p class="tool-intro">{brands.join('·')} {products.length}개 모델의 공식 가격 확인 기록입니다. 모델별 확인일과 재확인 여부를 구분하며, 미확인 구매가·관리비는 별도로 표시합니다. 카드·결합·선납 할인과 조건부 추가 혜택은 제외합니다.</p>
-    <p class="price-date">재확인 점검일 <time datetime={priceReviewAttemptedAt}>{priceReviewAttemptedAt}</time> · 가격 확인일은 모델별 표시 · 실시간 연동 아님</p>
-    <p id="price-stale" class="warning" hidden={!products.some(product => getPriceReview(product.id).needsReview)}>현재 조건을 재확인하지 못했거나 가격 확인 후 30일이 지난 모델이 있습니다. 해당 금액은 과거 기록이며, 현재 견적으로 수정한 뒤 비교해주세요. 제품 가격과 필터 가격의 확인일은 서로 다를 수 있습니다.</p>
+    <h2 id="official-title" tabindex="-1">공식 가격부터, 같은 조건으로</h2>
+    <p class="tool-intro">{brands.length}개 브랜드 · {products.length}개 모델. 확인한 가격과 미확인 비용을 나눠 보여드립니다.</p>
+    <p class="price-date">공식 안내 점검 <time datetime={priceReviewAttemptedAt}>{priceReviewAttemptedAt}</time> · 실시간 가격 아님</p>
+    <p id="price-stale" class="warning" hidden={!products.some(product => getPriceReview(product.id).needsReview)}>일부 모델은 과거 가격입니다. 모델별 확인일을 보고 현재 견적과 대조하세요.</p>
+    <details class="comparison-intro-details"><summary>가격·비교 기준 자세히</summary>
+      <p>{brands.join('·')} {products.length}개 모델의 공식 가격 확인 기록입니다. 모델별 확인일과 재확인 여부를 구분하며, 미확인 구매가·관리비는 별도로 표시합니다. 카드·결합·선납 할인과 조건부 추가 혜택은 제외합니다.</p>
+      <p>현재 조건을 재확인하지 못했거나 가격 확인 후 30일이 지난 모델의 금액은 과거 기록이며, 현재 견적으로 수정한 뒤 비교해주세요. 제품 가격과 필터 가격의 확인일은 서로 다를 수 있습니다.</p>
+      <p class="mode-basis">이 화면은 <strong>계약을 유지할 때의 기간 내 납부액</strong>을 비교합니다. 해지비용을 포함한 내 계약 비교는 <a href="#quote-panel" data-water-mode="quote">내 견적 입력</a>에서 확인하세요. 두 화면의 기간은 서로 독립적입니다.</p>
+    </details>
     <WaterBrandTable />
+    <details class="product-details"><summary>모델별 계약 조건·가격 불러오기 <span>상세 자료</span></summary>
     <div class="brand-filter" role="group" aria-label="브랜드 선택">
       {['전체', ...brands].map(brand => <button type="button" data-brand-filter={brand} aria-pressed={brand === '전체' ? 'true' : 'false'}>{brand}</button>)}
     </div>
@@ -64,50 +83,54 @@ const cards = [
       </article>)}
     </div>
     <p class="privacy-note">각 카드의 계약 기간이 다르므로 합계만으로 브랜드 순위를 매기지 않습니다. 아래에서 동일 모델의 렌탈과 구매를 비교하세요. 공식 출처 링크는 제휴 추적 링크가 아닙니다.</p>
+    </details>
   </section>
-  <div class="tool-heading"><div><p class="eyebrow">WATER PURIFIER COST LAB</p><h2 id="compare-title">내 견적으로 총비용 비교</h2></div><span class="tool-label">무료 · 회원가입 없음</span></div>
-  <p class="tool-intro">같은 제품, 같은 사용 기간으로 맞춰보세요. 월 요금에 가려진 관리비와 할인 조건까지 나눠 계산합니다.</p>
+  <section id="quote-panel" class="quote-panel" aria-labelledby="compare-title">
+  <div class="tool-heading"><div><p class="eyebrow">MY QUOTE</p><h2 id="compare-title" tabindex="-1">내 견적으로 총비용 비교</h2></div><span class="tool-label">무료 · 회원가입 없음</span></div>
+  <p class="tool-intro">핵심 금액을 입력하고, 내 계약에 해당하는 추가 조건을 확인하세요.</p>
+  <div class="quick-load">
+    <label for="quote-source">어디서 시작할까요?</label>
+    <div><select id="quote-source"><option value="manual">내 견적 직접 입력</option><option value="example" selected>가상 예시로 계산 체험</option>{products.map(product => <option value={product.id}>{product.brand} · {product.name} · {product.model}</option>)}</select><button type="button" id="load-quote" class="secondary-action">불러오기</button></div>
+    <p class="privacy-note">공식 가격은 출발점입니다. 미확인 비용은 직접 확인해야 하며, 제품을 불러오면 비교 기간이 해당 제품의 전체 납부 기간으로 바뀝니다.</p>
+  </div>
   <div class="example-notice" id="quote-mode"><strong>현재 금액은 계산 방법을 보여주는 가상 예시입니다.</strong> 실제 판매 가격이나 추천 상품이 아닙니다. 받은 견적으로 바꿔 입력하세요.</div>
   <noscript><p class="example-notice">계산하려면 JavaScript를 활성화해주세요. 아래 계산 기준은 JavaScript 없이도 읽을 수 있습니다.</p></noscript>
   <form id="water-form">
-    <div id="product-context" class="product-context" hidden><strong id="selected-product-name"></strong><p id="selected-product-notes"></p><p id="selected-product-sources"></p>
+    <div id="product-context" class="product-context" hidden tabindex="-1"><strong id="selected-product-name"></strong><p id="selected-product-notes"></p><p id="selected-product-sources"></p>
       <label><input id="price-confirmed" type="checkbox" /> 과거 가격·미확인 항목을 현재 견적과 대조했고, 선택 옵션·관리비·추가 설치비·종료 비용을 확인했습니다.</label>
     </div>
+    <section class="pending-checks" aria-labelledby="pending-title"><strong id="pending-title">추가 확인할 항목</strong><p id="pending-status" role="status"></p><ul id="pending-list"></ul><p class="privacy-note">빈칸을 0원으로 대신하지 마세요. 확인된 무료 항목만 0원으로 입력합니다.</p></section>
     <div class="period-row">
-      <label for="water-months">얼마나 사용할 계획인가요?</label>
+      <label for="water-months">내 견적 비교 기간</label>
       <div class="period-input"><input id="water-months" name="months" type="number" value="60" min="1" max="120" step="1" required /><span>개월</span></div>
       <div class="period-buttons" aria-label="비교 기간 빠른 선택"><button type="button" data-period="36">3년</button><button type="button" data-period="60">5년</button><button type="button" data-period="84">7년</button></div>
     </div>
+    <p id="quote-period-note" class="mode-basis">브랜드 표의 기간과 별도입니다. 납부 기간보다 짧으면 이 시점에 계약을 종료하는 시나리오이며, 확인한 조기 종료 비용이 필요합니다.</p>
+    <h3 class="step-title">1. 핵심 금액 확인</h3>
     <div class="quote-grid">
       {groups.map(group => <fieldset class="quote-card">
         <legend><span>{group.tag}</span>{group.title}</legend>
-        {group.fields.map(([name, label, unit, hint, value]) => <div class="field">
+        {group.fields.filter(field => coreFields.has(String(field[0]))).map(([name, label, unit, hint, value]) => <div class="field">
           <label for={`water-${name}`}>{label}</label>
           <div class="input-wrap"><input id={`water-${name}`} name={name} type="number" inputmode="numeric" min={name === 'term' ? 1 : 0} max={name === 'term' ? 120 : 100000000} step="1" value={value} required aria-describedby={`hint-${name}`} /><span>{unit}</span></div>
           <small id={`hint-${name}`}>{hint}</small>
         </div>)}
       </fieldset>)}
     </div>
-    <details class="extra-settings" open>
-      <summary>초기 할인·계약 종료 조건 <span>내 견적에 맞게 확인</span></summary>
-      <div class="extra-grid">{extras.map(([name, label, unit, hint, value]) => <div class="field">
+    <h3 class="step-title">2. 내 계약에 맞는 추가 조건</h3>
+    <p class="privacy-note">접힌 항목의 입력값도 계산에 포함됩니다. 각 요약에서 반영 중인 조건과 미입력 항목을 확인하세요.</p>
+    {stages.map(stage => <details class="extra-settings" id={`stage-${stage.id}`} data-quote-stage={stage.id}>
+      <summary>{stage.title}<span data-stage-status>입력 조건 확인</span></summary>
+      <p class="details-note">{stage.note}</p>
+      <div class="extra-grid">{stage.fields.map(([name, label, unit, hint, value]) => <div class="field">
         <label for={`water-${name}`}>{label}</label>
-        <div class="input-wrap"><input id={`water-${name}`} name={name} type="number" inputmode="numeric" min="0" max={name === 'promoMonths' ? 120 : 100000000} step="1" value={value} required aria-describedby={`hint-${name}`} /><span>{unit}</span></div>
+        <div class="input-wrap"><input id={`water-${name}`} name={name} type="number" inputmode="numeric" min="0" max={['promoMonths', 'purchaseCareMonths', 'cardMonths'].includes(String(name)) ? 120 : 100000000} step="1" value={value} required aria-describedby={`hint-${name}`} /><span>{unit}</span></div>
         <small id={`hint-${name}`}>{hint}</small>
       </div>)}</div>
-    </details>
-    <details class="extra-settings">
-      <summary>제휴카드 할인 시나리오 <span>기본 결과와 별도로 계산</span></summary>
-      <p class="details-note">카드 할인 전 총비용이 기본 비교 기준입니다. 실적을 채우기 위한 추가 소비와 다른 카드 혜택의 포기는 계산하지 않습니다.</p>
-      <div class="extra-grid">{cards.map(([name, label, unit, hint, value]) => <div class="field">
-        <label for={`water-${name}`}>{label}</label>
-        <div class="input-wrap"><input id={`water-${name}`} name={name} type="number" inputmode="numeric" min="0" max={name === 'cardMonths' ? 120 : 100000000} step="1" value={value} required aria-describedby={`hint-${name}`} /><span>{unit}</span></div>
-        <small id={`hint-${name}`}>{hint}</small>
-      </div>)}</div>
-    </details>
+    </details>)}
     <p class="error-message" id="water-error" role="alert"></p>
-    <div class="form-actions"><button class="primary-action" type="submit">총비용 비교하기 <span aria-hidden="true">↗</span></button><button type="button" id="blank-quote" class="secondary-action">내 견적 새로 입력</button><button type="button" id="example-quote" class="text-action">가상 예시 불러오기</button></div>
-    <p class="privacy-note">입력한 견적은 서버로 전송하거나 저장하지 않습니다. 페이지를 닫으면 사라집니다.</p>
+    <div class="form-actions"><button class="primary-action" id="water-calc-btn" type="submit" disabled>총비용 비교하기 <span aria-hidden="true">↗</span></button><button type="button" id="blank-quote" class="secondary-action">내 견적 새로 입력</button><button type="button" id="example-quote" class="text-action">가상 예시 불러오기</button></div>
+    <p class="privacy-note">주소에는 선택한 화면 위치만 남기며 모델·견적 입력값은 서버로 전송하거나 저장하지 않습니다. 새로고침하면 가상 예시로 돌아가고, 페이지를 닫으면 입력값이 사라집니다.</p>
   </form>
   <section id="water-results" class="results" hidden tabindex="-1" aria-labelledby="result-title">
     <div class="result-heading"><p class="eyebrow" id="result-context"></p><h3 id="result-title"></h3><p id="result-subtitle"></p></div>
@@ -136,6 +159,7 @@ const cards = [
     </ul></details>
     <p class="method-version">계산 기준 v1.2 · 2026.10.21 · <a href="/contact/">오류·개선 의견 보내기</a></p>
   </section>
+  </section>
 </section>
 <script>
   import { compare, example } from '../lib/water-cost.mjs';
@@ -151,6 +175,74 @@ const cards = [
   const el = (id: string) => document.getElementById(id)!;
   const input = (key: string) => form.elements.namedItem(key) as HTMLInputElement;
   const confirmation = document.querySelector<HTMLInputElement>('#price-confirmed')!;
+  const quoteSource = document.querySelector<HTMLSelectElement>('#quote-source')!;
+  const fields = Array.from(form.querySelectorAll<HTMLInputElement>('input')).sort((a, b) => Number(a.type === 'checkbox') - Number(b.type === 'checkbox'));
+  function clearValidation() { fields.forEach(field => field.setCustomValidity('')); }
+  // Validate after revealing collapsed fields, rather than letting the browser
+  // attempt to focus an invalid input inside a closed details element.
+  form.noValidate = true;
+  function showMode(mode: 'brands' | 'quote', moveFocus = false) {
+    el('official-products').hidden = mode !== 'brands';
+    el('quote-panel').hidden = mode !== 'quote';
+    document.querySelectorAll<HTMLAnchorElement>('[data-water-mode]').forEach(link => {
+      if (link.dataset.waterMode === mode) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (moveFocus) {
+      const heading = el(mode === 'brands' ? 'official-title' : 'compare-title');
+      heading.focus({ preventScroll: true }); heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  function navigateMode(mode: 'brands' | 'quote', moveFocus = false) {
+    const hash = mode === 'quote' ? '#quote-panel' : '#official-products';
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    showMode(mode, moveFocus);
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-water-mode]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const mode = link.dataset.waterMode === 'quote' ? 'quote' : 'brands';
+      navigateMode(mode, true);
+    });
+  });
+  function labelFor(field: HTMLInputElement) {
+    if (field === confirmation) return '선택 옵션·미확인 비용을 현재 견적과 대조';
+    return form.querySelector<HTMLLabelElement>(`label[for="${field.id}"]`)?.textContent?.trim() || field.name;
+  }
+  function revealField(field: HTMLInputElement, report = false) {
+    showMode('quote');
+    let parent = field.parentElement;
+    while (parent && parent !== form) {
+      if (parent instanceof HTMLDetailsElement) parent.open = true;
+      parent = parent.parentElement;
+    }
+    field.focus({ preventScroll: true }); field.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (report) field.reportValidity();
+  }
+  function updatePending() {
+    const invalid = fields.filter(field => !field.validity.valid);
+    el('pending-status').textContent = invalid.length
+      ? `${invalid.length}개 항목을 확인하면 계산할 수 있습니다. 항목을 누르면 입력 위치로 이동합니다.`
+      : '필수 입력 완료 · 접힌 추가 조건과 견적의 일치 여부를 확인한 뒤 계산하세요.';
+    el('pending-list').replaceChildren();
+    invalid.forEach(field => {
+      const item = document.createElement('li'), button = document.createElement('button');
+      button.type = 'button'; button.textContent = `${labelFor(field)}${field.type === 'checkbox' ? ' · 확인 필요' : field.value === '' ? ' · 미입력' : ' · 입력 범위 확인'}`;
+      button.addEventListener('click', () => revealField(field)); item.append(button); el('pending-list').append(item);
+    });
+    form.querySelectorAll<HTMLDetailsElement>('[data-quote-stage]').forEach(stage => {
+      const inputs = Array.from(stage.querySelectorAll<HTMLInputElement>('input'));
+      const missing = inputs.filter(field => !field.validity.valid);
+      const active = inputs.filter(field => field.validity.valid && Number(field.value) > 0);
+      stage.querySelector<HTMLElement>('[data-stage-status]')!.textContent = missing.length
+        ? `추가 확인 ${missing.length}개 · 열어서 입력`
+        : active.length ? `현재 입력: ${active.map(field => `${labelFor(field)} ${Number(field.value).toLocaleString('ko-KR')}${field.name.toLowerCase().includes('months') ? '개월' : field.name.toLowerCase().includes('annual') ? '원/년' : '원'}`).join(' / ')}`
+        : '현재 모두 0 · 별도 비용·혜택 없음 가정';
+    });
+    const months = Number(input('months').value), term = Number(input('term').value);
+    el('quote-period-note').textContent = `내 견적 ${input('months').value || '미입력'}개월 / 렌탈 납부 ${input('term').value || '미입력'}개월 · 브랜드 표의 기간과 독립적입니다. ` +
+      (months < term ? '선택 시점에 조기 종료하는 시나리오입니다. 업체가 확인한 총 추가비용이 필요합니다.' : months > term ? '납부 종료 후 계속 사용하는 시나리오입니다. 이후 요금·관리비와 계속 보유 가능한 계약인지 확인하세요.' : '전체 납부 기간까지 사용하는 시나리오입니다. 만기 인수·반납 조건을 확인하세요.');
+  }
   document.querySelectorAll<HTMLButtonElement>('[data-brand-filter]').forEach(button => {
     button.addEventListener('click', () => {
       document.querySelectorAll<HTMLButtonElement>('[data-brand-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
@@ -166,12 +258,15 @@ const cards = [
     button.textContent = `${product.brand} ${product.name} ${getPriceReview(product.id).needsReview ? '과거 가격 기록' : '확인 가격'} 불러오기`;
   });
   function clearProduct() {
+    clearValidation();
     selected = undefined; el('product-context').hidden = true; confirmation.required = false; confirmation.checked = false;
     document.querySelectorAll('[data-product]').forEach(button => button.setAttribute('aria-pressed', 'false'));
   }
-  document.querySelectorAll<HTMLButtonElement>('[data-product]').forEach(button => {
-    button.addEventListener('click', () => {
-      selected = products.find(product => product.id === button.dataset.product)!;
+  function loadProduct(productId: string) {
+      const product = products.find(product => product.id === productId);
+      if (!product) return;
+      selected = product;
+      clearValidation();
       for (const [key, value] of Object.entries(productQuote(selected))) input(key).value = value === null ? '' : String(value);
       results.hidden = true; error.textContent = ''; isExample = false;
       confirmation.checked = false; confirmation.required = true; el('product-context').hidden = false;
@@ -182,26 +277,37 @@ const cards = [
         const link = document.createElement('a'); link.href = source.url; link.textContent = `${source.label} ↗ `;
         link.target = '_blank'; link.rel = 'noopener noreferrer'; el('selected-product-sources').append(link);
       }
-      document.querySelectorAll<HTMLButtonElement>('[data-product]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      notice.textContent = `${getPriceReview(selected.id).needsReview ? '과거 가격 기록 불러옴 · 현재 견적 재확인 필요' : '공식 확인 가격 불러옴'} · ${selected.brand} ${selected.name}. ${selected.purchase === null ? '구매가는 미확인이므로 견적을 받아 입력해주세요. ' : ''}${selected.purchaseAnnual === null ? '구매 후 관리비는 확인되지 않아 비워두었습니다. 무료 관리 기간도 견적서와 확인해주세요.' : '구매 케어십의 기간별 요금도 반영했습니다.'} 추가 비용 0원은 기본 설치·정상 만기 시나리오이므로 견적서와 대조해주세요.${selected.rentalTermDiscount ? ' 면제 회차 미확인 할인은 만기 총액에만 반영합니다.' : ''}`;
+      document.querySelectorAll<HTMLButtonElement>('[data-product]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.product === selected!.id)));
+      quoteSource.value = selected.id;
+      notice.textContent = `${getPriceReview(selected.id).needsReview ? '과거 가격 기록 불러옴 · 현재 견적 재확인 필요' : '공식 확인 가격 불러옴'} · ${selected.brand} ${selected.name}. 비교 기간을 이 제품의 전체 납부 기간 ${selected.term}개월로 설정했습니다(브랜드 표 기간은 유지). ${selected.purchase === null ? '구매가는 미확인이므로 견적을 받아 입력해주세요. ' : ''}${selected.purchaseAnnual === null ? '구매 후 관리비는 확인되지 않아 비워두었습니다. 무료 관리 기간도 견적서와 확인해주세요.' : '구매 케어십의 기간별 요금도 반영했습니다.'} 추가 비용 0원은 기본 설치·정상 만기 시나리오이므로 견적서와 대조해주세요.${selected.rentalTermDiscount ? ' 면제 회차 미확인 할인은 만기 총액에만 반영합니다.' : ''}`;
+      navigateMode('quote'); updatePending();
+      el('product-context').focus({ preventScroll: true });
       el('product-context').scrollIntoView({ block: 'start', behavior: 'instant' });
-    });
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-product]').forEach(button => {
+    button.addEventListener('click', () => loadProduct(button.dataset.product!));
+  });
+  document.addEventListener('water:select-product', event => {
+    const productId = (event as CustomEvent<{productId?: string}>).detail?.productId;
+    if (productId) loadProduct(productId);
   });
   function invalidate() {
     results.hidden = true; error.textContent = ''; isExample = false;
-    notice.textContent = selected ? `공식 가격 기반 편집 · ${selected.brand} ${selected.name}. 결과는 수정된 입력값 기준이며 공식 견적이 아닙니다.` : '직접 입력 모드 · 수정하지 않은 예시 금액도 남아 있을 수 있습니다. 모든 항목을 견적서와 대조해주세요.';
+    notice.textContent = selected ? `${getPriceReview(selected.id).needsReview ? '과거 가격 기록 기반 · 현재 견적 재확인 필요' : '공식 확인 가격 기반 편집'} · ${selected.brand} ${selected.name}. ${getPriceReview(selected.id).label}. 결과는 수정된 입력값 기준이며 공식 견적이 아닙니다.` : '직접 입력 모드 · 수정하지 않은 예시 금액도 남아 있을 수 있습니다. 모든 항목을 견적서와 대조해주세요.';
+    updatePending();
   }
   function periodChanged() {
     if (!selected) return;
     input('exitFee').value = Number(input('months').value) < Number(input('term').value) ? '' : '0';
     input('afterAnnual').value = Number(input('months').value) > Number(input('term').value) ? '' : '0';
     confirmation.checked = false;
+    updatePending();
   }
-  form.addEventListener('input', invalidate);
+  form.addEventListener('input', () => { clearValidation(); invalidate(); });
   input('months').addEventListener('input', periodChanged);
   input('term').addEventListener('input', periodChanged);
   document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(button => {
-    button.addEventListener('click', () => { input('months').value = button.dataset.period!; invalidate(); periodChanged(); });
+    button.addEventListener('click', () => { clearValidation(); input('months').value = button.dataset.period!; invalidate(); periodChanged(); });
   });
   el('blank-quote').addEventListener('click', () => {
     clearProduct();
@@ -209,6 +315,7 @@ const cards = [
     for (const key of Object.keys(example)) input(key).value = key === 'months' || key === 'term' ? '60' : '0';
     input('rental').value = ''; input('purchase').value = ''; input('purchaseAnnual').value = '';
     notice.textContent = '새 견적 입력 · 렌탈료, 구매 가격, 관리비를 입력하고 나머지 조건도 확인해주세요. 초기 할인은 적용되지 않은 상태입니다.';
+    quoteSource.value = 'manual'; updatePending();
     input('rental').focus();
   });
   el('example-quote').addEventListener('click', () => {
@@ -216,6 +323,12 @@ const cards = [
     for (const [key, value] of Object.entries(example)) input(key).value = String(value);
     results.hidden = true; error.textContent = ''; isExample = true;
     notice.textContent = '가상 예시 · 실제 판매 가격이나 추천 상품이 아닙니다. 계산 방법을 확인한 뒤 받은 견적으로 바꿔주세요.';
+    quoteSource.value = 'example'; updatePending();
+  });
+  el('load-quote').addEventListener('click', () => {
+    if (quoteSource.value === 'manual') el('blank-quote').click();
+    else if (quoteSource.value === 'example') { el('example-quote').click(); input('months').focus(); }
+    else loadProduct(quoteSource.value);
   });
   function addRow(body: HTMLElement, values: string[]) {
     const row = document.createElement('tr');
@@ -228,6 +341,11 @@ const cards = [
   }
   form.addEventListener('submit', event => {
     event.preventDefault();
+    const invalid = fields.find(field => !field.validity.valid);
+    if (invalid) {
+      results.hidden = true; updatePending(); error.textContent = `${labelFor(invalid)} 항목을 확인해주세요. 미확인 금액은 0원으로 대신할 수 없습니다.`;
+      revealField(invalid, true); return;
+    }
     const values = Object.fromEntries(Object.keys(example).map(key => [key, input(key).value === '' ? NaN : Number(input(key).value)]));
     try {
       if (selected && values.months > 84) throw new Error('공식 확인 관리비는 최대 84개월까지입니다. 그 이후는 업체에 확인한 후 ‘내 견적 새로 입력’으로 비교해주세요.');
@@ -273,16 +391,51 @@ const cards = [
       results.focus({ preventScroll: true }); results.scrollIntoView({ block: 'start', behavior: 'instant' });
     } catch (e) {
       results.hidden = true; error.textContent = e instanceof Error ? e.message : '입력 조건을 확인해주세요.';
+      const message = error.textContent;
+      const key = message.includes('구매 초기') ? 'purchaseCareMonths' : message.includes('초기 할인 기간') ? 'promoMonths' : message.includes('카드 할인 적용 기간') ? 'cardMonths' : message.includes('구매 확정 할인') ? 'purchaseBenefit' : message.includes('렌탈 확정 혜택') ? 'rentalBenefit' : message.includes('면제 회차') || message.includes('렌탈 할인 합계') ? 'rentalTermDiscount' : message.includes('84개월') ? 'months' : null;
+      if (key) { input(key).setCustomValidity(message); updatePending(); revealField(input(key), true); }
     }
   });
   el('copy-result').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(summary); el('copy-status').textContent = ' 계산 내역을 복사했습니다.'; }
     catch { el('copy-status').textContent = ' 복사 권한이 없습니다. 화면의 결과를 직접 선택해 복사해주세요.'; }
   });
+  function modeFromHash(event?: Event) {
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* Keep malformed fragments harmless. */ }
+    const target = id ? document.getElementById(id) : null;
+    if (target && target.id !== 'compare' && !el('compare').contains(target)) {
+      // Global skip links must not reset the user's chosen calculator panel.
+      showMode(el('official-products').hidden ? 'quote' : 'brands');
+      return;
+    }
+    const mode = target && (target.id === 'quote-panel' || el('quote-panel').contains(target)) ? 'quote' : 'brands';
+    showMode(mode, Boolean(event));
+    if (target) {
+      let parent = target.parentElement;
+      while (parent && parent !== el('compare')) {
+        if (parent instanceof HTMLDetailsElement) parent.open = true;
+        parent = parent.parentElement;
+      }
+      // Preserve existing deep links such as the brand/self-care comparisons.
+      // A result fragment never recreates unsaved inputs or reveals an empty result.
+      const destination = target.getClientRects().length ? target : el(mode === 'quote' ? 'compare-title' : 'official-title');
+      destination.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  window.addEventListener('popstate', modeFromHash);
+  window.addEventListener('hashchange', modeFromHash);
+  modeFromHash(); updatePending();
+  (el('water-calc-btn') as HTMLButtonElement).disabled = false;
 </script>
 <style>
+  .comparison-intro-details{margin:12px 0 18px;font-size:.875rem;color:#52695a}.comparison-intro-details summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;color:#235e50}.comparison-intro-details>p{margin:12px 0;line-height:1.8}.mode-switch strong,.mode-switch span,.tool-intro{word-break:keep-all;overflow-wrap:anywhere}.pending-checks button{min-height:44px}@media(max-width:650px){.quick-load select{font-size:1rem}.official-products>.eyebrow{display:none}.official-products>.tool-intro{margin-bottom:14px}}
+  #official-products,#quote-panel{padding:0}
+  #official-products[hidden],#quote-panel[hidden]{display:none!important}
+  @media(max-width:650px){.water-tool .quick-load select{font-size:1rem}}
+  .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 28px}.mode-switch a{display:flex;flex-direction:column;gap:7px;padding:18px 20px;border:1px solid #9ab9ac;border-radius:12px;color:#235e50;background:#fff;text-decoration:none}.mode-switch a[aria-current=page]{background:#235e50;color:#fff;border-color:#235e50}.mode-switch strong{font-size:1rem}.mode-switch span{font-size:.8rem;line-height:1.5}.mode-switch a:focus-visible,.quick-load select:focus-visible{outline:3px solid #29836e;outline-offset:3px}.mode-basis{background:#edf3ed;border-radius:10px;padding:14px 16px;font-size:.85rem;line-height:1.7;margin:16px 0}.mode-basis a{text-decoration:underline}.quote-panel,#compare-title,#official-title{scroll-margin-top:100px}.product-details{border:1px solid #cddbd0;border-radius:12px;padding:16px}.product-details>summary{cursor:pointer;font-weight:700;font-size:1rem}.product-details>summary span{display:block;font-size:.8rem;margin-top:5px;color:#61716a}.quick-load{padding:18px;background:#f3f6f1;border:1px solid #d4dfd8;border-radius:12px;margin:20px 0}.quick-load>label{display:block;font-weight:700;margin-bottom:10px}.quick-load>div{display:flex;gap:10px;align-items:stretch}.quick-load select{flex:1;width:100%;min-width:0;border:1px solid #9ab9ac;border-radius:8px;padding:11px 9px;background:#fff;color:#233e3b;font:inherit;font-size:.9rem}.quick-load button{flex-shrink:0}.pending-checks{margin:18px 0;padding:16px;border:1px solid #c8d9cd;border-radius:10px;background:#f6f9f4}.pending-checks>p{font-size:.85rem;line-height:1.65;margin-top:7px}.pending-checks ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:10px 0 0;padding:0}.pending-checks ul:empty{display:none}.pending-checks button{font-size:.83rem;border:1px solid #b9a679;background:#fff7e8;color:#654b20;padding:9px 11px;border-radius:7px;text-align:left}.step-title{font-size:1.08rem;margin:24px 0 14px}.extra-settings summary{line-height:1.6}.extra-settings [data-stage-status]{display:block!important;margin:6px 0 0!important;font-size:.79rem;overflow-wrap:anywhere}#product-context:focus{outline:2px solid #639281;outline-offset:3px}
   .official-products{margin-bottom:48px;padding-bottom:36px;border-bottom:1px solid #d4dfd8;scroll-margin-top:90px}.official-products h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.05em}.price-date{font-size:.8rem;color:#61716a;margin-bottom:20px}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.product-card{display:flex;flex-direction:column;min-width:0;padding:22px;border:1px solid #d4dfd8;border-radius:16px;background:#fffef9}.product-brand{font-size:.75rem;font-weight:800;color:#317266}.product-card h3{font-size:1.15rem;line-height:1.5;margin:8px 0;min-height:3em}.model-code{font-size:.72rem;overflow-wrap:anywhere;color:#52695a}.product-option{font-size:.75rem;color:#61716a;margin:8px 0 18px}.product-card dl>div{padding:12px 0;border-top:1px solid #e1e7df}.product-card dt{font-size:.73rem;color:#61716a}.product-card dd{margin:6px 0 0;font-size:1.55rem;font-weight:800;letter-spacing:-.04em}.product-card dd.rental-price{font-size:.94rem}.rental-price span{display:block;margin-top:5px;color:#317266}.product-card dd.contract-total{font-size:1.1rem}.product-care{font-size:.75rem;background:#edf3ed;padding:12px;border-radius:8px;margin:8px 0 16px}.product-card details{font-size:.75rem;margin-bottom:20px}.product-card summary{cursor:pointer;font-weight:700}.product-card details p{margin:12px 0;color:#61716a}.product-card a{display:block;text-decoration:underline;padding:4px 0}.select-product{margin-top:auto;background:#235e50;color:white;border:0;border-radius:8px;padding:13px 12px;font-size:.78rem;line-height:1.5}.select-product[aria-pressed=true]{background:#173e35;outline:3px solid #8db89b;outline-offset:3px}.product-context{padding:20px;background:#edf3ed;border-radius:12px;scroll-margin-top:90px;font-size:.85rem}.product-context p{margin:12px 0}.product-context label{display:flex;gap:10px;align-items:flex-start}.product-context input{width:18px;height:18px;flex-shrink:0;margin-top:3px}.product-context a{text-decoration:underline;margin-right:14px}.product-context[hidden],#price-stale[hidden]{display:none}@media(max-width:800px){.product-grid{grid-template-columns:1fr}.product-card h3{min-height:0}.product-card dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.product-card dl>div:last-child{grid-column:1/-1}}
-  .water-tool{scroll-margin-top:90px;max-width:1060px;margin:auto;padding:44px 0;color:#233e3b}
+  .water-tool{scroll-margin-top:90px;max-width:1060px;min-width:0;width:100%;box-sizing:border-box;margin:auto;padding:24px 0;color:#233e3b}
   .brand-filter{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.brand-filter button{padding:8px 15px;border:1px solid #b9cbc5;border-radius:20px;color:#285a4d;background:white;font-size:.85rem}.brand-filter button[aria-pressed=true]{background:#235e50;color:white}.product-card[hidden],#timeline-details[hidden],#schedule-warning[hidden]{display:none}.product-card dd.unverified-price{font-size:1.15rem;color:#8a6336}
   @media(max-width:480px){.product-card dl{display:block}.product-card dd{white-space:nowrap;font-size:1.45rem}}
   .eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.13em;color:#317266;margin-bottom:10px}
@@ -301,7 +454,7 @@ const cards = [
   .extra-settings{border:1px solid #d4dfd8;border-radius:12px;background:#fff;margin-top:18px}.extra-settings summary{padding:18px 22px;cursor:pointer;font-weight:700}
   summary span{font-size:.73rem;font-weight:400;color:#61716a;margin-left:10px}.extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;padding:4px 24px 24px}.details-note{margin:0 24px 18px;font-size:.84rem;color:#61716a}
   .form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}.primary-action{background:#235e50;color:#fff;padding:16px 26px;border:0;border-radius:9px;font-weight:700;min-width:230px;display:flex;justify-content:space-between;gap:30px}
-  .primary-action:hover{background:#183e36}.secondary-action{background:white;color:#285a4d;padding:12px 16px;border:1px solid #b9cbc5;border-radius:8px}.text-action{background:transparent;border:0;text-decoration:underline;color:#53695f;padding:12px;font-size:.8rem}
+  .primary-action:hover{background:#183e36}.primary-action:disabled{opacity:.55;cursor:not-allowed}.secondary-action{background:white;color:#285a4d;padding:12px 16px;border:1px solid #b9cbc5;border-radius:8px}.text-action{background:transparent;border:0;text-decoration:underline;color:#53695f;padding:12px;font-size:.8rem}
   .privacy-note{font-size:.76rem;color:#61716a;margin-top:14px}.error-message{color:#ae3027;margin-top:16px;font-weight:700}
   .results{background:#eef5ef;border:1px solid #bdcfc0;border-radius:18px;padding:30px;margin-top:30px;scroll-margin-top:90px}.results[hidden],.card-result[hidden]{display:none}.results:focus{outline:2px solid #639281}
   .result-heading h3{font-size:clamp(1.25rem,3vw,1.8rem);letter-spacing:-.04em}.result-heading>p:last-child{font-size:.85rem;margin:10px 0;color:#52695a}
@@ -314,4 +467,5 @@ const cards = [
   .methodology{margin-top:64px;border-top:1px solid #d7e1d9;padding-top:36px}.methodology h3{font-size:1.5rem;letter-spacing:-.04em}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:28px 0}.method-grid h4{font-size:.95rem;margin-bottom:10px}.method-grid p{font-size:.85rem;color:#61716a}
   .methodology details{font-size:.86rem}.methodology summary{cursor:pointer;font-weight:700}.methodology ul{list-style:disc;padding-left:22px;margin-top:18px;color:#61716a}.methodology li{margin-bottom:10px}.method-version{font-size:.75rem;color:#61716a;margin-top:24px}
   @media(max-width:650px){.tool-heading{align-items:flex-start;flex-direction:column;gap:12px}.quote-grid,.extra-grid,.method-grid{grid-template-columns:1fr}.quote-card{padding:20px}.extra-grid{padding:4px 20px 20px}.period-row{gap:12px}.period-row>label{width:100%}.results{padding:20px 16px}.totals{gap:15px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.totals span{font-size:.73rem}.totals strong{font-size:1.3rem;overflow-wrap:anywhere}summary span{display:block;margin-left:0}.form-actions{align-items:stretch}.primary-action{width:100%}.methodology{margin-top:44px}.table-scroll :global(th),.table-scroll :global(td){padding:10px 5px;font-size:.75rem}.tool-intro{font-size:.9rem}}
+  @media(max-width:650px){.mode-switch{gap:8px}.mode-switch a{padding:14px 12px}.mode-switch strong{font-size:.92rem}.mode-switch span{font-size:.74rem}.quick-load{padding:14px}.quick-load>div{flex-direction:column}.quick-load button{width:100%}.pending-checks{padding:14px}.pending-checks ul{display:block}.pending-checks li{margin-top:7px}.pending-checks button{width:100%}.quote-card{padding:17px}.extra-settings summary{padding:16px}.extra-grid{padding:4px 16px 18px}.details-note{margin:0 16px 16px}.mode-basis{padding:12px;font-size:.81rem}.product-details{padding:13px}.official-products{padding-bottom:0;margin-bottom:0;border-bottom:0}}
 </style>

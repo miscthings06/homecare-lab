@@ -8,106 +8,32 @@ interface Props {
   sources?: { label: string; url: string }[];
   sourceNote?: string;
 }
-
-const {
-  publishDate,
-  publishTime = "오전",
-  reviewDate,
-  author = "홈케어랩 편집",
-  reviewCriteria,
-  sources = [],
-  sourceNote = '',
-} = Astro.props;
+const { publishDate, publishTime = "오전", reviewDate, author = "홈케어랩 편집", reviewCriteria, sources = [], sourceNote = '' } = Astro.props;
 ---
 <div class="article-info-card">
-  <div class="ai-row">
-    <div class="ai-item">
-      <span class="ai-label">발행일</span>
-      <span class="ai-value">{publishDate} {publishTime}</span>
+  <p class="ai-brief"><span>발행 {publishDate} {publishTime}</span><span>검토 {reviewDate}</span></p>
+  <details class="ai-details">
+    <summary>출처·검토 기준 보기</summary>
+    <div class="ai-detail-body">
+      <p><strong>작성자</strong> {author}</p>
+      <p><strong>검토 기준</strong> {reviewCriteria}</p>
+      {sources.length > 0 && <div class="ai-sources"><strong>공식 참고 자료</strong><ul>{sources.map((source) => <li><a href={source.url} rel="noopener nofollow" target="_blank">{source.label}<span class="sr-only"> (새 창)</span></a></li>)}</ul></div>}
+      {sourceNote && <p class="ai-source-note">{sourceNote}</p>}
     </div>
-    <div class="ai-item">
-      <span class="ai-label">최종 검토일</span>
-      <span class="ai-value">{reviewDate}</span>
-    </div>
-  </div>
-  <div class="ai-row">
-    <div class="ai-item">
-      <span class="ai-label">작성자</span>
-      <span class="ai-value ai-author">{author}</span>
-    </div>
-    <div class="ai-item">
-      <span class="ai-label">검토 기준</span>
-      <span class="ai-value">{reviewCriteria}</span>
-    </div>
-  </div>
-  {sources.length > 0 && (
-    <div class="ai-sources">
-      <span class="ai-label">참고 자료 (공식 출처)</span>
-      <span class="ai-source-links">
-        {sources.map((s) => (
-          <a href={s.url} rel="noopener nofollow" target="_blank">{s.label}</a>
-        ))}
-      </span>
-    </div>
-  )}
-  {sourceNote && <p class="ai-source-note">{sourceNote}</p>}
+  </details>
 </div>
-
 <style>
-.article-info-card {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 20px 24px;
-  margin: 4px 0 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: #fafbfc;
-}
-.ai-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.ai-item {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.ai-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--primary);
-}
-.ai-value {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-.ai-author {
-  color: var(--accent-dark);
-  font-weight: 600;
-}
-.ai-sources {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  border-top: 1px dashed var(--border);
-  padding-top: 14px;
-}
-.ai-source-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
-.ai-source-links a { font-size: 0.83rem; color: var(--accent-dark); font-weight: 600; }
-.ai-source-links a:hover { text-decoration: underline; }
-.ai-source-note {
-  margin: 0;
-  border-top: 1px dashed var(--border);
-  padding-top: 12px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-@media (max-width: 480px) {
-  .ai-row { grid-template-columns: 1fr; gap: 10px; }
-  .article-info-card { padding: 16px 18px; }
-}
+.article-info-card { margin: 16px 0 20px; color: var(--text-muted); }
+.article-info-card .ai-brief { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 7px; font-size: .875rem; line-height: 1.6; }
+.ai-details { border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.ai-details summary { width: fit-content; cursor: pointer; padding: 6px 0; color: var(--primary); font-size: .9rem; font-weight: 700; }
+.ai-detail-body { background: #f3f6f4; border-radius: 8px; padding: 16px 18px; margin-top: 8px; }
+.ai-detail-body p { margin: 0 0 10px; font-size: .9rem; line-height: 1.75; }
+.ai-detail-body p:last-child { margin-bottom: 0; }
+.ai-detail-body strong { color: var(--primary); }
+.ai-sources { font-size: .9rem; }
+.ai-sources ul { margin: 6px 0 12px; padding-left: 20px; }
+.ai-sources li { font-size: .9rem; margin-bottom: 6px; }
+.ai-sources a { color: #235e50; text-decoration: underline; text-underline-offset: 3px; }
+.ai-source-note { border-top: 1px solid var(--border); padding-top: 10px; }
 </style>

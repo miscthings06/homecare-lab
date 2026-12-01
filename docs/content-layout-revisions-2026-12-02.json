@@ -1,0 +1,502 @@
+{
+  "changedAt": "2026-12-02",
+  "purpose": "기사 62편의 읽기 순서·목차·접근성 개선 기록. 기존 본문 문장·가격·원발행일·자료 검토일·색인 설정을 보존한 UI 변경이며 새로운 사실 검토나 가격 갱신이 아니다.",
+  "articles": [
+    {
+      "path": "src/pages/cheongso/aircon-cheongso.astro",
+      "previousSourceSha256": "ffb2f4bd4eae90e732086eac19cce7562524a7a24ea4b3ca456036107bee0114",
+      "sourceSha256": "3013de5ab07dc460cb71983bb0af730b043b56dcede14f32b22fa0f1201cfd88",
+      "publishDate": "2026년 5월 8일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 1일"
+    },
+    {
+      "path": "src/pages/cheongso/aircon-type-cheongso.astro",
+      "previousSourceSha256": "ea31eb5f373e231e7e94768fa1227c9f8378ceb0126647105767a7abe261407c",
+      "sourceSha256": "bdc5dd855eade9e0aae3e0c23c5aceaa1115f25537acb8d3ae583cc794bdaccd",
+      "publishDate": "2026년 5월 28일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/changtul-cheongso.astro",
+      "previousSourceSha256": "3c592865d7c67fde146b27e246ab8e533d98c2dbcaafea159658c1545bdcbc28",
+      "sourceSha256": "2cde65e7d2ff517845032c6eac15cde0ccd4a753ea52aada1354553ca40b5b8c",
+      "publishDate": "2026년 5월 9일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/cheongso-checklist-all.astro",
+      "previousSourceSha256": "35284e7dd8541330707f790bdfb6014de39475f106552b4e787c145fb071738c",
+      "sourceSha256": "6b33253460baf24df3fbc8366d2c9f092090b564ccc261a96594bcc8f78ee39f",
+      "publishDate": "2026년 6월 5일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/cheongso-gyeonjeok-checklist.astro",
+      "previousSourceSha256": "f6ff4b610b335037f2e5664c2eb00e8c00dbc50a7dad85653052679987824434",
+      "sourceSha256": "1f5c60eb083e6f816b7f1f6dfef372d5dd613b83ed2aaf8563296632f6d7c908",
+      "publishDate": "2026년 5월 11일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/cheongso-upche-hugi.astro",
+      "previousSourceSha256": "78f91905b2af413affbdc5259998e594f5dc3fba4f15f156e320f9da9bccb465",
+      "sourceSha256": "c0a5603f3b4d6a37295f6bd3560741c2610fdb1d70d7e66fcf2517d00b7bc6e0",
+      "publishDate": "2026년 5월 12일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/hood-biyong.astro",
+      "previousSourceSha256": "f25e37500c4a69d65397241dcafc53ba18d77275a8be390a54e3dbe822125d5e",
+      "sourceSha256": "d98c2976a8db09b9fcfee3f15b8cf17b6b85b00b4b8497bfbfba948c01b12e7d",
+      "publishDate": "2026년 5월 9일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/ipju-cheongso-biyong.astro",
+      "previousSourceSha256": "2764a067ad641730e13bb272f03eb6cddaaf9c7fe7fc9e44b8d2c453d756f579",
+      "sourceSha256": "bfd80094abcad46693c566f4e359a7a527611ed405f3a4e4d669d3fccd767058",
+      "publishDate": "2026년 5월 7일",
+      "publishTime": null,
+      "reviewDate": "2026년 10월 21일"
+    },
+    {
+      "path": "src/pages/cheongso/ipju-cheongso-chukaiyogeum.astro",
+      "previousSourceSha256": "0ea115d98600e996e06e29868533450bb17e454d7811f6ba9503c522d8a1f045",
+      "sourceSha256": "c5d70f9313f7f10f48609dca1aff0939701f8b087cb983f057a5e9fceeb46615",
+      "publishDate": "2026년 5월 12일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/isa-cheongso.astro",
+      "previousSourceSha256": "a1463db8139ae177d63463045c44522340184cbc5c557f2741238e8a15f0c644",
+      "sourceSha256": "36782d91b81f063541d139a28c92685878377a879f55fa2b18596a9cbaef0a86",
+      "publishDate": "2026년 5월 7일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/mattress-cheongso.astro",
+      "previousSourceSha256": "0cc4442e457a10d34115575817c41a0a2867532d8576434648f5571ecd22535b",
+      "sourceSha256": "48ba7ad7744b234c5a2024285c8069c23830d60381c7b30e078e413cf94237af",
+      "publishDate": "2026년 5월 10일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/saetak-cheongso.astro",
+      "previousSourceSha256": "98163815807f28f81340ea48dfea93feaa6be7e57227d3fa459056c5f0a62146",
+      "sourceSha256": "2f71847c31c4c1655df21ed2e22a193fe43c4edc2256afb6c539804b0fa5fdf9",
+      "publishDate": "2026년 5월 8일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/saetak-type-cheongso.astro",
+      "previousSourceSha256": "dd8963c2787de2d5e9aed7a0e9957edb9362bc3c01653b5945c115e123f92d4a",
+      "sourceSha256": "26e7f959958c09c15c52673be04d133cf9d8b2f0d22abbe82a27944021f90a85",
+      "publishDate": "2026년 5월 29일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/sofa-cheongso.astro",
+      "previousSourceSha256": "c3b7bb1f273091abcc0c1a22afd738168348e2864beccbfaea9cb023bd0ef267",
+      "sourceSha256": "63d43f86394e2a79c7125a820d1f0ceffdc3a048da1e1e1049895bcd7c85074d",
+      "publishDate": "2026년 5월 29일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/system-aircon-cheongso.astro",
+      "previousSourceSha256": "c33d36342d2237e11230c3959e8022c8e8e2fdebade1ae97a93f50bd57fc384d",
+      "sourceSha256": "0f9f74f3740069a8931940d3abfbbe29e587731f661f3f9b8cc99339407e09e3",
+      "publishDate": "2026년 5월 28일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/wonroom-ipju-cheongso.astro",
+      "previousSourceSha256": "8d9f755c6076bcc10c86b6a7759355061c8fbf6055d76cc30ba8fe1c4693b2d0",
+      "sourceSha256": "69f366ead624002e2f0878f4c0e734a7579092faaa8360820697c0218e8063c0",
+      "publishDate": "2026년 5월 11일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/cheongso/yoksil-gompalgi.astro",
+      "previousSourceSha256": "e1e6e3346f739f14a2af692f8034504adfba0e141c5e5056ffa930a81f9f9af9",
+      "sourceSha256": "3194aa09a6853a4e58329c463184fd0613e6741e63b2644b131ed52855558cc1",
+      "publishDate": "2026년 5월 10일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/aircon-rental.astro",
+      "previousSourceSha256": "6328d6be985ebf15fe4775044b5ba86eb5e766b6f8aba0bb6e78f49a389960a5",
+      "sourceSha256": "90e80b8ad359315130b97ccfa4dedb922eccdf22a3829efb8198bf32cf3709bd",
+      "publishDate": "2026년 6월 3일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/bidet-rental.astro",
+      "previousSourceSha256": "b466c88fb69e0cb4a91eeed64cb64a8e0f2c2dd79f0dac34d78a10a024078056",
+      "sourceSha256": "4597aa68da4a12c785cf5f6b4f2495d8d91d7a3418126b4cb3ad112a8abd3266",
+      "publishDate": "2026년 5월 14일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/bumonim-rental.astro",
+      "previousSourceSha256": "1dacaeb37487bcfcee9e6da153b45bd19c5e828b6a34f878f96a8a2106fd114a",
+      "sourceSha256": "08b3e8ef9ecf8db9cf10764511cb9753709d79486fdc93f0bacfe30e8b27636f",
+      "publishDate": "2026년 5월 18일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/eoreum-jeongsugi-rental.astro",
+      "previousSourceSha256": "64f5290064669d2453af963fe934ce21c2e631a891efeed556138e19d2086869",
+      "sourceSha256": "6de919942b2e3b5d5ea5c5d915ac56862c2eaec935f0ba61bb2580dcd4e7e9bc",
+      "publishDate": "2026년 5월 19일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/geondogi-rental.astro",
+      "previousSourceSha256": "6fba60e2b522c5fc21864ee938b964c14c01c74e3f1951cdb3dd7e23244e7a3f",
+      "sourceSha256": "326698dbf427a047591da1ac61c60aa71d12a1f41a714f21821ed42368033247",
+      "publishDate": "2026년 5월 14일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/gonggi-filter-biyong.astro",
+      "previousSourceSha256": "86916d6f5f0853bececa943de72b5dda7f78e1d53184950049af31c4c2d14f8c",
+      "sourceSha256": "d1f6916511eb4f6c9b37f2a8e2924912d4171c9e9e6a1551737e1b4521e685d5",
+      "publishDate": "2026년 5월 30일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/gonggi-rental.astro",
+      "previousSourceSha256": "c994e965e2fe09c5716bbdef913b9e7595a8c8e6d99e76b332c9755b9937ef40",
+      "sourceSha256": "b4453548f83efe477b780c7b45faee559b4c10250adf3233408ba7f011e52c21",
+      "publishDate": "2026년 5월 13일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 1일"
+    },
+    {
+      "path": "src/pages/rental/jeongsugi-filter-rental.astro",
+      "previousSourceSha256": "186dafe13a9475818bbb7370c31ca5554f1ad60fd0de3b97edb94a53a9c2eff6",
+      "sourceSha256": "eaf2aea1b23d5d21b153581ed7b11961b4daad119e42b6c9355d65e66ab03fb4",
+      "publishDate": "2026년 5월 29일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 1일"
+    },
+    {
+      "path": "src/pages/rental/jeongsugi-rental.astro",
+      "previousSourceSha256": "11709ff114aea8c98d0816a4fa39bd96a1c87bea87ec0f38d9cdd2e0737ca45e",
+      "sourceSha256": "6a9753ca4df511d4ac5fce82fdb189bc43c5dd5591ff197e010f71ae0343e712",
+      "publishDate": "2026년 5월 13일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/naengjangg-rental.astro",
+      "previousSourceSha256": "b73b2ea8c167c8aa90bb808b8725f1c64d720abfa4c5582ff796600d2659956f",
+      "sourceSha256": "7a320a3daddf24db87e8ec9cf78ac90c3a3264644f62c13272df86f99e8a83c7",
+      "publishDate": "2026년 5월 15일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/oin-rental.astro",
+      "previousSourceSha256": "f640fcd7e4dc27cffb33ffc884c0f9a424252ae01f9c680821100d6d062cecfc",
+      "sourceSha256": "261420603b6bb56b0e2b16502fc8bbac2352e6cc9f1d004aa797d917fb437212",
+      "publishDate": "2026년 5월 17일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/rental-chunga-biyong.astro",
+      "previousSourceSha256": "cb7fbbc282bc30b6282c5c81af333e8464277fc634a9343b285869c2e4043d93",
+      "sourceSha256": "bfaec31ebc06fa10c956d0d47f9d1bc03cd07a272af56ca66eb10d780b311da4",
+      "publishDate": "2026년 5월 16일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/rental-haejibiyong.astro",
+      "previousSourceSha256": "e9ab87ff85504457fe9ab8ea0e272c0ea5fefa6731feeb1f3036015900310752",
+      "sourceSha256": "5709f6d798622e28b5b164ebea61169a94a235530964b3a48adf981400774586",
+      "publishDate": "2026년 5월 17일",
+      "publishTime": null,
+      "reviewDate": "2026년 10월 21일"
+    },
+    {
+      "path": "src/pages/rental/rental-isa-transfer.astro",
+      "previousSourceSha256": "d219b10c5b47c65512ffeab17b7904d6ca62966cfae18f0393d5e8495a72afde",
+      "sourceSha256": "0628803af294a87d85b5ac02b952f4f00c9c58d3fa077e20f474b89a7f65e949",
+      "publishDate": "2026년 5월 18일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/rental/rental-vs-purchase.astro",
+      "previousSourceSha256": "a43cea7a2c7fb27552589f362867b543105d51b386465c18f6280a3f6e4aa745",
+      "sourceSha256": "a9457cbf4c3bbefdc6aea632cab790a63c1c2df82d932b32b7468c7666e36446",
+      "publishDate": null,
+      "publishTime": null,
+      "reviewDate": null
+    },
+    {
+      "path": "src/pages/rental/rental-yakjeong.astro",
+      "previousSourceSha256": "5e458d33b82c7d0a7034366815eb7184d60969b00ac56ed439dbff521a39289a",
+      "sourceSha256": "24bddf307a6c9d6e159168698264322148dbda7faeb58db2e5b372e604b82e65",
+      "publishDate": "2026년 5월 16일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 10월 21일"
+    },
+    {
+      "path": "src/pages/rental/saetak-rental.astro",
+      "previousSourceSha256": "0a4b984af6584b483c0a124efd04b6e5322f12720773479b30c0d15bfcb2863f",
+      "sourceSha256": "e8edd1ac769c15c061d09a386cc5e385f69b21b0e52664b001bd64ffbfe426ec",
+      "publishDate": "2026년 5월 15일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/bumonim-isa-jeongeom.astro",
+      "previousSourceSha256": "c7ce78728e23b60a5f9836a9ea9e08a813844b1de0951c0e81025d6b1de0cc32",
+      "sourceSha256": "4d1dc8fa6588176de50992a8548ddf4601ccef4df7e358652ba0fa0cec7273a5",
+      "publishDate": "2026년 5월 31일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/dosigas.astro",
+      "previousSourceSha256": "fc809ff343249c13c9ce97fe48e03875d192a7a7b32cca8adb1681069d1362d2",
+      "sourceSha256": "040f89ff3d1d1594e20b3e0d00a53a31d91153085159db91ed710f667507b943",
+      "publishDate": "2026년 5월 20일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/gwanrisauso-hwakyin.astro",
+      "previousSourceSha256": "7f39c72f55f1e21279861eeea4c37b24cd593cd88c03c33ef6d6159a7a033660",
+      "sourceSha256": "a116298496f4ca76556026fdfe9297a0d2e92dbd11eb933ae4f0e7d9097541be",
+      "publishDate": "2026년 6월 1일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/haja-jeongeom.astro",
+      "previousSourceSha256": "902df3b8197f62cae999e0967da88c43593c6620b31fc17c5f29fed53ab3a239",
+      "sourceSha256": "d775983d01f0d8c64fcd64ec8e0356cdb496a845a0012e44f6071ad1b99910ea",
+      "publishDate": "2026년 5월 22일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/homeservice-dday.astro",
+      "previousSourceSha256": "c8b29ffae41f229e267e9fc35b93cd2feceecafa90f466fb754f73679f3264e1",
+      "sourceSha256": "27b8e4df0a7b4177f0a9c0e56582ce4adf92c01169621f103002ff4ec34e46af",
+      "publishDate": "2026년 6월 4일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/internet-isa.astro",
+      "previousSourceSha256": "d23e4953f3eadf9c92e2acbc46cc73c29c2ea90eb87ef53fa560a43b5f9ee788",
+      "sourceSha256": "b786a0e10c2eb97e7982bb3de98a37b8cfeebab402ee7ed0e458d59336ef22d5",
+      "publishDate": "2026년 5월 20일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/internet-sinyu-vs-isa.astro",
+      "previousSourceSha256": "ed815372baff6c4ed720c4800b662cba696309d5ab9ea4a308c73cd1eb29eb3e",
+      "sourceSha256": "733af7ea591178c9b2b5cdb7b365cb9da5694a1e87390d8a8010d6e05d35a882",
+      "publishDate": "2026년 5월 22일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/isa-checklist.astro",
+      "previousSourceSha256": "313fd5afbcba86aaad97bdeff196105456133187107ad2b17398fbbab4a511d8",
+      "sourceSha256": "8595164ca1aae56f50f6b21599406811cd5d6edbf997061d2c2a6f22a6282c51",
+      "publishDate": "2026년 5월 19일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/isa-dangil-cheongso.astro",
+      "previousSourceSha256": "db57f7b74525d4dadb0005c67b622db67ae0dbc007abb87400da00fcbe59f787",
+      "sourceSha256": "d99555efc4aa7250b544b62587efe99a24528d0e922a94bd6965d2d851069d1c",
+      "publishDate": "2026년 5월 30일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/isa-service-sunseot.astro",
+      "previousSourceSha256": "32883a7762f23b51824c0b26a76ef8cc696ecf8f19596c1ea147d36d3370945d",
+      "sourceSha256": "d60d4c0ef4773e4c8a52babd8afbaac93bc10762e9801ef3e35671d4c8011215",
+      "publishDate": "2026년 5월 31일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/pojang-isa.astro",
+      "previousSourceSha256": "a049008beb8fad90f7718c4c018536d62cc5034e6358eadfdfc4de7739afdb61",
+      "sourceSha256": "4b7a236c7692ea28b8f5a28729bda1cc1e10e716404ab94ff06c50ab816d6c04",
+      "publishDate": "2026년 6월 3일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/pye-gajeon.astro",
+      "previousSourceSha256": "320940a46d201e8709d67c3427c6cc8b5a39ec62ed1fde7a87b9959133e457c6",
+      "sourceSha256": "2c3eaa305a5394663aa21cee4e0a2ac3d9b40e50b65cfa5efa1f68747fdcc3be",
+      "publishDate": "2026년 5월 21일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/sinhonjip-junbi.astro",
+      "previousSourceSha256": "166e6f2270ab1d3b2979a2770f62d42f90f740c8c22d07b6d3029e0bf3e43a6f",
+      "sourceSha256": "d26ee2b64fb2d61b454543bc3fa61685bfa08ae6ad00cdce516711f9cef12d42",
+      "publishDate": "2026년 5월 21일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/isa-junbi/wonroom-isa-junbi.astro",
+      "previousSourceSha256": "23a01d2942466ca38d494bdd116c8ca0ee623848a1115907b22de40bdf5a2e10",
+      "sourceSha256": "809362b0bee3d8c7ef7e1b5623de797a1dcdf4e6918a10ec531657c0def526a4",
+      "publishDate": "2026년 5월 23일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/aircon-jeongi.astro",
+      "previousSourceSha256": "fc325ac22ebc3e334748164c292af1d1693e6cd30b22b0e25e74d97af805ac21",
+      "sourceSha256": "fa2aa2d126725ec1d357338c33abea442aad9ce9f34486415c64603a75dabcf8",
+      "publishDate": "2026년 5월 23일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/boiler-oechul-mode.astro",
+      "previousSourceSha256": "514321041c8439212a1eb6ef9e44e2adaf536fb99a4228927765d01000d08220",
+      "sourceSha256": "42d969591a68c9826bd53457ed8a8da913fe35001b24142135e70d01e333e643",
+      "publishDate": "2026년 5월 27일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/daegi-jeonryok.astro",
+      "previousSourceSha256": "701bc735e40374962dcc8ab3e328a41cbf459b95cb88c0d38dee7cf52214460d",
+      "sourceSha256": "95648e9d511466fc0147a8f94c9440ff920212eb4d64d870e1e708f31b3906ca",
+      "publishDate": "2026년 5월 26일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/energy-voucher.astro",
+      "previousSourceSha256": "1b90c792535f5b11ab7d09199428effca8fd5b479b17d9ef58a84ee41ac9bfe2",
+      "sourceSha256": "82057bc797690c7a7213df55402add305b432f6ad2bda5355aef5c05be219764",
+      "publishDate": "2026년 5월 25일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 1일"
+    },
+    {
+      "path": "src/pages/jeolryak/gogoyul-hwanbul.astro",
+      "previousSourceSha256": "2a82bc65a3bf79eb9c66cf0f5ef036a599a976f193168244b3a4f1acac31befe",
+      "sourceSha256": "9f16de5d7ff2c9cdb28bdeb4dd36d427d40fd08cb3981daae69fbfd426b48bb0",
+      "publishDate": "2026년 5월 25일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/gonggi-jeongi.astro",
+      "previousSourceSha256": "97d9a825652a6f54a2e9e24885911ec51a690c6cd9d405e6f2649c3339705008",
+      "sourceSha256": "0ac352aac1dbbc33996a6c8f7314945e0b93ae60a025c2aa7a5aa7e82297b097",
+      "publishDate": "2026년 6월 2일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/jeongi-nujin.astro",
+      "previousSourceSha256": "07a4cbb5f8f48c2980d600860025ffbb8bd29898c5ed52add36c2acf734cf7c4",
+      "sourceSha256": "411f3855dec0d629fa3f423e88680e69ced4909c8962df45a7e53a345f125101",
+      "publishDate": "2026년 5월 24일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/jesiugi-jeongi.astro",
+      "previousSourceSha256": "0a6cc86c60e0c605165c03d1b5b8c73eec4b83f09be3d0a4412dcbe1a14dee1d",
+      "sourceSha256": "f1afd60f75801081c8a890a71244c78c7c70564b7ec515f4677b6b4ee9035b74",
+      "publishDate": "2026년 5월 27일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/naengjangg-jeongi.astro",
+      "previousSourceSha256": "88f37c4d8926a82b1c816ed1c04c188fe6534625e09d48fa0e19faab02298280",
+      "sourceSha256": "6b7dcad3ede3d8b75b981bf79273e825774660794556787483f0a1b1a63e5646",
+      "publishDate": "2026년 5월 26일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/nanbangbi-jeollyak.astro",
+      "previousSourceSha256": "d22e78b3eef7d7d48b192108e9016eeb2f3ce1ffbc49ed659c6a859431980b31",
+      "sourceSha256": "d242973a0c811011ae041c0bbc97e0046b901c94b13da0745307e36bdc2f3241",
+      "publishDate": "2026년 5월 24일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/saetakgi-jeongi.astro",
+      "previousSourceSha256": "86945043f9d69adf66dffc32747de56687fd332b74c61624d158e9f94509d7a8",
+      "sourceSha256": "d388dcf63e9915e2ec111c790c66bdaa58756bfc17f6300b63f1032268cbf3ee",
+      "publishDate": "2026년 5월 29일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/sudo-jeollyak.astro",
+      "previousSourceSha256": "6b4340e5f16330feeb89955f30deae84a1eb8bcfbd3b11dc759e1484618d0d4e",
+      "sourceSha256": "4b85346f6338e1297acadc1f54551ea2210dee2e32c7f889851dd1d2e291b7ca",
+      "publishDate": "2026년 6월 2일",
+      "publishTime": "오전",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/tv-jeongi.astro",
+      "previousSourceSha256": "946595f0f09ccc8d7fb93091c23a773c0d9ecc52c0795d154d210a934d5bb157",
+      "sourceSha256": "671c914fa771121c7b7a79ea1d0d74f580c70764778a58cb9ef718c473b71ff6",
+      "publishDate": "2026년 6월 8일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    },
+    {
+      "path": "src/pages/jeolryak/yeorim-jeongi.astro",
+      "previousSourceSha256": "27e91249492a11e36d64132ebf67c08ba772afe00d1bee4dc815a00ae577efad",
+      "sourceSha256": "7296ab331442b9b54cc938c3b50f4611f180dfed839a81e14581ef848cfe451b",
+      "publishDate": "2026년 6월 1일",
+      "publishTime": "오후",
+      "reviewDate": "2026년 12월 2일"
+    }
+  ]
+}

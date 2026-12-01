@@ -1,29 +1,33 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="시스템 에어컨 청소 — 실내기별 범위와 현장 조건 확인" description="천장형 시스템 에어컨의 실내기 목록, 고소 접근, 공용 전원·배수 조건을 확인하고 청소와 점검 견적을 구분합니다.">
 <div class="article-wrap">
 <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/cheongso/">청소비용</a><span>›</span><strong>시스템 에어컨 청소</strong></div>
-<div class="article-meta"><span class="badge badge-blue">청소비용</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">시스템 에어컨 청소 — 실내기별 범위와 현장 조건 확인</h1>
+  <p class="article-lead">시스템 에어컨은 ‘방이 몇 개인가’보다 <strong>실내기가 어디에 몇 대 설치되어 있는지</strong>가 견적의 출발점입니다. 천장형 카세트, 덕트 연결형, 벽걸이 구성의 접근 방식은 같지 않습니다. ‘시스템 전체 청소’라는 표현만으로 실외기·덕트·배수관까지 모두 포함됐다고 해석하지 마세요.</p>
+<div class="article-meta article-meta-duplicate"><span class="badge badge-blue">청소비용</span> &nbsp;최종 검토: 2026년 12월 2일</div>
 <ArticleInfoCard publishDate="2026년 5월 28일" publishTime="오후" reviewDate="2026년 12월 2일" author="홈케어랩 편집"
  reviewCriteria="삼성 시스템 에어컨 관리·세척 안내와 소비자원 계약 전 확인사항 대조"
  sources={[{"label":"삼성전자서비스 시스템 에어컨 사용 전 확인","url":"https://www.samsungsvc.co.kr/solution/28742"},{"label":"삼성전자서비스 에어컨 일반세척·전문세척 안내","url":"https://www.samsungsvc.co.kr/solution/39637"},{"label":"한국소비자원 청소서비스 피해예방주의보 (2026-08-05)","url":"https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1004542692"}]}
  sourceNote="공식 자료를 검토한 편집 가이드입니다. 직접 시공·실사용 후기나 청소업체의 실제 견적 조사 결과가 아닙니다. 아래 기록표는 홈케어랩이 작성한 비교 양식입니다." />
-<h1>시스템 에어컨 청소 — 실내기별 범위와 현장 조건 확인</h1>
-<p>시스템 에어컨은 ‘방이 몇 개인가’보다 <strong>실내기가 어디에 몇 대 설치되어 있는지</strong>가 견적의 출발점입니다. 천장형 카세트, 덕트 연결형, 벽걸이 구성의 접근 방식은 같지 않습니다. ‘시스템 전체 청소’라는 표현만으로 실외기·덕트·배수관까지 모두 포함됐다고 해석하지 마세요.</p>
-<h2>예약 전 실내기 목록을 만드세요</h2>
+  <ArticleToc />
+
+
+<h2 id="section-1">예약 전 실내기 목록을 만드세요</h2>
 <div class="table-wrap"><table><thead><tr><th>위치</th><th>모델·형식</th><th>설치 조건</th><th>기존 증상</th></tr></thead><tbody>
 <tr><td>거실</td><td>______</td><td>천장 높이 / 아래 가구 ______</td><td>______</td></tr>
 <tr><td>안방</td><td>______</td><td>침대·옷장 / 접근 공간 ______</td><td>______</td></tr>
 <tr><td>작은방·기타</td><td>______</td><td>점검구 / 가구 ______</td><td>______</td></tr>
 </tbody></table></div>
 <p>설치 내역이 없으면 안전한 위치에서 외관과 리모컨 사진을 찍어 업체에 보내세요. 제품을 열거나 천장 위로 들어가 모델명을 찾지 않습니다. 대수, 실내기 형식, 청소할 부위를 확인한 뒤 견적을 요청합니다.</p>
-<h2>건물 관리 조건이 먼저인 경우</h2>
+<h2 id="section-2">건물 관리 조건이 먼저인 경우</h2>
 <p><a href="https://www.samsungsvc.co.kr/solution/28742" target="_blank" rel="noopener">삼성전자서비스 시스템 에어컨 안내</a>는 상가·학교 등 공동 관리 환경에서 전용 분전반으로 전원을 관리하는 경우를 설명합니다. 우리 건물의 전원 차단·복구 권한, 출입 시간, 중앙 제어 여부는 관리주체에 확인하세요. 청소자가 임의로 공용 설비를 조작할 수 있다는 의미가 아닙니다.</p>
 <ul><li>천장·점검구를 열어도 되는지, 작업 허가나 관리실 동행이 필요한지</li><li>전원 차단 대상과 영향을 받는 구역, 차단·복구 담당자</li><li>사다리·작업대 등 안전한 접근 방법과 가구 이동 담당</li><li>작업수·배수 처리, 바닥·가구·천장 마감 보양 방법</li><li>기존 누수나 천장 얼룩, 배수펌프 이상 등의 점검 이력</li></ul>
 <p>천장 높이만으로 추가금 비율을 일률 계산하지 않습니다. 필요한 장비와 작업 인원, 접근 조건을 업체가 확인한 뒤 금액을 제시하도록 요청하세요.</p>
-<h2>청소·배수 점검·덕트 작업을 분리해서 질문</h2>
+<h2 id="section-3">청소·배수 점검·덕트 작업을 분리해서 질문</h2>
 <div class="table-wrap"><table><thead><tr><th>항목</th><th>확인 질문</th></tr></thead><tbody>
 <tr><td>실내기 세척</td><td>패널·필터·팬·열교환기·드레인 부위 중 실제 작업 범위는?</td></tr>
 <tr><td>누수·배수 확인</td><td>작동 확인만인지, 배수관·펌프 점검이나 수리가 포함되는지?</td></tr>
@@ -32,13 +36,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <tr><td>고장·부품 교체</td><td>이상 발견 시 진단·교체비는 누가 승인하는지?</td></tr>
 </tbody></table></div>
 <p><a href="https://www.samsungsvc.co.kr/solution/39637" target="_blank" rel="noopener">삼성의 일반세척·전문세척 설명</a>처럼 작업 이름과 범위를 나눠 묻는 것이 도움이 됩니다. 다만 그 문서는 홈멀티 서비스 안내이므로 시스템 에어컨 요금이나 모든 업체의 포함 범위로 옮겨 적용하지 않습니다.</p>
-<h2>직접 관리할 수 있는 범위</h2>
+<h2 id="section-4">직접 관리할 수 있는 범위</h2>
 <p>설명서에 사용자용 필터 관리가 있어도 높은 천장에 안전하게 접근할 수 없다면 직접 작업하지 않습니다. 정확한 모델의 전원 차단 방식과 물세척 가능 필터를 확인해야 하며, 필터 교체형인지도 구분하세요. 천장 안 배선·펌프·배수관 분해나 내부 약품 분사는 일반 사용자 관리로 안내하지 않습니다.</p>
 <p>필터 알림을 해제하는 동작은 청소가 완료됐음을 대신하지 않습니다. 또한 주기적으로 켜지는 알림만으로 모든 내부를 분해할 필요가 있다는 뜻은 아닙니다. 사용 환경·설명서·오염 및 작동 상태를 함께 보고 관리 계획을 정하세요.</p>
-<h2>단가보다 전체 작업 명세로 비교</h2>
+<h2 id="section-5">단가보다 전체 작업 명세로 비교</h2>
 <p>업체별로 실내기 목록을 같은 순서로 보내고 각 기기의 작업비, 고소 접근·보양·출장비, 세금, 제외 항목을 받습니다. 여러 대 할인은 실제 적용 대수와 조건이 확인된 경우에만 차감하세요. 동일 모델·현장 조건의 공식 공통 가격을 확인하지 못해 형태별 평균 금액과 고정 작업 시간은 제시하지 않습니다.</p>
 <p>한국소비자원의 <a href="https://www.kca.go.kr/home/sub.do?menukey=4005&amp;mode=view&amp;no=1004542692" target="_blank" rel="noopener">청소서비스 피해예방 안내</a>를 참고해 추가금 조건을 계약 전에 정하고, 현장에서 바뀌는 항목은 작업 사진과 변경 금액을 먼저 받습니다.</p>
-<h2>완료 검수는 기기별로</h2>
+<h2 id="section-6">완료 검수는 기기별로</h2>
 <p>각 실내기별 작업 여부, 기존·새 누수 흔적, 조립된 패널 상태, 담당자가 수행한 작동·배수 확인 결과를 기록합니다. 사용자가 천장에 올라가 확인할 필요는 없습니다. 천장 마감 손상과 남은 문제를 함께 사진으로 남기고, 재사용 조건·사후 접수 창구를 받으세요. 모든 공간이 일정 시간 뒤 안전하게 사용 가능하다는 획일적인 안내는 하지 않습니다.</p>
 <p>함께 보기: <a href="/cheongso/aircon-type-cheongso/">벽걸이·스탠드 견적 비교</a> · <a href="/cheongso/cheongso-checklist-all/">작업 완료 기록표</a></p>
 </div>

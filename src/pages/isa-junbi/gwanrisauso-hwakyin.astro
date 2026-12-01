@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout
@@ -8,23 +9,24 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>관리사무소 입주 확인 항목</strong></div>
-  <div class="article-meta"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">입주 전 관리사무소 확인표 — 이사 예약부터 첫 관리비까지</h1>
+  <p class="article-lead">관리사무소의 입주자 등록은 출입·주차·관리비 등을 위한 건물 내부 절차입니다. <strong>주민등록 전입신고를 대신하지 않습니다.</strong> 아래 표는 전국 공통 의무가 아니라 관리사무소나 임대인에게 확인할 질문 목록입니다. 관리사무소가 없는 건물은 실제 관리 담당자를 먼저 확인하세요.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 6월 1일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="정부24 전입신고와 공동주택관리법 시행령 제31조 확인. 건물별 운영 규정은 직접 확인 항목으로 구분" sources={[{"label":"정부24 전입신고","url":"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000016&CappBizSubType=1"},{"label":"공동주택관리법 시행령 제31조","url":"https://www.law.go.kr/법령/공동주택관리법시행령/제31조"}]} />
+  <ArticleToc />
 
-  <h1>입주 전 관리사무소 확인표 — 이사 예약부터 첫 관리비까지</h1>
-<p>관리사무소의 입주자 등록은 출입·주차·관리비 등을 위한 건물 내부 절차입니다. <strong>주민등록 전입신고를 대신하지 않습니다.</strong> 아래 표는 전국 공통 의무가 아니라 관리사무소나 임대인에게 확인할 질문 목록입니다. 관리사무소가 없는 건물은 실제 관리 담당자를 먼저 확인하세요.</p>
-<h2>이사일 전에 확정할 항목</h2>
+<h2 id="section-1">이사일 전에 확정할 항목</h2>
 <div class="table-wrap"><table><thead><tr><th>항목</th><th>물어볼 내용</th><th>확인 기록</th></tr></thead><tbody><tr><td>이사 예약</td><td>허용 시간, 엘리베이터 사용·보양, 다른 이사와 겹치는지</td><td>예약일·시간·승인자</td></tr><tr><td>차량·장비</td><td>차량 진입 높이·주차, 사다리차 설치 가능 위치</td><td>차량·작업 방식 전달 여부</td></tr><tr><td>비용</td><td>사용료·보증금 구분, 환급 조건, 영수증</td><td>금액·입금 계좌·반환일</td></tr><tr><td>방문 작업</td><td>통신실 접근, 타공·설치 승인, 청소업체 출입</td><td>담당자·연락처</td></tr><tr><td>운영 시간</td><td>주말 입주 시 카드 수령·비상 연락 방법</td><td>운영 시간 밖 인계 방법</td></tr></tbody></table></div>
-<h2>입주 때 받을 것과 제출할 것을 구분</h2>
+<h2 id="section-2">입주 때 받을 것과 제출할 것을 구분</h2>
 <p>출입 카드·키 수량과 미반납 카드 처리, 주차 등록, 우편함, 택배함, 분리배출 장소·시간을 확인합니다. 서류는 실제 필요한 종류를 먼저 문의하고 주민번호·금융정보 등 불필요한 개인정보는 최소화하세요. 임대차계약서 전체 사본이 모든 건물에서 반드시 필요한 것은 아닙니다.</p>
-<h2>관리비는 첫 청구서까지 확인해야 끝납니다</h2>
+<h2 id="section-3">관리비는 첫 청구서까지 확인해야 끝납니다</h2>
 <div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>적어둘 내용</th></tr></thead><tbody><tr><td>정산 기준</td><td>이전 거주자 정산 기간, 새 거주자 사용 시작일, 검침 기준</td></tr><tr><td>포함 서비스</td><td>수도·전기·난방·인터넷 중 관리비 포함 항목과 개별 계약 항목</td></tr><tr><td>고정비·사용료</td><td>공용관리비와 세대 사용료를 구분한 내역</td></tr><tr><td>자동납부</td><td>기존 집 해지 여부, 새 집 신청일, 첫 납부 중복 여부</td></tr><tr><td>수선 관련 금액</td><td>장기수선충당금인지 수선유지비인지, 법 적용과 부담 주체</td></tr></tbody></table></div>
 <p>공동주택관리법 시행령 제31조는 적용 대상 공동주택의 소유자가 사용자가 대신 낸 장기수선충당금을 반환하도록 하고, 납부 확인서 발급도 규정합니다. <strong>모든 오피스텔의 모든 수선 명목 비용이 같은 제도는 아닙니다.</strong> 건물 유형과 항목을 확인하고 납부내역을 보관하세요.</p>
 <p>이전 거주자 미납액이 섞여 있으면 사용 기간과 청구 근거를 나누어 요청합니다. 임차 입주와 주택 매수·경매 취득의 관리비 문제는 다를 수 있으므로, “미납은 누구에게도 절대 승계되지 않는다”라고 일반화하지 않습니다.</p>
-<h2>건물 생활 규칙 확인</h2>
+<h2 id="section-4">건물 생활 규칙 확인</h2>
 <ul class="checklist"><li>박스·포장재는 재질별 배출 방법, 폐가구는 별도 신고 경로 확인</li><li>가구 조립·공사 가능 시간과 사전 안내 절차 확인</li><li>지정 주차·방문 주차·추가 차량 비용 확인</li><li>공용 시설 이용료·예약·취소 규정 확인</li><li>누수·승강기 고장·출입 문제의 긴급 연락처 확인</li></ul>
 <p>건물 내부 규칙에 보편적인 “밤 10시부터 아침 6시” 제한을 임의로 적용하지 말고 실제 관리규약을 받으세요. 관리사무소 확인표의 날짜는 예약 계획이지 법정 기한이 아닙니다.</p>
-<h2>별도로 해야 할 전입신고</h2>
+<h2 id="section-5">별도로 해야 할 전입신고</h2>
 <p>정부24 안내에 따르면 새 거주지에 전입한 날부터 14일 이내 신고해야 합니다. 온라인은 대리인 신청이 불가하고, 방문 대리 신청은 자격·서류를 확인해야 합니다. 관리사무소에 서류를 냈거나 출입 카드를 받았더라도 신고 완료 여부는 따로 확인하세요.</p>
 <div class="related-posts">
     <h3>관련 글</h3>

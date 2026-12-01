@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout
@@ -9,24 +10,25 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>이사 홈서비스 준비표</strong></div>
-  <div class="article-meta"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">이사 홈서비스 D-day 준비표 — 신청일보다 확정일을 적으세요</h1>
+  <p class="article-lead">이 페이지는 이사 서비스를 한 장에 관리하기 위한 일정표입니다. <strong>D-30·D-14는 여유를 두기 위한 계획 예시</strong>이며 업체가 보장하는 소요일수가 아닙니다. 행정·계약 전반은 <a href="/isa-junbi/isa-checklist/">이사 체크리스트</a>, 접수 경로는 <a href="/isa-junbi/isa-service-sunseot/">신청처 안내</a>로 나눠 확인할 수 있습니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 6월 4일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="정부24·가스 예약·폐가전 공식 안내 대조. D-day는 편집 계획 예시로 표시하고 시세 합계 제거" sources={[{"label":"정부24 전입신고","url":"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000016&CappBizSubType=1"},{"label":"서울도시가스 예약","url":"https://www.seoulgas.co.kr/mobile/nonCustomer/reserveInOut"},{"label":"폐가전 이용안내","url":"https://www.15990903.or.kr/portal/cnts/userGuide.do"}]} />
+  <ArticleToc />
 
-  <h1>이사 홈서비스 D-day 준비표 — 신청일보다 확정일을 적으세요</h1>
-<p>이 페이지는 이사 서비스를 한 장에 관리하기 위한 일정표입니다. <strong>D-30·D-14는 여유를 두기 위한 계획 예시</strong>이며 업체가 보장하는 소요일수가 아닙니다. 행정·계약 전반은 <a href="/isa-junbi/isa-checklist/">이사 체크리스트</a>, 접수 경로는 <a href="/isa-junbi/isa-service-sunseot/">신청처 안내</a>로 나눠 확인할 수 있습니다.</p>
-<h2>내 일정으로 바꿔 쓰는 준비표</h2>
+<h2 id="section-1">내 일정으로 바꿔 쓰는 준비표</h2>
 <div class="table-wrap"><table><thead><tr><th>계획 시점</th><th>작업</th><th>완료 조건</th><th>실제 날짜·담당</th></tr></thead><tbody><tr><td>이사일 확정 즉시</td><td>열쇠 인계·엘리베이터·이사 차량 예약</td><td>기존 거주자 퇴실과 새 집 접근 가능 시간 확정</td><td>직접 기입</td></tr><tr><td>D-30 전후</td><td>인터넷·렌탈·가스 가능 일정 조회</td><td>설치 가능 주소·방문 가능일 확인</td><td>직접 기입</td></tr><tr><td>D-14 전후</td><td>청소·폐가전·가구 처분 조율</td><td>철거→수거, 청소→반입의 선후 관계 확인</td><td>직접 기입</td></tr><tr><td>D-7 전후</td><td>하자 기록·계약·짐 목록 재확인</td><td>누락 작업·추가 비용의 서면 확인</td><td>직접 기입</td></tr><tr><td>D-1</td><td>방문 시간 최종 확인·첫날 가방</td><td>작업자 연락처와 대기 대안 준비</td><td>직접 기입</td></tr><tr><td>당일</td><td>전출 정산·안전 작업·반입 확인</td><td>작업 완료·증빙 보관</td><td>직접 기입</td></tr><tr><td>입주 후 바로</td><td>행정·주소·요금 확인</td><td>전입신고 등 실제 처리 완료</td><td>직접 기입</td></tr></tbody></table></div>
-<h2>같은 시간에 잡으면 안 되는 작업</h2>
+<h2 id="section-2">같은 시간에 잡으면 안 되는 작업</h2>
 <p>기존 세입자 퇴실 전에는 빈집 청소를 시작할 수 없습니다. 청소 후에는 검수·건조·환기 시간이 필요하고, 통로에 짐이 쌓이면 설치 작업이 어려워집니다. 이사와 청소를 같은 날 해야 한다면 두 업체에 서로의 작업 시간과 지연 가능성을 알리고 반입 마감 시간을 합의하세요. “무조건 3시간이면 충분”처럼 잡지 않습니다.</p>
 <p>가스는 이사 당일 처음 신청하는 일정으로 두지 마세요. 서울도시가스처럼 당일 전출·전입 예약이 불가한 채널이 있습니다. 폐가전은 고정 제품의 철거가 수거보다 먼저 끝나야 하며, 렌탈은 브랜드의 철거·운반·재설치 분담을 확인해야 합니다.</p>
-<h2>날짜가 바뀌면 연락할 순서</h2>
+<h2 id="section-3">날짜가 바뀌면 연락할 순서</h2>
 <ol><li>열쇠 인계와 건물 이사 허용 시간을 다시 확정합니다.</li><li>이삿짐·청소·설치 업체에 변경 가능일과 취소·변경비를 확인합니다.</li><li>가스 전출·전입, 인터넷·렌탈, 폐가전 수거를 각각 변경합니다.</li><li>가전 배송·택배·정기 배송의 주소와 수령일을 수정합니다.</li><li>기존 예약 취소와 새 예약 접수번호를 함께 보관합니다.</li></ol>
-<h2>총예산은 실제 받은 견적으로 채우기</h2>
+<h2 id="section-4">총예산은 실제 받은 견적으로 채우기</h2>
 <div class="table-wrap"><table><thead><tr><th>항목</th><th>확정 금액</th><th>추가 조건·미확인 금액</th><th>납부·환급일</th></tr></thead><tbody><tr><td>이삿짐 운반·포장</td><td>견적 입력</td><td>사다리차·보관·가구 조립</td><td>기입</td></tr><tr><td>청소</td><td>견적 입력</td><td>제외 작업·오염 추가비</td><td>기입</td></tr><tr><td>가스·가전 이전</td><td>견적 입력</td><td>자재·배관·철거·재설치</td><td>기입</td></tr><tr><td>인터넷</td><td>계약 기준 입력</td><td>이전비 또는 해지 정산</td><td>기입</td></tr><tr><td>폐기·건물 사용</td><td>확인 후 입력</td><td>철거비·사용료·반환 보증금</td><td>기입</td></tr></tbody></table></div>
 <p>아직 모르는 금액을 0원으로 넣지 말고 “미확인”으로 남깁니다. 반환 예정 보증금은 일시적으로 필요한 현금과 최종 비용을 나눠 적습니다. 신규 가입 혜택은 지급 조건을 충족하는 확정 금액만 별도 시점에 기록합니다.</p>
-<h2>법정 기한과 개인 계획은 별도 표시</h2>
+<h2 id="section-5">법정 기한과 개인 계획은 별도 표시</h2>
 <p>정부24의 전입신고 기한은 전입한 날부터 14일 이내입니다. 이것을 “14일째 할 일”로 미루지 마세요. 관리사무소 입주 등록, 가스 사용계약, 주민등록 전입신고는 서로 다른 절차입니다. 보증금 보호 요건은 <a href="/isa-junbi/isa-checklist/">전입신고·확정일자 설명</a>을 함께 확인하세요.</p>
-<h2>필수 서비스가 늦어질 때</h2>
+<h2 id="section-6">필수 서비스가 늦어질 때</h2>
 <p>난방·온수, 식품 보관, 통신, 취침 공간 중 가족에게 꼭 필요한 기능부터 대안을 준비합니다. 설치가 불가능한 제품을 현장에서 억지로 연결하거나, 가스·전기 작업을 임의로 하지 마세요. 당일 모두 완료하려는 계획보다 안전하게 나눠 진행할 수 있는 여유가 중요합니다.</p>
 <div class="related-posts">
     <h3>관련 글</h3>

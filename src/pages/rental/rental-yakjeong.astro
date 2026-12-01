@@ -1,15 +1,19 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="정수기 렌탈 약정 확인표 — 의무사용기간·소유권·반납" description="정수기 계약의 의무사용기간, 총 계약기간, 소유권 이전과 필터 관리 종료일을 구분합니다. 코웨이·LG 공식 안내를 바탕으로 계약서에서 확인할 항목을 정리했습니다." noindex>
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>렌탈 약정 확인</strong></div>
-  <div class="article-meta"><span class="badge badge-green">가전렌탈</span> &nbsp;최종 수정: 2026년 10월 21일</div>
+  <h1 id="article-title">정수기 렌탈 약정: 의무사용기간과 소유권 이전은 다릅니다</h1>
+  <p class="article-lead">광고의 ‘3년’ 또는 ‘5년’만으로 계약 종료를 판단하지 마세요. 의무사용기간, 총 계약기간, 관리서비스 기간이 같은지부터 계약서에서 확인해야 합니다. 이 글은 계약 항목 확인용이며, 금액 산식은 <a href="/rental/rental-haejibiyong/">정수기 해지비용 가이드</a>에 모았습니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-green">가전렌탈</span> &nbsp;최종 수정: 2026년 10월 21일</div>
   <ArticleInfoCard publishDate="2026년 5월 16일" publishTime="오후" reviewDate="2026년 10월 21일" author="홈케어랩 편집" reviewCriteria="코웨이 2026-09-14판 약관과 LG 정수기 계약 안내의 기간·소유권 조건 확인" />
-  <h1>정수기 렌탈 약정: 의무사용기간과 소유권 이전은 다릅니다</h1>
-  <p>광고의 ‘3년’ 또는 ‘5년’만으로 계약 종료를 판단하지 마세요. 의무사용기간, 총 계약기간, 관리서비스 기간이 같은지부터 계약서에서 확인해야 합니다. 이 글은 계약 항목 확인용이며, 금액 산식은 <a href="/rental/rental-haejibiyong/">정수기 해지비용 가이드</a>에 모았습니다.</p>
-  <h2>1. 계약서에서 각각 적어둘 날짜</h2>
+  <ArticleToc />
+
+
+  <h2 id="section-1">1. 계약서에서 각각 적어둘 날짜</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>항목</th><th>의미</th><th>기록할 내용</th></tr></thead>
     <tbody>
@@ -21,20 +25,20 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     </tbody>
   </table></div>
   <p><a href="https://www.coway.com/" target="_blank" rel="noopener">코웨이 공식 홈페이지 하단 계약/멤버십 약관</a>의 렌탈/구매계약약관(2026-09-14판) 제4조·제12조는 의무사용기간, 총 렌탈기간과 소유권 처리를 구분합니다. 의무기간이 지났다는 사실만으로 회수비나 잔여 계약 조건까지 없어지는 것은 아닙니다.</p>
-  <h2>2. 만료 때 계속 사용·반납·교체 중 무엇을 선택하나요?</h2>
+  <h2 id="section-2">2. 만료 때 계속 사용·반납·교체 중 무엇을 선택하나요?</h2>
   <p>소유권 이전 조건을 충족해 계속 쓰는 경우와, 반납하거나 새 제품을 계약하는 경우의 비용은 다릅니다. <a href="https://www.lge.co.kr/care-solutions/water-purifiers/wd520awb?dpType=careTab" target="_blank" rel="noopener">LG WD520AWB 공식 구독 안내</a>는 계약기간 종료와 미납 여부 등 소유권 이전 조건, 이후 별도 케어십을 안내합니다. 제품이 내 소유가 되어도 필터와 수리가 계속 무료라는 뜻은 아닙니다.</p>
   <ul>
     <li>계속 사용: 소유권 이전 조건과 이후 필터·수리 부담을 확인합니다.</li>
     <li>반납: 접수일·회수일·회수비와 마지막 사용 요금을 확인합니다.</li>
     <li>새 제품 계약: 기존 계약 정산과 신규 약정을 별도로 비교합니다.</li>
   </ul>
-  <h2>3. 할인·사은품 약정도 따로 보관하세요</h2>
+  <h2 id="section-3">3. 할인·사은품 약정도 따로 보관하세요</h2>
   <p>제조사의 월요금 할인과 판매처가 지급한 사은품은 제공 주체가 다를 수 있습니다. ‘혜택 제공자 / 받은 금액 또는 물품 / 유지 조건 / 반환 기간 / 산식’을 분리해 기록하세요. 할인 조건이 다르면 같은 월요금이라도 중도해지 비용이 달라질 수 있습니다.</p>
   <p>코웨이 약관 제10조의 할인 반환과 LG 공식 계약·해지 안내의 사은품 반환 조건은 서로 같은 규칙이 아닙니다. 가입 당시 받은 문서와 현재 공개 안내가 다르면 적용 버전부터 확인하세요.</p>
-  <h2>4. 계약 직후 취소와 사용 중 해지는 구분합니다</h2>
+  <h2 id="section-4">4. 계약 직후 취소와 사용 중 해지는 구분합니다</h2>
   <p>청약철회와 중도해지는 같은 절차가 아닙니다. 온라인·방문판매 등 계약 방식, 설치·사용 여부와 법정 예외에 따라 판단이 달라질 수 있어 ‘모든 렌탈은 14일 이내 무료 취소’로 안내하지 않습니다. 계약서와 판매 경로를 확인하고 취소 의사 표시·접수일을 기록하세요.</p>
   <p>분쟁이 있다면 <a href="https://www.kca.go.kr/odr/cm/in/rsltnCrtral.do" target="_blank" rel="noopener">한국소비자원 소비자분쟁해결기준 안내</a>를 참고하고 계약 자료를 준비해 상담받으세요. 이 글은 개별 계약의 효력이나 면제 여부를 판단하지 않습니다.</p>
-  <h2>고객센터에 한 번에 물어볼 질문</h2>
+  <h2 id="section-5">고객센터에 한 번에 물어볼 질문</h2>
   <blockquote>제 계약의 의무사용기간 종료일, 총 계약 종료일, 소유권 이전 조건을 각각 알려주세요. [해지 예정일] 기준 위약금·회수비·할인 및 사은품 반환·미납액·환급액을 항목별로 나눈 정산서와 적용 약관을 받고 싶습니다.</blockquote>
   <p>관련 글: <a href="/rental/rental-haejibiyong/">공식 기준과 해지비용 예시</a> · <a href="/rental/jeongsugi-filter-rental/">구매 후 필터비와 관리비 구분</a></p>
 </div>

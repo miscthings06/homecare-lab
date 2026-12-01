@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout
@@ -9,15 +10,16 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>이사 시 인터넷 이전</strong></div>
-  <div class="article-meta"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">인터넷 이전 설치 준비 — 주소·일정·장비 확인 순서</h1>
+  <p class="article-lead">이 글은 기존 인터넷을 새 집으로 옮길 때 필요한 준비 안내입니다. 이전과 신규가입의 경제성은 <a href="/isa-junbi/internet-sinyu-vs-isa/">같은 기간 총비용 비교 글</a>에서 다룹니다. 신청 화면에 예약을 넣었다고 개통이 완료된 것은 아니므로, <strong>설치 가능 여부와 방문 확정</strong>을 따로 확인하세요.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 20일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="SK브로드밴드 공식 이전 예약·스마트초이스 반환금 안내를 바탕으로 신청 실무와 비교 판단을 분리" sources={[{"label":"SK브로드밴드 바로 고객센터","url":"https://www.bworld.co.kr/m/customer/center/service.do?menu_id=C02000000"},{"label":"스마트초이스 할인반환금 안내","url":"https://api.smartchoice.or.kr/smc/guide/discountRefundProduct.do"}]} />
+  <ArticleToc />
 
-  <h1>인터넷 이전 설치 준비 — 주소·일정·장비 확인 순서</h1>
-<p>이 글은 기존 인터넷을 새 집으로 옮길 때 필요한 준비 안내입니다. 이전과 신규가입의 경제성은 <a href="/isa-junbi/internet-sinyu-vs-isa/">같은 기간 총비용 비교 글</a>에서 다룹니다. 신청 화면에 예약을 넣었다고 개통이 완료된 것은 아니므로, <strong>설치 가능 여부와 방문 확정</strong>을 따로 확인하세요.</p>
-<h2>1. 현재 계약을 확인합니다</h2>
+<h2 id="section-1">1. 현재 계약을 확인합니다</h2>
 <ul><li>계약 명의자, 가입 통신사, 인터넷·TV·전화 상품 구성</li><li>약정 종료일, 공유기·셋톱박스 임대 여부</li><li>모바일 결합과 요금 할인 조건</li><li>이전 신청과 함께 상품 변경·재약정을 제안받았는지</li></ul>
 <p>인터넷 망 사업자와 실제 계약한 판매·서비스 사업자가 다를 수 있습니다. 청구서나 공식 앱에 표시된 계약 고객센터로 연락하세요. 대리 신청은 명의자 동의와 서류 조건을 확인하며, 가족이라는 이유만으로 대신 인증하지 않습니다.</p>
-<h2>2. 새 주소의 설치 환경을 확인합니다</h2>
+<h2 id="section-2">2. 새 주소의 설치 환경을 확인합니다</h2>
 <div class="table-wrap"><table><thead><tr><th>확인 대상</th><th>질문</th></tr></thead><tbody>
 <tr><td>통신사</td><td>동·호수까지 조회했을 때 기존 상품을 제공할 수 있나요?</td></tr>
 <tr><td>관리사무소·임대인</td><td>통신실 출입, 타공·배선 작업, 기사 주차에 제한이 있나요?</td></tr>
@@ -25,16 +27,16 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <tr><td>가족</td><td>재택근무·수업에 필요한 개통 마감일과 임시 대안은 무엇인가요?</td></tr>
 </tbody></table></div>
 <p>기존 선이 보인다고 설치비가 면제되거나 모든 속도를 이용할 수 있는 것은 아닙니다. 서비스 제공이 불가능하다고 안내받으면 일반 해지 전에 증빙과 할인반환금 면제·감면 대상 여부를 해당 통신사에 문의하세요. 주소만으로 자동 면제를 약속할 수는 없습니다.</p>
-<h2>3. 예약과 비용을 함께 확인합니다</h2>
+<h2 id="section-3">3. 예약과 비용을 함께 확인합니다</h2>
 <p>이사일이 정해지면 공식 앱·고객센터의 이전 설치 메뉴에서 가능한 날짜를 조회합니다. 예를 들어 SK브로드밴드는 B world 바로 고객센터에 이전 설치 예약·일정 변경 경로를 제공합니다. 통신사별 접수 기간·방문 시간·출동비는 다르므로 “이전은 무료” 또는 “신규보다 항상 빠름”이라고 가정하지 마세요.</p>
 <p>인터넷과 TV를 함께 옮기는지, 평일과 주말·야간 출동비가 다른지, 기존 약정 종료일이 유지되는지까지 확인해 안내 문자나 신청서를 보관합니다.</p>
-<h2>4. 임대장비를 분실하지 않게 구분합니다</h2>
+<h2 id="section-4">4. 임대장비를 분실하지 않게 구분합니다</h2>
 <p>모뎀, 공유기, 셋톱박스, 리모컨, 전원 어댑터 등을 사진과 목록으로 남기고 옮길 것·반납할 것을 통신사에 확인합니다. 벽면 단자나 고정 배선을 임의로 분해하지 마세요. 다른 집의 장비나 관리실 소유 장비를 가져가지 않도록 구분합니다.</p>
-<h2>5. 개통 후 확인할 것</h2>
+<h2 id="section-5">5. 개통 후 확인할 것</h2>
 <ol><li>계약한 인터넷·TV·전화가 각각 작동하는지 확인합니다.</li><li>속도 문제는 와이파이 환경과 유선 회선을 나누어 점검받습니다.</li><li>이전 주소의 청구 종료와 새 주소의 시작일을 확인합니다.</li><li>첫 청구서에서 출동비·상품 변경·결합 할인이 신청 내용과 같은지 확인합니다.</li></ol>
-<h2>방문이 지연되면</h2>
+<h2 id="section-6">방문이 지연되면</h2>
 <p>통신사에 새 가능 날짜와 지연 사유를 확인하고, 임시 핫스팟은 데이터 한도·추가 과금을 먼저 살펴봅니다. 보상이나 해지 정산은 실제 약관·지연 사유에 따라 판단해야 합니다. 새 회선 확인 전에 기존 계약을 먼저 종료하면 공백이 길어질 수 있습니다.</p>
-<h2>접수 메모 양식</h2>
+<h2 id="section-7">접수 메모 양식</h2>
 <p>계약 명의 / 고객번호 / 새 주소 / 희망 방문일 / 확정 방문일 / 작업·출동비 / 약정 변경 유무 / 장비 이동·반납 목록 / 상담일·접수번호를 한 장에 적어두세요. 본문이 특정 통신사의 모든 상품·약관을 대신하지는 않습니다.</p>
 <div class="related-posts">
     <h3>관련 글</h3>

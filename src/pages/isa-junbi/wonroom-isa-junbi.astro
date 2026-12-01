@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout
@@ -8,26 +9,27 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>원룸 이사 준비</strong></div>
-  <div class="article-meta"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">원룸 이사 준비 — 옵션과 관리비부터 확인하세요</h1>
+  <p class="article-lead">원룸 이사에서는 서비스를 새로 신청하기 전에 <strong>집에 이미 포함된 것</strong>을 알아야 중복 지출을 피할 수 있습니다. 인터넷·가전·수도·난방이 포함되어 있는지 계약서와 관리 안내를 확인하세요. 작은 집이라고 설치·안전·행정 절차까지 단순해지는 것은 아닙니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 23일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="정부24·관할 가스 사전예약·폐가전 기준 확인. 잘못된 지역 공급사 예시와 보장성 가입 혜택 제거" sources={[{"label":"정부24 전입신고","url":"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000016&CappBizSubType=1"},{"label":"서울도시가스 전출입 예약","url":"https://www.seoulgas.co.kr/mobile/nonCustomer/reserveInOut"},{"label":"폐가전 수거 기준","url":"https://www.15990903.or.kr/portal/cnts/userGuide.do"}]} />
+  <ArticleToc />
 
-  <h1>원룸 이사 준비 — 옵션과 관리비부터 확인하세요</h1>
-<p>원룸 이사에서는 서비스를 새로 신청하기 전에 <strong>집에 이미 포함된 것</strong>을 알아야 중복 지출을 피할 수 있습니다. 인터넷·가전·수도·난방이 포함되어 있는지 계약서와 관리 안내를 확인하세요. 작은 집이라고 설치·안전·행정 절차까지 단순해지는 것은 아닙니다.</p>
-<h2>첫 문의에서 확인할 다섯 가지</h2>
+<h2 id="section-1">첫 문의에서 확인할 다섯 가지</h2>
 <div class="table-wrap"><table><thead><tr><th>항목</th><th>물어볼 질문</th><th>확인할 기록</th></tr></thead><tbody><tr><td>옵션 가전</td><td>냉장고·세탁기·에어컨은 누구 소유이고 고장 연락처는?</td><td>모델·외관·작동 사진, 수리 특약</td></tr><tr><td>인터넷</td><td>관리비 포함인가? 개인 회선 설치와 타공이 가능한가?</td><td>제공 범위·별도 요금·설치 동의</td></tr><tr><td>공공요금</td><td>전기·수도·가스가 개별 계량·고지인가?</td><td>검침값·배분 기준·납부처</td></tr><tr><td>입주 시간</td><td>기존 거주자 퇴실과 열쇠 인계는 언제인가?</td><td>청소·반입 가능 시간</td></tr><tr><td>건물 운영</td><td>주차·엘리베이터·쓰레기 배출·출입 규칙은?</td><td>관리 담당자와 안내문</td></tr></tbody></table></div>
-<h2>인터넷은 꼭 새로 가입해야 하나요?</h2>
+<h2 id="section-2">인터넷은 꼭 새로 가입해야 하나요?</h2>
 <p>집에 포함된 인터넷의 이용 범위와 품질이 필요한 용도에 맞는지 먼저 확인합니다. 별도 가입이 필요하면 새 주소 설치 가능 여부와 실제 예약일을 조회하세요. 기존 계약이 있다면 해지 정산·결합 할인·장비 반납을 확인해야 합니다. “원룸은 최대 49만원 혜택” 같은 보편적 보상은 제시하지 않습니다.</p>
-<h2>도시가스는 미리 예약</h2>
+<h2 id="section-3">도시가스는 미리 예약</h2>
 <p>개별 도시가스를 쓴다면 고지서 또는 새 주소로 관할 공급사를 찾고 전출·전입을 각각 예약합니다. 중앙·지역난방이면 개별 계약 범위가 다를 수 있습니다. 서울도시가스는 모바일 당일 예약이 불가하므로 이사 당일 신청을 원칙으로 두면 안 됩니다. 지역 이름만 보고 특정 회사를 추정하지 마세요.</p>
-<h2>청소는 오염·접근 범위로 정하기</h2>
+<h2 id="section-4">청소는 오염·접근 범위로 정하기</h2>
 <p>빈 공간에서 기존 하자를 먼저 기록하고 직접 가능한 표면 청소와 전문 작업을 구분합니다. 작은 방이라도 복층·곰팡이·주방 오염·옵션 가전 내부 작업에 따라 범위가 다릅니다. “원룸 10~20만원”이라는 조사 없는 평균 대신 같은 사진과 요청 목록으로 견적을 받아보세요.</p>
 <p>옵션 가전 분해나 벽지·실리콘 교체는 먼저 소유자와 작업·비용을 합의해야 합니다. 반복되는 곰팡이나 누수 흔적은 단순 청소로 원인이 해결된다고 보지 말고 임대인에게 점검을 요청하세요.</p>
-<h2>혼자 옮길 때 줄일 수 없는 비용</h2>
+<h2 id="section-5">혼자 옮길 때 줄일 수 없는 비용</h2>
 <p>용달 견적이 차량만 포함하는지 상하차 인력까지 포함하는지 확인합니다. 층수·주차 거리·큰 짐이 빠진 저가 견적은 비교가 어렵습니다. 무거운 가전·가구를 혼자 운반하거나 가스·전기 연결을 직접 해서 비용을 줄이려 하지 마세요.</p>
 <div class="table-wrap"><table><thead><tr><th>비교 항목</th><th>기입 방식</th></tr></thead><tbody><tr><td>운반</td><td>차량 + 인력 + 계단·사다리차 + 추가 작업</td></tr><tr><td>청소</td><td>기본 작업 + 합의한 제외 작업의 별도 견적</td></tr><tr><td>이전·설치</td><td>가스·인터넷·렌탈 각각 확정 금액</td></tr><tr><td>처분</td><td>무상수거 적격 여부 + 별도 철거·운반비</td></tr><tr><td>미확인</td><td>0원 대신 미확인으로 남기기</td></tr></tbody></table></div>
-<h2>옵션은 버리지 말고 소유부터 확인</h2>
+<h2 id="section-6">옵션은 버리지 말고 소유부터 확인</h2>
 <p>임대인 소유 냉장고나 렌탈 정수기는 본인이 폐기할 수 없습니다. 내 소유 제품이라도 수거 품목·규격·철거 조건을 확인해야 합니다. 소형 제품 하나가 무조건 방문수거되는 것은 아니므로 <a href="/isa-junbi/pye-gajeon/">폐가전 신청 안내</a>를 참고하세요.</p>
-<h2>입주 후 마무리</h2>
+<h2 id="section-7">입주 후 마무리</h2>
 <ul class="checklist"><li>기존 하자·계량기·옵션 가전 기록을 임대인과 공유</li><li>전입신고는 전입일부터 14일 이내, 실제 처리 완료 확인</li><li>보증금 보호를 위한 인도·주민등록·확정일자 요건 별도 확인</li><li>기존 집 자동이체와 새 집 첫 청구서 확인</li><li>문·출입 카드·우편·택배·주소 변경 마무리</li></ul>
 <p>행정 신고와 보증금 보호는 동일한 절차가 아니므로 <a href="/isa-junbi/isa-checklist/">전체 이사 체크리스트</a>의 설명을 함께 확인하세요.</p>
 <div class="related-posts">

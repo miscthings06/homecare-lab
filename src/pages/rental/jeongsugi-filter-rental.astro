@@ -1,16 +1,18 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="정수기 필터 교체 비용 — 공식 단가와 셀프관리 비용 구분" description="코웨이·쿠쿠 공식 필터 판매가와 LG 자가관리 조건을 확인했습니다. 필터 단품, 렌탈 포함 서비스, 구매 후 케어십을 구분하고 미확인 비용은 따로 표시합니다.">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>정수기 필터 비용</strong></div>
-  <div class="article-meta"><span class="badge badge-green">가전렌탈</span> &nbsp;최종 수정: 2026년 12월 1일</div>
+  <h1 id="article-title">정수기 필터 교체 비용: 공식 단가와 셀프관리 비용 구분</h1>
+  <p class="article-lead">필터를 직접 교체한다고 해서 언제나 필터를 따로 사는 것은 아닙니다. <strong>필터 배송이 포함된 렌탈·케어십</strong>과 <strong>제품 구매 후 필터 단품을 구입하는 방식</strong>은 다른 비용 구조입니다. 렌탈료에 포함된 필터를 다시 비용에 더하면 중복 계산이 됩니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-green">가전렌탈</span> &nbsp;최종 수정: 2026년 12월 1일</div>
   <ArticleInfoCard publishDate="2026년 5월 29일" publishTime="오후" reviewDate="2026년 12월 1일" author="홈케어랩 편집" reviewCriteria="코웨이 필터 판매 상태·LG 자가관리 요금 재확인, 쿠쿠 과거 단가와 현재 미확인 구분" sourceNote="전체 계약 약관을 이번에 다시 검토한 것은 아닙니다. 가격 확인일은 표의 항목별 날짜를 따르며, 미확인은 무료라는 뜻이 아닙니다." />
-  <h1>정수기 필터 교체 비용: 공식 단가와 셀프관리 비용 구분</h1>
-  <p>필터를 직접 교체한다고 해서 언제나 필터를 따로 사는 것은 아닙니다. <strong>필터 배송이 포함된 렌탈·케어십</strong>과 <strong>제품 구매 후 필터 단품을 구입하는 방식</strong>은 다른 비용 구조입니다. 렌탈료에 포함된 필터를 다시 비용에 더하면 중복 계산이 됩니다.</p>
+  <ArticleToc />
 
-  <h2>1. 먼저 내 관리 방식부터 구분하세요</h2>
+  <h2 id="section-1">1. 먼저 내 관리 방식부터 구분하세요</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>방식</th><th>총비용에 넣을 항목</th><th>별도로 확인할 것</th></tr></thead>
     <tbody>
@@ -22,7 +24,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </table></div>
   <p>예를 들어 <a href="https://www.lge.co.kr/care-solutions/water-purifiers/wd520awb?dpType=careTab" target="_blank" rel="noopener">LG WD520AWB 공식 안내</a>는 자가관리 선택 고객에게 필터 정기배송을 제공한다고 설명합니다. 방문관리와 달리 방문 토탈클리닝은 포함되지 않습니다. 기존 글의 ‘LG 셀프관리 필터는 별도 구매’라는 일괄 설명을 수정했습니다.</p>
 
-  <h2>2. 공식 사이트에서 확인한 필터 가격</h2>
+  <h2 id="section-2">2. 공식 사이트에서 확인한 필터 가격</h2>
   <p>2026년 12월 1일에 판매 상태와 일부 단가를 다시 확인했습니다. <strong>현재 재확인한 값과 2026년 10월 21일의 과거 기록을 구분</strong>합니다. 아래 금액은 정수기 본체 가격이나 모든 관리서비스의 연간 요금이 아닙니다.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>공식 상품·대상</th><th>확인한 가격</th><th>확인 범위와 한계</th></tr></thead>
@@ -36,7 +38,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </table></div>
   <p>단가 출처: <a href="https://www.coway.com/product/detail?prdno=1520" target="_blank" rel="noopener">코웨이 아이콘3 6개월차</a> · <a href="https://www.coway.com/product/detail?prdno=1521" target="_blank" rel="noopener">12개월차</a> · <a href="https://www.coway.com/product/detail?prdno=1596&amp;optno=1" target="_blank" rel="noopener">아이콘2 6개월형</a> · <a href="https://www.cuckoo.co.kr/mall/productView?productNo=9977" target="_blank" rel="noopener">쿠쿠 필터 세트</a>. LG는 위 제품 페이지에서 ‘구매 → 케어십 서비스 → 방문없음/자가관리’를 확인했습니다.</p>
 
-  <h2>3. 필터비를 사용 기간에 맞춰 계산하는 방법</h2>
+  <h2 id="section-3">3. 필터비를 사용 기간에 맞춰 계산하는 방법</h2>
   <p><strong>필터 구매비 = 비교 기간 중 실제로 구매해야 하는 각 키트 가격의 합</strong>입니다. 사용 개월 수만 나눠 계산하기 전에, 처음 장착된 필터와 무상 배송 필터를 제외하고 교체 시점을 적어보세요. 사용 종료와 같은 날 교체가 필요한지도 구분해야 합니다.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>계산 예시</th><th>계산 결과</th><th>주의</th></tr></thead>
@@ -48,7 +50,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>이전의 아이콘3 키트 두 종류를 반복 구입하는 예시는 12개월차 키트의 현재 구매 가능 여부를 확인할 수 없어 제거했습니다. 과거 단가에 사용 연수를 곱한 금액을 현재 주문 가능한 예산으로 안내하지 않습니다.</p>
   <p>키트 가격만 확인하고 ‘셀프관리는 연 5~10만원’처럼 일반화하지 않습니다. 케어십과 직접 구매는 서비스 범위도 다르므로, 필터비가 싸다는 이유만으로 같은 상품이라고 볼 수 없습니다.</p>
 
-  <h2>4. 주문 전에 확인할 다섯 가지</h2>
+  <h2 id="section-4">4. 주문 전에 확인할 다섯 가지</h2>
   <ol>
     <li>본체 라벨의 전체 모델명을 확인합니다. 브랜드나 제품 별칭만으로 호환을 판단하지 않습니다.</li>
     <li>지금 교체할 필터와 다음 교체 시점의 필터가 같은 구성인지 확인합니다.</li>
@@ -58,7 +60,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </ol>
   <p>코웨이도 <a href="https://www.coway.com/" target="_blank" rel="noopener">공식 사이트 하단 ‘계약/멤버십 약관 → 렌탈/구매계약약관’</a>에서 정기배송형 제품과 구매 제품의 서비스 조건을 구분합니다(2026-09-14판 제8조·제20조). 실제 적용 범위는 주문한 제품의 계약서를 확인하세요.</p>
 
-  <h2>5. 렌탈과 구매를 같은 기간으로 비교하려면</h2>
+  <h2 id="section-5">5. 렌탈과 구매를 같은 기간으로 비교하려면</h2>
   <p><a href="/calculator/water-purifier/#self-care-comparison">정수기 직접 교체 기준 비교표</a>에서 예상 비용 표시와 제외 항목을 함께 보세요. 확정되지 않은 호환·구매가·관리비가 있으면 최저가 순위의 근거로 삼지 말고, 제조사 답변을 받은 뒤 내 견적에 입력하는 것이 좋습니다.</p>
   <p>관련 글: <a href="/rental/rental-haejibiyong/">정수기 해지비용과 위약금 확인</a> · <a href="/rental/rental-yakjeong/">의무사용기간과 소유권 이전 구분</a></p>
 </div>

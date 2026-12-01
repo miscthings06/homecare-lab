@@ -1,18 +1,22 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="매트리스 청소 — 소재 확인부터 건조·견적 비교까지" description="매트리스 속재료와 커버의 관리법을 구분하고, 습식·스팀 청소가 가능한지 확인하는 질문과 서비스 범위 비교표를 제공합니다.">
 <div class="article-wrap">
 <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/cheongso/">청소비용</a><span>›</span><strong>매트리스 청소</strong></div>
-<div class="article-meta"><span class="badge badge-blue">청소비용</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">매트리스 청소 — 소재 확인부터 건조·견적 비교까지</h1>
+  <p class="article-lead">매트리스 청소에서 먼저 볼 것은 크기보다 <strong>속재료와 커버의 관리 표시</strong>입니다. 스프링·폼이라는 이름만으로 물세척이나 스팀이 가능한지 결정할 수 없습니다. 겉커버가 벗겨져도 속재료까지 세탁할 수 있다는 뜻은 아닙니다.</p>
+<div class="article-meta article-meta-duplicate"><span class="badge badge-blue">청소비용</span> &nbsp;최종 검토: 2026년 12월 2일</div>
 <ArticleInfoCard publishDate="2026년 5월 10일" publishTime="오전" reviewDate="2026년 12월 2일" author="홈케어랩 편집"
  reviewCriteria="템퍼의 폼 세탁 금지·커버 라벨 안내와 EPA의 젖은 다공성 자재 관리 원칙 확인"
  sources={[{"label":"템퍼코리아 제품 사용상 주의사항","url":"https://kr.tempur.com/precautions.html"},{"label":"미국 EPA 가정 내 곰팡이 청소 안내","url":"https://www.epa.gov/mold/mold-cleanup-your-home"}]}
  sourceNote="공식 자료를 검토한 편집 가이드입니다. 직접 시공·실사용 후기나 청소업체의 실제 견적 조사 결과가 아닙니다. 아래 기록표는 홈케어랩이 작성한 비교 양식입니다." />
-<h1>매트리스 청소 — 소재 확인부터 건조·견적 비교까지</h1>
-<p>매트리스 청소에서 먼저 볼 것은 크기보다 <strong>속재료와 커버의 관리 표시</strong>입니다. 스프링·폼이라는 이름만으로 물세척이나 스팀이 가능한지 결정할 수 없습니다. 겉커버가 벗겨져도 속재료까지 세탁할 수 있다는 뜻은 아닙니다.</p>
-<h2>청소 예약 전에 제품 정보를 나눠 적으세요</h2>
+  <ArticleToc />
+
+
+<h2 id="section-1">청소 예약 전에 제품 정보를 나눠 적으세요</h2>
 <div class="table-wrap"><table><thead><tr><th>구분</th><th>확인할 내용</th><th>기록</th></tr></thead><tbody>
 <tr><td>제품 식별</td><td>브랜드·정확한 모델·구매 시점·규격</td><td>______</td></tr>
 <tr><td>속재료</td><td>폼·라텍스·스프링 등, 물·열 사용 제한</td><td>______</td></tr>
@@ -21,10 +25,10 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <tr><td>받침·프레임</td><td>젖음·통풍 상태, 이동 가능 여부</td><td>______</td></tr>
 </tbody></table></div>
 <p>라벨이 없으면 판매처나 제조사에 모델명으로 문의합니다. 지퍼만 보고 커버를 벗기거나, 인터넷의 다른 모델 세탁 온도를 가져오지 마세요. 오염을 사진으로 남길 때는 전체와 가까운 부분을 함께 촬영하면 업체가 범위를 판단하기 쉽습니다.</p>
-<h2>공식 관리법의 예: 템퍼는 폼과 커버가 다릅니다</h2>
+<h2 id="section-2">공식 관리법의 예: 템퍼는 폼과 커버가 다릅니다</h2>
 <p><a href="https://kr.tempur.com/precautions.html" target="_blank" rel="noopener">템퍼코리아 사용상 주의사항</a>은 TEMPUR 소재·폼을 세탁하지 말도록 안내합니다. 일부 예외 제품에 대한 별도 안내가 있으며, 커버는 내부 관리 라벨의 세탁 지침을 따르도록 합니다. 또한 매트리스 아래 통풍을 확보하도록 설명합니다. 이는 템퍼 해당 제품에 대한 안내이지 모든 매트리스에 적용되는 세탁 공식이 아닙니다.</p>
 <p>이 예시에서 중요한 점은 ‘커버 세탁 가능’과 ‘매트리스 본체 습식 청소 가능’을 분리하는 것입니다. 제조사가 허용하지 않은 작업을 업체가 권하면 제품 보증과 손상 가능성을 먼저 확인하세요. ‘고온이라 깨끗하다’는 설명만으로 스팀을 선택하지 않습니다.</p>
-<h2>청소 방식 이름 대신 실제 작업을 확인</h2>
+<h2 id="section-3">청소 방식 이름 대신 실제 작업을 확인</h2>
 <div class="table-wrap"><table><thead><tr><th>업체가 제안한 방식</th><th>물어볼 질문</th></tr></thead><tbody>
 <tr><td>흡입·건식 관리</td><td>어느 면·틈까지 작업하나요? 제조사가 해당 도구 사용을 허용하나요?</td></tr>
 <tr><td>커버 분리 세탁</td><td>커버만 맡기는지, 라벨 조건과 수축·재장착 책임을 확인했나요?</td></tr>
@@ -32,10 +36,10 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <tr><td>스팀·UV 등 부가 작업</td><td>해당 재료에 허용되나요? 실제 서비스 조건과 효과 설명의 시험 조건이 같나요?</td></tr>
 </tbody></table></div>
 <p>장비 보유만으로 얼룩 제거·알레르기 개선·살균 효과를 보장할 수는 없습니다. 확인하지 않은 제거율이나 질병 예방 효과를 이 글에서 주장하지 않습니다. 건강 문제를 해결하려는 목적이라면 청소 서비스 설명과 의료 상담을 구분하세요.</p>
-<h2>젖었거나 곰팡이가 의심될 때</h2>
+<h2 id="section-4">젖었거나 곰팡이가 의심될 때</h2>
 <p>젖은 본체에 커버를 다시 씌워 사용하지 말고 제조사에 처리 방법을 문의합니다. <a href="https://www.epa.gov/mold/mold-cleanup-your-home" target="_blank" rel="noopener">EPA</a>는 곰팡이가 생긴 흡수성·다공성 재료는 완전한 제거가 어렵거나 교체가 필요할 수 있다고 안내합니다. 표면 얼룩이 사라졌다고 내부가 해결됐다고 판단하지 마세요. 알코올·표백제·베이킹소다를 임의로 뿌리는 방법은 권하지 않습니다.</p>
 <p>작업 후 사용 가능 시점도 모든 매트리스에 ‘몇 시간’으로 정할 수 없습니다. 재료, 작업 중 수분, 실내 환경과 제조사 지침이 다르기 때문입니다. 업체에 건조 완료의 확인 방법과 예정 시점, 미건조 시 대응을 미리 묻고 필요하면 다른 잠자리를 준비합니다.</p>
-<h2>견적 비교는 양면·프레임·운반을 나눠서</h2>
+<h2 id="section-5">견적 비교는 양면·프레임·운반을 나눠서</h2>
 <p>공식 공통 청소 단가를 확인하지 못했으므로 크기별 평균 비용은 제시하지 않습니다. 같은 크기여도 실제 작업 범위가 다르면 총액 비교가 의미 없어집니다.</p>
 <div class="table-wrap"><table><thead><tr><th>비교 항목</th><th>업체 A / B에 같은 질문</th></tr></thead><tbody>
 <tr><td>본체</td><td>규격, 앞면·옆면·뒷면 중 포함 면, 뒤집기 가능 여부</td></tr>
@@ -44,7 +48,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <tr><td>부대비</td><td>출장·운반·주차·세금, 확정 금액과 현장 승인 항목</td></tr>
 <tr><td>사후 대응</td><td>건조 안내, 변색·수축·손상 접수 및 재작업 조건</td></tr>
 </tbody></table></div>
-<h2>관리 주기는 날짜보다 설명서와 상태를 기준으로</h2>
+<h2 id="section-6">관리 주기는 날짜보다 설명서와 상태를 기준으로</h2>
 <p>커버·보호재는 각각의 세탁 표시를 따르고, 침대 아래 습기와 누수 여부도 확인합니다. 모든 제품을 정기적으로 뒤집거나 햇볕에 말리는 방식은 피하세요. 정기 청소를 예약하더라도 오염 사진과 전후 기록을 남겨, 다음에는 실제 필요한 작업만 선택할 수 있게 합니다.</p>
 <p>함께 보기: <a href="/cheongso/sofa-cheongso/">소파 소재별 관리 확인</a> · <a href="/cheongso/yoksil-gompalgi/">반복되는 곰팡이와 습기</a></p>
 </div>

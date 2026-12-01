@@ -1,16 +1,18 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="정수기 렌탈 해지비용 — 코웨이·LG 공식 기준과 정산 항목" description="코웨이 정수기 약관과 LG 정수기 공식 안내로 중도해지 위약금을 확인했습니다. 회수비·할인 반환·사은품·미납 요금을 구분하고 실제 정산서 확인 방법을 안내합니다.">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>렌탈 해지비용</strong></div>
-  <div class="article-meta"><span class="badge badge-green">가전렌탈</span> &nbsp;최종 수정: 2026년 10월 21일</div>
+  <h1 id="article-title">정수기 렌탈 해지비용: 위약금과 최종 정산액은 다릅니다</h1>
+  <p class="article-lead">해지비용을 ‘남은 렌탈료의 일정 비율’ 하나로 계산하면 놓치는 항목이 생깁니다. <strong>위약금, 회수비, 할인·등록비·사은품 반환, 미납 요금</strong>을 나눠 확인해야 합니다. 기존 글의 ‘잔여 요금 50~80%’ 일반화와 근거 없는 연차별 금액표는 삭제했습니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-green">가전렌탈</span> &nbsp;최종 수정: 2026년 10월 21일</div>
   <ArticleInfoCard publishDate="2026년 5월 17일" reviewDate="2026년 10월 21일" author="홈케어랩 편집" reviewCriteria="코웨이 렌탈/구매계약약관 2026-09-14판, LG WD520AWB 공식 계약·해지 안내 대조" sourceNote="정수기 계약에 관한 공개 자료입니다. 다른 가전이나 과거 계약에 그대로 적용할 수 없으며, 개별 청구액이나 법적 결론을 확정하지 않습니다." />
-  <h1>정수기 렌탈 해지비용: 위약금과 최종 정산액은 다릅니다</h1>
-  <p>해지비용을 ‘남은 렌탈료의 일정 비율’ 하나로 계산하면 놓치는 항목이 생깁니다. <strong>위약금, 회수비, 할인·등록비·사은품 반환, 미납 요금</strong>을 나눠 확인해야 합니다. 기존 글의 ‘잔여 요금 50~80%’ 일반화와 근거 없는 연차별 금액표는 삭제했습니다.</p>
+  <ArticleToc />
 
-  <h2>1. 제조사 공식 안내에서 확인한 위약금 기준</h2>
+  <h2 id="section-1">1. 제조사 공식 안내에서 확인한 위약금 기준</h2>
   <p>확인일: <strong>2026년 10월 21일</strong>. 아래는 고객 사유 중도해지의 공개 기준 요약입니다. 가입 당시 약관, 계약기간, 할인 특약에 따라 실제 적용 내용이 달라질 수 있습니다.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>확인한 공식 자료</th><th>위약금 산식·요율</th><th>적용 시 주의</th></tr></thead>
@@ -22,12 +24,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>출처: <a href="https://www.coway.com/" target="_blank" rel="noopener">코웨이 공식 홈페이지</a> 하단 ‘계약/멤버십 약관 → 렌탈/구매계약약관’에서 2026년 09월 14일 버전 선택 · <a href="https://www.lge.co.kr/care-solutions/water-purifiers/wd520awb?dpType=careTab" target="_blank" rel="noopener">LG WD520AWB 공식 구독 페이지</a>의 계약·해지 안내. 코웨이 약관은 팝업이라 조항별 고정 링크 대신 확인 경로를 기재했습니다.</p>
   <p>현재 공개 안내를 오래전에 체결한 계약에 소급 적용한다고 단정할 수 없습니다. 쿠쿠·SK매직 등도 브랜드 이름만 보고 위 요율을 복사하지 말고 해당 계약의 산식을 요청하세요.</p>
 
-  <h2>2. 코웨이 산식으로 계산해보는 가상 예시</h2>
+  <h2 id="section-2">2. 코웨이 산식으로 계산해보는 가상 예시</h2>
   <p><strong>실제 고객 견적이 아닌 설명용 가정</strong>입니다. 산식에 적용되는 월 렌탈료가 30,000원이고, 의무사용기간이 정확히 1,080일 남았다고 가정합니다.</p>
   <p><strong>1,080일 × (30,000원 ÷ 30) × 10% = 108,000원</strong></p>
   <p>이 결과는 위약금 부분만 계산한 것입니다. 1,080일을 임의로 ‘실제 36개월’과 같다고 보지 않으며, 회수비나 반환금이 미확인이면 <strong>최종 해지비용도 미확인</strong>입니다. 해당 항목을 0원으로 채워 108,000원이 최종 청구액이라고 안내하면 안 됩니다.</p>
 
-  <h2>3. 정산서에서 따로 확인할 항목</h2>
+  <h2 id="section-3">3. 정산서에서 따로 확인할 항목</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>항목</th><th>공식 안내에서 확인한 내용</th><th>고객센터에 요청할 자료</th></tr></thead>
     <tbody>
@@ -40,7 +42,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </table></div>
   <p>위 항목이 모든 계약에서 동시에 발생한다는 뜻은 아닙니다. <strong>최종 정산액 = 적용되는 위약금 + 회수비 + 반환금 + 사용분·미납액 − 환급액</strong>으로 항목별 근거를 맞춰보세요.</p>
 
-  <h2>4. 지금 해지할지, 만료까지 쓸지 비교하기</h2>
+  <h2 id="section-4">4. 지금 해지할지, 만료까지 쓸지 비교하기</h2>
   <p>‘6개월만 남으면 기다리는 편이 유리하다’는 공통 규칙은 없습니다. <strong>오늘 해지할 때의 정산액과 대체 이용비</strong>를, <strong>계속 낼 렌탈료와 만료 시 처리 비용</strong>에 비교해야 합니다. 기다리는 동안 제품을 실제로 사용할지도 고려하세요.</p>
   <ol>
     <li>같은 해지 예정일 기준의 항목별 정산서를 요청합니다.</li>
@@ -50,7 +52,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </ol>
   <p>코웨이 약관 제10조는 관리서비스 미이행에 대해 이행을 요구한 뒤에도 이행하지 않는 경우 등 고객 사유와 다른 조건을 둡니다. 단순한 불만이나 이사만으로 언제나 면제된다고 해석하지 마세요.</p>
 
-  <h2>5. 정산액에 이견이 있다면</h2>
+  <h2 id="section-5">5. 정산액에 이견이 있다면</h2>
   <p>계약서·특약·납부 내역·상담 기록과 함께 산출 근거를 먼저 요청하세요. <a href="https://www.kca.go.kr/odr/cm/in/rsltnCrtral.do" target="_blank" rel="noopener">한국소비자원 소비자분쟁해결기준</a>은 분쟁 해결을 위한 합의·권고 기준을 안내합니다. 이를 모든 계약에 자동 적용되는 단일 위약금표로 해석하지 않습니다.</p>
   <p><a href="https://www.skmagic.com/customer/mainFeeCertify" target="_blank" rel="noopener">SK매직 소비자분쟁해결기준 안내</a>의 ‘물품대여서비스업’도 참고할 수 있지만, 내 모델의 계약서나 해지 정산서를 대신하지는 않습니다.</p>
   <p>관련 글: <a href="/rental/rental-yakjeong/">의무사용기간·소유권 이전 확인표</a> · <a href="/rental/jeongsugi-filter-rental/">정수기 필터비 확인</a> · <a href="/calculator/water-purifier/">내 견적으로 렌탈·구매 비교</a></p>

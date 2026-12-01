@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
   {
@@ -19,29 +20,32 @@ const sources = [
 <Layout title="제습기 전기요금과 용량 — L/일·L/kWh를 구분해 비교" description="제습량, 물통 크기, 제습효율의 차이를 설명하고 사용 시간으로 전력량을 계산합니다. 에어컨과의 차이와 방에 맞는 선택 기준을 확인하세요." noindex>
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a></div>
-  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
+  <h1 id="article-title">제습기 전기요금과 용량 — L/일·L/kWh를 구분해 비교</h1>
+  <p class="article-lead">제습기의 ‘16L’는 물통에 한 번에 16L가 들어간다는 뜻이 아닐 수 있습니다. 하루 제습능력, 물통 크기, 전기 사용량은 서로 다른 숫자입니다. 이 세 가지를 구분하면 큰 제품과 작은 제품을 더 공정하게 비교할 수 있습니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 27일" publishTime="오후" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="한국에너지공단 제습기 신고정보의 제습효율·능력·전력량 항목, LG전자 제습기 작동 안내" sources={sources} sourceNote="모든 평형에 맞는 용량이나 월 요금을 정한 글이 아닙니다. 가상 계산과 공식 시험값의 용도를 구분했으며 실제 습도 변화·소비량은 측정하지 않았습니다." />
-  <h1>제습기 전기요금과 용량 — L/일·L/kWh를 구분해 비교</h1>
-  <p>제습기의 ‘16L’는 물통에 한 번에 16L가 들어간다는 뜻이 아닐 수 있습니다. 하루 제습능력, 물통 크기, 전기 사용량은 서로 다른 숫자입니다. 이 세 가지를 구분하면 큰 제품과 작은 제품을 더 공정하게 비교할 수 있습니다.</p>
-<h2>1. 용량 세 가지를 분리해서 읽기</h2>
+  <ArticleToc />
+
+
+<h2 id="section-1">1. 용량 세 가지를 분리해서 읽기</h2>
 <div class="table-wrap"><table><caption>제습기 사양의 뜻</caption><thead><tr><th>표시</th><th>의미</th><th>주의점</th></tr></thead><tbody>
 <tr><td>제습능력 L/일</td><td>정해진 시험 조건에서 하루 제거하는 수분량</td><td>집에서 매일 이만큼 물이 모인다는 보장 아님</td></tr>
 <tr><td>물통 용량 L</td><td>물을 보관하는 통의 크기</td><td>제습 성능과 별개. 만수 정지·비우기 편의 확인</td></tr>
 <tr><td>제습효율 L/kWh</td><td>전기 1kWh로 제거하는 수분량</td><td>같은 시험 조건에서 비교. 큰 숫자가 같은 전기량으로 더 많은 물 제거</td></tr>
 <tr><td>소비전력 W</td><td>운전 중 전기를 쓰는 속도</td><td>낮은 W만으로 동일한 일을 더 적은 전기로 끝낸다고 결론 내리지 않음</td></tr></tbody></table></div>
 <p><a href="https://eep.energy.or.kr/certification/certi_view_145.aspx?no=283240186">공단에 등록된 쿠쿠 DH-YNL1652FEB 사례</a>에는 제습효율 2.47L/kWh, 정격제습능력 16.9L, 1시간소비전력량 285Wh가 따로 나옵니다. 이는 등록된 시험값을 읽는 예시이며 판매가격·실사용 성능 비교나 추천 순위가 아닙니다.</p>
-<h2>2. 목표가 같아야 효율 비교가 됩니다</h2>
+<h2 id="section-2">2. 목표가 같아야 효율 비교가 됩니다</h2>
 <p>가상의 동일 시험 조건에서 수분 10L를 제거하고 효율이 A제품 2L/kWh, B제품 2.5L/kWh라면 산술상 필요한 전기는 A 5kWh, B 4kWh입니다. 이 계산은 단위의 뜻을 설명할 뿐, 실제 방의 습기 유입과 온도 변화까지 재현하지 않습니다.</p>
 <p>실제 선택에서는 방의 면적만 아니라 빨래 건조 여부, 외부 습기 유입, 닫힌 문, 누수·결로 원인, 배수 방식을 확인하세요. 계속 습해지는 원인이 누수라면 큰 제습기를 사는 것만으로 해결되지 않습니다.</p>
-<h2>3. 하루 몇 시간 쓰는지에 따른 전력량</h2>
+<h2 id="section-3">3. 하루 몇 시간 쓰는지에 따른 전력량</h2>
 <p><strong>가상 평균 300W × 하루 6시간 × 월 20일 ÷ 1,000 = 36kWh</strong>입니다. 같은 조건에서 30일이면 54kWh입니다. 이 300W는 특정 브랜드 측정값이 아닙니다. 설정 습도에 도달해 압축기가 멈추는 시간과 송풍 상태까지 포함한 평균을 구해야 실제에 가까워집니다.</p>
 <p>원화는 집 전체 사용량을 기준으로 <a href="/jeolryak/jeongi-nujin/">추가 전·후 요금 차이</a>로 계산하세요. 제습기 라벨의 월간에너지비용을 그대로 내 청구액에 더하지 않습니다.</p>
-<h2>4. 더운 방에서는 에어컨과 목적을 먼저 구분합니다</h2>
+<h2 id="section-4">4. 더운 방에서는 에어컨과 목적을 먼저 구분합니다</h2>
 <p>일반적인 압축식 제습기는 물을 제거하면서 방 안에 따뜻한 바람을 내보냅니다. <a href="https://www.lge.co.kr/support/solutions-1433294473229">LG 공식 설명</a>도 더운 바람을 정상 작동 특성으로 안내합니다. 따라서 무더운 방에서 냉방을 대신할 기기로 보아서는 안 됩니다.</p>
 <p>이미 냉방이 필요한 상황인지, 온도는 괜찮고 습도만 높은지 먼저 판단하세요. 에어컨 제습모드가 언제나 더 저렴하다거나 제습기와 에어컨을 함께 쓰면 항상 낭비라고 단정할 수 없습니다. 같은 공간의 온습도와 목표 도달 시간, 합산 kWh로 비교해야 합니다.</p>
-<h2>5. 구입 전·사용 중 확인할 것</h2>
+<h2 id="section-5">5. 구입 전·사용 중 확인할 것</h2>
 <ul><li>설명서의 사용 가능 온도와 설치 간격을 확인합니다.</li><li>물통을 비우기 쉬운지, 연속 배수 호스를 안전하게 둘 수 있는지 봅니다.</li><li>실내 습도계를 함께 보고 목표보다 과도하게 낮추는 운전을 피합니다.</li><li>배수 호스가 빠지거나 꺾이지 않았는지 확인하고, 물이 전원부에 닿지 않게 합니다.</li><li>필터 청소와 물통 관리는 해당 모델의 방법을 따릅니다.</li></ul>
 <h3>소음이 낮은 모드가 전기도 적게 쓸까요?</h3><p>순간 전력이 낮아도 필요한 제습 시간이 늘 수 있습니다. 같은 목표 습도에 도달한 후의 누적 사용량으로 비교해야 합니다. 일률적인 평형별 용량표·절감률 대신 이 비교 기준을 사용하세요.</p>
-  <div class="related-posts"><h2>이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
+  <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
 </div>
 </Layout>

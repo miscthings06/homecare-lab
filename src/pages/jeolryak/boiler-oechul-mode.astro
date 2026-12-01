@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
   {
@@ -19,29 +20,32 @@ const sources = [
 <Layout title="보일러 외출·예약모드 — 우리 조절기 설명서로 고르는 법" description="외출과 예약모드의 차이를 실제 제조사 설명서로 확인합니다. 실내·온돌·급탕 구분과 겨울 외출 때 동파 방지 조건을 점검하세요.">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a></div>
-  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
+  <h1 id="article-title">보일러 외출·예약모드 — 우리 조절기 설명서로 고르는 법</h1>
+  <p class="article-lead">‘외출’은 모든 보일러에서 방을 일정 온도로 유지하는 버튼이 아닙니다. ‘예약 3시간’도 3시간 뒤 켠다는 뜻이 아니라 반복 운전 간격일 수 있습니다. 버튼 이름보다 우리 집 조절기 설명서의 동작 방식을 먼저 확인하세요.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 27일" publishTime="오전" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="경동나비엔 NR-60E 조절기 공식 설명서와 동파 방지 설명서, 행정안전부 보일러 안전 안내" sources={sources} sourceNote="NR-60E는 기능을 설명하기 위한 특정 모델 사례입니다. 모든 브랜드의 외출모드 설정온도·예약 주기·동파 보호 범위가 같다는 뜻이 아닙니다." />
-  <h1>보일러 외출·예약모드 — 우리 조절기 설명서로 고르는 법</h1>
-  <p>‘외출’은 모든 보일러에서 방을 일정 온도로 유지하는 버튼이 아닙니다. ‘예약 3시간’도 3시간 뒤 켠다는 뜻이 아니라 반복 운전 간격일 수 있습니다. 버튼 이름보다 우리 집 조절기 설명서의 동작 방식을 먼저 확인하세요.</p>
-<h2>1. 본체와 온도조절기 모델명을 함께 찾기</h2>
+  <ArticleToc />
+
+
+<h2 id="section-1">1. 본체와 온도조절기 모델명을 함께 찾기</h2>
 <p>보일러 앞면의 모델명과 방에 붙은 조절기 모델명을 각각 기록하세요. 같은 브랜드·비슷한 외형이어도 버튼 동작이 다릅니다. 제조사 자료실에서 정확한 모델의 설명서를 찾고, 연결된 본체와 호환되는 조절기인지도 확인합니다.</p>
 <p>설명서에서 찾을 말은 ‘실내’, ‘온돌’, ‘외출’, ‘예약’, ‘온수전용’, ‘동파 방지’입니다. 앱을 쓴다면 예약이 기기 자체에 저장되는지 네트워크에 의존하는지도 확인하세요.</p>
-<h2>2. 공식 사례: NR-60E의 모드는 어떻게 다른가요?</h2>
+<h2 id="section-2">2. 공식 사례: NR-60E의 모드는 어떻게 다른가요?</h2>
 <div class="table-wrap"><table><caption>경동나비엔 NR-60E 설명서 기준 사례 — 다른 모델에 그대로 적용 금지</caption><thead><tr><th>모드</th><th>설명서상 기준</th><th>혼동하기 쉬운 점</th></tr></thead><tbody>
 <tr><td>실내</td><td>조절기 주변 공기 온도</td><td>표시 온도가 모든 방의 온도는 아님</td></tr>
 <tr><td>온돌</td><td>바닥으로 흐르는 난방수 온도</td><td>샤워용 온수 설정과 다름</td></tr>
 <tr><td>예약</td><td>몇 시간마다 몇 분 가동할지 반복 설정</td><td>특정 시각에 한 번 켜는 예약과 다름</td></tr>
 <tr><td>외출</td><td>일반 난방 대신 온수·동파 방지 기능</td><td>모든 방을 10℃로 유지한다는 뜻이 아님</td></tr></tbody></table></div>
 <p><a href="https://static.navienhouse.com/data/navienhouse/upload/products/product-doc/20240905100544283.pdf">NR-60E 공식 간단 설명서 1~2쪽</a>의 기능을 요약했습니다. 이것은 사용 방법의 사례이지, 이 모드가 가장 적은 연료를 쓴다는 실험 결과가 아닙니다.</p>
-<h2>3. 상황에 따라 확인할 질문</h2>
+<h2 id="section-3">3. 상황에 따라 확인할 질문</h2>
 <ul><li><strong>매일 출퇴근:</strong> 비운 동안 실내가 얼마나 식는지, 귀가 후 회복에 얼마나 걸리는지 기록합니다. 몇 시간 이상이면 무조건 외출이라는 경계값은 없습니다.</li><li><strong>일정한 생활:</strong> 반복 예약인지 시각 예약인지 확인하고 실제 재실 시간과 맞는지 봅니다. 화면에서 현재 예약이 활성화됐는지도 확인합니다.</li><li><strong>온수만 필요한 계절:</strong> 온수전용과 외출의 차이를 설명서에서 읽습니다. 겨울에 온수전용을 유지하면 필요한 난방이 안 될 수 있습니다.</li><li><strong>며칠 집을 비움:</strong> 날씨·노출 배관·기기 보호 조건을 먼저 점검합니다. 장기 외출이라는 이유로 일괄적으로 전원과 가스를 끄라는 안내를 하지 않습니다.</li></ul>
-<h2>4. 동파 방지는 ‘외출’ 버튼 하나로 끝나지 않습니다</h2>
+<h2 id="section-4">4. 동파 방지는 ‘외출’ 버튼 하나로 끝나지 않습니다</h2>
 <p><a href="https://static.navienhouse.com/data/navienhouse/bbsupload/20260930/W1K0Q0Ekk.pdf#page=23">경동나비엔 설명서의 동파 방지 안내</a>는 전원 연결, 노출 배관 보온, 겨울 외출 시 가스·각방 밸브 조건을 함께 다룹니다. 내장 보호 기능이 있어도 집 밖의 모든 배관까지 보호된다는 뜻은 아닙니다.</p>
 <p>해당 모델이 요구하는 전기·가스·급수 조건을 확인하고, 장기 부재나 심한 한파라면 제조사·관리사무소에 현장 조건에 맞는 조치를 물어보세요. 임의로 열선이나 히터를 설치하거나 얼어 있는 배관을 가열하는 작업을 이 글의 일반 안내만으로 시행하지 않습니다.</p>
-<h2>5. 설정을 바꾼 뒤 확인할 세 가지</h2>
+<h2 id="section-5">5. 설정을 바꾼 뒤 확인할 세 가지</h2>
 <ol><li>표시창에 원하는 모드가 실제로 켜졌는지 확인합니다.</li><li>다음 재실 때 실내가 지나치게 춥거나 특정 방이 난방되지 않는지 봅니다.</li><li>같은 기간의 사용량을 기록합니다. 날씨·온수 사용·재실 시간이 다르면 단순 요금 비교로 절약 효과를 확정하지 않습니다.</li></ol>
 <p>환기구·배기통은 절약을 위한 밀폐 대상이 아닙니다. 손상이나 이상 작동은 전문 점검을 받으세요. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148907367">보일러 일산화탄소 예방 안내</a></p>
 <h3>가장 경제적인 설정을 숫자로 정해줄 수 있나요?</h3><p>집의 열손실과 조절기 동작을 확인하지 않고 하나의 온도·시간을 정할 수 없습니다. 이 글은 보편적인 ‘외출 4시간’·‘동파 안전 10℃’ 기준을 삭제하고 설명서를 읽는 순서로 바꿨습니다. 요금 자체의 비교는 <a href="/jeolryak/nanbangbi-jeollyak/">난방 고지서 확인법</a>을 이용하세요.</p>
-  <div class="related-posts"><h2>이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
+  <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
 </div>
 </Layout>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
   {
@@ -23,30 +24,33 @@ const sources = [
 <Layout title="여름 냉방비 관리 — 에어컨을 켜기 전·사용 중·끈 뒤" description="여름 냉방의 사용 공간, 환기, 필터, 실외기 환경을 점검하는 순서입니다. 고정 절감률 대신 같은 조건의 사용량을 비교합니다.">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a></div>
-  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
+  <h1 id="article-title">여름 냉방비 관리 — 에어컨을 켜기 전·사용 중·끈 뒤</h1>
+  <p class="article-lead">냉방비를 줄이려고 더위를 무조건 참거나, 어떤 설정이 항상 절약된다고 믿을 필요는 없습니다. 필요한 공간을 쾌적하게 유지하되 불필요한 열 유입과 관리 문제부터 찾는 순서로 접근해보세요. 전기요금 계산은 별도 글에서 다룹니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 6월 1일" publishTime="오후" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="LG전자 에어컨 사용·관리 안내, 제습기 작동 특성, 2026 정부 여름 전력수급 안내" sources={sources} sourceNote="제조사 안내의 특정 모델 시험 결과를 모든 가정의 절감률로 일반화하지 않았습니다. 폭염 때는 건강과 필요한 냉방을 우선합니다." />
-  <h1>여름 냉방비 관리 — 에어컨을 켜기 전·사용 중·끈 뒤</h1>
-  <p>냉방비를 줄이려고 더위를 무조건 참거나, 어떤 설정이 항상 절약된다고 믿을 필요는 없습니다. 필요한 공간을 쾌적하게 유지하되 불필요한 열 유입과 관리 문제부터 찾는 순서로 접근해보세요. 전기요금 계산은 별도 글에서 다룹니다.</p>
-<h2>1. 켜기 전: 냉방할 공간과 설비 상태</h2>
+  <ArticleToc />
+
+
+<h2 id="section-1">1. 켜기 전: 냉방할 공간과 설비 상태</h2>
 <ul><li>실제로 사용할 방과 거실을 정합니다. 사용하지 않는 공간까지 냉방하고 있지 않은지 봅니다.</li><li>햇빛이 강한 창은 차양·커튼으로 조절하되 출입·대피와 환기에 지장이 없도록 합니다.</li><li>실내기 흡입·토출구를 가리는 가구나 천이 없는지 확인합니다.</li><li>실외기 주변의 장애물과 설치된 환기창 상태를 확인합니다. 실외기를 천이나 밀폐 덮개로 감싸지 않습니다.</li><li>필터는 해당 모델의 청소·건조 방법을 확인합니다. 세척할 수 없는 필터까지 물에 씻지 않습니다.</li></ul>
 <p><a href="https://www.lge.co.kr/story/user-guide/4season-air-conditioners">LG전자 사용 가이드</a>도 설치 환경과 필터 관리, 모드 선택을 구분합니다. 일부 제품 기능·시험 조건에 대한 설명을 모든 제품의 절전 보장으로 읽지 마세요.</p>
-<h2>2. 사용 중: 설정 온도보다 실제 실내 상태 확인</h2>
+<h2 id="section-2">2. 사용 중: 설정 온도보다 실제 실내 상태 확인</h2>
 <p>설정 온도는 목표값이지 방 전체의 실측 온도가 아닙니다. 사람이 머무는 곳의 더위와 습도, 취침 환경을 확인하세요. 어린이·고령자·질환자 등에게 필요한 냉방을 일률적인 절약 설정 때문에 줄이지 않습니다.</p>
 <p>선풍기나 서큘레이터를 함께 사용할 때는 바람이 닿는 위치와 체감 편의를 확인하세요. 두 기기의 전기를 모두 더해야 하므로 “같이 켜면 무조건 몇 퍼센트 절약”이라고 계산하지 않습니다. 편안한 범위에서 설정을 바꾼 뒤 총 kWh를 비교하세요.</p>
-<h2>3. 외출·제습 모드에는 보편적인 정답 시간이 없습니다</h2>
+<h2 id="section-3">3. 외출·제습 모드에는 보편적인 정답 시간이 없습니다</h2>
 <div class="table-wrap"><table><caption>상황별로 확인할 질문</caption><thead><tr><th>상황</th><th>먼저 확인할 질문</th></tr></thead><tbody>
 <tr><td>잠깐 자리를 비움</td><td>실제로 얼마나 비우는가? 열 유입은 큰가? 필요한 냉방이 남아 있는가?</td></tr>
 <tr><td>장시간 외출</td><td>비어 있는 공간까지 냉방할 이유가 있는가? 반려동물 등 보호 대상이 있는가?</td></tr>
 <tr><td>온도는 괜찮고 습함</td><td>제습모드의 운전 조건과 설정 범위는 무엇인가?</td></tr>
 <tr><td>온도와 습도가 모두 높음</td><td>필요한 냉방을 우선하고, 목표 도달 후 불필요한 중복 운전을 줄일 수 있는가?</td></tr></tbody></table></div>
 <p>제습모드가 냉방모드보다 항상 적게 쓰는 것은 아닙니다. 별도 제습기는 따뜻한 바람을 실내로 내보내는 특성이 있으므로 냉방을 대체한다고 보면 안 됩니다. <a href="https://www.lge.co.kr/support/solutions-1433294473229">제습기 작동 특성</a>을 확인하세요.</p>
-<h2>4. 끈 뒤: 자동 건조·관리 기능은 설명서대로</h2>
+<h2 id="section-4">4. 끈 뒤: 자동 건조·관리 기능은 설명서대로</h2>
 <p>전원을 끈 뒤 송풍이나 자동 관리가 이어지는 모델이 있습니다. 끝나기 전에 멀티탭을 끄는 행동이 권장되는지 설명서를 확인하세요. 필터·열교환기·배수부는 관리 방법이 다르며, 전기부나 냉매 배관을 직접 분해하거나 실외기에 임의로 물을 뿌리는 청소법을 권하지 않습니다.</p>
 <p>타는 냄새·누수·비정상 소음이 나타나면 절약 실험을 중단하고 제조사 서비스 안내를 따르세요. 설치 변경·전기 연결은 자격을 갖춘 기사에게 맡깁니다.</p>
-<h2>5. 일주일 비교는 한 번에 한 조건만</h2>
+<h2 id="section-5">5. 일주일 비교는 한 번에 한 조건만</h2>
 <p>기록할 항목은 날짜, 날씨, 재실 시간, 사용 공간, 모드, 설정값, 하루 kWh입니다. 사용량이 줄었어도 날씨가 시원해졌다면 설정 변경의 효과라고 확정할 수 없습니다. 비슷한 조건의 여러 날을 비교해 우리 집에 맞는 사용 방법을 찾는 자료로 삼으세요.</p>
 <p><a href="/jeolryak/aircon-jeongi/">에어컨 전력량 계산</a>에서는 W·kWh를 구분하고, <a href="/jeolryak/jeongi-nujin/">누진제 안내</a>에서는 여름 구간과 추가 요금을 설명합니다. 이 글의 목적은 반복된 계산표가 아니라 안전하게 냉방을 운영하는 순서를 제공하는 것입니다.</p>
 <h3>1도를 높이면 얼마가 절약되나요?</h3><p>모든 집에 적용할 고정 비율은 제시하지 않습니다. 외기 온도·단열·운전 모드가 다르므로 직접 기록한 총 사용량으로 확인해야 합니다.</p>
-  <div class="related-posts"><h2>이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
+  <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
 </div>
 </Layout>

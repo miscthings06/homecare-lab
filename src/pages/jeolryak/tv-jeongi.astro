@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
   {
@@ -19,27 +20,30 @@ const sources = [
 <Layout title="TV 전기요금 계산 — 화면 크기보다 실제 모드와 시간을" description="TV의 소비전력·시청 시간·셋톱박스 사용을 나눠 계산합니다. 라벨 비교와 OLED 전원 관리 주의사항까지 확인할 수 있습니다." noindex>
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a></div>
-  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
+  <h1 id="article-title">TV 전기요금 계산 — 화면 크기보다 실제 모드와 시간을</h1>
+  <p class="article-lead">TV 전기료를 비교할 때는 화면 종류나 인치만으로 순위를 매기지 마세요. 같은 화면 크기에서도 밝기·영상 모드·콘텐츠에 따라 사용량이 달라집니다. TV 본체와 셋톱박스의 사용량도 분리해서 확인하는 편이 좋습니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 6월 8일" publishTime="오후" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="한국에너지공단 TV·셋톱박스 신고정보, LG전자 OLED 픽셀 클리닝 안내" sources={sources} sourceNote="LCD·QLED·OLED의 전력 순위를 일괄적으로 정하지 않았습니다. 계산표는 가상의 평균 전력 조건이며 실제 모델을 측정한 결과가 아닙니다." />
-  <h1>TV 전기요금 계산 — 화면 크기보다 실제 모드와 시간을</h1>
-  <p>TV 전기료를 비교할 때는 화면 종류나 인치만으로 순위를 매기지 마세요. 같은 화면 크기에서도 밝기·영상 모드·콘텐츠에 따라 사용량이 달라집니다. TV 본체와 셋톱박스의 사용량도 분리해서 확인하는 편이 좋습니다.</p>
-<h2>1. 라벨의 숫자와 내가 쓰는 모드를 구분합니다</h2>
+  <ArticleToc />
+
+
+<h2 id="section-1">1. 라벨의 숫자와 내가 쓰는 모드를 구분합니다</h2>
 <p><a href="https://eep.energy.or.kr/certification/certi_list_143.aspx">한국에너지공단 TV 신고정보</a>는 화면 대각선 길이와 효율 관련 측정값을 별개로 표시합니다. 화면 면적을 반영한 지표를 전체 소비전력 W로 착각하지 마세요. 모델별 상세 라벨이나 설명서에서 시험 기준과 소비전력량을 확인합니다.</p>
 <p>정격·최대 소비전력은 언제나 그만큼을 쓴다는 뜻이 아닙니다. 실제로 자주 사용하는 화면 모드, 밝기, HDR 사용 여부, 주변 조도 설정을 기록하세요. OLED가 항상 QLED보다 적게 쓰거나 반대라는 일반 순위를 이 글에서는 제시하지 않습니다.</p>
-<h2>2. 가상의 평균 100W TV로 계산하면</h2>
+<h2 id="section-2">2. 가상의 평균 100W TV로 계산하면</h2>
 <p>평균 소비전력 100W, 월 30일을 가정한 표입니다. <strong>특정 크기나 패널의 실제 소비전력이 아닙니다.</strong></p>
 <div class="table-wrap"><table><caption>시청 시간별 가상 전력량</caption><thead><tr><th>하루 시청</th><th>계산</th><th>월 사용량</th></tr></thead><tbody><tr><td>3시간</td><td>0.1×3×30</td><td>9kWh</td></tr><tr><td>5시간</td><td>0.1×5×30</td><td>15kWh</td></tr><tr><td>8시간</td><td>0.1×8×30</td><td>24kWh</td></tr></tbody></table></div>
 <p>집의 다른 사용량에 이 전력량을 더해 <a href="/jeolryak/jeongi-nujin/">누진제에 따른 요금 증가분</a>을 확인합니다. 일정 단가를 곱한 제품 요금과 한전의 실제 추가 청구액은 같지 않을 수 있습니다.</p>
-<h2>3. 셋톱박스·사운드바·게임기는 별도입니다</h2>
+<h2 id="section-3">3. 셋톱박스·사운드바·게임기는 별도입니다</h2>
 <p>TV를 끈 뒤에도 외부 기기가 계속 작동하거나 네트워크 대기 상태를 유지할 수 있습니다. <a href="https://eep.energy.or.kr/certification/certi_list_152.aspx">공단 셋톱박스 조회</a>는 능동·수동 대기모드를 구분합니다. 기존 글의 “셋톱박스는 모두 10~20W” 같은 범위는 모든 기기에 적용할 수 없어 삭제했습니다.</p>
 <ul><li>본체와 주변 기기의 사용·대기 시간을 각각 적습니다.</li><li>녹화·업데이트·원격 연결 기능을 사용하는지 확인합니다.</li><li>스마트플러그를 새로 산다면 그 플러그 자체 사용 전력도 포함합니다.</li></ul>
-<h2>4. OLED TV는 전원 차단 전에 패널 관리 확인</h2>
+<h2 id="section-4">4. OLED TV는 전원 차단 전에 패널 관리 확인</h2>
 <p>LG전자는 OLED의 픽셀 클리닝이 화면을 끈 상태에서 진행되며, 작동 중 멀티탭이나 전원 코드를 차단하면 실행되지 않을 수 있다고 안내합니다. <a href="https://www.lge.co.kr/support/solutions-20151952642544">제조사 픽셀 클리닝 주의사항</a>을 확인하세요. 다른 브랜드·모델은 해당 설명서를 따릅니다.</p>
 <p>따라서 “시청이 끝나면 모든 TV 플러그를 즉시 뽑기”를 공통 절약법으로 권하지 않습니다. 자동 관리가 필요한 기기는 그 기능을 마친 뒤 제조사가 허용하는 방식으로 관리합니다.</p>
-<h2>5. 실제 비교를 위한 짧은 관찰 방법</h2>
+<h2 id="section-5">5. 실제 비교를 위한 짧은 관찰 방법</h2>
 <ol><li>같은 TV에서 평소 보는 콘텐츠와 시청 시간을 정합니다.</li><li>표준모드와 사용하고 싶은 절전모드의 화질·밝기를 먼저 비교합니다.</li><li>같은 시간 동안의 누적 kWh를 측정합니다. 한 장면의 순간 W만으로 월 전체를 추정하지 않습니다.</li><li>화질이 불편하다면 절전 수치만을 위해 억지로 낮추지 않습니다. 불필요한 켜짐 시간이나 자동 종료 기능부터 살펴보세요.</li></ol>
 <h3>TV수신료도 사용 시간에 따라 줄어드나요?</h3><p>시청시간으로 계산한 kWh와 수신료는 다른 항목입니다. 본문 산식은 전력 사용량만 계산합니다. 수신료 부과·면제는 별도 제도에서 확인해야 합니다.</p>
 <p>크기별 예상 월 요금, 밝기 조정의 고정 절감률, 효율등급별 가상의 연간 절약액은 더 이상 사용하지 않습니다.</p>
-  <div class="related-posts"><h2>이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
+  <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
 </div>
 </Layout>

@@ -22,7 +22,7 @@ import Layout from '../../layouts/Layout.astro';
 </div>
 <label class="check"><input name="complete" type="checkbox" />작업 범위·추가비·부가세를 모두 확인했습니다.</label>
 <p class="small">금액이 모두 있어도 작업 범위를 미확인했다면 결과는 잠정 소계입니다. 미확인 비용을 0원으로 바꾸지 마세요.</p>
-<div class="actions"><button type="submit" id="ipju-calc-btn">입력 금액 합산</button><button type="reset" class="secondary">초기화</button></div>
+<div class="actions"><button type="submit" id="ipju-calc-btn" disabled>입력 금액 합산</button><button type="reset" class="secondary">초기화</button></div>
 <p id="quote-result" class="result" role="status" aria-live="polite" hidden></p>
 </form>
 <p class="formula">산식: 기본 견적 + 추가 작업비 + 방문·운반비 − 확정 할인</p>
@@ -48,7 +48,7 @@ import Layout from '../../layouts/Layout.astro';
 </div>
 <label>비교용 가정 단가 (원/kWh, 선택)<input name="rate" type="number" min="0" max="100000" step="any" inputmode="decimal" placeholder="비워두면 사용량만 계산" /></label>
 <p class="small">단가는 공식 요금으로 자동 설정하지 않습니다. 입력해도 결과는 단순 곱셈값이며, 실제 추가 청구액이 아닙니다.</p>
-<div class="actions"><button type="submit" id="jeongi-calc-btn">사용량 계산</button><button type="reset" class="secondary">초기화</button></div>
+<div class="actions"><button type="submit" id="jeongi-calc-btn" disabled>사용량 계산</button><button type="reset" class="secondary">초기화</button></div>
 <p id="energy-result" class="result" role="status" aria-live="polite" hidden></p>
 </form>
 <p class="formula">가정 사용량 = 평균 W ÷ 1,000 × 하루 시간 × 해당 월 일수<br />비교용 금액 = 사용량 × 직접 입력한 가정 단가</p>
@@ -100,5 +100,7 @@ quoteForm.addEventListener('input',()=>{quoteResult.hidden=true;});
 energyForm.addEventListener('input',()=>{energyResult.hidden=true;});
 quoteForm.addEventListener('reset',()=>{quoteResult.hidden=true;});
 energyForm.addEventListener('reset',()=>{energyResult.hidden=true;setTimeout(toggleMode,0);});
+document.querySelector<HTMLButtonElement>('#ipju-calc-btn')!.disabled = false;
+document.querySelector<HTMLButtonElement>('#jeongi-calc-btn')!.disabled = false;
 </script>
 </Layout>

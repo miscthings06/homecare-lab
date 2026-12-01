@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout
@@ -8,23 +9,24 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>생활서비스 신청처·연락처</strong></div>
-  <div class="article-meta"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">이사 생활서비스 신청처 — 누구에게 무엇을 요청할까요?</h1>
+  <p class="article-lead">서비스를 고를 때보다 신청할 때 더 헷갈리는 것은 <strong>계약자, 실제 작업자, 건물 관리자</strong>가 다를 수 있다는 점입니다. 아래 표는 신청 경로와 준비할 정보 안내입니다. 예약·연결을 대행하는 페이지가 아니며, 실제 처리 일정은 각 기관에서 확인해야 합니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 31일" publishTime="오후" reviewDate="2026년 12월 2일" reviewCriteria="공식 접수 채널을 확인하고 예약 기간·대리 신청·명의 변경을 구분. 전국 공통 처리시간 주장을 제거" sources={[{"label":"SK브로드밴드 고객센터","url":"https://www.bworld.co.kr/m/customer/center/service.do?menu_id=C02000000"},{"label":"서울도시가스 전출입","url":"https://www.seoulgas.co.kr/front/customer/checkInOut"},{"label":"폐가전 이용안내","url":"https://www.15990903.or.kr/portal/cnts/userGuide.do"},{"label":"정부24 전입신고","url":"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000016&CappBizSubType=1"}]} />
+  <ArticleToc />
 
-  <h1>이사 생활서비스 신청처 — 누구에게 무엇을 요청할까요?</h1>
-<p>서비스를 고를 때보다 신청할 때 더 헷갈리는 것은 <strong>계약자, 실제 작업자, 건물 관리자</strong>가 다를 수 있다는 점입니다. 아래 표는 신청 경로와 준비할 정보 안내입니다. 예약·연결을 대행하는 페이지가 아니며, 실제 처리 일정은 각 기관에서 확인해야 합니다.</p>
-<h2>신청처를 잘못 찾지 않는 표</h2>
+<h2 id="section-1">신청처를 잘못 찾지 않는 표</h2>
 <div class="table-wrap"><table><thead><tr><th>업무</th><th>첫 문의처</th><th>준비할 정보</th><th>완료 확인</th></tr></thead><tbody><tr><td>인터넷·TV 이전</td><td>현재 계약 통신사의 공식 앱·고객센터</td><td>명의자, 새 주소, 상품 구성, 희망일</td><td>설치 가능·방문 확정·변경 요금</td></tr><tr><td>도시가스 전출·전입</td><td>각 주소 관할 공급사</td><td>고객번호, 주소, 기기, 이사일</td><td>정산·막음조치·연결 예약</td></tr><tr><td>렌탈 가전 이전</td><td>계약한 브랜드 또는 서비스 사업자</td><td>모델, 계약번호, 철거·운반·재설치 필요</td><td>누가 각 작업을 하는지와 비용</td></tr><tr><td>폐가전 수거</td><td>E-순환거버넌스 공식 예약·1599-0903</td><td>품목·규격·수량·동선·철거 여부</td><td>수거 대상과 예약일</td></tr><tr><td>청소</td><td>선택한 청소사업자</td><td>공간·오염 사진·빈집 여부·가능 시간</td><td>포함 범위·추가비·검수 조건</td></tr><tr><td>전입신고</td><td>정부24 또는 관할 읍·면·동</td><td>신고자·전입 세대에 필요한 서류</td><td>접수만 아닌 처리 완료</td></tr><tr><td>건물 이사 등록</td><td>관리사무소 또는 관리 담당자</td><td>차량·엘리베이터·작업 시간</td><td>출입·주차·사용료 확정</td></tr></tbody></table></div>
-<h2>공식 접수 경로 예시</h2>
+<h2 id="section-2">공식 접수 경로 예시</h2>
 <ul><li><a href="https://www.bworld.co.kr/m/customer/center/service.do?menu_id=C02000000" rel="noopener">SK브로드밴드 B world 바로 고객센터</a>: 이전 설치와 일정 변경 메뉴를 확인할 수 있습니다. 다른 통신사 고객은 본인 계약 채널을 이용합니다.</li><li><a href="https://www.seoulgas.co.kr/front/customer/checkInOut" rel="noopener">서울도시가스 전출입 안내</a>: 해당 공급권역 사례입니다. 고지서와 주소로 관할 공급사를 확인한 뒤 접수합니다.</li><li><a href="https://www.15990903.or.kr/portal/main/main.do" rel="noopener">폐가전 방문수거 예약</a>: 품목·크기와 지역별 예약 가능일을 확인합니다.</li><li><a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000016&amp;CappBizSubType=1" rel="noopener">정부24 전입신고</a>: 신청 자격·서류·처리 안내를 확인합니다.</li></ul>
-<h2>“온라인 신청”과 “당일 작업”을 혼동하지 마세요</h2>
+<h2 id="section-3">“온라인 신청”과 “당일 작업”을 혼동하지 마세요</h2>
 <p>신청 창구가 상시 열려 있어도 기사 방문이나 민원 처리는 별도 일정입니다. 인터넷 2~4주·가스 당일·렌탈 3~7일처럼 모두에게 같은 기간을 제시하지 않습니다. 주소의 서비스 가능 여부, 현장 설비, 담당자 일정이 확인돼야 합니다.</p>
 <p>특히 가스는 당일 신청하면 바로 연결된다고 생각하지 마세요. 서울도시가스 예약 채널처럼 당일 접수가 불가한 경우가 있습니다. 가스 안전 연결과 요금 정산은 <a href="/isa-junbi/dosigas/">전출입 상세 안내</a>를 먼저 확인합니다.</p>
-<h2>가족이 대신 신청할 때</h2>
+<h2 id="section-4">가족이 대신 신청할 때</h2>
 <p>청소 일정 조율과 통신 계약 변경·해지는 권한과 확인 절차가 다릅니다. 부모님 동의를 받고 사업자에게 대리 신청 가능 범위와 서류를 물어보세요. 정부24 온라인 전입신고는 대리 신청이 불가합니다. 방문 신청도 위임장만 있으면 누구나 가능하다고 단정하지 말고 관계·서류 조건을 확인합니다.</p>
-<h2>상담 후 남길 공통 메모</h2>
+<h2 id="section-5">상담 후 남길 공통 메모</h2>
 <p>기관명 / 접수일 / 상담·예약번호 / 계약 명의 / 요청 작업 / 확정 날짜 / 비용과 제외 항목 / 변경·취소 방법 / 완료 확인을 기록합니다. 개인정보는 공개 댓글이나 비교 견적 게시판에 올리지 않고, 공식 채널에 필요한 범위만 제출하세요.</p>
-<h2>누구의 업무인지 불명확하면</h2>
+<h2 id="section-6">누구의 업무인지 불명확하면</h2>
 <p>“이사팀이 하겠지”라고 두지 말고 운반·철거·연결 담당을 각각 확인합니다. 빌트인·벽걸이·가스 작업은 현장 조건에 따라 별도 전문 작업이 필요합니다. 관리사무소가 접수를 도와줬더라도 통신·렌탈 계약 내용과 비용은 해당 사업자에게 직접 확인하세요.</p>
 <div class="related-posts">
     <h3>관련 글</h3>

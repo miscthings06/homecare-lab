@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
   {
@@ -23,31 +24,34 @@ const sources = [
 <Layout title="겨울 난방비 줄이기 — 고지서·보일러 설정·안전 점검 순서" description="도시가스 사용량과 열량을 구분하고 난방·온수 설정을 확인합니다. 단열 점검과 비교 기록으로 절감 가능성을 찾되 안전·동파 조건을 우선합니다." cover="/images/covers/nanbangbi-jeollyak.jpg">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a></div>
-  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
+  <h1 id="article-title">겨울 난방비 줄이기 — 고지서·보일러 설정·안전 점검 순서</h1>
+  <p class="article-lead">난방비가 늘었다면 보일러 온도를 바꾸기 전에 사용 기간과 사용량부터 확인하세요. 날씨가 더 추웠거나 검침일수가 길어진 것인지, 요금 단가가 바뀐 것인지 구분해야 실제로 줄일 수 있는 부분이 보입니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 24일" publishTime="오전" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="서울도시가스 요금 산식과 청구서 안내, 경동나비엔 NR-60E 설명서, 행정안전부 보일러 안전 안내" sources={sources} sourceNote="개별 도시가스 난방을 중심으로 설명합니다. 지역난방·중앙난방·전기난방에 동일한 요금식이나 설정을 적용하지 않습니다. 고정 절감률·회수기간은 보장하지 않습니다." />
-  <h1>겨울 난방비 줄이기 — 고지서·보일러 설정·안전 점검 순서</h1>
-  <p>난방비가 늘었다면 보일러 온도를 바꾸기 전에 사용 기간과 사용량부터 확인하세요. 날씨가 더 추웠거나 검침일수가 길어진 것인지, 요금 단가가 바뀐 것인지 구분해야 실제로 줄일 수 있는 부분이 보입니다.</p>
-<h2>1. 우리 집 난방 방식부터 확인합니다</h2>
+  <ArticleToc />
+
+
+<h2 id="section-1">1. 우리 집 난방 방식부터 확인합니다</h2>
 <div class="table-wrap"><table><caption>난방 방식에 따라 확인할 고지서</caption><thead><tr><th>난방 방식</th><th>확인 자료</th><th>섞어 계산하지 않을 항목</th></tr></thead><tbody>
 <tr><td>개별 도시가스 보일러</td><td>가스 사용량·열량·지역 단가</td><td>취사와 급탕 사용도 가스량에 포함될 수 있음</td></tr>
 <tr><td>지역·중앙난방</td><td>관리비의 난방·급탕·기본료·공동분</td><td>가스 계량기 공식과 다름</td></tr>
 <tr><td>전기난방·히트펌프</td><td>전기 kWh와 계약 요금</td><td>도시가스 MJ 단가를 적용하지 않음</td></tr></tbody></table></div>
-<h2>2. 가스는 계량기 부피와 청구 열량이 다릅니다</h2>
+<h2 id="section-2">2. 가스는 계량기 부피와 청구 열량이 다릅니다</h2>
 <p><a href="https://www.seoulgas.co.kr/front/payment/costCount">서울도시가스 공식 산식</a>은 사용량에 보정계수와 평균열량을 반영한 뒤 단가·기본료 등과 세금을 적용합니다. 계량기에 표시된 ㎥에 원/MJ 단가를 바로 곱하면 단위가 맞지 않습니다. 지역과 사용 기간에 맞는 고지서 수치를 사용하세요.</p>
 <p>납부액만 비교하면 미납금이나 할인 변화가 절전 효과처럼 보일 수 있습니다. <a href="https://www.seoulgas.co.kr/front/customer/infoBill">청구서 읽는 방법</a>을 참고해 사용 기간, ㎥, MJ, 단가, 기본료, 할인, 당월 청구액을 각각 적으세요. 이 글은 전국 공통 가스 단가를 제시하지 않습니다.</p>
-<h2>3. 실내·온돌·온수는 다른 설정입니다</h2>
+<h2 id="section-3">3. 실내·온돌·온수는 다른 설정입니다</h2>
 <p>실내 모드는 조절기 주변 공기 온도, 온돌 모드는 난방수 온도를 기준으로 운전하는 방식입니다. 생활용 온수 설정은 샤워·세면의 물 온도와 관련된 별도 항목입니다. 제품에 따라 이름과 동작 방식이 달라 설명서를 확인해야 합니다.</p>
 <p>예를 들어 <a href="https://static.navienhouse.com/data/navienhouse/upload/products/product-doc/20240905100544283.pdf">경동나비엔 NR-60E 설명서</a>는 조절기가 외풍·직사광선·열원의 영향을 받으면 실내 온도 인식에 오차가 생길 수 있다고 안내합니다. “실내 모드가 어느 집에서나 가장 저렴하다”는 결론은 여기서 나오지 않습니다.</p>
 <ul><li>보일러 본체뿐 아니라 온도조절기 모델명을 확인합니다.</li><li>현재 실내·온돌·급탕 중 어떤 값을 바꾸는지 확인합니다.</li><li>한 번에 한 설정만 바꾸고 쾌적함과 사용량을 함께 기록합니다.</li><li>어린이·고령자 등에게 필요한 온도를 절감 목표 때문에 과도하게 낮추지 않습니다.</li></ul>
-<h2>4. 단열과 안전을 함께 점검합니다</h2>
+<h2 id="section-4">4. 단열과 안전을 함께 점검합니다</h2>
 <p>창문 틈과 문틈의 불필요한 외풍을 점검하고, 필요한 곳의 커튼·보온을 검토하세요. 다만 <strong>보일러실의 환기구나 배기통을 찬바람이 들어온다는 이유로 막으면 안 됩니다.</strong> 배기통 이상·평소와 다른 소음이나 작동은 전문 점검 대상입니다. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148907367">행정안전부 일산화탄소 예방 안내</a></p>
 <p>가스 냄새나 일산화탄소 경보 등 이상이 있으면 절약 점검을 중단하고 안전한 장소로 벗어난 뒤 긴급 신고·가스 공급사 안내를 받으세요. 가스 밸브·연소부·배기통 수리나 모델을 확인하지 않은 압력 조정·물 보충을 이 글대로 직접 시행하지 않습니다.</p>
-<h2>5. 절약 효과를 비교할 기록</h2>
+<h2 id="section-5">5. 절약 효과를 비교할 기록</h2>
 <div class="table-wrap"><table><caption>설정 변경 전후의 비교 양식</caption><thead><tr><th>항목</th><th>기록 이유</th></tr></thead><tbody>
 <tr><td>기간·일수·사용 MJ</td><td>일수 차이를 나눠 보고 원 단가 변화를 분리</td></tr><tr><td>외기온·재실 시간</td><td>날씨와 생활 차이 확인</td></tr><tr><td>모드·설정값</td><td>어떤 조건을 바꿨는지 확인</td></tr><tr><td>온수 사용·방 수</td><td>난방 외 사용과 가열 면적의 변화 확인</td></tr><tr><td>실내 체감·결로·불편</td><td>비용만 낮추고 필요한 환경을 잃지 않았는지 확인</td></tr></tbody></table></div>
 <p>가상으로 30일 동안 3,000MJ면 하루 100MJ, 다음 28일 동안 2,800MJ도 하루 100MJ입니다. 총 사용량은 줄었지만 일수로 나누면 같다는 예입니다. 이것만으로 단열이나 설정의 효과를 입증할 수는 없고 날씨 차이도 봐야 합니다.</p>
 <h3>1도 낮추면 7% 절약된다고 계산해도 되나요?</h3><p>개별 집의 보장 절감률로 사용하지 않습니다. “2도면 14%”처럼 선형으로 확장한 예시도 삭제했습니다. 보일러 교체 역시 연식만 아니라 안전 상태·수리 견적·실제 사용량과 교체 총비용을 함께 판단해야 합니다.</p>
 <p>외출·예약의 구체적인 차이는 <a href="/jeolryak/boiler-oechul-mode/">보일러 모드 확인 가이드</a>에서 이어집니다.</p>
-  <div class="related-posts"><h2>이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
+  <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
 </div>
 </Layout>

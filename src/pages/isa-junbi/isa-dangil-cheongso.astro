@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout
@@ -8,23 +9,24 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>이사 당일 청소·정리 순서</strong></div>
-  <div class="article-meta"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">이사 당일 청소·짐 정리 — 빈집 확인부터 첫날 생활까지</h1>
+  <p class="article-lead">이사 당일 계획의 출발점은 시각표가 아니라 <strong>열쇠를 언제 받고, 어느 공간을 언제 사용할 수 있는지</strong>입니다. 모든 집이 오전 청소·오후 반입을 할 수 있는 것은 아닙니다. 기존 거주자 퇴실, 공사, 청소, 검수, 반입 시간을 실제 조건에 맞춰 조율하세요.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 30일" publishTime="오후" reviewDate="2026년 12월 2일" reviewCriteria="가스 사전예약·전입신고·제조사 냉장고 설치 안내 확인. 안전한 작업 선후 관계를 편집 체크리스트로 제시" sources={[{"label":"서울도시가스 예약 안내","url":"https://www.seoulgas.co.kr/mobile/nonCustomer/reserveInOut"},{"label":"LG 냉장고 설치 후 냉각 안내","url":"https://www.lge.co.kr/support/solutions-20151782837178"},{"label":"정부24 전입신고","url":"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000016&CappBizSubType=1"}]} />
+  <ArticleToc />
 
-  <h1>이사 당일 청소·짐 정리 — 빈집 확인부터 첫날 생활까지</h1>
-<p>이사 당일 계획의 출발점은 시각표가 아니라 <strong>열쇠를 언제 받고, 어느 공간을 언제 사용할 수 있는지</strong>입니다. 모든 집이 오전 청소·오후 반입을 할 수 있는 것은 아닙니다. 기존 거주자 퇴실, 공사, 청소, 검수, 반입 시간을 실제 조건에 맞춰 조율하세요.</p>
-<h2>작업 순서와 다음 단계로 넘어갈 기준</h2>
+<h2 id="section-1">작업 순서와 다음 단계로 넘어갈 기준</h2>
 <div class="table-wrap"><table><thead><tr><th>순서</th><th>할 일</th><th>다음 단계 조건</th></tr></thead><tbody><tr><td>1. 빈집 인수</td><td>하자·계량기·옵션 가전 상태 기록</td><td>기존 흠집과 작업 중 발생한 손상 구분</td></tr><tr><td>2. 필요 작업</td><td>합의한 수리·청소, 설치 동선 확보</td><td>작업 종료·표면 건조·환기·검수</td></tr><tr><td>3. 반입</td><td>가구 위치 안내, 통로·출입구 확보</td><td>방별 짐 확인, 작업자 이동 안전</td></tr><tr><td>4. 전문 연결</td><td>가스·급배수·벽걸이 등 예약 작업</td><td>담당자의 안전 확인·작동 점검</td></tr><tr><td>5. 첫날 정리</td><td>식품·필수 의약품·침구·세면도구</td><td>필수 생활 기능과 수면 공간 확보</td></tr></tbody></table></div>
-<h2>청소와 이사팀이 겹치면 어떻게 하나요?</h2>
+<h2 id="section-2">청소와 이사팀이 겹치면 어떻게 하나요?</h2>
 <p>정해진 “2~4시간 청소”를 전제로 반입 시간을 잡지 않습니다. 공간·작업 범위에 따른 실제 예상 종료 시각, 지연 시 연락 기준과 대기료를 양쪽에 확인하세요. 같은 날 전체 청소가 어렵다면 욕실·주방·침실 등 필요한 구역을 우선 합의하고, 남은 작업 일정을 나누는 방법도 있습니다.</p>
 <p>짐이 있는 상태에서 진행하는 청소는 접근 범위가 달라집니다. 업체가 가구를 옮기는지, 파손 책임과 추가비가 어떻게 되는지 확인해야 합니다. 스스로 무거운 가구를 옮기거나 외창 청소를 시도하지 마세요.</p>
-<h2>가전은 놓는 것과 연결하는 것이 다릅니다</h2>
+<h2 id="section-3">가전은 놓는 것과 연결하는 것이 다릅니다</h2>
 <ul><li><strong>냉장고:</strong> 이동 방식·모델별 전원 연결 지침과 식품 보관 가능 상태를 확인합니다. 모든 모델에 1~2시간 대기 규칙을 적용하지 않습니다. LG도 초기 설치·재설치 후 충분한 냉각까지 시간이 걸릴 수 있다고 안내합니다.</li><li><strong>세탁기:</strong> 수평·급배수·운송 고정부품 등은 설치 담당자가 모델 지침에 따라 확인하도록 합니다. 누수가 의심되면 가동을 멈춥니다.</li><li><strong>가스:</strong> 이사 전에 예약한 자격 있는 담당자가 연결·안전 확인을 해야 합니다. 당일 저녁 처음 신청하는 일정이나 임의 개통을 피하세요.</li><li><strong>정수기·비데:</strong> 렌탈 계약의 이전 설치 절차와 누수·전원 조건을 확인합니다.</li></ul>
-<h2>첫날 가방은 이삿짐과 분리</h2>
+<h2 id="section-4">첫날 가방은 이삿짐과 분리</h2>
 <p>계약서·신분증·휴대전화 충전기, 필요한 의약품과 복용 정보, 세면도구·갈아입을 옷·침구, 물과 간단한 식사 수단을 따로 준비합니다. 냉장·냉동 식품은 다른 정리보다 보관 상태를 먼저 살펴야 합니다. 설치가 늦어질 가능성이 있으면 식품량을 줄이고 보냉 대안을 마련하세요.</p>
-<h2>당일 확인할 짧은 목록</h2>
+<h2 id="section-5">당일 확인할 짧은 목록</h2>
 <ul class="checklist"><li>출입 카드·도어락 인계와 필요한 보안 설정</li><li>짐 수량·외관 확인, 이상 사진·작업 기록</li><li>출입구·피난 동선을 박스로 막지 않기</li><li>바닥 물기·전선·포장재 등 걸림 요소 정리</li><li>정산 내역·추가 작업 동의·영수증 보관</li><li>전입신고 등 별도 행정 처리의 완료 여부 확인</li></ul>
-<h2>늦게 하자를 발견했다면</h2>
+<h2 id="section-6">늦게 하자를 발견했다면</h2>
 <p>입주 당일 기록이 가장 명확할 수 있지만 그날 발견하지 못했다고 모든 권리를 잃는 것은 아닙니다. 발견 시점과 상태를 남기고 임대인·사업자에게 신속히 통보하세요. 수리비와 책임은 계약 및 원인에 따라 확인해야 하며, 사진만으로 자동 배상되는 것은 아닙니다.</p>
 <div class="related-posts">
     <h3>관련 글</h3>

@@ -1,26 +1,30 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="냉장고 렌탈 vs 구매 — 설치 공간·전력량·서비스 비교" description="냉장고의 용량 외에 반입 경로와 문 열림을 확인하고, 월간소비전력량과 실제 전기요금을 구분합니다. 구매·렌탈 견적에 같은 비용을 적용하는 비교 기준입니다.">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>냉장고 렌탈</strong></div>
-  <div class="article-meta">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">냉장고 렌탈과 구매, 용량보다 먼저 들어갈 공간을 확인하세요</h1>
+  <p class="article-lead">같은 용량이어도 문 구성과 깊이, 설치에 필요한 여유 공간은 다를 수 있습니다. 냉장고는 제품값만 비교하기 전에 <strong>집 안까지 들어오는지, 문과 서랍이 열리는지, 필요한 수납을 제공하는지</strong> 확인해야 합니다.</p>
+  <div class="article-meta article-meta-duplicate">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 15일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="LG 냉장고 설치 도면과 삼성 공식 월간소비전력량 설명 대조" sources={[
     {label:'LG 냉장고 설치가이드',url:'https://www.lge.co.kr/story/setup-guide/refrigerator-installation-guide'},
     {label:'삼성 냉장고 소비전력·전력량 설명',url:'https://www.samsungsvc.co.kr/solution/38580?sns=Y'},
   ]} sourceNote="제조사 안내는 설치·표시 수치를 이해하는 근거입니다. 현재 냉장고 가격이나 평균 수명·수리비를 확인한 자료는 아닙니다." />
-  <h1>냉장고 렌탈과 구매, 용량보다 먼저 들어갈 공간을 확인하세요</h1>
-  <p>같은 용량이어도 문 구성과 깊이, 설치에 필요한 여유 공간은 다를 수 있습니다. 냉장고는 제품값만 비교하기 전에 <strong>집 안까지 들어오는지, 문과 서랍이 열리는지, 필요한 수납을 제공하는지</strong> 확인해야 합니다.</p>
+  <ArticleToc />
+
+
   <p>기존의 용량별 평균 월 요금, 등급 간 고정 절약률, ‘장기 사용이면 구매가 유리하다’는 결론을 제거했습니다. 전기요금을 구매 쪽에만 더했던 불균형한 비교도 사용하지 않습니다.</p>
-  <h2>1. 설치 공간은 세 구역으로 나눠 측정합니다</h2>
+  <h2 id="section-1">1. 설치 공간은 세 구역으로 나눠 측정합니다</h2>
   <div class="table-wrap"><table><thead><tr><th>구역</th><th>측정할 것</th><th>놓치기 쉬운 점</th></tr></thead><tbody>
     <tr><td>반입 경로</td><td>엘리베이터·현관·복도·방문 폭과 높이</td><td>회전 공간과 문턱, 분리 운반 가능 여부</td></tr>
     <tr><td>설치 자리</td><td>가로·높이·깊이와 주변 벽·가구</td><td>본체 치수와 제조사 요구 여유 공간의 차이</td></tr>
     <tr><td>실제 사용 공간</td><td>도어 열림·서랍 인출·통행 위치</td><td>문이 열려도 안쪽 서랍이 끝까지 안 빠질 수 있음</td></tr>
   </tbody></table></div>
   <p>LG 공식 설치가이드는 모델과 조합별 도면을 제공하며, 제품 수치와 필요 공간을 구분합니다. 프리스탠딩·빌트인·페어 설치의 수치를 섞지 말고 정확한 모델의 도면을 사용하세요. 좁은 간격으로 설치되는 특정 시리즈의 설명을 다른 냉장고에 적용하면 안 됩니다.</p>
-  <h2>2. 용량 숫자를 우리 집 수납 방식으로 번역합니다</h2>
+  <h2 id="section-2">2. 용량 숫자를 우리 집 수납 방식으로 번역합니다</h2>
   <ul>
     <li>냉장·냉동 각각 필요한 공간을 나눕니다.</li>
     <li>큰 냄비·병·밀폐용기 등 자주 넣는 물건의 치수를 확인합니다.</li>
@@ -28,12 +32,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <li>정수·제빙 기능이 있으면 급수 연결과 소모품 관리도 별도로 확인합니다.</li>
   </ul>
   <p>가족 수만으로 필요한 리터 수를 고정하지 않습니다. 보관 습관과 구매 주기가 다르므로 기존 냉장고에서 부족한 구역을 먼저 적어보세요.</p>
-  <h2>3. 효율등급과 월간소비전력량은 함께 봅니다</h2>
+  <h2 id="section-3">3. 효율등급과 월간소비전력량은 함께 봅니다</h2>
   <p>삼성전자서비스는 냉장고의 <strong>월간 표준 소비전력량</strong>을 정해진 시험 조건에서 측정한 값으로 설명하고, 라벨의 kWh/월과 정격소비전력을 구분합니다. 실제 사용량은 환경·운전 상태에 따라 달라질 수 있습니다. ‘1등급이면 모든 5등급 제품보다 몇 % 절약’이라는 공통 비율은 쓰지 않습니다.</p>
   <h3>설명용 가상 비교</h3>
   <p>비슷한 용도·용량의 후보 A와 B의 표시 전력량이 각각 월 24kWh와 30kWh라고 가정하면, 차이는 월 6kWh입니다. 이 차이가 일정하다고 가정한 6년의 합은 <strong>(30 − 24) × 12 × 6 = 432kWh</strong>입니다. 실제 제품 수치나 절감 보장이 아닙니다.</p>
   <p>432kWh를 그대로 특정 원화 금액으로 바꾸지는 않습니다. 월별 가정 전체 사용량과 적용 요금이 필요합니다. 동일 냉장고를 구매와 렌탈로 비교한다면 운전 조건도 같게 두고 전기요금을 양쪽에 동일하게 처리합니다.</p>
-  <h2>4. 구독 관리와 제품 보증을 구분합니다</h2>
+  <h2 id="section-4">4. 구독 관리와 제품 보증을 구분합니다</h2>
   <div class="table-wrap"><table><thead><tr><th>견적서에 적을 것</th><th>구체적으로 물어볼 내용</th></tr></thead><tbody>
     <tr><td>서비스 작업</td><td>점검·세척·소모품 중 무엇을 몇 회 제공하는가?</td></tr>
     <tr><td>수리 보장</td><td>본체·부품별 기간, 출장비와 제외 사유는 무엇인가?</td></tr>
@@ -42,7 +46,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <tr><td>기존 냉장고</td><td>철거·수거 포함 여부와 수거 조건은 무엇인가?</td></tr>
   </tbody></table></div>
   <p>식품 손해가 언제나 보상되거나 언제나 보상되지 않는다고 판단하지 않습니다. 고장 당시 상태와 접수 기록을 남기고 계약·보증 조건에 따라 문의하세요. 새 제품 설치와 기존 제품 수거도 별개로 확정합니다.</p>
-  <h2>5. 구매·렌탈을 비교할 최종 합계</h2>
+  <h2 id="section-5">5. 구매·렌탈을 비교할 최종 합계</h2>
   <p>구매는 실결제액 + 확인된 설치·관리 비용, 렌탈은 전체 회차의 월 납부액 + 별도 설치·관리·종료 비용으로 시작합니다. 할인이 이미 들어간 금액에서 같은 혜택을 다시 빼지 않습니다. 수리·이전 비용처럼 아직 모르는 금액은 합계 옆에 별도로 적습니다.</p>
   <p>가격이 비슷하다면 낮은 월 요금보다 설치 적합성과 필요한 수납, 실제 제공되는 서비스의 차이를 기준으로 결정하세요.</p>
   <div class="related-posts"><h3>함께 확인하기</h3><div class="related-grid">

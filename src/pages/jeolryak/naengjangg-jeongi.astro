@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
   {
@@ -19,26 +20,29 @@ const sources = [
 <Layout title="냉장고 전기요금 확인법 — 라벨·실측·교체 비용 비교" description="냉장고의 월간소비전력량을 읽고 실제 사용량을 기록하는 방법을 설명합니다. 식품 보관을 해치지 않는 점검과 교체 비용의 회수 계산을 구분합니다." noindex>
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a></div>
-  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
+  <h1 id="article-title">냉장고 전기요금 확인법 — 라벨·실측·교체 비용 비교</h1>
+  <p class="article-lead">냉장고는 계속 켜져 있지만 항상 같은 전력으로 작동하지는 않습니다. 명판의 W에 24시간을 곱하기보다 월간소비전력량(kWh/월)을 먼저 보고, 우리 집에서는 일정 기간의 누적 사용량을 확인하는 편이 낫습니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 26일" publishTime="오전" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="한국에너지공단 냉장고 월간소비전력량 표시, 식약처 냉장 보관 안내" sources={sources} sourceNote="특정 제품 실측이나 교체 권유가 아닙니다. 예시의 소비전력량·구매비는 가상의 계산 입력이며 식품 보관 조건은 식품 표시와 제품 설명서를 우선합니다." />
-  <h1>냉장고 전기요금 확인법 — 라벨·실측·교체 비용 비교</h1>
-  <p>냉장고는 계속 켜져 있지만 항상 같은 전력으로 작동하지는 않습니다. 명판의 W에 24시간을 곱하기보다 월간소비전력량(kWh/월)을 먼저 보고, 우리 집에서는 일정 기간의 누적 사용량을 확인하는 편이 낫습니다.</p>
-<h2>1. 리터와 등급만으로 요금을 정하지 마세요</h2>
+  <ArticleToc />
+
+
+<h2 id="section-1">1. 리터와 등급만으로 요금을 정하지 마세요</h2>
 <p><a href="https://eep.energy.or.kr/certification/certi_list_252.aspx">공단 냉장고 제품검색</a>은 용량, 효율등급, 월간소비전력량을 따로 보여줍니다. 같은 1등급이라도 크기·냉동실 구성·추가 기능이 다르면 총 사용량이 같지 않습니다. 대형 1등급이 소형 3등급보다 무조건 적게 쓰는 것도 아닙니다.</p>
 <ul><li>정확한 모델명과 제조일자</li><li>총 용량과 냉장·냉동 공간 구성</li><li>월간소비전력량의 수치와 단위</li><li>설치 여유 공간, 문 열림 방향, 보관에 필요한 실제 용량</li></ul>
 <p>라벨의 전기요금 표시는 비교용 조건에 따른 값입니다. 가정의 누진구간·할인까지 반영한 개인 청구서가 아닙니다.</p>
-<h2>2. 월 30kWh라는 가상 라벨을 읽는 예</h2>
+<h2 id="section-2">2. 월 30kWh라는 가상 라벨을 읽는 예</h2>
 <p>가상의 냉장고 라벨이 30kWh/월이라고 가정하면, 비교용 연간 전력량은 30×12=<strong>360kWh</strong>입니다. 이를 실제 연간 요금으로 곧바로 환산하지 않습니다. 여름과 겨울의 사용 환경과 가정의 전체 사용량이 달라지기 때문입니다.</p>
 <p>실제 사용량을 알고 싶다면 적합한 계측 장치로 여러 날 누적값을 기록하세요. 예를 들어 7일 동안 7.7kWh를 썼다는 <strong>가상 측정치</strong>라면 하루 평균 1.1kWh, 같은 조건 30일 환산은 33kWh입니다. 이 한 주가 한여름인지, 문을 자주 열었는지, 새 식품을 많이 넣었는지도 함께 기록합니다.</p>
-<h2>3. 절전보다 먼저 지킬 것은 보관 조건입니다</h2>
+<h2 id="section-3">3. 절전보다 먼저 지킬 것은 보관 조건입니다</h2>
 <p>식품의 보관 온도·소비기한과 냉장고 설명서를 우선하세요. 전기료를 줄이려고 온도를 무조건 높이거나 야간에 전원을 끄지 않습니다. 김치·육류·채소 등 보관 종류가 다른 칸을 하나의 권장 온도로 통일해서도 안 됩니다.</p>
 <p>냉장·냉동 식품은 구입 후 적절히 보관하고, 뜨거운 음식을 많이 넣어 주변 식품 온도가 올라가지 않도록 관리해야 합니다. 그렇다고 절전을 이유로 조리한 음식을 장시간 실온에 방치하는 방법을 권하지 않습니다. 식품별 냉각·보관 지침을 확인하세요. <a href="https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs001&amp;menu_no=3120&amp;ntctxt_no=21709">식약처 냉장고 보관 안내</a></p>
-<h2>4. 교체 전에 확인할 낮은 비용의 점검</h2>
+<h2 id="section-4">4. 교체 전에 확인할 낮은 비용의 점검</h2>
 <ul><li>문틈에 용기나 포장재가 끼어 완전히 닫히지 않는지 봅니다.</li><li>냉기 출구를 식품으로 가리지 않았는지 설명서의 배치 안내와 비교합니다.</li><li>벽과의 간격·빌트인 설치 공간은 해당 모델 규격을 확인합니다. 모든 제품에 같은 10cm를 적용하지 않습니다.</li><li>문 패킹 손상, 반복적인 성에·누수·냉각 이상은 서비스 점검 대상입니다. 전기료만 보고 내부를 분해하지 않습니다.</li></ul>
-<h2>5. 전기료 때문에 새 제품을 살 때의 손익분기</h2>
+<h2 id="section-5">5. 전기료 때문에 새 제품을 살 때의 손익분기</h2>
 <p>가상으로 기존 제품 45kWh/월, 후보 제품 30kWh/월이라면 라벨상 차이는 연 180kWh입니다. 실제 절약액은 월별 전체 요금 차이로 추정해야 합니다. 그 결과를 연 36,000원이라고 <strong>가정</strong>하고 추가 교체비가 600,000원이라면 단순 회수기간은 600,000÷36,000≈16.7년입니다.</p>
 <p>이 예시는 제품 수명이나 절감 보증이 아닙니다. 고장 수리비·배송과 철거·잔존가치·향후 사용 기간은 별도로 판단해야 합니다. 멀쩡한 냉장고를 바꾸는 경우에는 새 제품의 전체 구입비를, 어차피 교체해야 한다면 후보 제품 사이의 가격 차이를 비교하는 편이 질문에 맞습니다.</p>
 <h3>오래된 제품이면 무조건 교체할까요?</h3><p>연식만으로 판단하지 않습니다. 현재 냉각 상태, 실측 사용량, 수리 견적, 필요한 용량을 함께 봅니다. 과거 글의 “10년이면 연 몇만 원 절약” 같은 보편적 보장은 삭제했습니다.</p>
-  <div class="related-posts"><h2>이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
+  <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
 </div>
 </Layout>

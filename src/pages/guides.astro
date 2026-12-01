@@ -4,6 +4,7 @@ const articleSources = import.meta.glob('./{cheongso,rental,isa-junbi,jeolryak}/
 const articles = Object.entries(articleSources).filter(([path]) => !path.endsWith('/index.astro')).map(([path, source]) => ({
   href: path.replace(/^\./, '').replace(/\.astro$/, '/'),
   title: String(source).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() || path,
+  searchText: [String(source).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '', ...[...String(source).matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(match=>match[1])].join(' ').replace(/<[^>]*>/g,' '),
 })).sort((a,b) => a.title.localeCompare(b.title, 'ko'));
 const topics = [
   {href:'/cheongso/', title:'청소비용', description:'청소 범위와 추가 항목을 정리하고, 같은 조건으로 견적을 비교하세요.', links:[['/cheongso/cheongso-gyeonjeok-checklist/','견적 요청 전 체크리스트'],['/cheongso/ipju-cheongso-chukaiyogeum/','추가요금 확인 항목']]},
@@ -15,13 +16,63 @@ const topics = [
 <Layout title="생활비 가이드 — 청소·렌탈·이사·절약" description="청소비용, 가전렌탈, 이사준비, 생활비 절감 가이드를 한곳에서 찾아보세요. 기존 글은 각 주제별 목록에서 모두 확인할 수 있습니다.">
   <div class="container guide-hub">
     <p class="breadcrumb"><a href="/">홈</a><span>›</span><strong>생활비 가이드</strong></p>
-    <h1>어떤 생활비가 궁금하세요?</h1><p class="lead">필요한 주제를 고르면 기존 가이드 전체를 볼 수 있습니다.</p>
-    <div class="topic-grid">{topics.map(topic=><section><h2><a href={topic.href}>{topic.title} <span aria-hidden="true">↗</span></a></h2><p>{topic.description}</p><ul>{topic.links.map(([href,label])=><li><a href={href}>{label} →</a></li>)}</ul><details><summary>전체 글 목록 ({articles.filter(a=>a.href.startsWith(topic.href)).length}편)</summary><ul>{articles.filter(a=>a.href.startsWith(topic.href)).map(article=><li><a href={article.href}>{article.title}</a></li>)}</ul></details><a class="all-link" href={topic.href}>{topic.title} 주제 안내 →</a></section>)}</div>
+    <h1>어떤 생활비가 궁금하세요?</h1><p class="lead">처음이라면 주제별 시작 가이드부터, 궁금한 것이 있다면 검색으로 찾아보세요.</p>
+    <section id="guide-search" class="guide-search" aria-label="가이드 검색과 주제 선택" hidden>
+      <form id="guide-search-form" role="search">
+        <label for="guide-query">가이드 검색</label>
+        <div class="search-row"><input id="guide-query" type="search" maxlength="100" placeholder="예: 정수기 필터, 이사, 전기요금" autocomplete="off" aria-controls="guide-results" /><button type="submit">찾기</button></div>
+      </form>
+      <div class="search-topics" role="group" aria-label="검색 주제"><button type="button" data-guide-topic="all" aria-pressed="true">전체</button>{topics.map(topic=><button type="button" data-guide-topic={topic.href} aria-pressed="false">{topic.title}</button>)}</div>
+      <div class="search-status-row"><p id="guide-search-status" role="status" aria-live="polite">전체 {articles.length}편에서 찾아보세요.</p><button type="button" id="guide-search-clear" hidden>검색·필터 초기화</button></div>
+      <p class="search-privacy">검색어는 이 화면에서만 사용하며 별도로 전송·저장하지 않습니다.</p>
+    </section>
+    <noscript><p class="note">아래 주제별 ‘전체 글 목록’을 펼치면 모든 글을 볼 수 있습니다. 검색 기능은 JavaScript를 켜면 이용할 수 있습니다.</p></noscript>
+    <section id="guide-results" class="guide-results" aria-labelledby="guide-results-title" hidden>
+      <h2 id="guide-results-title">조건에 맞는 가이드</h2>
+      <ul>{articles.map(article=><li data-guide-path={article.href} data-guide-search={article.searchText}><a href={article.href}><span>{topics.find(topic=>article.href.startsWith(topic.href))?.title}</span>{article.title}<b aria-hidden="true">→</b></a></li>)}</ul>
+      <p id="guide-search-empty" hidden>검색 결과가 없어요. ‘필터’처럼 짧은 단어로 다시 찾아보거나 주제 선택을 바꿔보세요.</p>
+    </section>
+    <div class="topic-grid" id="guide-topics">{topics.map(topic=><section><h2><a href={topic.href}>{topic.title} <span aria-hidden="true">↗</span></a></h2><p>{topic.description}</p><ul>{topic.links.map(([href,label])=><li><a href={href}>{label} →</a></li>)}</ul><details><summary>전체 글 목록 ({articles.filter(a=>a.href.startsWith(topic.href)).length}편)</summary><ul>{articles.filter(a=>a.href.startsWith(topic.href)).map(article=><li><a href={article.href}>{article.title}</a></li>)}</ul></details><a class="all-link" href={topic.href}>{topic.title} 주제 안내 →</a></section>)}</div>
     <aside class="tools"><h2>내 조건으로 계산하고 싶다면</h2><p>정수기는 전용 비교 도구에서, 받은 청소 견적 합산·가전 전기 사용량은 생활비 계산기에서 확인하세요. 시세나 실제 전기요금 청구액을 예측하는 도구는 아닙니다.</p><div><a href="/calculator/water-purifier/">정수기 총비용 비교 →</a><a href="/calculator/">생활비 계산기 →</a></div></aside>
     <p class="note">가격·지원제도·계약 조건은 바뀔 수 있습니다. 각 글의 검토일과 출처를 확인하고 실제 신청·계약 전에는 해당 기관이나 업체의 최신 안내를 확인하세요.</p>
   </div>
 </Layout>
+<script>
+  import {matchesGuide} from '../lib/guide-search.mjs';
+  const query = document.querySelector<HTMLInputElement>('#guide-query')!;
+  const searchForm = document.querySelector<HTMLFormElement>('#guide-search-form')!;
+  const resultList = document.querySelector<HTMLElement>('#guide-results')!;
+  const topicGrid = document.querySelector<HTMLElement>('#guide-topics')!;
+  const clear = document.querySelector<HTMLButtonElement>('#guide-search-clear')!;
+  const status = document.querySelector<HTMLElement>('#guide-search-status')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-guide-path]')];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-guide-topic]')];
+  let selectedTopic = 'all';
+  function updateSearch() {
+    const term = query.value.trim();
+    const active = Boolean(term) || selectedTopic !== 'all';
+    let count = 0;
+    for (const item of items) {
+      const match = (selectedTopic === 'all' || item.dataset.guidePath!.startsWith(selectedTopic)) && matchesGuide(item.dataset.guideSearch!, term);
+      item.hidden = !match;
+      if (match) count++;
+    }
+    resultList.hidden = !active; topicGrid.hidden = active; clear.hidden = !active;
+    document.getElementById('guide-search-empty')!.hidden = count !== 0;
+    const topicLabel = buttons.find(button=>button.dataset.guideTopic===selectedTopic)!.textContent!.trim();
+    status.textContent = active ? `${topicLabel} · ${term ? `‘${term}’ ` : ''}${count}편을 찾았습니다.` : `전체 ${items.length}편에서 찾아보세요.`;
+    buttons.forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.guideTopic===selectedTopic)));
+  }
+  searchForm.addEventListener('submit', event=>{event.preventDefault();updateSearch();});
+  query.addEventListener('input', updateSearch);
+  query.addEventListener('search', updateSearch);
+  buttons.forEach(button=>button.addEventListener('click',()=>{selectedTopic=button.dataset.guideTopic!;updateSearch();}));
+  clear.addEventListener('click',()=>{query.value='';selectedTopic='all';updateSearch();query.focus();});
+  document.getElementById('guide-search')!.hidden = false;
+  updateSearch();
+</script>
 <style>
+  [hidden]{display:none!important}.guide-search{padding:22px;margin-bottom:28px;border:1px solid #c8d9ce;border-radius:12px;background:#edf3ed}.guide-search label{display:block;font-weight:700;margin-bottom:10px}.search-row{display:flex;gap:8px}.search-row input{min-width:0;width:100%;padding:12px;border:1px solid #8ea99c;border-radius:8px;font:inherit;background:#fff;color:#233e3b}.guide-search button{font:inherit;cursor:pointer;min-height:44px}.search-row button{border:0;border-radius:8px;padding:10px 18px;background:#235e50;color:#fff;white-space:nowrap;font-weight:700}.search-topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.search-topics button{border:1px solid #9bb6a8;border-radius:24px;padding:8px 14px;background:#fff;color:#235e50;font-size:.88rem}.search-topics button[aria-pressed=true]{background:#235e50;color:#fff}.search-status-row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px}.search-status-row p{font-size:.85rem;color:#405c4f;margin:0}.search-status-row button{background:none;border:0;color:#235e50;text-decoration:underline;font-size:.82rem;padding:4px}.search-privacy{font-size:.75rem;color:#52685c;margin-top:6px}.guide-results{padding:0;margin-bottom:30px}.guide-results h2{font-size:1.2rem;margin:0 0 12px}.guide-results ul{margin:0;padding:0;list-style:none}.guide-results li{border-bottom:1px solid #d4dfd8}.guide-results a{display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 4px;line-height:1.6;gap:3px 12px;word-break:keep-all;overflow-wrap:anywhere}.guide-results a span{grid-column:1/-1;color:#386b57;font-size:.75rem}.guide-results a b{font-weight:400}#guide-search-empty{padding:22px;background:#f2f4ef;border-radius:10px;line-height:1.8}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #29836e;outline-offset:4px}@media(max-width:640px){.guide-search{padding:16px}.search-row input{font-size:16px}.search-topics{gap:6px}.search-topics button{font-size:.81rem;padding:8px 12px}}
   details{border-top:1px solid #d4dfd8;padding:14px 0;margin-bottom:8px;font-size:.85rem}summary{cursor:pointer;color:#235e50;font-weight:600}details li{line-height:1.7}
   .guide-hub{padding-top:18px;padding-bottom:48px;max-width:1050px}h1{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.04em;margin:24px 0 14px}.lead{color:#617568;margin-bottom:30px}.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.topic-grid section{border:1px solid #d4dfd8;border-radius:12px;padding:26px;background:#fffef9;display:flex;flex-direction:column}.topic-grid h2{font-size:1.3rem;margin:0 0 14px}.topic-grid h2 a{display:flex;justify-content:space-between;color:#235e50}.topic-grid p{font-size:.9rem;line-height:1.8;color:#617568}.topic-grid ul{list-style:none;padding:0;margin:18px 0}.topic-grid li{margin:10px 0;font-size:.88rem}.all-link{font-size:.82rem;font-weight:700;margin-top:auto}.tools{margin-top:30px;padding:26px;background:#edf2eb;border-radius:12px}.tools h2{font-size:1.15rem;margin:0 0 12px}.tools p,.note{font-size:.85rem;line-height:1.8;color:#617568}.tools div{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;font-weight:700;margin-top:16px}.note{margin-top:24px}a:focus-visible{outline:3px solid #29836e;outline-offset:4px}@media(max-width:640px){.topic-grid{grid-template-columns:1fr}.topic-grid section{padding:22px}}
 </style>

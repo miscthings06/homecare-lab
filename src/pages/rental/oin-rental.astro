@@ -1,25 +1,29 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="1인 가구 가전 렌탈 — 거주 기간과 사용량부터 비교하기" description="혼자 살 때 필요한 가전을 고르는 순서와 단기 거주·장기 렌탈의 기간 차이를 확인합니다. 옵션 가전, 설치 공간, 생수·세탁 서비스 등 대안을 실제 사용량으로 비교합니다.">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>1인 가구 렌탈</strong></div>
-  <div class="article-meta">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">혼자 산다면, 가전 가격보다 ‘얼마나 쓰고 언제 옮길지’를 먼저 보세요</h1>
+  <p class="article-lead">1인 가구라는 이유로 사용량이 항상 적거나 이사가 잦은 것은 아닙니다. 재택근무 여부, 요리·세탁 습관, 집에 있는 시간이 더 중요한 기준일 수 있습니다. 필요한 제품을 늘리기 전에 <strong>현재 옵션 가전과 실제 사용 빈도</strong>부터 기록해보세요.</p>
+  <div class="article-meta article-meta-duplicate">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 17일" publishTime="오후" reviewDate="2026년 12월 2일" reviewCriteria="LG 구독 안내의 이전·종료 비용 구분 확인, 거주 기간과 납부 의무 비교" sources={[
     {label:'LG 구독 서비스 — 이전·계약 종료 안내',url:'https://www.lge.co.kr/care-solutions/rentalService'},
     {label:'코웨이 BAS38-B 전원 안전 설명서',url:'https://www.coway.com/core/product/fmanual/download/266'},
   ]} sourceNote="특정 연령·가구 유형의 평균 사용량이나 평균 이사 주기를 조사한 글이 아닙니다. 기간 예시는 가상이며 실제 해지 금액은 계약별로 확인해야 합니다." />
-  <h1>혼자 산다면, 가전 가격보다 ‘얼마나 쓰고 언제 옮길지’를 먼저 보세요</h1>
-  <p>1인 가구라는 이유로 사용량이 항상 적거나 이사가 잦은 것은 아닙니다. 재택근무 여부, 요리·세탁 습관, 집에 있는 시간이 더 중요한 기준일 수 있습니다. 필요한 제품을 늘리기 전에 <strong>현재 옵션 가전과 실제 사용 빈도</strong>부터 기록해보세요.</p>
-  <h2>1. 이미 있는 가전부터 점검합니다</h2>
+  <ArticleToc />
+
+
+  <h2 id="section-1">1. 이미 있는 가전부터 점검합니다</h2>
   <div class="table-wrap"><table><thead><tr><th>확인할 것</th><th>왜 필요한가</th></tr></thead><tbody>
     <tr><td>집에 포함된 냉장고·세탁기·에어컨</td><td>새 계약 전에 기존 제품 사용 가능 여부와 수리·교체 담당을 확인합니다.</td></tr>
     <tr><td>사용할 기능과 빈도</td><td>냉온수·얼음, 세탁·건조를 각각 얼마나 이용할지 기록합니다.</td></tr>
     <tr><td>확실한 거주 기간</td><td>임대차 종료일과 가전 의무사용기간을 나란히 적습니다.</td></tr>
     <tr><td>추가 공간</td><td>본체뿐 아니라 문 열림, 배관, 필터 교체·청소 공간을 재봅니다.</td></tr>
   </tbody></table></div>
-  <h2>2. 2년 살 집과 6년 렌탈은 다른 기간입니다</h2>
+  <h2 id="section-2">2. 2년 살 집과 6년 렌탈은 다른 기간입니다</h2>
   <p><strong>가상 일정:</strong> 이 집에 24개월 거주하고 제품 납부 기간이 72개월이라면, 이사 때 48개월의 납부 일정이 남습니다. 이 숫자가 곧 위약금은 아닙니다. 계속 쓸지, 이전이 가능한지, 종료한다면 어떤 비용을 정산할지 각각 확인해야 합니다.</p>
   <p>LG 공식 구독 안내도 이전의 철거·운송·재설치 비용과 계약 종료 비용을 구분합니다. ‘이사 예정이면 렌탈이 유리하다’거나 ‘무약정이면 모든 반납 비용이 없다’는 식으로 읽지 마세요. 상품명이 단기·무약정이어도 청구와 반납 조건을 확인합니다.</p>
   <ol>
@@ -28,7 +32,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <li>계속 사용할 경우 이전 가능 여부와 남은 월 납부액을 확인합니다.</li>
     <li>구매안에는 운반·재설치·처분 비용을 따로 확인합니다.</li>
   </ol>
-  <h2>3. 제품마다 비교할 대안이 다릅니다</h2>
+  <h2 id="section-3">3. 제품마다 비교할 대안이 다릅니다</h2>
   <div class="table-wrap"><table><thead><tr><th>필요</th><th>함께 비교할 선택</th><th>내가 기록할 숫자</th></tr></thead><tbody>
     <tr><td>마실 물</td><td>정수기 구매·렌탈·생수</td><td>집에서 소비한 물의 양, 생수 실결제액, 정수기 관리비</td></tr>
     <tr><td>빨래 건조</td><td>보유 기기·건조기·외부 세탁 서비스</td><td>한 달 이용 횟수, 실제 요금, 이동과 대기 부담</td></tr>
@@ -36,10 +40,10 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <tr><td>욕실 편의</td><td>설치 가능한 비데 구매·렌탈</td><td>규격·전원 적합성, 관리 품목, 퇴거 시 원상복구</td></tr>
   </tbody></table></div>
   <p>서로 기능이 다른 선택을 같은 서비스라고 하지는 않습니다. 예를 들어 생수에는 정수기의 즉시 온수 기능이 없고, 외부 건조 서비스에는 이동과 대기가 있습니다. 비용표 옆에 이 차이도 한 줄씩 남기세요.</p>
-  <h2>4. 좁은 집에서는 ‘슬림’보다 설치 도면이 먼저입니다</h2>
+  <h2 id="section-4">4. 좁은 집에서는 ‘슬림’보다 설치 도면이 먼저입니다</h2>
   <p>폭이 작아도 깊이·문 열림·방열·필터 교체 공간이 필요할 수 있습니다. 판매 문구만 보고 설치를 확정하지 말고 모델별 도면을 설치 담당자와 대조하세요. 임차 공간의 타공·배관 변경도 사전에 협의합니다.</p>
   <p><strong>욕실 전원 주의:</strong> 비데 콘센트가 없다고 연장선을 임의로 가져다 쓰지 마세요. 코웨이 BAS38-B 설명서는 접지된 전용 콘센트를 안내합니다. 다른 비데도 해당 설명서와 설치 담당자의 확인을 먼저 받아야 합니다.</p>
-  <h2>5. 한 달 시험 기록으로 계약을 좁혀보세요</h2>
+  <h2 id="section-5">5. 한 달 시험 기록으로 계약을 좁혀보세요</h2>
   <p>구매 전 가능한 범위에서 한 달간 현재 방식의 비용과 불편을 기록해보는 것이 홈케어랩의 제안입니다. 특정 제품 체험 결과나 절약 보장이 아닙니다.</p>
   <ul class="checklist">
     <li>사용 횟수와 현재 지출: 영수증·실제 결제 내역 기준</li>

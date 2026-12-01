@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout
@@ -8,25 +9,26 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>부모님 집 이사 전 안전 점검</strong></div>
-  <div class="article-meta"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">부모님 이사 전 안전 점검 — 직접 걷는 동선부터 확인하세요</h1>
+  <p class="article-lead">새 가전을 많이 설치하는 것보다 부모님이 실제로 <strong>침대에서 화장실까지, 현관에서 주방까지</strong> 편하게 이동하고 사용할 수 있는지가 먼저입니다. 아래 내용은 가정 환경 확인용이며 개인의 낙상 위험 진단이나 전문 안전점검을 대신하지 않습니다. 부모님의 의견과 익숙한 생활 방식을 함께 반영하세요.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 31일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="질병관리청 낙상 예방, 가스 안전·정부24 대리 신청 조건 확인. 임의 공사비·제품 교체 권유 제거" sources={[{"label":"질병관리청 낙상 예방","url":"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1743"},{"label":"한국가스안전공사 이사 안전","url":"https://www.kgs.or.kr/seoul/hea/board.do?searchBoardSn=102804"},{"label":"정부24 전입신고","url":"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000016&CappBizSubType=1"}]} />
+  <ArticleToc />
 
-  <h1>부모님 이사 전 안전 점검 — 직접 걷는 동선부터 확인하세요</h1>
-<p>새 가전을 많이 설치하는 것보다 부모님이 실제로 <strong>침대에서 화장실까지, 현관에서 주방까지</strong> 편하게 이동하고 사용할 수 있는지가 먼저입니다. 아래 내용은 가정 환경 확인용이며 개인의 낙상 위험 진단이나 전문 안전점검을 대신하지 않습니다. 부모님의 의견과 익숙한 생활 방식을 함께 반영하세요.</p>
-<h2>함께 걸으며 확인할 동선</h2>
+<h2 id="section-1">함께 걸으며 확인할 동선</h2>
 <div class="table-wrap"><table><thead><tr><th>구간</th><th>관찰할 내용</th><th>우선 조치</th></tr></thead><tbody><tr><td>침실→화장실</td><td>어두운 곳, 문턱, 바닥 물건·전선</td><td>조명·통로 확보, 걸림 요소 정리</td></tr><tr><td>욕실</td><td>젖은 바닥, 들뜨는 매트, 지지할 곳</td><td>물기 제거, 미끄럼·고정 상태 확인</td></tr><tr><td>현관·계단</td><td>문 여는 힘, 난간, 신발 신을 공간</td><td>안정적으로 지지할 수 있는 환경 검토</td></tr><tr><td>주방</td><td>높은 수납장, 조작 버튼·잔열 표시</td><td>자주 쓰는 물건을 무리 없이 닿는 위치에</td></tr><tr><td>외부 이동</td><td>승강기·쓰레기장·택배함까지 거리와 단차</td><td>실제로 이용 가능한지 함께 확인</td></tr></tbody></table></div>
 <p>질병관리청은 가정 내 물기·미끄러운 바닥·문턱 등의 위험 요인을 줄이고 적절한 안전용품을 활용하도록 안내합니다. 손잡이 설치는 벽체·고정 방식·허용 하중·사용자의 동작을 확인할 수 있는 전문가와 상의하세요. 흡착식·접착식이라는 이유만으로 체중을 지탱하는 고정형 손잡이와 동등하다고 볼 수 없습니다.</p>
-<h2>공사·구매 전에 확인할 것</h2>
+<h2 id="section-2">공사·구매 전에 확인할 것</h2>
 <ul><li>임차 주택이라면 타공·문턱 변경 등 작업에 필요한 동의와 복구 조건</li><li>제품의 안전 기준·사용 목적·설치 조건과 총 견적</li><li>손잡이·매트가 새 걸림 요소를 만들지 않는지</li><li>설치 후 사용 방법을 부모님이 이해하고 실제로 사용할 수 있는지</li></ul>
 <p>이 페이지에는 근거 없는 손잡이·매트 공사 시세를 제시하지 않습니다. 제품값만 아니라 설치·벽 보강·철거·복구가 포함된 견적을 받으세요.</p>
-<h2>가전 교체는 나이가 아니라 사용 조건으로</h2>
+<h2 id="section-3">가전 교체는 나이가 아니라 사용 조건으로</h2>
 <p>가스레인지에서 인덕션으로 바꾸면 조작 방식·전기 설비·잔열·용기가 달라집니다. 인덕션도 화상·화재 위험이 없지 않으며, 익숙한 안전 사용과 자동 차단 조건을 함께 비교해야 합니다. 가스를 없앨 때도 전문 막음조치가 필요합니다.</p>
 <p>정수기·비데 렌탈은 방문 관리가 실제 포함되는지, 자가 관리형인지 구분하세요. 관리 방문은 돌봄·응급 대응 서비스가 아닙니다. 냉장고는 “2인 가구는 300~400L가 절약”처럼 정하지 말고 저장량, 수납 접근성, 모델별 소비전력과 설치 공간을 봅니다. 세탁기도 사용 연수만으로 일괄 교체하지 않습니다.</p>
-<h2>이사 일정은 필요한 생활 기능부터</h2>
+<h2 id="section-4">이사 일정은 필요한 생활 기능부터</h2>
 <p>난방·온수, 안전한 화장실·잠자리, 통신처럼 필요한 기능의 마감일을 먼저 정합니다. 가스 전출·전입과 전문 설치는 사전 예약하고, 부모님이 작업 현장에서 오래 대기하지 않도록 쉴 장소를 마련하세요. 예약일은 업체에서 확정받아야 하며 D-7이면 모두 된다는 보장은 없습니다.</p>
-<h2>자녀가 대신 도울 때의 경계</h2>
+<h2 id="section-5">자녀가 대신 도울 때의 경계</h2>
 <p>부모님 동의를 받고 일정과 계약 내용을 함께 확인하세요. 인터넷·렌탈 명의 변경·해지는 사업자별 대리 절차가 필요합니다. 온라인 전입신고는 대리 신청이 불가하고 방문 대리는 자격·서류를 확인해야 합니다. 인증번호나 비밀번호를 공유하는 방식으로 대체하지 마세요.</p>
-<h2>입주 후 다시 확인할 것</h2>
+<h2 id="section-6">입주 후 다시 확인할 것</h2>
 <ul class="checklist"><li>밤에 이동할 때 조명이 충분한지, 매트·전선이 걸리지 않는지</li><li>손잡이·난간이 흔들리거나 고정 상태가 달라졌는지</li><li>난방·온수·가전 조작을 직접 할 수 있는지</li><li>가족·관리 담당자 연락처를 쉽게 찾을 수 있는지</li><li>최근 넘어짐·어지러움이 있으면 의료진과 상담할 필요가 있는지</li></ul>
 <p>의약품을 일률적으로 추가 비축하도록 권하지 않습니다. 복용 중인 약과 보관·복용 방법은 의료진·약사 안내를 따르세요.</p>
 <div class="related-posts">

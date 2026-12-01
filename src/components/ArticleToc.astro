@@ -1,0 +1,27 @@
+---
+import { articleHref, articleOutline } from '../lib/article-navigation.mjs';
+
+const sources = import.meta.glob([
+  '../pages/{cheongso,rental,isa-junbi,jeolryak}/*.astro',
+  '../pages/homeservice-biyong.astro',
+  '../pages/bumonim-homecare.astro',
+], { eager: true, query: '?raw', import: 'default' });
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const source = String(Object.entries(sources).find(([file]) => articleHref(file) === path)?.[1] ?? '');
+const { headings, firstTable, firstChecklist } = articleOutline(source);
+const cover = source.match(/\bcover=["']([^"']+)["']/)?.[1];
+const quickLinks = [
+  firstTable && { id: firstTable.id, label: '첫 비교·확인표' },
+  firstChecklist && firstChecklist.id !== firstTable?.id && { id: firstChecklist.id, label: '목록·체크리스트' },
+].filter(Boolean);
+---
+{headings.length >= 3 && (
+  <nav class="article-toc" aria-label="이 글의 목차">
+    {quickLinks.length > 0 && <div class="article-quick-links"><span>바로 보기</span>{quickLinks.map((link) => <a href={`#${link.id}`}>{link.label}</a>)}</div>}
+    <details>
+      <summary>이 글의 목차 <span>{headings.length}개 항목</span></summary>
+      <ol>{headings.map((heading) => <li><a href={`#${heading.id}`}>{heading.label}</a></li>)}</ol>
+    </details>
+  </nav>
+)}
+{cover && <div class="article-support-cover" aria-hidden="true"><img src={cover} alt="" width="1200" height="630" loading="lazy" decoding="async" /></div>}

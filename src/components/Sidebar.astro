@@ -1,139 +1,51 @@
 ---
-// 뉴스형 사이드바 틀 — 홈/기사 페이지에서 사용
-// related: 기사 페이지에서 관련 가이드 목록을 넘기면 "관련 가이드" 박스가 표시됨
+import { contextualArticles } from '../lib/article-navigation.mjs';
+
 export interface Props {
-  related?: { href: string; cat: string; title: string }[];
+  related?: { href: string; cat?: string; title: string }[];
 }
 const { related = [] } = Astro.props;
-
-const popular = [
-  { href: '/cheongso/ipju-cheongso-biyong/', img: '/images/covers/ipju-cheongso-biyong.jpg', title: '입주청소 견적 비교 항목표' },
-  { href: '/jeolryak/aircon-jeongi/', img: '/images/covers/aircon-jeongi.jpg', title: '에어컨 전기요금 계산법' },
-  { href: '/isa-junbi/homeservice-dday/', img: '/images/covers/homeservice-dday.jpg', title: '이사 홈서비스 D-30 준비표' },
-  { href: '/rental/jeongsugi-rental/', img: '/images/covers/jeongsugi-rental.jpg', title: '정수기·생수 비용 비교 기준' },
-  { href: '/cheongso/yoksil-gompalgi/', img: '/images/covers/yoksil-gompalgi.jpg', title: '욕실 곰팡이 제거 방법' },
-  { href: '/rental/rental-vs-purchase/', img: '/images/covers/rental-vs-purchase.jpg', title: '렌탈 vs 구매, 어느 쪽이 유리?' },
-  { href: '/jeolryak/nanbangbi-jeollyak/', img: '/images/covers/nanbangbi-jeollyak.jpg', title: '겨울 난방비 줄이는 보일러 설정' },
-];
-
-const tags = [
-  { href: '/cheongso/ipju-cheongso-biyong/', label: '입주청소' },
-  { href: '/cheongso/aircon-cheongso/', label: '에어컨청소' },
-  { href: '/rental/jeongsugi-rental/', label: '정수기렌탈' },
-  { href: '/rental/rental-vs-purchase/', label: '렌탈vs구매' },
-  { href: '/jeolryak/jeongi-nujin/', label: '전기요금' },
-  { href: '/jeolryak/nanbangbi-jeollyak/', label: '난방비' },
-  { href: '/isa-junbi/pojang-isa/', label: '포장이사' },
-  { href: '/isa-junbi/dosigas/', label: '도시가스' },
-  { href: '/cheongso/yoksil-gompalgi/', label: '곰팡이제거' },
-  { href: '/jeolryak/energy-voucher/', label: '에너지바우처' },
-];
-
-const recent = [
-  { href: '/isa-junbi/pojang-isa/', img: '/images/covers/pojang-isa.jpg', cat: '이사준비', title: '포장이사 vs 일반이사 비용 차이', date: '2026.06.03' },
-  { href: '/jeolryak/energy-voucher/', img: '/images/covers/energy-voucher.jpg', cat: '생활비절감', title: '에너지바우처 신청 방법', date: '2026.05.25' },
-  { href: '/jeolryak/jeongi-nujin/', img: '/images/covers/jeongi-nujin.jpg', cat: '생활비절감', title: '전기요금 누진제 구간 기준', date: '2026.05.24' },
-  { href: '/isa-junbi/internet-sinyu-vs-isa/', img: '/images/covers/internet-sinyu-vs-isa.jpg', cat: '이사준비', title: '인터넷 이전 vs 신규가입', date: '2026.05.22' },
-  { href: '/isa-junbi/dosigas/', img: '/images/covers/dosigas.jpg', cat: '이사준비', title: '도시가스 이전·명의변경', date: '2026.05.20' },
-  { href: '/rental/geondogi-rental/', img: '/images/covers/geondogi-rental.jpg', cat: '가전렌탈', title: '건조기 렌탈 비용 비교', date: '2026.05.14' },
-];
+const sources = import.meta.glob('../pages/{cheongso,rental,isa-junbi,jeolryak}/*.astro', { eager: true, query: '?raw', import: 'default' });
+const currentHref = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const category = currentHref.split('/')[1];
+const labels = { cheongso: '청소비용', rental: '가전렌탈', 'isa-junbi': '이사준비', jeolryak: '생활비 절감' };
+const label = labels[category];
+const suggestions = related.length
+  ? related.filter((item, index, all) => item.href !== currentHref && item.href.split('/')[1] === category && all.findIndex((candidate) => candidate.href === item.href) === index).slice(0, 3)
+  : contextualArticles(sources, currentHref, 3);
 ---
-<aside class="side">
-  <section class="side-box">
-    <h2 class="side-title">먼저 읽을 가이드</h2>
-    <ol class="side-rank">
-      {popular.map((p, i) => (
-        <li>
-          <span class={i < 3 ? 'side-num hot' : 'side-num'}>{i + 1}</span>
-          <a href={p.href} class="side-rank-link"><span class="side-clip">{p.title}</span></a>
-        </li>
-      ))}
-    </ol>
-    <p class="live-time">홈케어랩 편집 선정 · 조회수 순위가 아닙니다</p>
-  </section>
-
-  {related.length > 0 && (
-    <section class="side-box">
-      <h2 class="side-title">관련 가이드</h2>
-      <ul class="side-related">
-        {related.map((r) => (
-          <li>
-            <a href={r.href}><span class="side-cat">{r.cat}</span>{r.title}</a>
-          </li>
-        ))}
-      </ul>
+{label && suggestions.length > 0 && (
+  <aside class="side" aria-label={`${label} 관련 안내`}>
+    <section class="side-desktop">
+      <h2 class="side-title">이 주제에서 더 읽기</h2>
+      <ul class="side-context-list">{suggestions.map((item) => <li><a href={item.href}>{item.title}</a></li>)}</ul>
+      <a class="side-category-link" href={`/${category}/`}>{label} 전체 보기</a>
+      <p class="side-editor-note">현재 주제의 가이드 · 조회수 순위가 아닙니다</p>
     </section>
-  )}
-
-  <section class="side-box">
-    <h2 class="side-title">주제별 바로가기</h2>
-    <div class="side-tags">
-      {tags.map((t) => (
-        <a href={t.href} class="side-tag">#{t.label}</a>
-      ))}
-    </div>
-  </section>
-
-  <section class="side-box">
-    <h2 class="side-title">함께 읽을 글</h2>
-    <ul class="side-recent">
-      {recent.map((r) => (
-        <li>
-          <a href={r.href} class="side-recent-link">
-            <img class="side-thumb" src={r.img} alt="" loading="lazy" />
-            <span class="side-recent-body">
-              <span class="side-cat">{r.cat}</span>
-              <span class="side-clip side-recent-title">{r.title}</span>
-              <span class="side-recent-date">발행 {r.date}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-</aside>
-
+    <details class="side-mobile">
+      <summary>{label} 더 읽기 <span>{suggestions.length}편</span></summary>
+      <ul class="side-context-list">{suggestions.map((item) => <li><a href={item.href}>{item.title}</a></li>)}</ul>
+      <a class="side-category-link" href={`/${category}/`}>{label} 전체 보기</a>
+      <p class="side-editor-note">현재 주제의 가이드 · 조회수 순위가 아닙니다</p>
+    </details>
+  </aside>
+)}
 <style>
-  .side { display: flex; flex-direction: column; gap: 16px; }
-  .side-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px 15px; background: #fff; }
-  .side-title {
-    font-size: 0.95rem; font-weight: 800; color: var(--primary);
-    margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary);
-  }
-  .side-title-live { display: flex; align-items: center; justify-content: space-between; }
-  .live-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 0.66rem; font-weight: 700; color: #e2483d; letter-spacing: 0.02em; }
-  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #e2483d; animation: livePulse 1.4s ease-in-out infinite; }
-  @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.65); } }
-  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
-  .live-time { font-size: 0.68rem; color: #9a9488; margin: 10px 0 0; text-align: right; }
-  .side-thumb { flex: 0 0 50px; width: 50px; height: 38px; border-radius: 5px; object-fit: cover; }
-  .side-clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .side-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
-  .side-rank li { display: flex; gap: 8px; align-items: center; }
-  .side-num { font-size: 0.9rem; font-weight: 800; color: #c4c0b6; min-width: 13px; text-align: center; }
-  .side-num.hot { color: var(--accent); }
-  .side-rank-link { display: flex; gap: 9px; align-items: center; flex: 1; min-width: 0; }
-  .side-rank-link .side-clip { font-size: 0.83rem; line-height: 1.35; color: var(--text); }
-  .side-rank-link:hover .side-clip { color: var(--accent-dark); }
-  .side-rank-link:hover { text-decoration: none; }
-  .side-related { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-  .side-related a { font-size: 0.85rem; line-height: 1.45; color: var(--text); display: block; }
-  .side-related a:hover { color: var(--accent-dark); text-decoration: none; }
-  .side-cat { display: block; font-size: 0.68rem; font-weight: 700; color: var(--accent-dark); margin-bottom: 2px; }
-  .side-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .side-tag {
-    font-size: 0.78rem; font-weight: 600; color: var(--accent-dark);
-    background: var(--primary-light); border-radius: 999px; padding: 4px 11px;
-  }
-  .side-tag:hover { background: var(--accent); color: #fff; text-decoration: none; }
-  .side-recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-  .side-recent li { border-bottom: 1px dashed var(--border); padding-bottom: 12px; }
-  .side-recent li:last-child { border-bottom: none; padding-bottom: 0; }
-  .side-recent-link { display: flex; gap: 9px; align-items: flex-start; }
-  .side-recent-link:hover { text-decoration: none; }
-  .side-recent-body { display: flex; flex-direction: column; min-width: 0; }
-  .side-recent-title { font-size: 0.83rem; line-height: 1.35; color: var(--text); }
-  .side-recent-link:hover .side-recent-title { color: var(--accent-dark); }
-  .side-recent-date { font-size: 0.7rem; color: #9a9488; margin-top: 3px; }
+.side { font-size: .95rem; }
+.side-desktop { padding: 20px; background: #f3f6f4; border: 1px solid var(--border); border-radius: 10px; }
+.side-title { font-size: 1rem; margin: 0 0 14px; color: var(--primary); }
+.side-context-list { list-style: none; padding: 0; margin: 0; }
+.side-context-list li + li { border-top: 1px solid var(--border); }
+.side-context-list a { display: block; padding: 12px 0; line-height: 1.65; color: var(--text); }
+.side-context-list a:hover { color: #235e50; }
+.side-category-link { display: inline-block; margin-top: 16px; font-size: .9rem; font-weight: 700; color: #235e50; text-decoration: underline; text-underline-offset: 3px; }
+.side-editor-note { font-size: .8rem; line-height: 1.6; margin: 12px 0 0; color: var(--text-muted); }
+.side-mobile { display: none; }
+@media (max-width: 900px) {
+  .side-desktop { display: none; }
+  .side-mobile { display: block; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; }
+  .side-mobile summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+  .side-mobile summary span { font-weight: 400; color: var(--text-muted); margin-left: 6px; }
+  .side-mobile .side-editor-note { margin-bottom: 8px; }
+}
 </style>

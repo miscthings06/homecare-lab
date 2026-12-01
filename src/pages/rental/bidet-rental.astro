@@ -1,18 +1,22 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="비데 렌탈 vs 구매 — 설치 규격과 관리 항목 확인표" description="비데 설치 가능 여부, 전원·변기 규격, 필터와 노즐 관리, 방문서비스 비용을 구분합니다. 코웨이 공식 설명서의 모델별 주의사항과 견적 확인표를 제공합니다.">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>비데 렌탈</strong></div>
-  <div class="article-meta">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">비데 렌탈과 구매, 월 요금 전에 설치와 관리 범위를 확인하세요</h1>
+  <p class="article-lead">비데는 마음에 드는 기능이 있어도 변기와 설치 환경이 맞아야 사용할 수 있습니다. 렌탈과 구매를 비교할 때는 <strong>설치 가능한 동일 모델</strong>을 정한 뒤, 방문 서비스에서 무엇을 해주고 사용자가 무엇을 해야 하는지 나누는 편이 유용합니다.</p>
+  <div class="article-meta article-meta-duplicate">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 14일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="코웨이 BAS38-B 공식 사용설명서의 전원·청소·소모품 조건 대조" sources={[
     {label:'코웨이 BAS38-B 사용설명서',url:'https://www.coway.com/core/product/fmanual/download/266'},
   ]} sourceNote="BAS38-B 설명서는 해당 모델의 예시입니다. 현재 판매 가격·렌탈 상품·다른 비데의 호환 규격을 확인한 자료가 아닙니다." />
-  <h1>비데 렌탈과 구매, 월 요금 전에 설치와 관리 범위를 확인하세요</h1>
-  <p>비데는 마음에 드는 기능이 있어도 변기와 설치 환경이 맞아야 사용할 수 있습니다. 렌탈과 구매를 비교할 때는 <strong>설치 가능한 동일 모델</strong>을 정한 뒤, 방문 서비스에서 무엇을 해주고 사용자가 무엇을 해야 하는지 나누는 편이 유용합니다.</p>
+  <ArticleToc />
+
+
   <p>기존 글의 유형별 평균 요금, 모든 수리 무상 보장, 순간온수·저탕 방식의 일괄 전기요금 우열은 근거를 확인하지 못해 제거했습니다.</p>
-  <h2>1. 주문 전에 설치 기사에게 보낼 정보</h2>
+  <h2 id="section-1">1. 주문 전에 설치 기사에게 보낼 정보</h2>
   <div class="table-wrap"><table><thead><tr><th>확인 대상</th><th>보낼 정보</th><th>확인받을 답</th></tr></thead><tbody>
     <tr><td>변기</td><td>전체 사진, 시트 고정부와 물탱크 주변, 제조사·모델명</td><td>해당 비데의 장착 가능 여부와 필요한 치수</td></tr>
     <tr><td>급수</td><td>밸브·연결부 위치와 접근 공간</td><td>연결 가능한지, 추가 부품·작업이 필요한지</td></tr>
@@ -21,7 +25,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <tr><td>퇴거</td><td>기존 시트 보관 여부, 변경 작업 범위</td><td>철거·원상복구 담당과 비용</td></tr>
   </tbody></table></div>
   <p><strong>전원 안전:</strong> 코웨이 BAS38-B 설명서(인쇄면 3·9쪽)는 접지된 전용 콘센트 사용을 안내합니다. 콘센트가 멀거나 없다고 욕실에서 임의로 연장선을 쓰는 해결책을 권하지 않습니다. 설치 담당자에게 확인하고 필요한 전기 작업은 전문가에게 맡기세요.</p>
-  <h2>2. ‘관리 포함’을 네 가지 서비스로 나눕니다</h2>
+  <h2 id="section-2">2. ‘관리 포함’을 네 가지 서비스로 나눕니다</h2>
   <ul>
     <li><strong>일상 청소:</strong> 사용자가 닦아야 할 시트·외관·노즐 주변과 허용 세제.</li>
     <li><strong>방문 관리:</strong> 방문 간격, 실제 세척 부위, 분리 또는 교체하는 부품.</li>
@@ -29,9 +33,9 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <li><strong>수리:</strong> 보장 기간, 출장·부품·사용자 과실에 대한 제외 조건.</li>
   </ul>
   <p>같은 설명서는 BAS38-B의 필터 교환 주기를 4개월로 안내하고, 리모컨 배터리는 직접 교환하는 소모품으로 구분합니다(인쇄면 9쪽). 이는 <strong>모든 비데의 교환 주기나 렌탈 포함 품목을 뜻하지 않습니다.</strong> 본체 구매 시 필터가 들어 있는지도 확인해 중복 합산을 피하세요.</p>
-  <h2>3. 방수 표시만 보고 청소 방법을 바꾸지 마세요</h2>
+  <h2 id="section-3">3. 방수 표시만 보고 청소 방법을 바꾸지 마세요</h2>
   <p>BAS38-B 설명서의 청소 주의사항은 전원 분리와 본체에 직접 물을 뿌리지 않는 관리를 안내합니다(인쇄면 6쪽). 노즐·덕트의 탈착 가능 여부도 모델별입니다. 다른 제품에 이 절차를 복사하지 말고 <strong>내 모델의 설명서에 허용된 청소법</strong>을 따르세요. 자동 세정 기능이나 방문관리가 모든 일상 청소를 대신한다는 뜻은 아닙니다.</p>
-  <h2>4. 구매와 렌탈 견적을 이렇게 맞춥니다</h2>
+  <h2 id="section-4">4. 구매와 렌탈 견적을 이렇게 맞춥니다</h2>
   <div class="table-wrap"><table><thead><tr><th>항목</th><th>구매 견적</th><th>렌탈 견적</th></tr></thead><tbody>
     <tr><td>전체 모델명·사용 개월</td><td>같은 조건으로 기록</td><td>같은 조건 + 남은 의무사용기간</td></tr>
     <tr><td>본체 / 회차별 납부액</td><td>할인 반영 실결제액</td><td>초기 행사와 이후 월 요금 분리</td></tr>
@@ -40,7 +44,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <tr><td>수리·이전·종료</td><td>보증 범위와 별도 부담</td><td>수리 제외 조건·철거·소유권</td></tr>
   </tbody></table></div>
   <p>구매 후 직접 관리하는 안과 방문관리 렌탈은 서비스가 다릅니다. 총액 차이가 나면 그 차액으로 받는 방문 횟수와 작업 범위를 살펴보세요. 필터 가격을 아직 확인하지 못했다면 연간 유지비를 임의로 넣어 승자를 정하지 않습니다.</p>
-  <h2>이런 경우에는 계약을 잠시 보류하세요</h2>
+  <h2 id="section-5">이런 경우에는 계약을 잠시 보류하세요</h2>
   <ul class="checklist">
     <li>설치 불가 시 취소·출장비 처리 조건이 정해지지 않았을 때</li>
     <li>‘관리 포함’이라는 답만 있고 소모품·방문 일정이 없을 때</li>

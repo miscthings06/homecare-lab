@@ -1,18 +1,22 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
 <Layout title="정수기 렌탈·구매·생수 비교 — 우리 집 사용량으로 계산하기" description="가족 수 대신 집에서 쓰는 물의 양과 실제 단가로 생수 비용을 계산하고, 정수기 구매·렌탈 총비용과 비교합니다. 관리 방식과 미확인 비용을 구분하는 시작 가이드입니다." cover="/images/covers/jeongsugi-rental.jpg">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>정수기·생수 비교</strong></div>
-  <div class="article-meta">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">정수기 렌탈·구매·생수, 우리 집에서 쓰는 물의 양부터 비교하세요</h1>
+  <p class="article-lead">정수기가 필요한지부터 고민한다면 브랜드 월 요금보다 현재 집에서 사용하는 물의 양과 생수 실결제액을 먼저 보세요. 같은 가족 수여도 외출·재택·요리 습관에 따라 비용이 달라집니다. 이 글의 사용량은 건강을 위한 권장 섭취량이 아니라 <strong>구입·이용 비용을 계산하는 양</strong>입니다.</p>
+  <div class="article-meta article-meta-duplicate">홈케어랩 편집 · 최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 13일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="LG 공식 자가관리·방문관리 구분 대조, 생수 사용량 가상 계산과 기존 정수기 확인 기록 연결" sources={[
     {label:'LG 정수기 케어서비스 안내',url:'https://www.lge.co.kr/care-solutions/rentalService-aboutcare'},
   ]} sourceNote="직접 사용 후기나 현장 견적이 아닙니다. 생수 단가는 가상이며 정수기 가격은 비교 도구의 제품별 확인일을 따릅니다. 글 검토일이 모든 가격의 확인일은 아닙니다." />
-  <h1>정수기 렌탈·구매·생수, 우리 집에서 쓰는 물의 양부터 비교하세요</h1>
-  <p>정수기가 필요한지부터 고민한다면 브랜드 월 요금보다 현재 집에서 사용하는 물의 양과 생수 실결제액을 먼저 보세요. 같은 가족 수여도 외출·재택·요리 습관에 따라 비용이 달라집니다. 이 글의 사용량은 건강을 위한 권장 섭취량이 아니라 <strong>구입·이용 비용을 계산하는 양</strong>입니다.</p>
+  <ArticleToc />
+
+
   <p><a href="/calculator/water-purifier/"><strong>이미 정수기를 고르고 있다면: 모델별 확인 가격과 내 견적 비교 →</strong></a></p>
-  <h2>1. 생수 영수증에서 필요한 숫자 네 가지</h2>
+  <h2 id="section-1">1. 생수 영수증에서 필요한 숫자 네 가지</h2>
   <ol>
     <li>한 병 용량과 묶음당 병 수를 적습니다.</li>
     <li>쿠폰·배송비를 반영한 실제 결제액을 확인합니다.</li>
@@ -20,7 +24,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <li>집 밖에서 마신 물이나 다른 용도의 물은 비교 범위를 정해 구분합니다.</li>
   </ol>
   <p>묶음 상품의 리터당 단가는 <strong>실결제액 ÷ 총 용량</strong>으로 구합니다. 남은 생수를 모두 이번 달에 소비했다고 계산하면 월 비용이 과장될 수 있으므로, 지출과 소비량 기록을 함께 보세요.</p>
-  <h2>2. 사용량이 달라질 때 생수 비용은 이렇게 바뀝니다</h2>
+  <h2 id="section-2">2. 사용량이 달라질 때 생수 비용은 이렇게 바뀝니다</h2>
   <p><strong>아래는 실제 판매가·시장 평균이 아닌 설명용 가정입니다.</strong> 2L 한 병을 700원에 필요한 병 수만큼 살 수 있고, 배송비와 할인은 없으며 매월 같은 양을 사용한다고 가정합니다.</p>
   <div class="table-wrap"><table><thead><tr><th>월 사용량</th><th>필요한 2L 병 수</th><th>월 가상 비용</th><th>같은 조건 60개월</th></tr></thead><tbody>
     <tr><td>60L</td><td>30병</td><td>30 × 700 = 21,000원</td><td>1,260,000원</td></tr>
@@ -28,14 +32,14 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <tr><td>240L</td><td>120병</td><td>120 × 700 = 84,000원</td><td>5,040,000원</td></tr>
   </tbody></table></div>
   <p>가격과 사용량이 60개월 동안 일정하다는 단순 가정입니다. 실제로는 판매 묶음 단위, 배송 조건, 남는 재고와 가격 변화를 반영해야 합니다. 이 표만으로 생수가 언제나 비싸다고 결론 내리지 않습니다.</p>
-  <h2>3. 정수기 세 가지 이용 방식을 나란히 놓으세요</h2>
+  <h2 id="section-3">3. 정수기 세 가지 이용 방식을 나란히 놓으세요</h2>
   <div class="table-wrap"><table><thead><tr><th>방식</th><th>확인할 지출</th><th>직접 할 일</th></tr></thead><tbody>
     <tr><td>방문관리 렌탈</td><td>행사별 월 요금·설치·종료 비용</td><td>방문 일정, 설명서상 일상 관리</td></tr>
     <tr><td>자가관리 렌탈 또는 구매 + 케어십</td><td>본체 포함 여부·서비스 월 요금·배송 품목</td><td>배송받은 필터 교체, 일상 관리</td></tr>
     <tr><td>구매 + 필터 직접 구입</td><td>본체·호환 필터·배송·선택 서비스</td><td>구매 일정, 교체·관리 기록</td></tr>
   </tbody></table></div>
   <p>LG 공식 안내도 자가관리 선택의 필터 배송과 방문관리를 구분합니다. <strong>‘필터를 직접 교체한다’와 ‘필터를 별도로 산다’는 같은 뜻이 아닙니다.</strong> 렌탈료나 케어십에 포함된 필터를 비용에 다시 더하지 마세요.</p>
-  <h2>4. 정수기와 생수를 비교할 때 비용 밖의 차이도 남깁니다</h2>
+  <h2 id="section-4">4. 정수기와 생수를 비교할 때 비용 밖의 차이도 남깁니다</h2>
   <ul>
     <li><strong>기능:</strong> 정수·냉수·온수·얼음 중 실제 필요한 기능을 고릅니다.</li>
     <li><strong>공간:</strong> 정수기 설치·관리 공간과 생수 보관 공간을 각각 봅니다.</li>
@@ -43,11 +47,11 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <li><strong>이사:</strong> 정수기 이전 설치와 남은 계약, 생수 배송지 변경의 차이를 확인합니다.</li>
   </ul>
   <p>‘직수’라는 이름만으로 모든 냉·온수 경로에 저장 공간이 없거나 관리가 필요 없다고 판단하지 않습니다. 정확한 모델의 수조·유로 사양을 따로 확인하세요. 이 글은 어느 방식의 물이 더 건강하다는 평가를 하지 않습니다.</p>
-  <h2>5. 실제 가격은 확인일과 미확인 항목을 함께 봅니다</h2>
+  <h2 id="section-5">5. 실제 가격은 확인일과 미확인 항목을 함께 봅니다</h2>
   <p><a href="/calculator/water-purifier/">정수기 비교 도구</a>에는 모델·색상·관리 방식·기간과 제품별 가격 확인 기록이 있습니다. 현재 기록에는 2026-12-01 재확인 값과 현재 재확인하지 못한 과거 값이 섞여 있으므로, 모두 오늘 가격이라고 읽지 마세요.</p>
   <p>특히 구매 후 필터 호환·전체 교체 구성·관리비가 확인되지 않으면 본체 가격만으로 최저 총비용을 정하지 않습니다. 판매 중이 아닌 키트의 과거 가격으로 현재 직접 교체 예산을 확정해서도 안 됩니다. <a href="/rental/jeongsugi-filter-rental/">공식 필터 단가와 케어 비용의 확인 범위 →</a></p>
   <p>비교 기간보다 계약이 길면 그 시점에 남는 의무와 종료 비용을 추가 확인하세요. 도구에서 계산하는 합계에는 전기·수도 등 제외 항목이 있으므로 생수와의 전체 생활비 비교에는 별도로 반영해야 합니다.</p>
-  <h2>한 줄로 정리하면</h2>
+  <h2 id="section-6">한 줄로 정리하면</h2>
   <p>생수의 실제 사용량·단가를 기록하고, 필요한 정수기 기능을 정한 뒤, 같은 기간의 확정 비용과 미확인 비용을 분리하세요. 관리 편의가 필요하더라도 방문형과 자가관리형은 별도로 비교하는 것이 좋습니다.</p>
   <div class="related-posts"><h3>다음으로 확인하기</h3><div class="related-grid">
     <a href="/calculator/water-purifier/" class="related-item">정수기 모델별·내 견적 비교</a>

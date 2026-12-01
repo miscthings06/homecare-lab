@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 
 const sources = [
@@ -16,7 +17,9 @@ const sources = [
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a><span>›</span><strong>에너지바우처 신청</strong></div>
-  <div class="article-meta"><span class="badge badge-purple">생활비절감</span> &nbsp;최종 수정: 2026년 12월 1일</div>
+  <h1 id="article-title">2026 에너지바우처, 신청 전에 이 순서로 확인하세요</h1>
+  <p class="article-lead">에너지바우처는 가정의 전기·난방 연료 구입에 쓰는 지원 이용권입니다. 중요한 것은 최대 금액만 보는 게 아니라 <strong>우리 세대가 대상인지, 이미 신청되어 있는지, 실제 요금을 어떤 방식으로 낼지</strong> 확인하는 것입니다. 이 글은 공식 정보를 신청 준비 순서에 맞춰 정리한 안내이며, 온라인 자가진단만으로 수급자격을 확정하지 않습니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-purple">생활비절감</span> &nbsp;최종 수정: 2026년 12월 1일</div>
   <ArticleInfoCard
     publishDate="2026년 5월 25일"
     publishTime="오전"
@@ -26,15 +29,14 @@ const sources = [
     sources={sources}
     sourceNote="2026년도 일반 에너지바우처 기준입니다. 개인의 수급자격·최종 지원액은 행정복지센터에서 확인해야 하며, 연탄전환 바우처 등 별도 사업과 구분합니다."
   />
-  <h1>2026 에너지바우처, 신청 전에 이 순서로 확인하세요</h1>
-  <p>에너지바우처는 가정의 전기·난방 연료 구입에 쓰는 지원 이용권입니다. 중요한 것은 최대 금액만 보는 게 아니라 <strong>우리 세대가 대상인지, 이미 신청되어 있는지, 실제 요금을 어떤 방식으로 낼지</strong> 확인하는 것입니다. 이 글은 공식 정보를 신청 준비 순서에 맞춰 정리한 안내이며, 온라인 자가진단만으로 수급자격을 확정하지 않습니다.</p>
+  <ArticleToc />
 
   <aside class="voucher-notice" aria-label="확인 시점과 신청 기한">
     <p><strong>2026년 12월 1일 확인:</strong> 올해 신청 기간은 <strong>2026년 6월 15일~12월 31일</strong>입니다. 사용 종료일은 <strong>2027년 5월 31일</strong>로 서로 다릅니다. 12월 말에는 포인트 생성에 따른 신청·재신청 일시 중단이 예정되어 있으므로, 마지막 날까지 미루지 말고 접수 가능일을 확인하세요.</p>
     <p><a href="https://www.energyv.or.kr/info/support_info.do" target="_blank" rel="noopener nofollow">공식 신청·사용 기간과 처리 중단 안내 확인 →</a></p>
   </aside>
 
-  <h2>1. 소득 조건과 세대원 조건을 함께 확인합니다</h2>
+  <h2 id="section-1">1. 소득 조건과 세대원 조건을 함께 확인합니다</h2>
   <p>일반 에너지바우처는 <strong>생계·의료·주거·교육급여 중 하나 이상을 받는 수급자</strong>이면서 세대원 특성 기준도 충족해야 합니다. 차상위계층이라는 이유만으로 일반 에너지바우처의 소득 조건까지 충족한다고 판단하면 안 됩니다.</p>
   <div class="table-wrap">
     <table>
@@ -50,7 +52,7 @@ const sources = [
   </div>
   <p>수급자 본인 또는 주민등록표상 세대원을 기준으로 판단합니다. 세대원 전원이 보장시설에서 급여를 받는 경우는 제외됩니다. 구체적인 법령상 범위와 세대 구성은 <a href="https://www.energyv.or.kr/info/support_info.do" target="_blank" rel="noopener nofollow">공식 지원 대상 안내</a>를 대조한 뒤 행정복지센터에 확인하세요.</p>
 
-  <h2>2. 지원액은 월별 지급액이 아니라 사업기간 총액입니다</h2>
+  <h2 id="section-2">2. 지원액은 월별 지급액이 아니라 사업기간 총액입니다</h2>
   <p>2026년도 일반 지원액은 아래와 같습니다. 여름과 겨울에 각각 이 금액을 받는 것이 아닙니다. 여름에 사용한 금액이 있다면 겨울에 쓸 수 있는 잔액은 그만큼 줄어듭니다. <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148966678" target="_blank" rel="noopener nofollow">2026년 정부 안내</a>와 <a href="https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&amp;boardNo=10025025" target="_blank" rel="noopener nofollow">한국에너지공단 동절기 안내</a>를 함께 확인했습니다.</p>
   <div class="table-wrap">
     <table>
@@ -66,7 +68,7 @@ const sources = [
   </div>
   <p><strong>다른 동절기 지원을 함께 알아보는 경우:</strong> 긴급복지 동절기 연료비, 2026년 연탄쿠폰, 연탄전환 에너지바우처는 일반 에너지바우처의 동절기 지원과 중복이 제한됩니다. 이런 사업을 선택하면 위 총액을 그대로 적용할 수 없으며, 일반 바우처의 하절기 한도와 중지·변경 절차를 별도로 확인해야 합니다. 금액을 단순히 합산하지 마세요. <a href="https://www.energyv.or.kr/info/support_info.do" target="_blank" rel="noopener nofollow">중복 지원 및 별도 하절기 한도 확인 →</a></p>
 
-  <h2>3. 신규 신청인지, 자동 신청인지 구분합니다</h2>
+  <h2 id="section-3">3. 신규 신청인지, 자동 신청인지 구분합니다</h2>
   <p><a href="https://www.energyv.or.kr/info/apl_info.do" target="_blank" rel="noopener nofollow">공식 신청 안내</a>는 다음 세 가지를 구분합니다. 여름·겨울마다 무조건 따로 신청하는 방식으로 이해하지 않는 것이 중요합니다.</p>
   <ul>
     <li><strong>처음 신청:</strong> 주민등록상 거주지 행정복지센터나 복지로에서 대상 여부와 접수 절차를 확인합니다.</li>
@@ -83,7 +85,7 @@ const sources = [
   </ul>
   <p>온라인 접수는 <a href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener nofollow">복지로</a>에서 에너지바우처를 검색해 진행할 수 있습니다. 접수와 선정·지급은 같은 단계가 아니므로, 처리 상태와 실제 사용 가능 시점은 접수 기관에 확인하세요. 이 글에서는 일률적인 ‘몇 주 내 지급’을 보장하지 않습니다.</p>
 
-  <h2>4. 고지서 차감과 직접 카드 결제 중 맞는 방식을 고릅니다</h2>
+  <h2 id="section-4">4. 고지서 차감과 직접 카드 결제 중 맞는 방식을 고릅니다</h2>
   <p>지원 대상이어도 우리 집의 요금 청구 방식에 맞지 않으면 사용이 어려울 수 있습니다. 다음 표는 <a href="https://www.energyv.or.kr/info/use_info.do" target="_blank" rel="noopener nofollow">공식 사용 안내</a>를 신청 준비 관점에서 정리한 것입니다.</p>
   <div class="table-wrap">
     <table>
@@ -104,7 +106,7 @@ const sources = [
   </ul>
   <p>요금차감은 해당 기간 안에 발행·청구된 고지서의 조건을, 국민행복카드는 기간 내 결제 완료 여부를 확인해야 합니다. 사용 마감일과 카드 발급일·고지서 발행일은 같은 의미가 아닙니다. <a href="https://www.energy.or.kr/front/conts/105001004002000.do" target="_blank" rel="noopener nofollow">한국에너지공단 사업 안내 →</a></p>
 
-  <h2>5. 신청 후에는 ‘지원액’보다 ‘남은 잔액과 실제 차감’을 확인합니다</h2>
+  <h2 id="section-5">5. 신청 후에는 ‘지원액’보다 ‘남은 잔액과 실제 차감’을 확인합니다</h2>
   <p><a href="https://www.energyv.or.kr/info/balance_inquiry.do" target="_blank" rel="noopener nofollow">공식 잔액조회 안내</a>에 따르면 복지로 로그인 후 <strong>복지지갑 → 나의 복지지갑</strong>에서 잔액을 확인할 수 있습니다. 상세 이용내역은 에너지바우처 챗봇이나 통합상담센터 <a href="tel:16003190">1600-3190</a>으로 문의할 수 있습니다.</p>
   <div class="voucher-notice">
     <p><strong>우리 집 확인 메모</strong></p>
@@ -117,24 +119,15 @@ const sources = [
     <p>이 메모는 누락을 줄이기 위한 편집 제안입니다. 개인정보는 이 사이트에 제출하지 말고 본인이 보관하세요.</p>
   </div>
 
-  <h2>자주 헷갈리는 상황</h2>
+  <h2 id="section-6">자주 헷갈리는 상황</h2>
   <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q">차상위계층이면 바로 신청 대상인가요?</div>
-      <div class="faq-a">일반 에너지바우처는 앞에서 설명한 기초생활보장 급여 수급 조건과 세대원 특성을 함께 봅니다. 연탄전환 바우처처럼 별도 사업의 대상 기준을 일반 바우처에 그대로 적용하면 안 됩니다. 어떤 사업에 해당하는지 행정복지센터에서 구분해 확인하세요.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">여름에 사용했는데 겨울에 다시 신청해야 하나요?</div>
-      <div class="faq-a">2026년 일반 지원액은 여름과 겨울을 합친 총액입니다. 계절이 바뀌었다는 이유만으로 무조건 새로 신청하는 것이 아니라, 기존 신청 상태와 동절기 사용 방식·정보 변경 여부를 확인해야 합니다.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">월세에 전기·난방비가 포함되어 직접 결제하기 어려워요.</div>
-      <div class="faq-a">일반 요금차감이 가능한지 먼저 상담하세요. 2026년에는 이런 수급자를 위한 ‘사전 예외 지급’ 제도도 안내되었지만 별도 요건이 있어 자동 지급을 보장하지 않습니다. <a href="https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&amp;boardNo=10024988" target="_blank" rel="noopener nofollow">공단의 제도 안내</a>를 참고해 적용 여부와 신청 절차를 문의하세요.</div>
-    </div>
+    <details class="faq-item"><summary class="faq-q">차상위계층이면 바로 신청 대상인가요?</summary><div class="faq-a">일반 에너지바우처는 앞에서 설명한 기초생활보장 급여 수급 조건과 세대원 특성을 함께 봅니다. 연탄전환 바우처처럼 별도 사업의 대상 기준을 일반 바우처에 그대로 적용하면 안 됩니다. 어떤 사업에 해당하는지 행정복지센터에서 구분해 확인하세요.</div></details>
+    <details class="faq-item"><summary class="faq-q">여름에 사용했는데 겨울에 다시 신청해야 하나요?</summary><div class="faq-a">2026년 일반 지원액은 여름과 겨울을 합친 총액입니다. 계절이 바뀌었다는 이유만으로 무조건 새로 신청하는 것이 아니라, 기존 신청 상태와 동절기 사용 방식·정보 변경 여부를 확인해야 합니다.</div></details>
+    <details class="faq-item"><summary class="faq-q">월세에 전기·난방비가 포함되어 직접 결제하기 어려워요.</summary><div class="faq-a">일반 요금차감이 가능한지 먼저 상담하세요. 2026년에는 이런 수급자를 위한 ‘사전 예외 지급’ 제도도 안내되었지만 별도 요건이 있어 자동 지급을 보장하지 않습니다. <a href="https://www.energy.or.kr/front/board/View3.do?boardMngNo=3&amp;boardNo=10024988" target="_blank" rel="noopener nofollow">공단의 제도 안내</a>를 참고해 적용 여부와 신청 절차를 문의하세요.</div></details>
   </div>
 
   <section class="voucher-correction" aria-label="정정과 검토 범위">
-    <h2>2026년 12월 1일 정정·검토 기록</h2>
+    <h2 id="section-7">2026년 12월 1일 정정·검토 기록</h2>
     <p>기존 글의 근거가 불명확한 계절별 금액표·그래프, 차상위계층을 일반 대상에 포함한 설명, 여름·겨울마다 각각 신청해야 한다는 설명을 현행 2026년 공식 안내에 맞춰 정정했습니다. 근거를 확보하지 못한 지급 소요기간과 다른 지원사업의 할인 금액도 삭제했습니다.</p>
     <p>이 글은 일반 에너지바우처의 공개 안내를 확인한 것이며, 개인별 선정 결과나 별도 지원사업의 모든 예외를 검토한 자료는 아닙니다. 이후 변경 공지가 있을 수 있으므로 실제 신청·변경 전에는 공식 안내와 관할 행정복지센터에서 다시 확인하세요.</p>
   </section>

@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import ArticleToc from '../../components/ArticleToc.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -10,13 +11,14 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 >
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>포장이사 vs 일반이사</strong></div>
-  <div class="article-meta"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
+  <h1 id="article-title">포장이사 vs 일반이사 — 작업 범위와 총 견적 비교</h1>
+  <p class="article-lead">이사 방식은 이름보다 <strong>누가 포장하고, 누가 운반하고, 어디까지 정리하는지</strong>가 중요합니다. 같은 “포장이사”라도 가전 연결·가구 조립·폐기물 처리가 모두 포함되는 것은 아닙니다. 이 글은 실제 업체 견적 조사나 이용 후기가 아니라, 계약서를 비교하기 위한 편집 가이드입니다.</p>
+  <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <AffiliateDisclosure />
   <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오후" reviewDate="2026년 12월 2일" reviewCriteria="생활법령정보 이사 분쟁 예방·배상 안내 대조. 근거 없는 평균 견적·직접 조사 주장 제거" sources={[{"label":"생활법령정보: 이사 분쟁 예방과 해결","url":"https://www.easylaw.go.kr/CSA/template/hwp/csm/666/3-2-2-12/parsed/content.view.html?v=20261125"}]} />
+  <ArticleToc />
 
-  <h1>포장이사 vs 일반이사 — 작업 범위와 총 견적 비교</h1>
-<p>이사 방식은 이름보다 <strong>누가 포장하고, 누가 운반하고, 어디까지 정리하는지</strong>가 중요합니다. 같은 “포장이사”라도 가전 연결·가구 조립·폐기물 처리가 모두 포함되는 것은 아닙니다. 이 글은 실제 업체 견적 조사나 이용 후기가 아니라, 계약서를 비교하기 위한 편집 가이드입니다.</p>
-<h2>먼저 나눌 작업 범위</h2>
+<h2 id="section-1">먼저 나눌 작업 범위</h2>
 <div class="table-wrap"><table><thead><tr><th>작업</th><th>포장이사 견적에서 확인</th><th>일반·반포장 견적에서 확인</th></tr></thead><tbody>
 <tr><td>박스·포장</td><td>제공 자재, 귀중품·고가품 제외 여부</td><td>직접 포장할 물품과 자재 대여·회수</td></tr>
 <tr><td>상하차·운반</td><td>차량·인원·계단·사다리차 포함</td><td>차량만 제공인지 인력까지 포함인지</td></tr>
@@ -24,16 +26,16 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <tr><td>가전</td><td>운반과 전문 이전 설치를 분리</td><td>급배수·가스·벽걸이 설치 담당 별도 확인</td></tr>
 <tr><td>정리·잔재 처리</td><td>박스 회수, 바닥 정리, 폐기물 범위</td><td>본인이 할 작업과 완료 기한</td></tr>
 </tbody></table></div>
-<h2>평수만으로 가격을 정하지 않는 이유</h2>
+<h2 id="section-2">평수만으로 가격을 정하지 않는 이유</h2>
 <p>같은 집 크기여도 짐 부피·반출입 동선·거리·작업 시간·특수 물품이 다릅니다. 전국 평균이나 “포장이사는 항상 20~40% 비쌈”이라는 단가를 제공할 근거가 없어 기존 수치와 그래프를 걷어냈습니다. 업체에는 <strong>동일한 짐 목록과 양쪽 주소 조건</strong>을 보내세요.</p>
 <ul class="checklist"><li>방별 짐 사진, 대형 가구 크기, 가전 모델과 수량</li><li>양쪽 집 층수·엘리베이터·차량 진입 및 주차 조건</li><li>분해가 필요한 가구, 피아노·금고 등 특수품</li><li>보관이사 여부와 보관 기간·환경</li><li>날짜 변경·취소, 작업 지연·추가 작업의 비용 조건</li><li>부가세, 사다리차, 건물 사용료의 포함 여부</li></ul>
-<h2>견적을 같은 조건으로 맞추는 가상 계산</h2>
+<h2 id="section-3">견적을 같은 조건으로 맞추는 가상 계산</h2>
 <p><strong>설명용 가상 예시이며 시세가 아닙니다.</strong> A안 일반이사는 운반 600,000원에 자재 50,000원, 별도 조립 100,000원이 필요하면 합계 750,000원입니다. B안 포장이사는 같은 작업이 포함된 900,000원이라면 금전 차이는 150,000원입니다. 양쪽 모두 같은 거리·짐·사다리차 조건을 확인했다는 가정입니다.</p>
 <p>A안을 고를 때 직접 포장·정리할 시간과 도움을 줄 사람이 있는지 함께 적습니다. 확인하지 않은 설치비를 0원으로 넣으면 비교가 끝난 것처럼 보이므로, 미확인 항목이 남으면 <strong>잠정 합계</strong>로 표시하세요. 편의의 가치는 가족마다 달라 금액으로 강제 환산하지 않습니다.</p>
-<h2>파손 책임은 포장이사 이름만으로 결정되지 않습니다</h2>
+<h2 id="section-4">파손 책임은 포장이사 이름만으로 결정되지 않습니다</h2>
 <p>사업자 책임으로 발생한 멸실·파손 등은 계약과 피해 사실에 따라 배상을 검토합니다. 보험 가입이 모든 피해의 자동 보상을 뜻하지 않으며, 보험이 없다고 업체의 책임이 없어지는 것도 아닙니다. 직접 포장한 물건도 운반 과정의 과실과 포장 상태를 함께 살펴야 합니다.</p>
 <ol><li>계약 전 사업자 정보와 보상 절차·보험 적용 조건을 확인합니다.</li><li>운반 전 물품의 외관·작동 상태를 사진으로 남기고 고가품은 별도 고지합니다.</li><li>도착 후 수량·외관·설치 상태를 확인하고 이상은 현장에서 기록합니다.</li><li>늦게 발견했더라도 포기하지 말고 발견 즉시 사진·계약서·수리 견적과 함께 업체에 알립니다. 분쟁이 해결되지 않으면 1372 소비자상담을 이용할 수 있습니다.</li></ol>
-<h2>어떤 방식이 나에게 맞을까요?</h2>
+<h2 id="section-5">어떤 방식이 나에게 맞을까요?</h2>
 <p>짐이 적고 포장 시간을 확보했다면 일반이사 견적을, 포장·정리까지 위임할 필요가 크다면 포장이사를 비교하세요. 단거리라는 이유로 파손 위험이 없거나, 포장이사라는 이유로 모든 설치가 해결되는 것은 아닙니다. <strong>최종 계약서에 내가 하지 않을 작업이 누락 없이 적혀 있는지</strong>가 선택의 마지막 기준입니다.</p>
 <div class="cta-block" data-variant="article"><p>제휴 상담을 이용할 경우에도 위 비교 항목과 계약 조건을 직접 확인하세요.</p><a href="https://ajd.co.kr" rel="nofollow sponsored noopener" data-partner-cta="true">아정당 상담 페이지 보기</a><p>상담·계약은 해당 업체에서 진행됩니다. <a href="/affiliate-disclosure/">제휴 고지</a></p></div>
 

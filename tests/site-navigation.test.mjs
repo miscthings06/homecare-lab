@@ -8,6 +8,8 @@ const revisions = JSON.parse(readFileSync('docs/content-revisions-2026-10-21.jso
 const december = JSON.parse(readFileSync('docs/content-revisions-2026-12-01.json', 'utf8'));
 const fullReview = JSON.parse(readFileSync('docs/content-revisions-2026-12-02.json', 'utf8'));
 const latestRevisions = new Map([...revisions.articles, ...december.articles, ...fullReview.articles].map(article => [article.path, article]));
+const layoutReview = JSON.parse(readFileSync('docs/content-layout-revisions-2026-12-02.json', 'utf8'));
+const latestLayout = new Map(layoutReview.articles.map(article=>[article.path,article]));
 const built = { skip: !existsSync('dist/index.html') };
 test('home is an introduction, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
@@ -38,7 +40,7 @@ test('new hub and navigation have valid links and three primary choices', built,
   const hub = readFileSync('dist/guides/index.html', 'utf8');
   for (const category of ['cheongso', 'rental', 'isa-junbi', 'jeolryak']) assert.ok(hub.includes(`href="/${category}/"`));
 });
-test('all 62 URLs and indexing choices remain; only explicitly reviewed article bodies change', built, () => {
+test('all 62 URLs, dates and indexing choices remain; content and layout revisions are recorded separately', built, () => {
   assert.equal(audit.articles.length, 62);
   assert.equal(revisions.articles.length, 4);
   assert.equal(new Set(revisions.articles.map(a => a.path)).size, 4);
@@ -47,6 +49,12 @@ test('all 62 URLs and indexing choices remain; only explicitly reviewed article 
   assert.equal(fullReview.articles.length, 55);
   assert.equal(new Set(fullReview.articles.map(a => a.path)).size, 55);
   assert.equal(latestRevisions.size, 62);
+  assert.equal(latestLayout.size, 62);
+  for (const layout of latestLayout.values()) {
+    assert.equal(layout.previousSourceSha256,latestRevisions.get(layout.path).sourceSha256,layout.path);
+    const source=readFileSync(layout.path,'utf8');
+    for (const key of ['publishDate','publishTime','reviewDate']) assert.equal(source.match(new RegExp(`${key}="([^"]+)"`))?.[1]??null,layout[key],layout.path+' '+key);
+  }
   for (const revised of fullReview.articles) {
     const source = readFileSync(revised.path, 'utf8');
     assert.equal(source.match(/publishDate="([^"]+)"/)?.[1] ?? null, revised.publishDate, revised.path);
@@ -56,7 +64,7 @@ test('all 62 URLs and indexing choices remain; only explicitly reviewed article 
   for (const article of audit.articles) {
     const source = readFileSync(article.path, 'utf8');
     const reviewed = latestRevisions.get(article.path);
-    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), reviewed?.sourceSha256 ?? article.sourceSha256, article.path);
+    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), latestLayout.get(article.path)?.sourceSha256 ?? reviewed?.sourceSha256 ?? article.sourceSha256, article.path);
     const output = resolve('dist', `.${article.url}index.html`);
     assert.ok(existsSync(output), article.url);
     const html = readFileSync(output, 'utf8');
