@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-09",
+  "scope": "Question-led guidance and article heading semantics only. Publication dates, review dates, sources and URL indexing remain unchanged.",
+  "articles": [
+    {
+      "path": "src/pages/bumonim-homecare.astro",
+      "previousSourceSha256": "505427c316539f3c4b134925f06d69178508b54f301c30b2338f899cf9c5a730",
+      "sourceSha256": "9cf3b89c614ceda99271dfe8303a09d2a905e3f7a61cf34c6152fe32a6c1016d",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/cheongso/aircon-cheongso.astro",
+      "previousSourceSha256": "3013de5ab07dc460cb71983bb0af730b043b56dcede14f32b22fa0f1201cfd88",
+      "sourceSha256": "e9585c112e6a1689df9cd14c403abc1f99f134941cbbb1382b77464587d34b52",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/homeservice-biyong.astro",
+      "previousSourceSha256": "4f1236f029920c8dcd10582afb98af275ddd94672b144a977b1f6795de1876f0",
+      "sourceSha256": "694b9ca40c34c0608cc381937180f04e152772da546ca48c3975a36c0c0114ed",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/bumonim-isa-jeongeom.astro",
+      "previousSourceSha256": "4d1dc8fa6588176de50992a8548ddf4601ccef4df7e358652ba0fa0cec7273a5",
+      "sourceSha256": "3973bc000d90f65d8bf8a6edad11ad0e913fd5b3e993ae8e0d45cecfc14d2095",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/dosigas.astro",
+      "previousSourceSha256": "040f89ff3d1d1594e20b3e0d00a53a31d91153085159db91ed710f667507b943",
+      "sourceSha256": "a8d7d9aa0234b6714e05b946e9e21e824e341754d7bd3a828021e4f00c8d0087",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/gwanrisauso-hwakyin.astro",
+      "previousSourceSha256": "a116298496f4ca76556026fdfe9297a0d2e92dbd11eb933ae4f0e7d9097541be",
+      "sourceSha256": "d918db1a8db074149dc44b6316ad877cb1601a50745f650e941ad960a9eb4b06",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/haja-jeongeom.astro",
+      "previousSourceSha256": "d775983d01f0d8c64fcd64ec8e0356cdb496a845a0012e44f6071ad1b99910ea",
+      "sourceSha256": "df32a4c59271506847fddc185368db237fe48facd0dd0c798f5c606114ed24c6",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/homeservice-dday.astro",
+      "previousSourceSha256": "27b8e4df0a7b4177f0a9c0e56582ce4adf92c01169621f103002ff4ec34e46af",
+      "sourceSha256": "359b3973689429a53f32f7e3246618f5f94be569dd4fc5933fc8e8ee28ca9e02",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/internet-isa.astro",
+      "previousSourceSha256": "b786a0e10c2eb97e7982bb3de98a37b8cfeebab402ee7ed0e458d59336ef22d5",
+      "sourceSha256": "4e517d91127a753331fc9079a7cead53c955574961fade6e3cf83f1a125ac3fd",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/internet-sinyu-vs-isa.astro",
+      "previousSourceSha256": "733af7ea591178c9b2b5cdb7b365cb9da5694a1e87390d8a8010d6e05d35a882",
+      "sourceSha256": "05566e7d4d4cd70cb78bdc427007470ad2ce53d5ae86f6e9fb7ee75c306d77f1",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/isa-checklist.astro",
+      "previousSourceSha256": "8595164ca1aae56f50f6b21599406811cd5d6edbf997061d2c2a6f22a6282c51",
+      "sourceSha256": "0db0e7d8c7df261ef0dbc80db0d1495b196660ac24e2620c47f8ba819e08faf8",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/isa-dangil-cheongso.astro",
+      "previousSourceSha256": "d99555efc4aa7250b544b62587efe99a24528d0e922a94bd6965d2d851069d1c",
+      "sourceSha256": "dc863b577bfe73259da9883e99357c0c2aec23711204e66f0f3f55f26bd84e01",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/isa-service-sunseot.astro",
+      "previousSourceSha256": "d60d4c0ef4773e4c8a52babd8afbaac93bc10762e9801ef3e35671d4c8011215",
+      "sourceSha256": "0f34a68da08c198df81fcb72d6024decada20d561d5bb31bbff136bca7531bb2",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/pojang-isa.astro",
+      "previousSourceSha256": "4b7a236c7692ea28b8f5a28729bda1cc1e10e716404ab94ff06c50ab816d6c04",
+      "sourceSha256": "8b7248dfa2cb903975412e7c2fd9f855dd4b946e61bd50b42fdd98fe4d7a2abd",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/pye-gajeon.astro",
+      "previousSourceSha256": "2c3eaa305a5394663aa21cee4e0a2ac3d9b40e50b65cfa5efa1f68747fdcc3be",
+      "sourceSha256": "b46a025d9b5ed1965db0004fb77fceb6c9700fee422c5174383ec818c4bd5119",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/sinhonjip-junbi.astro",
+      "previousSourceSha256": "d26ee2b64fb2d61b454543bc3fa61685bfa08ae6ad00cdce516711f9cef12d42",
+      "sourceSha256": "0fd89404fb97ebae2a50d0afbe95b0323acd2051f9a39ebce51a8e6034f40e1d",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/isa-junbi/wonroom-isa-junbi.astro",
+      "previousSourceSha256": "809362b0bee3d8c7ef7e1b5623de797a1dcdf4e6918a10ec531657c0def526a4",
+      "sourceSha256": "df1fe1359ee97e63dbcd48c1dfb105c4f842718a94b8b471c43428269451b779",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/jeolryak/energy-voucher.astro",
+      "previousSourceSha256": "82057bc797690c7a7213df55402add305b432f6ad2bda5355aef5c05be219764",
+      "sourceSha256": "88b150bf762934181aa0bbcf4cc52c3d7cf135c724e5118f5fc5f1378522b526",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/aircon-rental.astro",
+      "previousSourceSha256": "90e80b8ad359315130b97ccfa4dedb922eccdf22a3829efb8198bf32cf3709bd",
+      "sourceSha256": "19c78848670bbb7035ef8fb14eb9999db41b21d5246f129b5e8c697fd171cf09",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/bidet-rental.astro",
+      "previousSourceSha256": "4597aa68da4a12c785cf5f6b4f2495d8d91d7a3418126b4cb3ad112a8abd3266",
+      "sourceSha256": "efb2d33bf31de9363b93a962083e58f5222349802c4a6e8faafb6ecf8cb7b42a",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/bumonim-rental.astro",
+      "previousSourceSha256": "08b3e8ef9ecf8db9cf10764511cb9753709d79486fdc93f0bacfe30e8b27636f",
+      "sourceSha256": "28d116b52f8d4eaedb69ed160a05a6684bb4a868b717e2862a7a51a82812a7d4",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/eoreum-jeongsugi-rental.astro",
+      "previousSourceSha256": "6de919942b2e3b5d5ea5c5d915ac56862c2eaec935f0ba61bb2580dcd4e7e9bc",
+      "sourceSha256": "390f8400513f012a34c57b388490db2a8019ca0fe6bcf78378cac7cee28ca1b0",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/geondogi-rental.astro",
+      "previousSourceSha256": "326698dbf427a047591da1ac61c60aa71d12a1f41a714f21821ed42368033247",
+      "sourceSha256": "46daf6bbf0ec86576e55588a1efe46d006ccaee9df2dbf9fd47f1dcc2f0f91a4",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/gonggi-filter-biyong.astro",
+      "previousSourceSha256": "d1f6916511eb4f6c9b37f2a8e2924912d4171c9e9e6a1551737e1b4521e685d5",
+      "sourceSha256": "1efc7ab9d7059c2cdf4dbb85b670455e2fbfbf30dac9a6fa923182c11bf98fae",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/gonggi-rental.astro",
+      "previousSourceSha256": "b4453548f83efe477b780c7b45faee559b4c10250adf3233408ba7f011e52c21",
+      "sourceSha256": "984235a5e617694ef7e1e7e2a7479fb42da9dfe10e2f1f52de25b4b5fb25dda2",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/jeongsugi-filter-rental.astro",
+      "previousSourceSha256": "eaf2aea1b23d5d21b153581ed7b11961b4daad119e42b6c9355d65e66ab03fb4",
+      "sourceSha256": "1f36ea520170318efb435cf15dc6cc91bc4992d4ee5a4e28daa69502b00ff4de",
+      "change": "question-and-answer"
+    },
+    {
+      "path": "src/pages/rental/jeongsugi-rental.astro",
+      "previousSourceSha256": "6a9753ca4df511d4ac5fce82fdb189bc43c5dd5591ff197e010f71ae0343e712",
+      "sourceSha256": "13be1f718ca24346e0e58f0443d90fe36550ede79aca1e1027426efbd21f7602",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/naengjangg-rental.astro",
+      "previousSourceSha256": "7a320a3daddf24db87e8ec9cf78ac90c3a3264644f62c13272df86f99e8a83c7",
+      "sourceSha256": "5d6e4fd14de4490aa24bb2baeb019b66bfb6c8cfa8d84d49a692159caf3ac041",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/oin-rental.astro",
+      "previousSourceSha256": "261420603b6bb56b0e2b16502fc8bbac2352e6cc9f1d004aa797d917fb437212",
+      "sourceSha256": "c33684e0ef709c896f6c1c56f97e8e7af34c0d02a3d9190b8e23a4b5241a01c7",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/rental-chunga-biyong.astro",
+      "previousSourceSha256": "bfaec31ebc06fa10c956d0d47f9d1bc03cd07a272af56ca66eb10d780b311da4",
+      "sourceSha256": "2197c1fcdb105c19ab82fcac1203fe4b5b7883ede558e145fa3a3e0084a6fee8",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/rental-haejibiyong.astro",
+      "previousSourceSha256": "5709f6d798622e28b5b164ebea61169a94a235530964b3a48adf981400774586",
+      "sourceSha256": "fd4da256f2e47f47722cc578bdda702bebb1d741e0d81dad24bb6b974a60b721",
+      "change": "question-and-answer"
+    },
+    {
+      "path": "src/pages/rental/rental-isa-transfer.astro",
+      "previousSourceSha256": "0628803af294a87d85b5ac02b952f4f00c9c58d3fa077e20f474b89a7f65e949",
+      "sourceSha256": "a6fb95ed5e06da5fddec4685e784e3a22c1cf6dc3bb07b560aaa0b4212828838",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/rental-vs-purchase.astro",
+      "previousSourceSha256": "a9457cbf4c3bbefdc6aea632cab790a63c1c2df82d932b32b7468c7666e36446",
+      "sourceSha256": "3c9db0e76485e0434b1557dbdb0f26345ef15cf5345431d1c4e0b108ee1a0f13",
+      "change": "related-heading"
+    },
+    {
+      "path": "src/pages/rental/saetak-rental.astro",
+      "previousSourceSha256": "e8edd1ac769c15c061d09a386cc5e385f69b21b0e52664b001bd64ffbfe426ec",
+      "sourceSha256": "31688c043eb677da436b569e3edaa6e9e45821e9d18e2c90d339ba9825c9780d",
+      "change": "related-heading"
+    }
+  ]
+}

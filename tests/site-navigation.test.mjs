@@ -10,6 +10,8 @@ const fullReview = JSON.parse(readFileSync('docs/content-revisions-2026-12-02.js
 const latestRevisions = new Map([...revisions.articles, ...december.articles, ...fullReview.articles].map(article => [article.path, article]));
 const layoutReview = JSON.parse(readFileSync('docs/content-layout-revisions-2026-12-02.json', 'utf8'));
 const latestLayout = new Map(layoutReview.articles.map(article=>[article.path,article]));
+const editorialReview = JSON.parse(readFileSync('docs/content-editorial-revisions-2026-12-09.json', 'utf8'));
+const latestEditorial = new Map(editorialReview.articles.map(article=>[article.path,article]));
 const built = { skip: !existsSync('dist/index.html') };
 test('home exposes calculation and articles, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
@@ -52,6 +54,13 @@ test('all 62 URLs, dates and indexing choices remain; content and layout revisio
   assert.equal(new Set(fullReview.articles.map(a => a.path)).size, 55);
   assert.equal(latestRevisions.size, 62);
   assert.equal(latestLayout.size, 62);
+  assert.equal(latestEditorial.size, editorialReview.articles.length);
+  for (const editorial of latestEditorial.values()) {
+    const previous = latestLayout.get(editorial.path);
+    if (previous) assert.equal(editorial.previousSourceSha256, previous.sourceSha256, editorial.path);
+    const source = readFileSync(editorial.path, 'utf8');
+    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), editorial.sourceSha256, editorial.path);
+  }
   for (const layout of latestLayout.values()) {
     assert.equal(layout.previousSourceSha256,latestRevisions.get(layout.path).sourceSha256,layout.path);
     const source=readFileSync(layout.path,'utf8');
@@ -66,7 +75,7 @@ test('all 62 URLs, dates and indexing choices remain; content and layout revisio
   for (const article of audit.articles) {
     const source = readFileSync(article.path, 'utf8');
     const reviewed = latestRevisions.get(article.path);
-    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), latestLayout.get(article.path)?.sourceSha256 ?? reviewed?.sourceSha256 ?? article.sourceSha256, article.path);
+    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), latestEditorial.get(article.path)?.sourceSha256 ?? latestLayout.get(article.path)?.sourceSha256 ?? reviewed?.sourceSha256 ?? article.sourceSha256, article.path);
     const output = resolve('dist', `.${article.url}index.html`);
     assert.ok(existsSync(output), article.url);
     const html = readFileSync(output, 'utf8');
