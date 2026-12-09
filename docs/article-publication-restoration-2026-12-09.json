@@ -1,0 +1,10 @@
+{
+  "path": "src/pages/rental/rental-vs-purchase.astro",
+  "previousSourceSha256": "3c9db0e76485e0434b1557dbdb0f26345ef15cf5345431d1c4e0b108ee1a0f13",
+  "sourceSha256": "0895af7aaa8298b39258a1dbf6a3df5b8ff17c96744f0dc85720f9e3f4f2fbf0",
+  "historicalSource": "0be8f3e:src/pages/rental/rental-vs-purchase.astro",
+  "publishDate": "2026년 6월 3일",
+  "publishTime": "오후",
+  "reviewDate": "2026년 12월 2일",
+  "note": "Restored the already published byline and date from the earlier version. Preserved the newer version's visible calculation review date; no price or source recheck was performed."
+}

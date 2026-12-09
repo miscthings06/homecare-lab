@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
 import AnalyticsPreferences from '../components/AnalyticsPreferences.astro';
+import { blogPosting } from '../lib/article-schema.mjs';
 
 interface Props {
   title: string;
@@ -58,7 +59,18 @@ const breadcrumbLd = isArticle ? {
     { '@type': 'ListItem', position: 3, name: title, item: canonicalURL },
   ],
 } : null;
-const structuredData = breadcrumbLd ? [websiteLd, breadcrumbLd] : [websiteLd];
+const articleSources = import.meta.glob([
+  '../pages/{cheongso,rental,isa-junbi,jeolryak}/*.astro',
+  '../pages/{homeservice-biyong,bumonim-homecare}.astro',
+], { eager: true, query: '?raw', import: 'default' });
+const articleSource = articleSources[`../pages${Astro.url.pathname.replace(/\/$/, '')}.astro`];
+const articleLd = blogPosting({
+  source: typeof articleSource === 'string' ? articleSource : '',
+  canonical: canonicalURL,
+  image: _isRasterCover ? ogImageURL : undefined,
+  description,
+});
+const structuredData = [websiteLd, breadcrumbLd, articleLd].filter(Boolean);
 
 // 승인 코드와 자동 광고가 비콘텐츠·색인 제외 화면에 붙지 않도록 제한
 const _nonMonetizedPaths = new Set([
@@ -88,7 +100,7 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   <meta name="google-site-verification" content="tIiMK28Yg0Un0owVfo9fp1vNqaQ2sI_ENMYmdR2Xot8" />
   <meta name="google-adsense-account" content="ca-pub-6351448423579853" />
   <meta name="naver-site-verification" content="a4b0627aceb0db403506dfc1296e39b327975953" />
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
 
   <!-- OG / SNS -->
   <meta property="og:title" content={pageTitle} />

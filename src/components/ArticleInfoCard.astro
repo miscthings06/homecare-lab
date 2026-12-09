@@ -1,4 +1,6 @@
 ---
+import { EDITORIAL_BYLINE } from '../lib/article-schema.mjs';
+
 interface Props {
   publishDate: string;
   publishTime?: string;
@@ -8,7 +10,7 @@ interface Props {
   sources?: { label: string; url: string }[];
   sourceNote?: string;
 }
-const { publishDate, publishTime = "오전", reviewDate, author = "홈케어랩 편집", reviewCriteria, sources = [], sourceNote = '' } = Astro.props;
+const { publishDate, publishTime = "오전", reviewDate, author = EDITORIAL_BYLINE, reviewCriteria, sources = [], sourceNote = '' } = Astro.props;
 ---
 <div class="article-info-card">
   <p class="ai-brief"><span>발행 {publishDate} {publishTime}</span><span>검토 {reviewDate}</span></p>

@@ -8,6 +8,11 @@ const articleSources = {
 };
 const articles = buildArticleCatalog(articleSources);
 const picked = ['/rental/rental-vs-purchase/', '/cheongso/aircon-cheongso/', '/isa-junbi/pojang-isa/'].map(href => articles.find(article => article.href === href)!).filter(Boolean);
+const homeThumbnails: Record<string, string> = {
+  '/images/covers/rental-vs-purchase.jpg': '/images/covers/rental-vs-purchase-home.webp',
+  '/images/covers/aircon-cheongso.jpg': '/images/covers/aircon-cheongso-home.webp',
+  '/images/covers/pojang-isa.jpg': '/images/covers/pojang-isa-home.webp',
+};
 const topicPicks = {
   '/cheongso/': ['ipju-cheongso-biyong', 'cheongso-gyeonjeok-checklist', 'cheongso-checklist-all'],
   '/rental/': ['jeongsugi-filter-rental', 'rental-haejibiyong', 'gonggi-rental'],
@@ -41,7 +46,7 @@ const sections = articleTopics.filter(topic => topic.key in topicPicks).map(topi
     <div class="section-heading"><div><p class="eyebrow">결정 전에 읽어보세요</p><h2 id="featured-heading">지금 필요한 생활비 가이드</h2></div><a class="action-button action-outline all-articles-button" href="/guides/">전체 {articles.length}편 보기 <span aria-hidden="true">→</span></a></div>
     <div class="featured-grid">
       {picked.map(article => <article data-home-article class="featured-card">
-        {article.cover && <a class="cover-link" href={article.href} tabindex="-1" aria-hidden="true"><img src={article.cover} alt="" width="600" height="315" loading="lazy" /><span class="image-label">AI 이미지</span></a>}
+        {article.cover && <a class="cover-link" href={article.href} tabindex="-1" aria-hidden="true"><img src={homeThumbnails[article.cover] ?? article.cover} alt="" width="600" height="315" loading="lazy" /><span class="image-label">AI 이미지</span></a>}
         <div class="featured-content"><span class="category-label">{article.categoryLabel}</span><h3><a href={article.href}>{article.title}</a></h3><p class="article-excerpt">{article.excerpt}</p><div class="article-card-footer">{article.reviewDate && <span class="article-date">검토 {article.reviewDate}</span>}<a class="article-read" href={article.href} aria-label={`${article.title} 읽기`}>가이드 읽기 <span aria-hidden="true">→</span></a></div></div>
       </article>)}
     </div>

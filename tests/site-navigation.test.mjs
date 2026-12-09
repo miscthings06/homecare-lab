@@ -12,6 +12,7 @@ const layoutReview = JSON.parse(readFileSync('docs/content-layout-revisions-2026
 const latestLayout = new Map(layoutReview.articles.map(article=>[article.path,article]));
 const editorialReview = JSON.parse(readFileSync('docs/content-editorial-revisions-2026-12-09.json', 'utf8'));
 const latestEditorial = new Map(editorialReview.articles.map(article=>[article.path,article]));
+const publicationRestoration = JSON.parse(readFileSync('docs/article-publication-restoration-2026-12-09.json', 'utf8'));
 const built = { skip: !existsSync('dist/index.html') };
 test('home exposes calculation and articles, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
@@ -58,24 +59,29 @@ test('all 62 URLs, dates and indexing choices remain; content and layout revisio
   for (const editorial of latestEditorial.values()) {
     const previous = latestLayout.get(editorial.path);
     if (previous) assert.equal(editorial.previousSourceSha256, previous.sourceSha256, editorial.path);
+    const restored = editorial.path === publicationRestoration.path ? publicationRestoration : null;
+    if (restored) assert.equal(restored.previousSourceSha256, editorial.sourceSha256, editorial.path);
     const source = readFileSync(editorial.path, 'utf8');
-    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), editorial.sourceSha256, editorial.path);
+    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), restored?.sourceSha256 ?? editorial.sourceSha256, editorial.path);
   }
   for (const layout of latestLayout.values()) {
     assert.equal(layout.previousSourceSha256,latestRevisions.get(layout.path).sourceSha256,layout.path);
     const source=readFileSync(layout.path,'utf8');
-    for (const key of ['publishDate','publishTime','reviewDate']) assert.equal(source.match(new RegExp(`${key}="([^"]+)"`))?.[1]??null,layout[key],layout.path+' '+key);
+    const dates = layout.path === publicationRestoration.path ? publicationRestoration : layout;
+    for (const key of ['publishDate','publishTime','reviewDate']) assert.equal(source.match(new RegExp(`${key}="([^"]+)"`))?.[1]??null,dates[key],layout.path+' '+key);
   }
   for (const revised of fullReview.articles) {
     const source = readFileSync(revised.path, 'utf8');
-    assert.equal(source.match(/publishDate="([^"]+)"/)?.[1] ?? null, revised.publishDate, revised.path);
-    assert.equal(source.match(/publishTime="([^"]+)"/)?.[1] ?? null, revised.publishTime, revised.path);
+    const dates = revised.path === publicationRestoration.path ? publicationRestoration : revised;
+    assert.equal(source.match(/publishDate="([^"]+)"/)?.[1] ?? null, dates.publishDate, revised.path);
+    assert.equal(source.match(/publishTime="([^"]+)"/)?.[1] ?? null, dates.publishTime, revised.path);
   }
   for (const revision of latestRevisions.values()) assert.ok(audit.articles.some(a => a.path === revision.path));
   for (const article of audit.articles) {
     const source = readFileSync(article.path, 'utf8');
     const reviewed = latestRevisions.get(article.path);
-    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), latestEditorial.get(article.path)?.sourceSha256 ?? latestLayout.get(article.path)?.sourceSha256 ?? reviewed?.sourceSha256 ?? article.sourceSha256, article.path);
+    const expected = article.path === publicationRestoration.path ? publicationRestoration : latestEditorial.get(article.path);
+    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), expected?.sourceSha256 ?? latestLayout.get(article.path)?.sourceSha256 ?? reviewed?.sourceSha256 ?? article.sourceSha256, article.path);
     const output = resolve('dist', `.${article.url}index.html`);
     assert.ok(existsSync(output), article.url);
     const html = readFileSync(output, 'utf8');
