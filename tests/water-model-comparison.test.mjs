@@ -39,14 +39,9 @@ test('Cuckoo waiver is not extrapolated, and Coway initial free care stays inclu
   assert.equal(compareRecordedModel(coway, { annual: 120000 })[0].buy, 1550000);
 });
 
-test('model-first calculator and five distinct category thumbnails build with existing photos', {skip: !existsSync('dist/index.html')}, () => {
+test('model-first calculator builds without changing the AdSense verification tag', {skip: !existsSync('dist/index.html')}, () => {
   const calculator = readFileSync('dist/calculator/water-purifier/index.html','utf8');
   assert.ok(calculator.indexOf('id="model-picker"') < calculator.indexOf('id="water-form"'));
   assert.equal((calculator.match(/data-model-pick="/g) || []).length, products.length);
   assert.match(calculator, /name="google-adsense-account" content="ca-pub-6351448423579853"/);
-  const guides = readFileSync('dist/guides/index.html','utf8');
-  const icons = [...guides.matchAll(/<a class="article-thumb category-art"[^>]*>.*?<path d="([^"]+)"/gs)];
-  assert.equal(icons.length, 47);
-  assert.equal(new Set(icons.map(item => item[1])).size, 5);
-  assert.equal((guides.match(/>AI 이미지<\/span>/g) || []).length, 17);
 });

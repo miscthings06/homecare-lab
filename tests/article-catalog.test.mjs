@@ -37,5 +37,21 @@ test('guide hub serves its entire list before JavaScript, without folded article
   assert.doesNotMatch(source,/<section id="guide-results"[^>]*\bhidden/);
   assert.doesNotMatch(source,/<details/);
   assert.match(source,/data-guide-category/);
-  assert.match(source,/글 읽기/);
+  assert.match(source,/<h3><a href=\{article\.href\}>\{article\.title\}<\/a><\/h3>/);
+});
+
+test('featured photos are separate while all 64 entries use the same icon row and remain findable', {skip: !fs.existsSync('dist/guides/index.html')}, () => {
+  const page = fs.readFileSync('dist/guides/index.html', 'utf8');
+  const feature = page.slice(page.indexOf('id="guide-featured-title"'), page.indexOf('id="guide-results"'));
+  const list = page.match(/<ul id="guide-article-list"[^>]*>[\s\S]*?<\/ul>/)?.[0];
+  assert.ok(list);
+  assert.equal((feature.match(/>AI 이미지<\/span>/g) || []).length, 3);
+  const featuredPaths = [...feature.matchAll(/<h3[^>]*><a href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(featuredPaths, ['/rental/rental-vs-purchase/', '/cheongso/aircon-cheongso/', '/isa-junbi/pojang-isa/']);
+  for (const href of featuredPaths) assert.ok(list.includes(`data-guide-path="${href}"`));
+  assert.equal((list.match(/data-guide-path="/g) || []).length, 64);
+  assert.equal((list.match(/class="row-icon"/g) || []).length, 64);
+  assert.equal(new Set([...list.matchAll(/<path d="([^"]+)"/g)].map(match => match[1])).size, 5);
+  assert.doesNotMatch(list, /<img\b/);
+  assert.ok(page.includes('name="google-adsense-account" content="ca-pub-6351448423579853"'));
 });
