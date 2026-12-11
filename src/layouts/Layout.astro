@@ -147,7 +147,7 @@ const shouldLoadAdSense = adsenseEnabled && !noindex && !_nonMonetizedPaths.has(
   <!-- 카테고리 탭 내비 -->
   <nav class="cat-nav clear-nav" aria-label="주요 메뉴">
     <div class="container cat-nav-inner">
-      <a href="/calculator/water-purifier/#quote-panel" class:list={['nav-calculator', { active: Astro.url.pathname.startsWith('/calculator/') }]}>계산기 <span aria-hidden="true">↗</span></a>
+      <a href="/calculator/water-purifier/#model-picker" class:list={['nav-calculator', { active: Astro.url.pathname.startsWith('/calculator/') }]}>계산기 <span aria-hidden="true">↗</span></a>
       <a href="/calculator/water-purifier/#official-products">브랜드 비교</a>
       <a href="/guides/" class={Astro.url.pathname === '/guides/' || _cats.includes(_segs[0]) || ['homeservice-biyong', 'bumonim-homecare'].includes(_segs[0]) ? 'active' : ''}>생활비 가이드</a>
       <a href="/about/" class={Astro.url.pathname === '/about/' ? 'active' : ''}>소개</a>

@@ -2,17 +2,24 @@
 import Layout from '../../layouts/Layout.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
+import { compareWaterHorizons, guideQuote, guideHorizonOptions } from '../../lib/water-horizons.mjs';
+const [threeYears, sixYears] = compareWaterHorizons(guideQuote, guideHorizonOptions);
+const won = (value) => `${value.toLocaleString('ko-KR')}원`;
+const calculator = '/calculator/water-purifier/';
 ---
-<Layout title="렌탈 vs 구매 비교 가이드 — 정수기 총비용 계산 방법" description="정수기 렌탈과 구매를 동일한 사용 기간과 관리 범위로 비교하는 방법. 초기 할인·필터 비용·계약 종료·카드 혜택을 나눠 계산하는 가상 사례입니다." cover="/images/covers/rental-vs-purchase.jpg">
+<Layout title="정수기 렌탈 vs 구매 — 3년·6년 총비용 비교 가이드" description="같은 견적에서 3년과 6년 총비용이 어떻게 달라지는지 비교합니다. 납부액과 조기 종료 정산을 구분하고, 가상 예시를 계산기에서 재현할 수 있습니다." cover="/images/covers/rental-vs-purchase.jpg">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>렌탈 vs 구매</strong></div>
   <h1 id="article-title">정수기 렌탈과 구매, 총비용으로 비교하는 방법</h1>
-  <p class="article-lead">월 렌탈료와 제품 구매 가격은 서로 다른 기간의 비용입니다. 비교하려면 먼저 사용 기간을 정하고, 그 기간 동안 낼 관리비와 설치비까지 함께 더해야 합니다. 사용 기간만으로 어느 쪽이 유리하다고 단정할 수는 없습니다.</p>
-  <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오후" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="동일 사용 기간에 적용되는 월 요금·관리비·계약 종료 비용과 설명용 계산 사례 검토" />
+  <p class="article-lead">같은 정수기라도 3년 뒤 반납할 때와 6년 만기까지 쓸 때 더 적게 드는 쪽은 달라질 수 있습니다. 월 렌탈료와 제품값만 비교하지 말고, 사용 기간별 관리비와 계약을 끝낼 때 추가로 낼 금액을 함께 보세요.</p>
+  <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오후" reviewDate="2026년 12월 11일" author="홈케어랩 편집" reviewCriteria="동일 견적의 36·72개월 총비용과 조기 종료 추가비용의 손익 기준 검산" sourceNote="가상 조건과 계산식 검토일입니다. 실제 브랜드 가격이나 계약서를 재확인한 날짜는 아닙니다." />
   <ArticleToc />
 
 
-  <p><a href="/calculator/water-purifier/"><strong>내 견적으로 정수기 총비용 비교하기 →</strong></a></p>
+  <div class="guide-duration-links">
+    <a href={`${calculator}#guide-example-3-6`}>가이드 예시를 계산기에서 열기</a>
+    <a href={`${calculator}#quote-panel`}>내 견적으로 3년·6년 비교하기</a>
+  </div>
   <h2 id="section-1">1. 가격보다 먼저 맞춰야 할 조건</h2>
   <div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>비교 방법</th></tr></thead><tbody>
     <tr><td>제품 사양</td><td>동일 모델을 우선 비교하고, 다르면 냉온수·얼음·직수·저수 등 기능 차이를 기록합니다.</td></tr>
@@ -21,20 +28,24 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <tr><td>계약 기간</td><td>의무사용기간, 전체 렌탈료 납부 기간, 소유권 이전 시점을 각각 확인합니다.</td></tr>
     <tr><td>할인 조건</td><td>기본 요금과 카드 실적·결합 조건이 필요한 할인을 분리합니다.</td></tr>
   </tbody></table></div>
-  <h2 id="section-2">2. 5년 비교를 직접 계산한 가상 사례</h2>
-  <p><strong>아래 숫자는 계산 설명용 가상 예시이며, 실제 브랜드 가격이나 시장 평균이 아닙니다.</strong> 방문 관리의 가치나 실제 상품의 우열을 의미하지 않습니다.</p>
+  <h2 id="section-2">2. 3년과 6년, 같은 견적에서 왜 결론이 바뀌나요?</h2>
+  <p><strong>계산 설명용 가상 예시입니다.</strong> 실제 브랜드 견적이나 평균 가격이 아닙니다. 3년은 <strong>72개월 계약을 36개월에 종료</strong>하는 경우와, 6년은 <strong>72개월 만기까지 이용</strong>하는 경우를 비교합니다. 36개월 약정 상품을 새로 계약한다는 뜻은 아닙니다.</p>
   <ul>
-    <li>렌탈: 월 29,900원, 처음 6개월은 월 14,950원, 총 납부 기간 60개월</li>
-    <li>렌탈 초기 비용·별도 관리비·현금 혜택·종료 비용: 모두 0원으로 가정</li>
-    <li>구매: 제품 가격 1,200,000원, 연간 필터·관리비 120,000원, 설치비·할인 0원</li>
-    <li>카드 할인은 적용하지 않음</li>
+    <li>렌탈: 월 {won(guideQuote.rental)}, 첫 {guideQuote.promoMonths}개월은 월 {won(guideQuote.promo)}, 전체 납부 {guideQuote.term}개월</li>
+    <li>구매: 제품값 {won(guideQuote.purchase)}, 연간 필터·관리비 {won(guideQuote.purchaseAnnual)}</li>
+    <li>렌탈 초기비·별도 관리비·만기 비용, 구매 설치비·할인은 0원으로 가정. 제휴카드 할인 제외.</li>
+    <li>3년 시점 종료 추가비용은 {won(guideHorizonOptions.exitFees[36])}으로 가정. 실제 위약금·회수비·혜택 반환금은 계약마다 확인.</li>
   </ul>
-  <div class="table-wrap"><table><thead><tr><th>구분</th><th>계산</th><th>60개월 총비용</th></tr></thead><tbody>
-    <tr><td>렌탈</td><td>14,950원 × 6개월 + 29,900원 × 54개월</td><td>1,704,300원</td></tr>
-    <tr><td>구매</td><td>1,200,000원 + 120,000원 × 5년</td><td>1,800,000원</td></tr>
+  <div class="table-wrap"><table><caption>같은 가상 견적의 3년·6년 지출 (카드 할인 전)</caption><thead>
+    <tr><th scope="col">사용 기간</th><th scope="col">렌탈 총비용</th><th scope="col">구매 총비용</th><th scope="col">더 적게 드는 쪽</th></tr>
+  </thead><tbody>
+    <tr><th scope="row">3년 (36개월)</th><td>{won(threeYears.rent)}<br /><small>조기 종료 비용 포함</small></td><td>{won(threeYears.buy)}</td><td><strong>렌탈 {won(Math.abs(threeYears.difference))} 적음</strong></td></tr>
+    <tr><th scope="row">6년 (72개월)</th><td>{won(sixYears.rent)}<br /><small>만기 기준</small></td><td>{won(sixYears.buy)}</td><td><strong>구매 {won(sixYears.difference)} 적음</strong></td></tr>
   </tbody></table></div>
-  <p>이 조건에서는 렌탈 지출이 95,700원 적습니다. 하지만 초기 행사 없이 월 29,900원을 60개월 내면 1,794,000원으로, 구매와의 차이는 6,000원까지 줄어듭니다. 작은 가격 차이만으로 관리 방식이나 A/S까지 동일하다고 볼 수는 없습니다.</p>
-  <p>반대로 구매 가격만 1,000,000원인 견적을 받았다면 구매 총비용은 1,600,000원이 되어, 위 초기 행사를 적용한 렌탈보다 104,300원 적습니다. 한 가지 평균 금액으로 전체 상품을 추천하면 안 되는 이유입니다.</p>
+  <h3>3년 뒤 반납할 때, 추가비용이 얼마면 결과가 바뀌나요?</h3>
+  <p>36개월까지 낸 렌탈료는 {won(threeYears.accruedRent)}입니다. 계약을 그대로 유지한다면 납부 기간이 {threeYears.remaining}개월 남으므로 이 금액을 해지 총비용으로 보면 안 됩니다. 이 예시에서는 구매 총비용 {won(threeYears.buy)}에서 {won(threeYears.accruedRent)}을 뺀 <strong>{won(threeYears.equalExitFee)}</strong>이 두 선택지의 지출이 같아지는 종료 추가비용입니다. 그보다 적으면 렌탈, 많으면 구매 지출이 적습니다.</p>
+  <h3>6년까지 쓰면 무엇이 달라지나요?</h3>
+  <p>6년은 가정한 렌탈 계약을 만기까지 유지하므로 조기 종료 비용이 없습니다. 대신 월 요금이 72개월까지 누적됩니다. 구매는 처음 제품값이 크지만, 이 예시의 연간 관리비라면 6년 합계가 렌탈보다 낮습니다. 실제 렌탈 납부가 6년보다 먼저 끝난다면 같은 기기를 계속 쓸 수 있는지와 남은 기간의 관리비를 확인해야 합니다.</p>
   <h2 id="section-3">3. 계산에서 놓치기 쉬운 네 가지</h2>
   <h3>관리비를 두 번 더하지 않기</h3>
   <p>렌탈료에 필터와 방문 관리가 포함되어 있다면 그 항목은 별도 관리비에 다시 넣지 않습니다. 구매 시에는 필요한 필터 세트의 교체 주기와 가격, 별도 관리 서비스를 이용할 비용을 합산합니다.</p>
@@ -53,8 +64,8 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <li>계약 종료 후 제품 소유권과 관리 방식은 어떻게 달라지는가?</li>
   </ul>
   <h2 id="section-5">계산 근거와 한계</h2>
-  <p>이 글은 외부 가격 조사 결과가 아닌, 홈케어랩 비교 도구의 가상 입력 사례를 설명합니다. 예시를 재현하려면 계산기에서 ‘가상 예시 불러오기’를 선택하세요. 연간 관리비 입력은 월할 계산하며, 전기·수도요금·잔존가치·이자·물가 상승·미입력 수리비는 반영하지 않습니다. 실제 필터 구입 시점별 비용은 직접 교체 비교표의 계산 방식과 구분하세요.</p>
-  <p>2026-12-02에는 위 가상 계산식과 금액을 검산했습니다. 공식 모델 가격을 이날 모두 다시 확인했다는 뜻은 아닙니다. 실제 가격과 확인 상태는 <a href="/calculator/water-purifier/">제품별 가격 확인 기록</a>을 따르며, 미확인 관리비·종료 비용을 0원으로 간주하지 않습니다.</p>
+  <p><a href={`${calculator}#guide-example-3-6`}>가이드 예시 열기</a>를 누르면 위 입력값과 3년·6년 결과가 그대로 열립니다. 내 견적으로 바꿀 때는 각 종료 시점의 추가비용을 따로 입력하세요. 구매 관리비는 월할 계산하며, 전기·수도요금·잔존가치·이자·물가 상승·미입력 수리비는 반영하지 않습니다.</p>
+  <p>실제 모델의 가격과 확인일은 <a href={`${calculator}#official-products`}>제품별 가격 확인 기록</a>에서 보세요. 기록을 불러와도 계약별 조기 종료 금액은 비워둡니다. 확인하지 못한 비용을 0원으로 간주하지 않습니다.</p>
   <p><a href="/calculator/water-purifier/#calculation-method">전체 계산식과 가정 확인 →</a></p>
   <div class="related-posts"><h2 class="related-heading">다음으로 확인할 것</h2><div class="related-grid">
     <a href="/calculator/water-purifier/" class="related-item">내 견적 총비용 비교</a>
@@ -63,3 +74,9 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </div></div>
 </div>
 </Layout>
+<style>
+  .guide-duration-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+  .guide-duration-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid #9db9a9; border-radius: 8px; background: #fff; color: #235e50; font-weight: 700; }
+  .guide-duration-links a:first-child { background: #235e50; color: white; }
+  .guide-duration-links a:focus-visible { outline: 3px solid #29836e; outline-offset: 2px; }
+</style>

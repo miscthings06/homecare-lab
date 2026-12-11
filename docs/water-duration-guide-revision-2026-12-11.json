@@ -1,0 +1,9 @@
+{
+  "path": "src/pages/rental/rental-vs-purchase.astro",
+  "previousSourceSha256": "0895af7aaa8298b39258a1dbf6a3df5b8ff17c96744f0dc85720f9e3f4f2fbf0",
+  "sourceSha256": "472d46cb2e713c8ccc0094fedcd8074fc443aec0d918c8ea7bfd74899007f2f4",
+  "publishDate": "2026년 6월 3일",
+  "publishTime": "오후",
+  "reviewDate": "2026년 12월 11일",
+  "note": "Replaces the 60-month fictional example with a reproducible 36/72-month comparison. Review date covers scenario and arithmetic only; the official model price data was not refreshed."
+}

@@ -1,14 +1,23 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import WaterComparison from '../../components/WaterComparison.astro';
+import WaterModelPicker from '../../components/WaterModelPicker.astro';
 ---
 <Layout title="정수기 렌탈 vs 구매 총비용 계산기" description="코웨이·LG·쿠쿠·SK매직 공식 정수기 가격과 조건을 확인하세요. 미확인 구매가·관리비는 내 견적으로 입력하고 초기 할인과 만기 총액을 비교합니다.">
   <div class="container tool-page">
     <nav aria-label="현재 위치"><a href="/">홈</a> / <a href="/calculator/">계산기</a> / 정수기 비교</nav>
     <h1>정수기 렌탈·구매 계산기</h1>
-    <p>월 요금부터 관리비까지, 같은 기간의 총비용으로.</p>
-    <WaterComparison />
-    <a class="guide-button" href="/rental/rental-vs-purchase/">렌탈과 구매 선택 기준 읽기 →</a>
+    <p>모델을 선택하고 렌탈과 구매의 3년·6년 예상 지출을 비교하세요.</p>
+    <WaterModelPicker />
+    <details id="advanced-water-tool" class="advanced-tool">
+      <summary>상세 견적 계산기 · 브랜드 가격표</summary>
+      <WaterComparison />
+    </details>
+    <a class="guide-button" href="/rental/rental-vs-purchase/#section-2">3년과 6년, 비교 결과가 달라지는 이유</a>
   </div>
 </Layout>
+<style>
+  .advanced-tool { margin: 18px 0 24px; border: 1px solid #ccdbd0; border-radius: 10px; background: white; padding: 12px; }
+  .advanced-tool > summary { font-weight: 750; padding: 10px; cursor: pointer; }
+</style>
 <style>.tool-page{padding-top:18px;padding-bottom:48px;min-width:0;max-width:1150px}.tool-page>nav{font-size:.78rem;color:#687568;margin-bottom:14px}h1{font-size:clamp(1.45rem,4vw,2.15rem);letter-spacing:-.04em;word-break:keep-all;overflow-wrap:anywhere}.tool-page>p{color:#657466;margin-top:8px;font-size:.94rem}.guide-button{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border:1px solid #9cb5ab;background:#fff;border-radius:9px;font-weight:700;color:#235e50;text-decoration:none}@media(max-width:650px){.tool-page{padding:12px 16px 32px}.tool-page>nav{margin-bottom:10px}.tool-page>p{font-size:.84rem}}</style>

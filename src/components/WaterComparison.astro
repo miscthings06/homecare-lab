@@ -2,6 +2,7 @@
 import { products } from '../data/water-products.mjs';
 import { getPriceReview, priceReviewAttemptedAt } from '../data/water-price-reviews.mjs';
 import WaterBrandTable from './WaterBrandTable.astro';
+import { waterHorizons } from '../lib/water-horizons.mjs';
 const won = (value) => value === null ? '견적 확인 필요' : `${value.toLocaleString('ko-KR')}원`;
 const brands = [...new Set(products.map(product => product.brand))];
 const groups = [
@@ -69,7 +70,7 @@ const stages = [
     <div class="period-row">
       <label for="water-months">내 견적 비교 기간</label>
       <div class="period-input"><input id="water-months" name="months" type="number" value="60" min="1" max="120" step="1" required /><span>개월</span></div>
-      <div class="period-buttons" aria-label="비교 기간 빠른 선택"><button type="button" data-period="36">3년</button><button type="button" data-period="60">5년</button><button type="button" data-period="84">7년</button></div>
+      <div class="period-buttons" aria-label="비교 기간 빠른 선택"><button type="button" data-period="36">3년</button><button type="button" data-period="60">5년</button><button type="button" data-period="72">6년</button><button type="button" data-period="84">7년</button></div>
     </div>
     <div class="quote-grid">
       {groups.map(group => <fieldset class="quote-card">
@@ -81,6 +82,28 @@ const stages = [
         </div>)}
       </fieldset>)}
     </div>
+    <section class="duration-comparison" id="compare-3-6" aria-labelledby="duration-title">
+      <h3 id="duration-title">같은 견적으로 3년·6년 비교</h3>
+      <p>위 견적과 아래 추가 조건으로 두 결과를 나란히 봅니다. 제휴카드 할인은 제외합니다.</p>
+      <div class="duration-inputs">
+        {waterHorizons.map(months => <div class="field" id={`duration-exit-wrap-${months}`}>
+          <label for={`duration-exit-${months}`}>{months / 12}년 시점 조기 종료 추가비용</label>
+          <div class="input-wrap"><input data-duration-control id={`duration-exit-${months}`} type="number" inputmode="numeric" min="0" max="100000000" step="1" aria-describedby="duration-exit-note" /><span>원</span></div>
+        </div>)}
+      </div>
+      <p id="duration-exit-note">납부 기간이 남으면 위약금·회수비·혜택 반환금의 합계를 <strong>각 종료 시점별로</strong> 입력하세요. 모르면 비워두고, 추가비용이 없다고 확인한 경우만 0원을 입력합니다.</p>
+      <div id="duration-continuation" hidden>
+        <label class="duration-check"><input type="checkbox" data-duration-control id="duration-after-term" /> 만기 후에도 같은 기기를 계속 이용할 수 있고, 이후 월 요금과 관리비를 확인해 입력했습니다.</label>
+        <a href="#water-afterRental">만기 후 요금·관리비 입력 위치</a>
+      </div>
+      <label class="duration-check" id="duration-confirmation" hidden><input type="checkbox" data-duration-control id="duration-confirm" /> 접힌 추가 조건과 견적을 대조했습니다. 확인한 비용·혜택만 입력했고, 0원은 해당 비용이나 혜택이 없는 항목입니다.</label>
+      <div class="duration-actions">
+        <button type="button" class="primary-action" id="duration-calculate" disabled>3년·6년 결과 비교</button>
+        <button type="button" class="secondary-action" id="guide-example-3-6" disabled>가이드 예시 불러오기</button>
+      </div>
+      <p id="duration-status" role="status"></p>
+      <a href="/rental/rental-vs-purchase/#section-2">3년·6년 계산 예시와 해석 보기</a>
+    </section>
     <div class="calculate-shortcut"><button class="primary-action" id="water-quick-calc" type="submit" disabled>입력한 조건으로 계산 <span aria-hidden="true">↗</span></button><a class="secondary-action" href="#additional-conditions">추가 조건 확인 <span aria-hidden="true">↓</span></a><p id="active-conditions-note">아래 추가 조건도 계산에 반영됩니다. 가상 예시에는 초기 할인 6개월이 포함되어 있습니다.</p></div>
     <section class="pending-checks" aria-labelledby="pending-title"><strong id="pending-title">입력 확인</strong><p id="pending-status" role="status"></p><ul id="pending-list"></ul><p class="privacy-note">빈칸을 0원으로 대신하지 마세요. 확인된 무료 항목만 0원으로 입력합니다.</p></section>
     <p id="quote-period-note" class="mode-basis">브랜드 표의 기간과 별도입니다. 납부 기간보다 짧으면 이 시점에 계약을 종료하는 시나리오이며, 확인한 조기 종료 비용이 필요합니다.</p>
@@ -99,6 +122,13 @@ const stages = [
     <div class="form-actions"><button class="primary-action" id="water-calc-btn" type="submit" disabled>총비용 비교하기 <span aria-hidden="true">↗</span></button><button type="button" id="blank-quote" class="secondary-action">내 견적 새로 입력</button><button type="button" id="example-quote" class="secondary-action">가상 예시 불러오기</button></div>
     <p class="privacy-note">주소에는 선택한 화면 위치만 남기며 모델·견적 입력값은 서버로 전송하거나 저장하지 않습니다. 새로고침하면 가상 예시로 돌아가고, 페이지를 닫으면 입력값이 사라집니다.</p>
   </form>
+  <section id="duration-results" class="duration-comparison duration-results" hidden tabindex="-1" aria-labelledby="duration-result-title">
+    <h3 id="duration-result-title">3년·6년 예상 지출 비교</h3>
+    <p id="duration-result-context"></p>
+    <div id="duration-result-cards" class="duration-result-cards"></div>
+    <p>총비용이 낮다는 뜻이지 서비스가 더 낫다는 뜻은 아닙니다. 관리 범위·소유권·A/S는 따로 확인하세요. 구매 관리비는 월할 계산하며, 잔존가치·전기 및 수도 요금은 반영하지 않습니다.</p>
+    <a href="#compare-3-6">견적에 따른 3년·6년 조건 다시 입력하기</a>
+  </section>
   <section id="water-results" class="results" hidden tabindex="-1" aria-labelledby="result-title">
     <div class="result-heading"><p class="eyebrow" id="result-context"></p><h3 id="result-title"></h3><p id="result-subtitle"></p></div>
     <div class="totals"><div><span>렌탈 총비용 · 카드 할인 전</span><strong id="rental-total"></strong><div class="cost-bar"><i id="rental-bar"></i></div><small id="rental-monthly"></small></div><div><span>구매 총비용 · 관리비 포함</span><strong id="purchase-total"></strong><div class="cost-bar purchase-bar"><i id="purchase-bar"></i></div><small id="purchase-monthly"></small></div></div>
@@ -167,6 +197,7 @@ const stages = [
   import { compare, example } from '../lib/water-cost.mjs';
   import { products, productQuote } from '../data/water-products.mjs';
   import { getPriceReview } from '../data/water-price-reviews.mjs';
+  import { compareWaterHorizons, guideQuote, guideHorizonOptions, waterHorizons } from '../lib/water-horizons.mjs';
   const form = document.querySelector<HTMLFormElement>('#water-form')!;
   const results = document.querySelector<HTMLElement>('#water-results')!;
   const error = document.querySelector<HTMLElement>('#water-error')!;
@@ -178,7 +209,26 @@ const stages = [
   const input = (key: string) => form.elements.namedItem(key) as HTMLInputElement;
   const confirmation = document.querySelector<HTMLInputElement>('#price-confirmed')!;
   const quoteSource = document.querySelector<HTMLSelectElement>('#quote-source')!;
-  const fields = Array.from(form.querySelectorAll<HTMLInputElement>('input')).sort((a, b) => Number(a.type === 'checkbox') - Number(b.type === 'checkbox'));
+  const fields = Array.from(form.querySelectorAll<HTMLInputElement>('input:not([data-duration-control])')).sort((a, b) => Number(a.type === 'checkbox') - Number(b.type === 'checkbox'));
+  const durationInput = (id: string) => el(id) as HTMLInputElement;
+  let guideExample = false;
+  function updateDuration() {
+    const term = Number(input('term').value);
+    for (const months of waterHorizons) el(`duration-exit-wrap-${months}`).hidden = !(term > months);
+    el('duration-exit-note').hidden = term <= 36;
+    el('duration-continuation').hidden = !(term > 0 && term < 72);
+    el('duration-confirmation').hidden = isExample || Boolean(selected);
+  }
+  function clearDuration(reset = false) {
+    el('duration-results').hidden = true;
+    el('duration-status').textContent = '';
+    if (reset) {
+      for (const months of waterHorizons) durationInput(`duration-exit-${months}`).value = '';
+      durationInput('duration-confirm').checked = false;
+      durationInput('duration-after-term').checked = false;
+      guideExample = false;
+    }
+  }
   function clearValidation() { fields.forEach(field => field.setCustomValidity('')); }
   // Validate after revealing collapsed fields, rather than letting the browser
   // attempt to focus an invalid input inside a closed details element.
@@ -196,6 +246,8 @@ const stages = [
     }
   }
   function navigateMode(mode: 'brands' | 'quote', moveFocus = false) {
+    const advanced = document.querySelector<HTMLDetailsElement>('#advanced-water-tool');
+    if (advanced) advanced.open = true;
     const hash = mode === 'quote' ? '#quote-panel' : '#official-products';
     if (location.hash !== hash) history.pushState(null, '', hash);
     showMode(mode, moveFocus);
@@ -245,6 +297,7 @@ const stages = [
     const months = Number(input('months').value), term = Number(input('term').value);
     el('quote-period-note').textContent = `내 견적 ${input('months').value || '미입력'}개월 / 렌탈 납부 ${input('term').value || '미입력'}개월 · 브랜드 표의 기간과 독립적입니다. ` +
       (months < term ? '선택 시점에 조기 종료하는 시나리오입니다. 업체가 확인한 총 추가비용이 필요합니다.' : months > term ? '납부 종료 후 계속 사용하는 시나리오입니다. 이후 요금·관리비와 계속 보유 가능한 계약인지 확인하세요.' : '전체 납부 기간까지 사용하는 시나리오입니다. 만기 인수·반납 조건을 확인하세요.');
+    updateDuration();
   }
   document.querySelectorAll<HTMLButtonElement>('[data-brand-filter]').forEach(button => {
     button.addEventListener('click', () => {
@@ -268,6 +321,7 @@ const stages = [
   function loadProduct(productId: string) {
       const product = products.find(product => product.id === productId);
       if (!product) return;
+      clearDuration(true);
       selected = product;
       clearValidation();
       for (const [key, value] of Object.entries(productQuote(selected))) input(key).value = value === null ? '' : String(value);
@@ -295,6 +349,7 @@ const stages = [
     if (productId) loadProduct(productId);
   });
   function invalidate() {
+    clearDuration();
     results.hidden = true; error.textContent = ''; isExample = false;
     notice.textContent = selected ? `${getPriceReview(selected.id).needsReview ? '과거 가격 기록 기반 · 현재 견적 재확인 필요' : '공식 확인 가격 기반 편집'} · ${selected.brand} ${selected.name}. ${getPriceReview(selected.id).label}. 결과는 수정된 입력값 기준이며 공식 견적이 아닙니다.` : '직접 입력 모드 · 수정하지 않은 예시 금액도 남아 있을 수 있습니다. 모든 항목을 견적서와 대조해주세요.';
     updatePending();
@@ -306,13 +361,29 @@ const stages = [
     confirmation.checked = false;
     updatePending();
   }
-  form.addEventListener('input', () => { clearValidation(); invalidate(); });
+  form.addEventListener('input', event => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    clearDuration();
+    if (target.matches('[data-duration-control]')) return;
+    if (target.name !== 'months') {
+      durationInput('duration-confirm').checked = false;
+      durationInput('duration-after-term').checked = false;
+      if (target !== confirmation && target.name !== 'card' && target.name !== 'cardMonths' && target.name !== 'cardAnnual') {
+        guideExample = false;
+        for (const months of waterHorizons) durationInput(`duration-exit-${months}`).value = '';
+      }
+      if (target !== confirmation && selected) confirmation.checked = false;
+    }
+    clearValidation(); invalidate();
+  });
   input('months').addEventListener('input', periodChanged);
   input('term').addEventListener('input', periodChanged);
   document.querySelectorAll<HTMLButtonElement>('[data-period]').forEach(button => {
     button.addEventListener('click', () => { clearValidation(); input('months').value = button.dataset.period!; invalidate(); periodChanged(); });
   });
   el('blank-quote').addEventListener('click', () => {
+    clearDuration(true);
     clearProduct();
     invalidate();
     for (const key of Object.keys(example)) input(key).value = key === 'months' || key === 'term' ? '60' : '0';
@@ -322,6 +393,7 @@ const stages = [
     input('rental').focus();
   });
   el('example-quote').addEventListener('click', () => {
+    clearDuration(true);
     clearProduct();
     for (const [key, value] of Object.entries(example)) input(key).value = String(value);
     results.hidden = true; error.textContent = ''; isExample = true;
@@ -342,14 +414,91 @@ const stages = [
     });
     body.append(row);
   }
+  const readQuote = () => Object.fromEntries(Object.keys(example).map(key => [key, input(key).value === '' ? NaN : Number(input(key).value)]));
+  function renderDurations() {
+    const output = el('duration-results');
+    const source = el('duration-status');
+    if (selected && !confirmation.checked) {
+      source.textContent = '공식 가격은 확인일 당시의 기록입니다. 위 ‘선택 모델의 가격 조건’ 아래에서 먼저 현재 견적과 대조했다고 확인해주세요.';
+      revealField(confirmation);
+      return;
+    }
+    if (!selected && !isExample && !durationInput('duration-confirm').checked) {
+      source.textContent = '접힌 추가 조건을 견적서와 대조하고 위 확인 항목을 선택해주세요.';
+      durationInput('duration-confirm').focus();
+      return;
+    }
+    const values = readQuote();
+    if (!Number.isInteger(values.term) || values.term < 1 || values.term > 120) {
+      source.textContent = '렌탈료 전체 납부 기간을 1~120개월로 입력해주세요.';
+      input('term').focus();
+      return;
+    }
+    const exitFees = Object.fromEntries(waterHorizons.map(months => {
+      const field = durationInput(`duration-exit-${months}`);
+      return [months, field.value === '' || !field.validity.valid ? null : Number(field.value)];
+    }));
+    const rows = compareWaterHorizons(values, { exitFees, continueAfterTerm: durationInput('duration-after-term').checked });
+    const container = el('duration-result-cards');
+    container.replaceChildren();
+    for (const row of rows) {
+      const card = document.createElement('div');
+      const headline = document.createElement('h4');
+      headline.textContent = `${row.months / 12}년 · ${row.months}개월`;
+      card.append(headline);
+      const detail = document.createElement('dl');
+      for (const [label, value] of [['렌탈 총비용', row.rent], ['구매 총비용', row.buy]] as const) {
+        const term = document.createElement('dt'), amount = document.createElement('dd');
+        term.textContent = label; amount.textContent = value === null ? '확인 필요' : money(value);
+        detail.append(term, amount);
+      }
+      card.append(detail);
+      const result = document.createElement('p');
+      result.className = 'duration-verdict';
+      result.textContent = row.difference === null ? '비교 보류' : row.difference === 0 ? '총비용 같음' : `${row.difference > 0 ? '구매가' : '렌탈이'} ${money(Math.abs(row.difference))} 적게 듭니다`;
+      card.append(result);
+      for (const text of [
+        row.reason,
+        row.accruedRent !== null ? `해지비용 제외 시점 지출 ${money(row.accruedRent)} · 계약을 유지하면 납부 ${row.remaining}개월 남음.` : '',
+        row.exitFee !== null ? `${row.months}개월 종료 추가비용 ${money(row.exitFee)} 포함.` : '',
+        row.equalExitFee === null ? '' : row.equalExitFee < 0
+          ? '조기 종료 추가비용이 없어도 입력한 구매 총비용보다 렌탈 시점 지출이 큽니다.'
+          : `두 총비용이 같아지는 조기 종료 추가비용: ${money(row.equalExitFee)}.`,
+        row.months > values.term && row.rent !== null ? `만기 이후 ${row.months - values.term}개월의 요금·관리비 포함.` : '',
+      ].filter(Boolean)) {
+        const p = document.createElement('p'); p.textContent = text; card.append(p);
+      }
+      container.append(card);
+    }
+    el('duration-result-context').textContent = `${selected ? `${selected.brand} ${selected.model} · 최종 입력값 기준` : guideExample ? '가이드 가상 예시 · 실제 판매가 아님' : isExample ? '기본 가상 예시 · 실제 판매가 아님' : '입력 견적 기준'} · 카드 할인 전`;
+    results.hidden = true; output.hidden = false; source.textContent = '';
+    output.focus({ preventScroll: true }); output.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  function loadDurationExample() {
+    el('example-quote').click();
+    for (const [key, value] of Object.entries(guideQuote)) input(key).value = String(value);
+    guideExample = true;
+    durationInput('duration-exit-36').value = String(guideHorizonOptions.exitFees[36]);
+    notice.textContent = '가이드의 72개월 렌탈·구매 가상 예시를 불러왔습니다. 36개월 종료 추가비용도 가정이며 브랜드 견적이 아닙니다.';
+    updatePending();
+    renderDurations();
+  }
+  el('duration-calculate').addEventListener('click', renderDurations);
+  el('guide-example-3-6').addEventListener('click', loadDurationExample);
+  form.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || !(event.target instanceof HTMLInputElement) || !event.target.matches('input[type="number"][data-duration-control]')) return;
+    event.preventDefault();
+    renderDurations();
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
+    clearDuration();
     const invalid = fields.find(field => !field.validity.valid);
     if (invalid) {
       results.hidden = true; updatePending(); error.textContent = `${labelFor(invalid)} 항목을 확인해주세요. 미확인 금액은 0원으로 대신할 수 없습니다.`;
       revealField(invalid, true); return;
     }
-    const values = Object.fromEntries(Object.keys(example).map(key => [key, input(key).value === '' ? NaN : Number(input(key).value)]));
+    const values = readQuote();
     try {
       if (selected && values.months > 84) throw new Error('공식 확인 관리비는 최대 84개월까지입니다. 그 이후는 업체에 확인한 후 ‘내 견적 새로 입력’으로 비교해주세요.');
       const r = compare(values), diff = r.rent - r.buy;
@@ -407,6 +556,10 @@ const stages = [
     let id = location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch { /* Keep malformed fragments harmless. */ }
     const target = id ? document.getElementById(id) : null;
+    if (target && el('compare').contains(target)) {
+      const advanced = document.querySelector<HTMLDetailsElement>('#advanced-water-tool');
+      if (advanced) advanced.open = true;
+    }
     if (target && target.id !== 'compare' && !el('compare').contains(target)) {
       // Global skip links must not reset the user's chosen calculator panel.
       showMode(document.querySelector<HTMLAnchorElement>('.mode-switch [aria-current="page"]')?.dataset.waterMode === 'brands' ? 'brands' : 'quote');
@@ -429,14 +582,33 @@ const stages = [
       }
       destination.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
+    if (id === 'guide-example-3-6' && event?.type === 'hashchange') loadDurationExample();
   }
   window.addEventListener('popstate', modeFromHash);
   window.addEventListener('hashchange', modeFromHash);
   modeFromHash(); updatePending();
   (el('water-calc-btn') as HTMLButtonElement).disabled = false;
   (el('water-quick-calc') as HTMLButtonElement).disabled = false;
+  (el('duration-calculate') as HTMLButtonElement).disabled = false;
+  (el('guide-example-3-6') as HTMLButtonElement).disabled = false;
+  if (location.hash === '#guide-example-3-6') loadDurationExample();
 </script>
 <style>
+  .duration-comparison { margin: 20px 0; padding: clamp(14px, 3vw, 22px); border: 1px solid #c7dacc; border-radius: 12px; background: #f3f8f3; scroll-margin-top: 100px; }
+  .duration-comparison h3 { font-size: 1.12rem; }
+  .duration-comparison p { margin: 8px 0 12px; line-height: 1.65; }
+  .duration-comparison a { color: #235e50; text-decoration: underline; text-underline-offset: .15em; }
+  .duration-inputs, .duration-result-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .duration-check { display: flex; gap: 9px; align-items: baseline; margin: 12px 0; line-height: 1.55; }
+  .duration-comparison [hidden], .duration-results[hidden], #duration-status:empty { display: none; }
+  .duration-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .duration-result-cards > :global(div) { padding: 14px; border: 1px solid #ccdad0; border-radius: 10px; background: white; min-width: 0; }
+  .duration-result-cards :global(h4) { margin-bottom: 8px; }
+  .duration-result-cards :global(dl) { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .duration-result-cards :global(dd) { font-weight: 700; }
+  .duration-result-cards :global(p) { margin: 8px 0 12px; line-height: 1.65; }
+  .duration-result-cards :global(.duration-verdict) { color: #235e50; font-weight: 800; }
+  @media (max-width: 650px) { .duration-inputs, .duration-result-cards { grid-template-columns: 1fr; } }
   .comparison-intro-details{margin:12px 0 18px;font-size:.875rem;color:#52695a}.comparison-intro-details summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;color:#235e50}.comparison-intro-details>p{margin:12px 0;line-height:1.8}.mode-switch strong,.mode-switch span,.tool-intro{word-break:keep-all;overflow-wrap:anywhere}.pending-checks button{min-height:44px}@media(max-width:650px){.quick-load select{font-size:1rem}.official-products>.eyebrow{display:none}.official-products>.tool-intro{margin-bottom:14px}}
   #official-products,#quote-panel{padding:0}
   #official-products[hidden],#quote-panel[hidden]{display:none!important}

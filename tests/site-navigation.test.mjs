@@ -13,11 +13,13 @@ const latestLayout = new Map(layoutReview.articles.map(article=>[article.path,ar
 const editorialReview = JSON.parse(readFileSync('docs/content-editorial-revisions-2026-12-09.json', 'utf8'));
 const latestEditorial = new Map(editorialReview.articles.map(article=>[article.path,article]));
 const publicationRestoration = JSON.parse(readFileSync('docs/article-publication-restoration-2026-12-09.json', 'utf8'));
+const waterGuideRevision = JSON.parse(readFileSync('docs/water-duration-guide-revision-2026-12-11.json', 'utf8'));
+const revisedPublication = new Map([[waterGuideRevision.path, waterGuideRevision]]);
 const built = { skip: !existsSync('dist/index.html') };
 test('home exposes calculation and articles, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
   for (const id of ['water-form', 'brand-comparison', 'self-care-comparison']) assert.ok(!home.includes(`id="${id}"`));
-  assert.ok(home.includes('href="/calculator/water-purifier/#quote-panel"'));
+  assert.ok(home.includes('href="/calculator/water-purifier/#model-picker"'));
   assert.ok(home.includes('href="/calculator/water-purifier/#official-products"'));
   assert.ok(home.includes('href="/guides/"'));
   assert.equal((home.match(/<h1[\s>]/g) || []).length, 1);
@@ -29,7 +31,7 @@ test('hub and navigation expose four direct destinations with valid internal lin
     const html = readFileSync(resolve('dist', path), 'utf8');
     const nav = html.match(/<nav class="[^"]*\bcat-nav\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.equal((nav.match(/<a\s/g) || []).length, 4, path);
-    for (const target of ['/calculator/water-purifier/#quote-panel', '/calculator/water-purifier/#official-products', '/guides/', '/about/']) assert.ok(nav.includes(`href="${target}"`));
+    for (const target of ['/calculator/water-purifier/#model-picker', '/calculator/water-purifier/#official-products', '/guides/', '/about/']) assert.ok(nav.includes(`href="${target}"`));
   }
   for (const path of ['index.html', 'guides/index.html', 'about/index.html']) {
     const html = readFileSync(resolve('dist', path), 'utf8');
@@ -56,23 +58,27 @@ test('all 62 URLs, dates and indexing choices remain; content and layout revisio
   assert.equal(latestRevisions.size, 62);
   assert.equal(latestLayout.size, 62);
   assert.equal(latestEditorial.size, editorialReview.articles.length);
+  assert.equal(waterGuideRevision.path, publicationRestoration.path);
+  assert.equal(waterGuideRevision.previousSourceSha256, publicationRestoration.sourceSha256);
+  assert.equal(waterGuideRevision.publishDate, publicationRestoration.publishDate);
+  assert.equal(waterGuideRevision.publishTime, publicationRestoration.publishTime);
   for (const editorial of latestEditorial.values()) {
     const previous = latestLayout.get(editorial.path);
     if (previous) assert.equal(editorial.previousSourceSha256, previous.sourceSha256, editorial.path);
     const restored = editorial.path === publicationRestoration.path ? publicationRestoration : null;
     if (restored) assert.equal(restored.previousSourceSha256, editorial.sourceSha256, editorial.path);
     const source = readFileSync(editorial.path, 'utf8');
-    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), restored?.sourceSha256 ?? editorial.sourceSha256, editorial.path);
+    assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), revisedPublication.get(editorial.path)?.sourceSha256 ?? restored?.sourceSha256 ?? editorial.sourceSha256, editorial.path);
   }
   for (const layout of latestLayout.values()) {
     assert.equal(layout.previousSourceSha256,latestRevisions.get(layout.path).sourceSha256,layout.path);
     const source=readFileSync(layout.path,'utf8');
-    const dates = layout.path === publicationRestoration.path ? publicationRestoration : layout;
+    const dates = revisedPublication.get(layout.path) ?? (layout.path === publicationRestoration.path ? publicationRestoration : layout);
     for (const key of ['publishDate','publishTime','reviewDate']) assert.equal(source.match(new RegExp(`${key}="([^"]+)"`))?.[1]??null,dates[key],layout.path+' '+key);
   }
   for (const revised of fullReview.articles) {
     const source = readFileSync(revised.path, 'utf8');
-    const dates = revised.path === publicationRestoration.path ? publicationRestoration : revised;
+    const dates = revisedPublication.get(revised.path) ?? (revised.path === publicationRestoration.path ? publicationRestoration : revised);
     assert.equal(source.match(/publishDate="([^"]+)"/)?.[1] ?? null, dates.publishDate, revised.path);
     assert.equal(source.match(/publishTime="([^"]+)"/)?.[1] ?? null, dates.publishTime, revised.path);
   }
@@ -80,7 +86,7 @@ test('all 62 URLs, dates and indexing choices remain; content and layout revisio
   for (const article of audit.articles) {
     const source = readFileSync(article.path, 'utf8');
     const reviewed = latestRevisions.get(article.path);
-    const expected = article.path === publicationRestoration.path ? publicationRestoration : latestEditorial.get(article.path);
+    const expected = revisedPublication.get(article.path) ?? (article.path === publicationRestoration.path ? publicationRestoration : latestEditorial.get(article.path));
     assert.equal(createHash('sha256').update(source.replace(/\r\n/g, '\n')).digest('hex'), expected?.sourceSha256 ?? latestLayout.get(article.path)?.sourceSha256 ?? reviewed?.sourceSha256 ?? article.sourceSha256, article.path);
     const output = resolve('dist', `.${article.url}index.html`);
     assert.ok(existsSync(output), article.url);
