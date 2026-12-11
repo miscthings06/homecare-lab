@@ -48,7 +48,7 @@ test('all 64 article pages expose publication and byline matching the rendered c
   }
 });
 
-test('home and featured guide cards use smaller WebP copies while articles retain their original photo covers', built, () => {
+test('home uses smaller WebP copies while articles retain their original photo covers', built, () => {
   const home = read('dist/index.html');
   const hub = read('dist/guides/index.html');
   const images = [
@@ -63,7 +63,7 @@ test('home and featured guide cards use smaller WebP copies while articles retai
     assert.ok(webp.length < 0.4 * statSync(`${root}${original}`).size, name);
     const detail = read(`dist/${category}/${name}/index.html`);
     assert.ok(detail.includes(`property="og:image" content="${domain}${original}?`), name);
-    assert.ok(hub.includes(reduced), name);
+    assert.ok(!hub.includes(reduced), name);
     assert.ok(!detail.includes(reduced) && !hub.includes(original), name);
   }
 });

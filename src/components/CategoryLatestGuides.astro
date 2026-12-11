@@ -1,0 +1,26 @@
+---
+import { articleTopics, buildArticleCatalog, latestPublished } from '../lib/article-catalog.mjs';
+interface Props { category: string }
+const { category } = Astro.props;
+const sources = import.meta.glob('../pages/{cheongso,rental,isa-junbi,jeolryak}/*.astro', { eager: true, query: '?raw', import: 'default' });
+const articles = latestPublished(buildArticleCatalog(sources).filter(article => article.category === category));
+const label = articleTopics.find(topic => topic.key === category)?.label;
+---
+<section class="latest-guides" id="latest-guides" aria-labelledby="latest-guides-title">
+  <h2 id="latest-guides-title">{label} 전체 글 ({articles.length}편)</h2>
+  <p>발행일 최신순</p>
+  <ul>{articles.map(article => <li data-latest-guide={article.href}>
+    <a href={article.href}>{article.title}</a>
+    {article.publishIso && <time datetime={article.publishIso}>{article.publishIso.replaceAll('-', '.')} 발행</time>}
+  </li>)}</ul>
+</section>
+<style>
+  .latest-guides { margin: 26px 0 35px; scroll-margin-top: 95px; }
+  .latest-guides h2 { margin-bottom: 6px; }
+  .latest-guides p, .latest-guides time { color: #536a5e; font-size: .86rem; }
+  .latest-guides ul { list-style: none; margin: 9px 0 0; padding: 0; border-top: 1px solid #d5e1d8; }
+  .latest-guides ul li { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 5px 14px; margin: 0; padding: 9px 0; border-bottom: 1px solid #d5e1d8; }
+  .latest-guides a { font-weight: 650; color: #235e50; word-break: keep-all; overflow-wrap: anywhere; }
+  .latest-guides time { white-space: nowrap; }
+  @media (max-width: 600px) { .latest-guides ul li { flex-direction: column; } }
+</style>

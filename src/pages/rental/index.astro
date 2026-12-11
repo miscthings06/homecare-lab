@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import CategoryLatestGuides from '../../components/CategoryLatestGuides.astro';
 const groups = [
   {
     title: '제품별 선택',
@@ -63,6 +64,7 @@ const groups = [
         <li><strong>비용 조건:</strong> 같은 사용 개월의 확정 지출과 미확인 비용, 남은 계약을 확인합니다.</li>
       </ol>
     </section>
+    <CategoryLatestGuides category="/rental/" />
     {groups.map((group) => (
       <section style="margin-bottom:40px">
         <h2 class="section-title">{group.title}</h2>

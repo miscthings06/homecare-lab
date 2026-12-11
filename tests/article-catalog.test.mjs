@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildArticleCatalog, articleTopics } from '../src/lib/article-catalog.mjs';
+import { buildArticleCatalog, articleTopics, latestPublished } from '../src/lib/article-catalog.mjs';
 
 const sources = Object.fromEntries(['cheongso','rental','isa-junbi','jeolryak'].flatMap(category=>fs.readdirSync(`src/pages/${category}`).filter(name=>name.endsWith('.astro')).map(name=>[`./${category}/${name}`,fs.readFileSync(`src/pages/${category}/${name}`,'utf8')])).concat(['homeservice-biyong','bumonim-homecare'].map(name=>[`./${name}.astro`,fs.readFileSync(`src/pages/${name}.astro`,'utf8')])));
 
@@ -45,13 +45,31 @@ test('featured photos are separate while all 64 entries use the same icon row an
   const feature = page.slice(page.indexOf('id="guide-featured-title"'), page.indexOf('id="guide-results"'));
   const list = page.match(/<ul id="guide-article-list"[^>]*>[\s\S]*?<\/ul>/)?.[0];
   assert.ok(list);
-  assert.equal((feature.match(/>AI 이미지<\/span>/g) || []).length, 3);
-  const featuredPaths = [...feature.matchAll(/<h3[^>]*><a href="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(featuredPaths, ['/rental/rental-vs-purchase/', '/cheongso/aircon-cheongso/', '/isa-junbi/pojang-isa/']);
+  assert.equal((feature.match(/>AI 이미지<\/span>/g) || []).length, 6);
+  assert.equal((feature.match(/class="updated-label"[^>]*>업데이트/g) || []).length, 3);
+  const featuredPaths = [...feature.matchAll(/data-featured-guide="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(featuredPaths).size, 6);
+  const home = fs.readFileSync('dist/index.html', 'utf8');
+  const homePhotos = [...home.matchAll(/class="cover-link" href="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(homePhotos.length, 3);
+  for (const href of homePhotos) assert.ok(!featuredPaths.includes(href));
   for (const href of featuredPaths) assert.ok(list.includes(`data-guide-path="${href}"`));
   assert.equal((list.match(/data-guide-path="/g) || []).length, 64);
   assert.equal((list.match(/class="row-icon"/g) || []).length, 64);
   assert.equal(new Set([...list.matchAll(/<path d="([^"]+)"/g)].map(match => match[1])).size, 5);
   assert.doesNotMatch(list, /<img\b/);
   assert.ok(page.includes('name="google-adsense-account" content="ca-pub-6351448423579853"'));
+});
+
+test('archive and all four category indexes share original publication ordering', {skip: !fs.existsSync('dist/guides/index.html')}, () => {
+  const sorted = latestPublished(buildArticleCatalog(sources));
+  assert.ok(sorted.every((article, i) => !i || sorted[i - 1].publishIso >= article.publishIso));
+  const page = fs.readFileSync('dist/guides/index.html', 'utf8');
+  assert.deepEqual([...page.matchAll(/data-guide-path="([^"]+)"/g)].map(m => m[1]), sorted.map(a => a.href));
+  for (const topic of articleTopics.filter(t => t.key !== '/general/')) {
+    const built = fs.readFileSync(`dist${topic.key}index.html`, 'utf8');
+    assert.match(built, /발행일 최신순/);
+    assert.deepEqual([...built.matchAll(/data-latest-guide="([^"]+)"/g)].map(m => m[1]),
+      sorted.filter(article => article.category === topic.key).map(a => a.href));
+  }
 });

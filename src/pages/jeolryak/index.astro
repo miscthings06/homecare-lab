@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CategoryLatestGuides from '../../components/CategoryLatestGuides.astro';
 const groups = [
   { title: '고지서부터 이해하기', description: '납부액이 늘어난 이유를 사용량·단가·기간으로 나눠 확인합니다.', articles: [
     { slug: 'jeongi-nujin', title: '전기요금 누진제', text: '구간별 합산, 저압·고압, 여름 구간과 추가 비용 계산' },
@@ -34,6 +35,7 @@ const groups = [
     <ol><li>최근 고지서의 <strong>사용량과 검침 기간</strong></li><li>비교할 가전의 <strong>정확한 모델명과 소비전력량 단위</strong></li><li>실제로 사용하는 <strong>시간·횟수·설정</strong></li></ol>
     <p>납부액만 비교하거나 라벨의 예상 비용을 그대로 더하지 않습니다. 계산 예시는 가상의 조건임을 표시하고, 실제 청구액·지원금은 공식 조회로 확인합니다.</p>
   </aside>
+  <CategoryLatestGuides category="/jeolryak/" />
   {groups.map(group => (
     <section class="hub-section">
       <h2>{group.title}</h2>

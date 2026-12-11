@@ -1,17 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { articleTopics, buildArticleCatalog } from '../lib/article-catalog.mjs';
+import { articleTopics, buildArticleCatalog, latestPublished } from '../lib/article-catalog.mjs';
 const articleSources = import.meta.glob('./{cheongso,rental,isa-junbi,jeolryak}/*.astro', { eager: true, query: '?raw', import: 'default' });
 const generalSources = import.meta.glob('./{homeservice-biyong,bumonim-homecare}.astro', { eager: true, query: '?raw', import: 'default' });
-const articles = buildArticleCatalog({ ...articleSources, ...generalSources });
-const featured = [
-  ['/rental/rental-vs-purchase/', '/images/covers/rental-vs-purchase-home.webp', '정수기 렌탈과 구매, 3년·6년 총비용 비교', '관리비와 해지비용까지 넣으면 어느 쪽이 적게 들까요?'],
-  ['/cheongso/aircon-cheongso/', '/images/covers/aircon-cheongso-home.webp', '에어컨 청소, 필터 관리와 분해세척의 차이', '직접 할 수 있는 관리와 업체에 맡길 작업을 구분해요.'],
-  ['/isa-junbi/pojang-isa/', '/images/covers/pojang-isa-home.webp', '포장이사 vs 일반이사, 같은 범위로 비교', '같은 이름의 견적이라도 어디까지 포함되는지 확인해요.'],
-].flatMap(([href, photo, title, summary]) => {
+const articles = latestPublished(buildArticleCatalog({ ...articleSources, ...generalSources }));
+const recommendations = [
+  ['/rental/gonggi-rental/', '공기청정기 렌탈 vs 구매', '필터비와 방문관리까지 포함한 총비용 비교.'],
+  ['/isa-junbi/internet-sinyu-vs-isa/', '인터넷 이전 vs 신규가입', '사은품만 보지 않고 같은 기간의 지출을 비교해요.'],
+  ['/jeolryak/jeongi-nujin/', '전기요금 누진제 읽는 법', '사용량 구간과 여름철 계산 기준을 알아보세요.'],
+];
+// Substantive article changes from 11f1694 (KST), not review dates or layout edits.
+const updates = [
+  ['/jeolryak/nanbangbi-jeollyak/', '겨울 난방비 줄이기', '고지서 확인, 보일러 설정과 안전 점검 순서를 정리했어요.', '2026-12-02'],
+  ['/cheongso/saetak-cheongso/', '세탁기 청소: 통세척과 분해 작업', '제조사별 자가관리 범위와 세척제 조건을 구분했어요.', '2026-12-02'],
+  ['/isa-junbi/dosigas/', '도시가스 이전·명의변경', '이사할 때 예약, 정산, 안전 연결을 나눠 확인하도록 보강했어요.', '2026-12-02'],
+];
+const buildFeatured = (entries: string[][]) => entries.flatMap(([href, title, summary, updated]) => {
   const article = articles.find(item => item.href === href);
-  return article ? [{ href, photo, title, summary, category: article.category, label: article.categoryLabel }] : [];
+  return article?.cover ? [{ href, photo: article.cover.replace(/\.jpg$/, '-guide.webp'), title, summary, updated, category: article.category, label: article.categoryLabel }] : [];
 });
+const shelves = [{ title: '추천 가이드', articles: buildFeatured(recommendations) },
+  { title: '최근 업데이트', articles: buildFeatured(updates).sort((a, b) => b.updated.localeCompare(a.updated)) }];
 const categoryShapes = {
   '/rental/': 'M23 14h26a5 5 0 0 1 5 5v37H18V19a5 5 0 0 1 5-5ZM18 34h36M32 34v8h8v-8m-4 12c-2 3-5 5-5 9a5 5 0 0 0 10 0c0-4-3-6-5-9ZM24 23h4m6 0h4',
   '/cheongso/': 'm46 14-18 24m-4-2 11 7-9 15H15v-8l9-14ZM13 24h12m-6-6v12m31 11h10m-5-5v10',
@@ -25,15 +34,19 @@ const categoryShapes = {
     <p class="breadcrumb"><a href="/">홈</a><span>›</span><strong>생활비 가이드</strong></p>
     <header class="news-masthead"><p class="edition">HOMECARE LAB · GUIDES</p><h1>생활비 가이드</h1><p class="lead">청소·가전·이사 비용, 견적을 받기 전에 비교해보세요.</p></header>
     <section class="featured-section" aria-labelledby="guide-featured-title">
-      <div class="section-heading"><div><p class="edition">먼저 읽어볼 글</p><h2 id="guide-featured-title">대표 가이드</h2></div><a class="section-link" href="#guide-results">전체 글 보기</a></div>
-      <div class="featured-grid">{featured.map(article => <article class="featured-card">
-        <div class="featured-photo"><img src={article.photo} alt="" width="1672" height="941" loading="lazy" decoding="async" /><span class="image-label">AI 이미지</span></div>
-        <div class="featured-copy">
-          <span class="category-tag" data-category={article.category}>{article.label}</span>
-          <h3><a href={article.href}>{article.title}</a></h3>
-          <p>{article.summary}</p>
-        </div>
-      </article>)}</div>
+      <div class="section-heading"><div><p class="edition">먼저 읽어볼 글</p><h2 id="guide-featured-title">이런 주제도 살펴보세요</h2></div><a class="section-link" href="#guide-results">전체 글 보기</a></div>
+      {shelves.map(shelf => <div class="featured-shelf">
+        <h3>{shelf.title}</h3>
+        <div class="featured-grid">{shelf.articles.map(article => <article class="featured-card" data-featured-guide={article.href}>
+          <div class="featured-photo"><img src={article.photo} alt="" width="760" height="428" loading="lazy" decoding="async" /><span class="image-label">AI 이미지</span></div>
+          <div class="featured-copy">
+            <div class="featured-labels"><span class="category-tag" data-category={article.category}>{article.label}</span>
+              {article.updated && <span class="updated-label">업데이트 <time datetime={article.updated}>{article.updated.replaceAll('-', '.')}</time></span>}</div>
+            <h4><a href={article.href}>{article.title}</a></h4>
+            <p>{article.summary}</p>
+          </div>
+        </article>)}</div>
+      </div>)}
       <p class="photo-notice">사진형 표지는 AI로 만든 주제 이미지이며, 실제 시공·제품 사진이 아닙니다.</p>
     </section>
     <section id="guide-results" class="guide-results" aria-labelledby="guide-results-title">
@@ -43,12 +56,12 @@ const categoryShapes = {
         <div class="search-topics" role="group" aria-label="검색 주제"><button type="button" data-guide-topic="all" aria-pressed="true">전체 <span>{articles.length}</span></button>{articleTopics.map(topic => <button type="button" data-guide-topic={topic.key} aria-pressed="false">{topic.label} <span>{articles.filter(article => article.category === topic.key).length}</span></button>)}</div>
       </div>
       <noscript><p class="no-script-note">모든 글이 아래에 펼쳐져 있습니다. 검색·주제 필터는 JavaScript를 켜면 사용할 수 있습니다.</p></noscript>
-      <div class="result-status"><p id="guide-search-status" role="status" aria-live="polite">{articles.length}편 · 검토일순</p><button type="button" class="hub-button outline" id="guide-search-clear" hidden>초기화</button></div>
+      <div class="result-status"><p id="guide-search-status" role="status" aria-live="polite">{articles.length}편 · 발행일 최신순</p><button type="button" class="hub-button outline" id="guide-search-clear" hidden>초기화</button></div>
       <ul id="guide-article-list" class="article-list">{articles.map(article => <li data-guide-path={article.href} data-guide-category={article.category} data-guide-search={article.searchText}>
         <article class="guide-row">
           <span class="row-icon" data-category={article.category} aria-hidden="true"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d={categoryShapes[article.category] ?? categoryShapes['/general/']} /></svg></span>
           <div class="row-copy"><p class="row-category" data-category={article.category}>{article.categoryLabel}</p><h3><a href={article.href}>{article.title}</a></h3><p class="article-excerpt">{article.excerpt}</p></div>
-          {article.reviewIso && <p class="review-date"><time datetime={article.reviewIso}>{article.reviewIso.replaceAll('-', '.')}</time> 검토</p>}
+          {article.publishIso && <p class="publish-date"><time datetime={article.publishIso}>{article.publishIso.replaceAll('-', '.')}</time> 발행</p>}
         </article>
       </li>)}</ul>
       <div id="guide-search-empty" class="empty-card" hidden><h3>일치하는 글이 없어요.</h3><p>‘필터’처럼 짧은 단어를 입력하거나 다른 주제를 선택해보세요.</p></div>
@@ -87,7 +100,7 @@ const categoryShapes = {
     document.getElementById('guide-search-empty')!.hidden = count !== 0;
     const label = selectedTopic === 'all' ? '전체 글' : buttons.find(button=>button.dataset.guideTopic===selectedTopic)!.childNodes[0].textContent!.trim();
     title.textContent = term ? `‘${term}’ 검색 결과` : label;
-    status.textContent = `${count}편 · 검토일순`;
+    status.textContent = `${count}편 · 발행일 최신순`;
     buttons.forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.guideTopic===selectedTopic)));
   }
   form.addEventListener('submit', event=>{event.preventDefault();updateSearch();});
@@ -118,9 +131,13 @@ const categoryShapes = {
   .featured-photo img{display:block;width:100%;height:100%;object-fit:cover}
   .image-label{position:absolute;right:6px;bottom:6px;background:#203d33;color:#fff;border-radius:4px;padding:2px 5px;font-size:.75rem}
   .featured-copy{display:flex;flex-direction:column;align-items:start;gap:8px;padding:13px 15px 16px}
-  .featured-copy h3,.row-copy h3{font-size:1.05rem;line-height:1.45;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+  .featured-shelf + .featured-shelf{margin-top:20px}
+  .featured-shelf h3{font-size:1rem;margin:0 0 9px;color:#345a4a}
+  .featured-labels{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .updated-label{font-size:.78rem;color:#455d50}
+  .featured-copy h4,.row-copy h3{font-size:1.05rem;line-height:1.45;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
   .featured-copy p,.article-excerpt{font-size:.9rem;color:#52685c;line-height:1.6}
-  .photo-notice,.review-date,.related-guides p{font-size:.8rem;color:#536a5e;line-height:1.6}
+  .photo-notice,.publish-date,.related-guides p{font-size:.8rem;color:#536a5e;line-height:1.6}
   .photo-notice{margin-top:9px}
   [data-category='/rental/']{--topic-ink:#285f4c;--topic-bg:#e3efe7}
   [data-category='/cheongso/']{--topic-ink:#315f71;--topic-bg:#e3eff3}
@@ -147,7 +164,7 @@ const categoryShapes = {
   .row-category{color:var(--topic-ink,#235e50);font-size:.8rem;font-weight:750}
   .row-copy h3{margin:3px 0}
   .article-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere}
-  .review-date{white-space:nowrap}
+  .publish-date{white-space:nowrap}
   .guide-row a,.featured-card a{color:#203d33;text-decoration:none}
   .guide-row a:hover,.featured-card a:hover{text-decoration:underline;text-underline-offset:4px}
   .empty-card,.no-script-note{padding:16px;background:#edf4ee;border-radius:8px;color:#355b49;margin-top:12px}
@@ -163,6 +180,6 @@ const categoryShapes = {
     .guide-row{grid-template-columns:36px minmax(0,1fr);align-items:start;gap:4px 10px;padding:11px 0}
     .row-icon{width:36px;height:36px;margin-top:4px}
     .row-icon svg{width:25px;height:25px}
-    .review-date{grid-column:2}
+    .publish-date{grid-column:2}
   }
 </style>

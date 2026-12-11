@@ -26,6 +26,7 @@ export function buildArticleCatalog(sources) {
     const topic = articleTopics.find(item => href.startsWith(item.key)) ?? articleTopics[4];
     const info = source.match(/<ArticleInfoCard\b[\s\S]*?\/>/)?.[0] ?? '';
     const publishDate = info.match(/\bpublishDate="([^"]+)"/)?.[1] ?? '';
+    const publishTime = info.match(/\bpublishTime="([^"]+)"/)?.[1] ?? '';
     const meta = source.match(/<(?:p|div)\b[^>]*class=["'][^"']*\barticle-meta\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:p|div)>/)?.[1] ?? '';
     const reviewDate = info.match(/\breviewDate="([^"]+)"/)?.[1]
       ?? plainHeading(meta).match(/검토:\s*(\d{4}년\s*\d{1,2}월\s*\d{1,2}일)/)?.[1] ?? '';
@@ -34,8 +35,17 @@ export function buildArticleCatalog(sources) {
     const cover = source.match(/<Layout\b[^>]*\bcover="([^"]+)"/)?.[1] ?? '';
     const headings = [...source.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map(match => plainHeading(match[1]));
     return { href, title, excerpt, category: topic.key, categoryLabel: topic.label, categoryHref: topic.href,
-      publishDate, publishIso, reviewDate, reviewIso, cover, searchText: [title, fullExcerpt, ...headings].join(' '),
+      publishDate, publishIso, publishTime, reviewDate, reviewIso, cover, searchText: [title, fullExcerpt, ...headings].join(' '),
       image: cover, publishedAt: publishIso, reviewedAt: reviewIso };
   }).filter(article => article.title)
     .sort((a, b) => b.reviewIso.localeCompare(a.reviewIso) || b.publishIso.localeCompare(a.publishIso) || a.title.localeCompare(b.title, 'ko'));
+}
+
+/** Sort only by original publication metadata; never promote a review date. */
+export function latestPublished(articles) {
+  const partOfDay = { 오후: 2, 오전: 1 };
+  return [...articles].sort((a, b) => b.publishIso.localeCompare(a.publishIso)
+    || (partOfDay[b.publishTime] ?? 0) - (partOfDay[a.publishTime] ?? 0)
+    || a.title.localeCompare(b.title, 'ko')
+    || a.href.localeCompare(b.href));
 }
