@@ -61,6 +61,7 @@ const money = (n) => `${n.toLocaleString('ko-KR')}원`;
       add(costs, 'dt', '구매 총비용'); add(costs, 'dd', money(row.buy));
       add(card, 'strong', row.difference === null ? '총비용 판단 보류' : row.difference === 0 ? '예상 지출 같음' : `${row.difference > 0 ? '구매가' : '렌탈이'} ${money(Math.abs(row.difference))} 적음`);
       if (row.remaining > 0) add(card, 'p', `이 시점까지의 렌탈료 ${money(row.accrued)} · 계약 유지 시 납부 ${row.remaining}개월 남음.`);
+      if (row.equalExitFee !== null && row.difference === null) add(card, 'p', `해지 추가비용이 ${money(row.equalExitFee)}이면 두 금액이 같아요. 그보다 낮으면 렌탈, 높으면 구매 지출이 적어요.`);
       if (row.missing.length) add(card, 'p', `확인 필요: ${row.missing.join(' · ')}`);
     }
   }
@@ -97,6 +98,8 @@ const money = (n) => `${n.toLocaleString('ko-KR')}원`;
       byId('model-cost-title').focus();
     });
   }
+  const requestedModel = new URLSearchParams(location.search).get('model');
+  buttons.find(button => button.dataset.modelPick === requestedModel)?.click();
   byId('model-advanced').addEventListener('click', event => {
     if (!active) return;
     event.preventDefault();

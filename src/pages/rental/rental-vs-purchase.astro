@@ -3,22 +3,38 @@ import Layout from '../../layouts/Layout.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 import { compareWaterHorizons, guideQuote, guideHorizonOptions } from '../../lib/water-horizons.mjs';
+import { products } from '../../data/water-products.mjs';
+import { getPriceReview } from '../../data/water-price-reviews.mjs';
+import { compareRecordedModel } from '../../lib/water-model-comparison.mjs';
 const [threeYears, sixYears] = compareWaterHorizons(guideQuote, guideHorizonOptions);
-const won = (value) => `${value.toLocaleString('ko-KR')}원`;
+const won = (value) => value === null ? '확인 필요' : `${value.toLocaleString('ko-KR')}원`;
 const calculator = '/calculator/water-purifier/';
+const lg = products.find(product => product.id === 'lg-wd520awb')!;
+const lgReview = getPriceReview(lg.id);
+const [lgThree, lgSix] = compareRecordedModel(lg);
+const modelLink = `${calculator}?model=${lg.id}#model-picker`;
+const campaign = { label: 'LG 공식 1년 구독 할인 조건', url: 'https://www.lge.co.kr/benefits/exhibitions/detail-PE01055027' };
+const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매할 때의 총비용을 비교하려고 합니다. 아래 항목을 확인해 주세요.
+
+1. 정확한 모델명·색상과 관리 방식(자가/방문), 필터 제공 주기와 포함 범위
+2. 렌탈: 의무사용기간과 전체 납부기간, 할인 적용 회차·이후 월 요금, 카드·결합 할인 전 만기 총액
+3. 36회 납부 직후 반납 시: 이미 낸 렌탈료를 제외하고 추가로 청구되는 금액. 위약금·회수비·설치비 또는 할인 환수액, 기타 정산액을 항목별로 알려주세요.
+4. 구매: 제품 실결제 금액, 관리 서비스가 필수인지, 1~36개월과 37~72개월의 관리료 또는 필터 가격·교체 주기
+5. 공통: 초기 설치비와 추가 설치비, 이사 시 이전 설치비. 렌탈 만기 때 반납인지 소유권 이전인지와 별도 비용
+6. 견적 유효기간과 할인 조건. 해당 없는 비용은 0원, 확인이 필요한 비용은 미확인으로 구분해 주세요.`;
 ---
-<Layout title="정수기 렌탈 vs 구매 — 3년·6년 총비용 비교 가이드" description="같은 견적에서 3년과 6년 총비용이 어떻게 달라지는지 비교합니다. 납부액과 조기 종료 정산을 구분하고, 가상 예시를 계산기에서 재현할 수 있습니다." cover="/images/covers/rental-vs-purchase.jpg">
+<Layout title="정수기 렌탈 vs 구매 — 3년·6년 총비용 비교 가이드" description="LG WD520AWB 공식 가격 기록으로 3년·6년 렌탈과 구매 비용을 비교합니다. 해지비 손익 기준과 견적 체크리스트를 확인하고 계산기로 이어서 계산하세요." cover="/images/covers/rental-vs-purchase.jpg">
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>렌탈 vs 구매</strong></div>
   <h1 id="article-title">정수기 렌탈과 구매, 총비용으로 비교하는 방법</h1>
   <p class="article-lead">같은 정수기라도 3년 뒤 반납할 때와 6년 만기까지 쓸 때 더 적게 드는 쪽은 달라질 수 있습니다. 월 렌탈료와 제품값만 비교하지 말고, 사용 기간별 관리비와 계약을 끝낼 때 추가로 낼 금액을 함께 보세요.</p>
-  <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오후" reviewDate="2026년 12월 11일" author="홈케어랩 편집" reviewCriteria="동일 견적의 36·72개월 총비용과 조기 종료 추가비용의 손익 기준 검산" sourceNote="가상 조건과 계산식 검토일입니다. 실제 브랜드 가격이나 계약서를 재확인한 날짜는 아닙니다." />
+  <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오후" reviewDate="2026년 12월 16일" author="홈케어랩 편집" reviewCriteria="LG 공식몰 공개 조건 재점검 및 36·72개월 총비용과 해지비 손익 기준 검산" sources={[...lg.sources, campaign]} sourceNote="공개 가격을 바탕으로 계산한 사례입니다. 직접 받은 견적이나 제품 사용 후기가 아닙니다. 전체 비교 기준은 2026년 12월 1일 공식 가격 기록이며, 12월 16일에는 공개 화면에서 확인 가능한 항목을 재점검했습니다." />
   <ArticleToc />
 
 
   <div class="guide-duration-links">
-    <a href={`${calculator}#guide-example-3-6`}>가이드 예시를 계산기에서 열기</a>
-    <a href={`${calculator}#quote-panel`}>내 견적으로 3년·6년 비교하기</a>
+    <a href={modelLink}>LG 사례를 계산기에서 열기</a>
+    <a href="#quote-checklist">견적 체크리스트 보기</a>
   </div>
   <h2 id="section-1">1. 가격보다 먼저 맞춰야 할 조건</h2>
   <div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>비교 방법</th></tr></thead><tbody>
@@ -28,7 +44,31 @@ const calculator = '/calculator/water-purifier/';
     <tr><td>계약 기간</td><td>의무사용기간, 전체 렌탈료 납부 기간, 소유권 이전 시점을 각각 확인합니다.</td></tr>
     <tr><td>할인 조건</td><td>기본 요금과 카드 실적·결합 조건이 필요한 할인을 분리합니다.</td></tr>
   </tbody></table></div>
-  <h2 id="section-2">2. 3년과 6년, 같은 견적에서 왜 결론이 바뀌나요?</h2>
+  <h2 id="section-2">2. LG WD520AWB, 3년 반납과 6년 만기 비용은?</h2>
+  <p><strong>LG 퓨리케어 WD520AWB · 카밍 크림 화이트 · 냉온정 · 방문 없는 자가관리.</strong> 렌탈은 6년 계약 하나를 기준으로 비교합니다. 3년 행은 별도의 3년 상품이 아니라, 36회 납부 직후 6년 계약을 종료하는 경우입니다.</p>
+  <ul>
+    <li><strong>렌탈:</strong> 첫 {lg.promoMonths}회 월 {won(lg.promo)}, 이후 월 {won(lg.rental)}. <a href={lg.sources[1].url}>LG 공식 구독</a> · <a href={campaign.url}>1년 할인 적용 조건</a></li>
+    <li><strong>구매:</strong> 제품 회원가 {won(lg.purchase)} + 자가관리 케어십 첫 {lg.purchaseCareMonths}회 월 {won(lg.purchaseCareMonthly)}, 이후 월 {won(lg.purchaseAnnual / 12)}. <a href={lg.sources[0].url}>LG 공식 구매·케어십</a></li>
+  </ul>
+  <p>전체 비교는 <strong><time datetime={lgReview.checkedAt}>{lgReview.checkedAt}</time> 공식 가격 기록</strong> 기준입니다. 12월 16일 공식몰에서 구매 회원가, 구매 케어십 첫 36회 요금, 구독의 할인·정상 월 요금과 첫 1년 할인 대상 모델을 다시 확인했습니다. 케어십 37회차 이후 요금은 이번 공개 화면에서 재확인하지 못해 12월 1일 기록을 적용했습니다. 카드·결합·포인트, 추가 설치비와 별도 만기 비용은 반영하지 않습니다.</p>
+  <div class="table-wrap"><table><caption>LG WD520AWB · 6년 구독 계약 기준</caption><thead>
+    <tr><th scope="col">사용 기간</th><th scope="col">렌탈</th><th scope="col">구매 + 자가관리 케어십</th><th scope="col">비교 결과</th></tr>
+  </thead><tbody>
+    <tr><th scope="row">3년 (36개월)</th><td>{won(lgThree.accrued)} + 해지 추가비용<br /><small>해지 추가비용 미확인</small></td><td>{won(lgThree.buy)}</td><td>해지 추가비용이 {won(lgThree.equalExitFee)}일 때 동일</td></tr>
+    <tr><th scope="row">6년 (72개월)</th><td>{won(lgSix.rent)}<br /><small>만기 납부액</small></td><td>{won(lgSix.buy)}</td><td>이 조건에선 렌탈 지출이 <strong>{won(Math.abs(lgSix.difference!))}</strong> 적음</td></tr>
+  </tbody></table></div>
+  <h3>3년 비교: 낸 돈과 해지할 때 낼 돈을 나눠 보세요</h3>
+  <p>36회까지 낸 {won(lgThree.accrued)}은 해지 총액이 아닙니다. 위약금·회수비·할인 환수액 등 <strong>추가로 내는 돈만 합쳐서</strong> {won(lgThree.equalExitFee)}보다 낮으면 렌탈, 높으면 구매 지출이 적습니다. 실제 정산금은 견적이나 계약에 따라 달라집니다.</p>
+  <h3>6년 비교: 37회차 이후의 관리요금을 확인하세요</h3>
+  <p>구매 쪽 6년 관리비는 36회 × {won(lg.purchaseCareMonthly)} + 36회 × {won(lg.purchaseAnnual / 12)}입니다. 같은 기기를 사더라도 케어십 대신 다른 관리 방식이 가능하다면, 필터·관리 합계가 <strong>{won(lgSix.rent! - lg.purchase)}</strong>보다 낮을 때 구매 지출이 더 적습니다. 가입 가능 여부와 포함 항목부터 확인하세요.</p>
+  <div class="guide-duration-links"><a href={modelLink}>이 LG 모델로 해지비 넣어 보기</a></div>
+  <h2 id="quote-checklist">3. 견적 받을 때 어떤 숫자를 물어볼까요?</h2>
+  <p id="quote-script-help">아래 문구를 복사해 상담 채팅에 붙여넣고, 금액은 가능한 한 항목별로 받아두세요. 이름·연락처·계약번호는 이 사이트에 입력할 필요가 없습니다.</p>
+  <label class="sr-only" for="quote-script">정수기 견적 요청 문구</label>
+  <textarea id="quote-script" class="quote-script" rows="12" readonly aria-describedby="quote-script-help">{quoteScript}</textarea>
+  <div class="quote-actions"><button type="button" id="copy-water-checklist" hidden>견적 요청 문구 복사</button><span id="quote-copy-status" role="status"></span></div>
+  <p><a href={`${calculator}#quote-panel`}>다른 제품이거나 금액이 다르면 내 견적으로 비교하기</a></p>
+  <h2 id="fictional-example">4. 가상 예시: 사용 기간에 따라 결과가 바뀔 수도 있나요?</h2>
   <p><strong>계산 설명용 가상 예시입니다.</strong> 실제 브랜드 견적이나 평균 가격이 아닙니다. 3년은 <strong>72개월 계약을 36개월에 종료</strong>하는 경우와, 6년은 <strong>72개월 만기까지 이용</strong>하는 경우를 비교합니다. 36개월 약정 상품을 새로 계약한다는 뜻은 아닙니다.</p>
   <ul>
     <li>렌탈: 월 {won(guideQuote.rental)}, 첫 {guideQuote.promoMonths}개월은 월 {won(guideQuote.promo)}, 전체 납부 {guideQuote.term}개월</li>
@@ -46,7 +86,7 @@ const calculator = '/calculator/water-purifier/';
   <p>36개월까지 낸 렌탈료는 {won(threeYears.accruedRent)}입니다. 계약을 그대로 유지한다면 납부 기간이 {threeYears.remaining}개월 남으므로 이 금액을 해지 총비용으로 보면 안 됩니다. 이 예시에서는 구매 총비용 {won(threeYears.buy)}에서 {won(threeYears.accruedRent)}을 뺀 <strong>{won(threeYears.equalExitFee)}</strong>이 두 선택지의 지출이 같아지는 종료 추가비용입니다. 그보다 적으면 렌탈, 많으면 구매 지출이 적습니다.</p>
   <h3>6년까지 쓰면 무엇이 달라지나요?</h3>
   <p>6년은 가정한 렌탈 계약을 만기까지 유지하므로 조기 종료 비용이 없습니다. 대신 월 요금이 72개월까지 누적됩니다. 구매는 처음 제품값이 크지만, 이 예시의 연간 관리비라면 6년 합계가 렌탈보다 낮습니다. 실제 렌탈 납부가 6년보다 먼저 끝난다면 같은 기기를 계속 쓸 수 있는지와 남은 기간의 관리비를 확인해야 합니다.</p>
-  <h2 id="section-3">3. 계산에서 놓치기 쉬운 네 가지</h2>
+  <h2 id="section-3">5. 계산에서 놓치기 쉬운 네 가지</h2>
   <h3>관리비를 두 번 더하지 않기</h3>
   <p>렌탈료에 필터와 방문 관리가 포함되어 있다면 그 항목은 별도 관리비에 다시 넣지 않습니다. 구매 시에는 필요한 필터 세트의 교체 주기와 가격, 별도 관리 서비스를 이용할 비용을 합산합니다.</p>
   <h3>초기 행사와 카드 할인 구분하기</h3>
@@ -55,7 +95,7 @@ const calculator = '/calculator/water-purifier/';
   <p>계약을 일찍 끝내려면 업체에 원하는 종료 시점의 정산액을 확인하세요. 계산기의 조기 종료 비용에는 위약금·혜택 환수액·회수비 등 견적서에 제시된 항목을 합산해 넣습니다. 이 비용은 자동으로 추정하지 않습니다.</p>
   <h3>납부가 끝난 뒤의 이용 조건 확인하기</h3>
   <p>기기를 계속 보유할 수 있는지, 반납해야 하는지, 관리 서비스를 별도로 신청해야 하는지 확인합니다. 반납 조건인데 이후 비용을 0원으로 계산하면 계속 정수기를 사용하는 비교가 아닙니다.</p>
-  <h2 id="section-4">4. 금액 차이가 작다면 무엇을 볼까요?</h2>
+  <h2 id="section-4">6. 금액 차이가 작다면 무엇을 볼까요?</h2>
   <ul>
     <li>필터를 직접 교체할 시간과 여건이 있는가?</li>
     <li>방문 관리의 범위와 주기가 필요한 수준인가?</li>
@@ -64,7 +104,7 @@ const calculator = '/calculator/water-purifier/';
     <li>계약 종료 후 제품 소유권과 관리 방식은 어떻게 달라지는가?</li>
   </ul>
   <h2 id="section-5">계산 근거와 한계</h2>
-  <p><a href={`${calculator}#guide-example-3-6`}>가이드 예시 열기</a>를 누르면 위 입력값과 3년·6년 결과가 그대로 열립니다. 내 견적으로 바꿀 때는 각 종료 시점의 추가비용을 따로 입력하세요. 구매 관리비는 월할 계산하며, 전기·수도요금·잔존가치·이자·물가 상승·미입력 수리비는 반영하지 않습니다.</p>
+  <p><a href={`${calculator}#guide-example-3-6`}>가상 예시를 계산기에서 열기</a>를 누르면 가상 입력값과 3년·6년 결과가 그대로 열립니다. 내 견적으로 바꿀 때는 각 종료 시점의 추가비용을 따로 입력하세요. 구매 관리비는 월할 계산하며, 전기·수도요금·잔존가치·이자·물가 상승·미입력 수리비는 반영하지 않습니다.</p>
   <p>실제 모델의 가격과 확인일은 <a href={`${calculator}#official-products`}>제품별 가격 확인 기록</a>에서 보세요. 기록을 불러와도 계약별 조기 종료 금액은 비워둡니다. 확인하지 못한 비용을 0원으로 간주하지 않습니다.</p>
   <p><a href="/calculator/water-purifier/#calculation-method">전체 계산식과 가정 확인 →</a></p>
   <div class="related-posts"><h2 class="related-heading">다음으로 확인할 것</h2><div class="related-grid">
@@ -74,9 +114,31 @@ const calculator = '/calculator/water-purifier/';
   </div></div>
 </div>
 </Layout>
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('#copy-water-checklist');
+  const quoteScript = document.querySelector<HTMLTextAreaElement>('#quote-script');
+  const copyStatus = document.querySelector<HTMLElement>('#quote-copy-status');
+  if (copyButton && quoteScript && copyStatus) {
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(quoteScript.value);
+        copyStatus.textContent = '견적 요청 문구를 복사했어요.';
+      } catch {
+        quoteScript.focus();
+        quoteScript.select();
+        copyStatus.textContent = '선택한 문구를 직접 복사해 주세요.';
+      }
+    });
+  }
+</script>
 <style>
   .guide-duration-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
   .guide-duration-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid #9db9a9; border-radius: 8px; background: #fff; color: #235e50; font-weight: 700; }
   .guide-duration-links a:first-child { background: #235e50; color: white; }
   .guide-duration-links a:focus-visible { outline: 3px solid #29836e; outline-offset: 2px; }
+  .quote-script { display: block; width: 100%; padding: 14px; border: 1px solid #9db9a9; border-radius: 8px; background: #f6faf7; color: #203d33; font: inherit; font-size: .92rem; line-height: 1.65; resize: vertical; }
+  .quote-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 16px; }
+  .quote-actions button { min-height: 44px; padding: 10px 14px; border: 1px solid #235e50; border-radius: 8px; background: #235e50; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+  .quote-actions button:focus-visible, .quote-script:focus-visible { outline: 3px solid #29836e; outline-offset: 2px; }
 </style>

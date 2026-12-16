@@ -13,10 +13,14 @@ test('LG immediately compares the 6-year maturity and asks only for the 3-year e
   assert.equal(three.accrued, 866400);
   assert.equal(three.rent, null);
   assert.equal(three.buy, 1590000);
+  assert.equal(three.equalExitFee, 723600);
   assert.equal(six.rent, 1906800);
   assert.equal(six.buy, 2184000);
   assert.equal(six.difference, -277200);
   assert.equal(compareRecordedModel(lg, { exit36: 100000 })[0].rent, 966400);
+  assert.equal(compareRecordedModel(lg, { exit36: three.equalExitFee - 1 })[0].difference, -1);
+  assert.equal(compareRecordedModel(lg, { exit36: three.equalExitFee })[0].difference, 0);
+  assert.equal(compareRecordedModel(lg, { exit36: three.equalExitFee + 1 })[0].difference, 1);
 });
 
 test('unconfirmed purchase price and care never become zero; early-exit fees stay separate', () => {
@@ -44,4 +48,17 @@ test('model-first calculator builds without changing the AdSense verification ta
   assert.ok(calculator.indexOf('id="model-picker"') < calculator.indexOf('id="water-form"'));
   assert.equal((calculator.match(/data-model-pick="/g) || []).length, products.length);
   assert.match(calculator, /name="google-adsense-account" content="ca-pub-6351448423579853"/);
+});
+
+test('official model guide publishes the same amounts, links directly to LG, and exposes the checklist', {skip: !existsSync('dist/index.html')}, () => {
+  const guide = readFileSync('dist/rental/rental-vs-purchase/index.html', 'utf8');
+  const calculator = readFileSync('dist/calculator/water-purifier/index.html', 'utf8');
+  assert.match(guide, /href="\/calculator\/water-purifier\/\?model=lg-wd520awb#model-picker"/);
+  assert.match(calculator, /data-model-pick="lg-wd520awb"/);
+  assert.match(guide, /id="quote-checklist"/);
+  assert.match(guide, /id="quote-script"[^>]*readonly/);
+  assert.match(guide, /37회차 이후 요금은 이번 공개 화면에서 재확인하지 못해/);
+  for (const amount of ['866,400원', '1,590,000원', '723,600원', '1,906,800원', '2,184,000원', '277,200원', '496,800원']) {
+    assert.ok(guide.includes(amount), amount);
+  }
 });

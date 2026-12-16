@@ -31,6 +31,7 @@ export function compareRecordedModel(product, inputs = {}) {
       ...(accrued === null ? [months > product.term ? '만기 후 이용 조건·비용' : '면제 반영 렌탈료 합계'] : []),
       ...(exit === null ? ['해지 추가비용'] : []),
     ];
-    return { months, remaining: record.remaining, accrued, rent, buy, missing, difference: rent === null || buy === null ? null : rent - buy };
+    const equalExitFee = record.remaining && accrued !== null && buy !== null && buy >= accrued ? buy - accrued : null;
+    return { months, remaining: record.remaining, accrued, rent, buy, missing, equalExitFee, difference: rent === null || buy === null ? null : rent - buy };
   });
 }

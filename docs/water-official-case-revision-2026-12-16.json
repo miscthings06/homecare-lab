@@ -1,0 +1,9 @@
+{
+  "path": "src/pages/rental/rental-vs-purchase.astro",
+  "previousSourceSha256": "472d46cb2e713c8ccc0094fedcd8074fc443aec0d918c8ea7bfd74899007f2f4",
+  "sourceSha256": "b3bdd07b01ed5873dfc4585b9e62d983dfc81f4dde1dede892ee110aab76a85a",
+  "publishDate": "2026년 6월 3일",
+  "publishTime": "오후",
+  "reviewDate": "2026년 12월 16일",
+  "note": "Adds LG WD520AWB official-price-based case using the 2026-12-01 record. On 2026-12-16 the official purchase price, care payments 1–36, standard and introductory rental rates, and 12-payment promotion eligibility were confirmed again. Care payments from month 37 and contract-specific early termination were not reconfirmed. Adds the preselected calculator link and copyable quote checklist."
+}
