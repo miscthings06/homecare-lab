@@ -2,12 +2,14 @@
 import { products } from '../data/water-products.mjs';
 import { getPriceReview } from '../data/water-price-reviews.mjs';
 const money = (n) => `${n.toLocaleString('ko-KR')}원`;
+const examples = [...products].sort((a, b) => Number(b.id === 'lg-wd520awb') - Number(a.id === 'lg-wd520awb'));
 ---
 <section id="model-picker" class="picker" aria-labelledby="model-picker-title">
   <h2 id="model-picker-title">어떤 모델을 비교할까요?</h2>
   <p>모델을 고르면 입력 없이 확인된 3년·6년 비용부터 보여드려요.</p>
   <div class="model-cards" role="group" aria-label="정수기 모델 선택">
-    {products.map(product => <button type="button" data-model-pick={product.id} aria-pressed="false" aria-controls="model-costs" disabled>
+    {examples.map(product => <button type="button" data-model-pick={product.id} aria-pressed="false" aria-controls="model-costs" disabled>
+      {product.id === 'lg-wd520awb' && <b class="example-label">비교 예시 · 6년 총액 확인</b>}
       <span>{product.brand} · {product.model}</span><strong>{product.name}</strong>
       <span>{product.option}</span>
       <span>기본 월 {money(product.rental)} · {product.term}개월 납부</span>
@@ -21,8 +23,8 @@ const money = (n) => `${n.toLocaleString('ko-KR')}원`;
     <p class="basis">공식 확인일의 가격과 입력값을 사용합니다. 제휴카드, 환경에 따른 추가 설치비, 별도 만기 정산비는 제외합니다. 계약에 해당 비용이 있다면 상세 계산기에서 반영하세요.</p>
     <div class="model-result-grid" id="model-result-grid" aria-live="polite"></div>
     <div id="model-input-panel" hidden>
-      <h4>견적에서 확인한 금액만 입력</h4>
-      <p>모르면 비워두세요. 0원은 무료라고 확인했을 때만 입력하세요. 해지 추가비용에는 위약금·회수비·혜택 반환금을 합산합니다.</p>
+      <h4>내 견적이나 예상 금액으로 비교하기</h4>
+      <p>모르면 비워두세요. 0원은 무료일 때만 입력하세요. 해지 추가비용에는 위약금·회수비·혜택 반환금을 합산합니다. 입력한 값은 공식 가격과 구분해 예상 지출로 표시합니다.</p>
       <div class="model-missing" id="model-missing"></div>
     </div>
     <details id="model-source-details">
@@ -58,13 +60,33 @@ const money = (n) => `${n.toLocaleString('ko-KR')}원`;
       const card = add(grid, 'div', '');
       add(card, 'h4', `${row.months / 12}년 · ${row.months}개월`);
       const costs = add(card, 'dl', '');
-      add(costs, 'dt', '렌탈 총비용'); add(costs, 'dd', money(row.rent));
-      add(costs, 'dt', '구매 총비용'); add(costs, 'dd', money(row.buy));
+      add(costs, 'dt', row.rent === null ? '렌탈 소계' : '렌탈 총비용'); add(costs, 'dd', money(row.rentBase));
+      add(costs, 'dt', row.buy === null ? '구매 소계' : '구매 총비용'); add(costs, 'dd', money(row.buyBase));
+      const used = ['purchase', 'annual', 'exit'+row.months, 'accrued'+row.months].some(key => inputs[key] != null);
+      add(card, 'small', used ? '내 입력값 반영 · 예상 지출' : '공식 가격 기록 기준');
       if (review.partialRecheck && row.months > active.purchaseCareMonths) {
         add(card, 'p', review.partialRecheck.laterCareNote).classList.add('model-cost-warning');
       }
-      add(card, 'strong', row.difference === null ? '총비용 판단 보류' : row.difference === 0 ? '예상 지출 같음' : `${row.difference > 0 ? '구매가' : '렌탈이'} ${money(Math.abs(row.difference))} 적음`);
-      if (row.remaining > 0) add(card, 'p', `이 시점까지의 렌탈료 ${money(row.accrued)} · 계약 유지 시 납부 ${row.remaining}개월 남음.`);
+      if (row.difference !== null) {
+        add(card, 'strong', row.difference === 0 ? '예상 지출 같음' : `${row.difference > 0 ? '구매가' : '렌탈이'} ${money(Math.abs(row.difference))} 적음`);
+      } else if (row.gap === null) {
+        add(card, 'strong', row.accrued === null ? '면제 적용 후 납부액부터 확인하세요' : '구매 견적과 비교할 기준');
+        add(card, 'p', row.accrued === null
+          ? '면제되는 달을 알 수 없어 월 요금에 사용 개월 수를 곱하지 않았어요. 납부 일정표에서 실제 납부액을 합산해 입력하세요.'
+          : `제품값과 관리비 합계가 ${money(row.rentBase)}${row.rentPending ? ' + 해지비' : ''}보다 낮으면 구매가 유리해요.`);
+      } else {
+        add(card, 'strong', `소계 차이 ${money(Math.abs(row.gap))} · 총액 미확정`);
+        if (row.equalExitFee === null) {
+          const lower = row.gap > 0 ? '구매' : '렌탈';
+          const pending = row.gap > 0 ? row.buyPending : row.rentPending;
+          const other = row.gap > 0 ? row.rentPending : row.buyPending;
+          add(card, 'p', row.gap === 0 ? '소계가 같아 추가 지출이 적은 쪽이 유리해요.'
+            : pending ? `${pending} 합계가 ${other ? other + ' + ' : ''}${money(Math.abs(row.gap))}보다 낮으면 ${lower} 쪽이 유리해요. 같으면 두 총액이 같습니다.`
+            : `남은 비용을 더하기 전에도 ${lower} 쪽 지출이 ${money(Math.abs(row.gap))} 적어요.`);
+        }
+      }
+      if (row.remaining > 0) add(card, 'p', `${row.rent !== null ? '이 시점까지의 렌탈료 ' + money(row.accrued) + ' · ' : ''}계약 유지 시 납부 ${row.remaining}개월 남음.`);
+      if (row.buyPending.includes('관리비') && active.purchaseCareMonths) add(card, 'p', `남은 관리비는 처음 ${active.purchaseCareMonths}개월을 제외한 ${row.months - active.purchaseCareMonths}개월분입니다.`);
       if (row.equalExitFee !== null && row.difference === null) add(card, 'p', `해지 추가비용이 ${money(row.equalExitFee)}이면 두 금액이 같아요. 그보다 낮으면 렌탈, 높으면 구매 지출이 적어요.`);
       if (row.missing.includes('해지 추가비용')) add(card, 'p', unconfirmedExitLabel).classList.add('model-cost-warning');
       const otherMissing = row.missing.filter(item => item !== '해지 추가비용');
@@ -119,6 +141,9 @@ const money = (n) => `${n.toLocaleString('ko-KR')}원`;
   .model-cards, .model-missing { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 180px), 1fr)); gap: 9px; }
   .model-cards button { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 5px; min-height: 108px; padding: 12px; background: white; color: #203d33; border: 1px solid #bad0c0; border-radius: 9px; cursor: pointer; font: inherit; overflow-wrap: anywhere; }
   .model-cards span, .model-cards small { font-size: .85rem; }
+  .example-label { color:#235e50; background:#e5f2e8; font-size:.8rem; padding:4px 6px; border-radius:5px; }
+  .model-result-grid :global(strong) { display:block; margin-top:10px; color:#235e50; }
+  .model-result-grid :global(dd) { margin:0; overflow-wrap:anywhere; }
   .model-cards button[aria-pressed=true] { background: #e5f2e8; border-color: #235e50; box-shadow: inset 0 0 0 1px #235e50; }
   .picker a { color: #235e50; text-decoration: underline; }
   .picker :focus-visible { outline: 2px solid #235e50; outline-offset: 3px; }

@@ -7,6 +7,32 @@ import { compareRecordedModel, modelFields, unconfirmedExitLabel } from '../src/
 const model = id => products.find(item => item.id === id);
 const keys = product => modelFields(product).map(item => item.key);
 
+test('partial amounts distinguish unknowns from zero and balance at the stated threshold', () => {
+  const coway = model('coway-icon3');
+  const [three, six] = compareRecordedModel(coway);
+  assert.equal(three.gap, -496400);
+  assert.equal(six.gap, 544000);
+  assert.equal(three.difference, null);
+  assert.equal(three.buyBase, 1310000);
+  assert.equal(three.rentPending, '해지비');
+  assert.equal(compareRecordedModel(coway, {annual:120000,exit36:736400})[0].difference, 0);
+  assert.equal(compareRecordedModel(coway, {annual:120000,exit72:56000})[1].difference, 0);
+  assert.equal(compareRecordedModel(model('skmagic-jac104'))[0].gap, null);
+  assert.equal(compareRecordedModel(model('cuckoo-ts011ws'))[0].gap, null);
+  assert.equal(compareRecordedModel(model('cuckoo-ts011ws'))[1].gap, -633700);
+});
+
+test('cleaning guides show scoped public prices and linked sources', {skip: !existsSync('dist/index.html')}, () => {
+  for (const [slug,source,amount] of [
+    ['sofa-cheongso','ontume.com/services/fabric-sofa-cleaning','38,000원'],
+    ['hood-biyong','www.homedr.co.kr/price','99,000원'],
+    ['wonroom-ipju-cheongso','www.seroclean.com/69','253,000원'],
+  ]) {
+    const html = readFileSync('dist/cheongso/'+slug+'/index.html','utf8');
+    for (const token of ['id="price-case"',source,amount,'2026년 12월 20일 확인','전국 평균이나 현장 확정 견적이 아닙니다']) assert.ok(html.includes(token), slug+token);
+  }
+});
+
 test('LG immediately compares the 6-year maturity and asks only for the 3-year exit fee', () => {
   const lg = model('lg-wd520awb');
   assert.deepEqual(keys(lg), ['exit36']);

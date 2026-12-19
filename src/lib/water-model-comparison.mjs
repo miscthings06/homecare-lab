@@ -33,6 +33,13 @@ export function compareRecordedModel(product, inputs = {}) {
       ...(exit === null ? ['해지 추가비용'] : []),
     ];
     const equalExitFee = record.remaining && accrued !== null && buy !== null && buy >= accrued ? buy - accrued : null;
-    return { months, remaining: record.remaining, accrued, rent, buy, missing, equalExitFee, difference: rent === null || buy === null ? null : rent - buy };
+    // A subtotal is not a total: keep unknown amounts on the appropriate side.
+    const rentBase = rent ?? accrued ?? (exit !== null && record.remaining ? exit : null);
+    const buyBase = buy ?? (purchase === null ? care : purchase + Math.min(months, product.purchaseCareMonths) * product.purchaseCareMonthly);
+    const gap = rentBase === null || buyBase === null ? null : rentBase - buyBase;
+    const rentPending = [accrued === null && '렌탈료', exit === null && '해지비'].filter(Boolean).join(' + ');
+    const buyPending = [purchase === null && '제품값', care === null && '남은 관리비'].filter(Boolean).join(' + ');
+    return { months, remaining: record.remaining, accrued, rent, buy, missing, equalExitFee, rentBase, buyBase, gap, rentPending, buyPending,
+      difference: rent === null || buy === null ? null : rent - buy };
   });
 }

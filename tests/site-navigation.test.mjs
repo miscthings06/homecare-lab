@@ -26,7 +26,8 @@ for (const update of chartUpdates) {
 }
 const checklistUpdates = JSON.parse(readFileSync('docs/guide-checklist-revisions.json', 'utf8'));
 const thumbnailUpdates = JSON.parse(readFileSync('docs/guide-thumbnail-revisions.json', 'utf8'));
-for (const update of [...checklistUpdates, ...thumbnailUpdates]) {
+const priceUpdates = JSON.parse(readFileSync('docs/cleaning-price-revisions.json', 'utf8'));
+for (const update of [...checklistUpdates, ...thumbnailUpdates, ...priceUpdates]) {
   const previous = revisedPublication.get(update.path) ?? latestEditorial.get(update.path) ?? latestLayout.get(update.path) ?? latestRevisions.get(update.path);
   if (previous) assert.equal(update.previousSourceSha256, previous.sourceSha256, update.path);
   const dates = revisedPublication.get(update.path) ?? latestLayout.get(update.path);

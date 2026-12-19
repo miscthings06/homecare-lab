@@ -1,0 +1,20 @@
+[
+  {
+    "path": "src/pages/cheongso/sofa-cheongso.astro",
+    "reviewDate": "2026년 12월 20일",
+    "previousSourceSha256": "650351dcbe0b253529f0a9370e4ab30c513251a72c2f9851b82f6bd3d5142159",
+    "sourceSha256": "8c9eb24df5ffda58a094010b52e0131cdf395c609dfc8713e1dc8f826286dad1"
+  },
+  {
+    "path": "src/pages/cheongso/hood-biyong.astro",
+    "reviewDate": "2026년 12월 20일",
+    "previousSourceSha256": "bd69cb86695ad4f4befb1b60bef002c18650bf8a1a3f36c04b2b949e38fae820",
+    "sourceSha256": "bfab01f6bff64414b0b003e8a8a911b294ec15e166b97c7e99b8506efa073abf"
+  },
+  {
+    "path": "src/pages/cheongso/wonroom-ipju-cheongso.astro",
+    "reviewDate": "2026년 12월 20일",
+    "previousSourceSha256": "46e598c5c68657cb773dbf3c186967d28630fa7e5137d3487c18d2616938e66d",
+    "sourceSha256": "a29737a98b87b6bca8be04cd38417e186abfe55777ca7c26b4f20bd6c2557247"
+  }
+]
