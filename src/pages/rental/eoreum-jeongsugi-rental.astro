@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -39,6 +40,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>12kWh를 곧바로 고정 금액으로 바꾸지는 않습니다. 가정의 전체 사용량, 전기 계약·적용 요금을 확인해야 하며, 제품 도입 전후의 요금 차이로 따로 계산합니다.</p>
   <h2 id="section-4">4. 추가 기능에 지불할 계약 전체 비용을 봅니다</h2>
   <p><strong>설명용 가정:</strong> 냉온정수 모델과 얼음 모델의 납부액 차이가 72개월 내내 월 7,000원이라면 요금 차액만 <strong>504,000원</strong>입니다. 실제 상품 가격이 아닙니다. 행사 기간·관리 범위·약정이 다르면 이 단순 계산을 쓸 수 없습니다.</p>
+  <GuideComparison title="얼음 기능에 더 내는 누적 요금" unit="원" rows={[["1년",84000],["3년",252000],["6년",504000]]} note="월 7,000원 차이가 유지될 때의 누계입니다. 해지 정산이나 전기요금은 제외합니다." />
   <p>이 차액에 확인된 전기·관리·설치 차이를 더하되, 모르는 항목은 미확인으로 남깁니다. 현재 홈케어랩 정수기 가격표의 냉온정수 모델 값을 얼음 모델 가격으로 대신 사용하지 마세요.</p>
   <h2 id="section-5">5. 관리 계약과 설치 공간 확인</h2>
   <p>같은 코웨이 2024년형 발표도 방문관리를 2개월 또는 4개월 선택으로 구분했습니다. 모든 얼음정수기를 ‘2개월 관리’로 묶지 않습니다. 후보 모델에서 얼음 생성부·저장부·배출부 중 어떤 곳을, 어느 회차에 관리하는지 확인하세요. 자동 살균 기능이 있다고 사용자 청소나 방문관리가 모두 없어지는 것은 아닙니다.</p>

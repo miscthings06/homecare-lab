@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -40,6 +41,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>36개월 말에 사용을 끝내는 가정이므로 37개월 차용 필터는 제외했습니다. 계속 쓴다면 다음 교체분을 추가해야 합니다. 본체·전기·방문청소·수리비는 이 표에 포함되지 않습니다.</p>
   <h3>교체 빈도가 바뀌면 비용은 얼마나 달라지나요?</h3>
   <p>같은 가상 단가로 6개월마다 교체해야 한다면 7·13·19·25·31개월 차의 5회 주문이 필요해 <strong>(65,000 × 2 + 3,000) × 5 = 665,000원</strong>입니다. 12개월 가정과의 차이는 399,000원입니다. 교체 간격을 비용에 맞춰 늘리라는 뜻이 아니라, 제조사가 안내한 내 제품의 주기가 중요한 이유입니다.</p>
+  <GuideComparison title="교체 주기에 따른 3년 필터비" unit="원" rows={[["12개월마다 · 2회 주문",266000],["6개월마다 · 5회 주문",665000]]} note="첫 필터 포함, 배송비 포함 주문당 133,000원 기준입니다. 실제 교체 주기는 제품 안내를 따르세요." />
   <h2 id="section-4">4. 렌탈에서는 방문 횟수와 필터 제공 횟수를 따로 셉니다</h2>
   <p>방문이 6개월마다라고 해서 모든 필터를 매번 교체하는 것은 아닙니다. 계약서에서 <strong>필터 품목·수량·제공 회차</strong>를 확인하고, 이미 렌탈료에 포함된 필터비는 다시 더하지 않습니다. 자가관리형의 배송과 방문형의 청소·점검도 같은 서비스가 아닙니다.</p>
   <p>상담할 때는 “필터 포함인가요?”에서 끝내지 말고 “제 모델의 어느 필터가 몇 개씩, 몇 회차에 제공되나요? 추가 교체가 필요하면 어떻게 청구되나요?”라고 물어보세요.</p>

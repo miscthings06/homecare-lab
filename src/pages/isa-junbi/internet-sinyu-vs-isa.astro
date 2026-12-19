@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -39,6 +40,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <tr><td>가정 내 합계</td><td>1,120,000원</td><td>1,200,000원</td></tr>
 </tbody></table></div>
 <p>혜택 300,000원이 해지 정산 200,000원보다 커도 이 가정에서는 A가 80,000원 낮습니다. 가족 휴대폰 요금이나 종료 시점의 추가 의무가 있으면 별도로 더해야 합니다. 확정되지 않은 현금 지급 약속은 할인액에 포함하지 마세요.</p>
+  <GuideComparison title="인터넷 이전과 신규 가입, 36개월 총지출" unit="원" rows={[["A · 기존 계약 이전",1120000],["B · 신규 가입",1200000]]} note="신규 혜택 30만원을 빼도 해지 정산과 월 요금 차이로 이전이 8만원 낮아요." />
 <h2 id="section-4">이전, 재약정, 상품 변경을 나누어 묻기</h2>
 <p>이전 설치는 주소를 옮기는 절차이고 재약정은 별도 계약 조건입니다. 상담 중 할인 제안이나 속도 변경이 섞이면 약정 종료일·요금이 어떻게 달라지는지 서면으로 받으세요. “이전하면 무조건 초기화”, “어떤 변경을 해도 약정 유지” 어느 쪽으로도 일반화하지 않습니다.</p>
 <h2 id="section-5">개통 가능 날짜도 비용과 함께 비교</h2>

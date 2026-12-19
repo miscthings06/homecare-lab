@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -98,6 +99,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     </table>
   </div>
   <p>기본요금 차이는 3만원이지만 실제 차이는 1만원입니다. B에만 추가 작업이나 재작업 보장이 있다면 같은 상품끼리의 비교가 아니므로 그 내용을 별도로 판단해야 합니다. 현장 추가비가 미정이면 두 금액 모두 확정 총액으로 표시하지 않습니다.</p>
+  <GuideComparison title="출장비를 더한 에어컨 청소비" unit="원" rows={[["A · 기본 10만원 + 출장 2만원",120000],["B · 출장비 포함",130000]]} note="기본요금 차이는 3만원이지만 최종 차이는 1만원이에요." />
 
   <h2 id="section-5">5. 예약 전·작업 후 확인할 기록</h2>
   <ul class="checklist">

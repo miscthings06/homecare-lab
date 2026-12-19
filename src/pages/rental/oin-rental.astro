@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -25,6 +26,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </tbody></table></div>
   <h2 id="section-2">2. 2년 살 집과 6년 렌탈은 다른 기간입니다</h2>
   <p><strong>가상 일정:</strong> 이 집에 24개월 거주하고 제품 납부 기간이 72개월이라면, 이사 때 48개월의 납부 일정이 남습니다. 이 숫자가 곧 위약금은 아닙니다. 계속 쓸지, 이전이 가능한지, 종료한다면 어떤 비용을 정산할지 각각 확인해야 합니다.</p>
+  <GuideComparison title="거주 기간과 렌탈 납부 기간" unit="개월" rows={[["거주 예정 기간",24],["전체 납부 기간",72]]} note="이사할 때 48개월이 남습니다. 남은 기간의 요금 전부가 위약금은 아닙니다." />
   <p>LG 공식 구독 안내도 이전의 철거·운송·재설치 비용과 계약 종료 비용을 구분합니다. ‘이사 예정이면 렌탈이 유리하다’거나 ‘무약정이면 모든 반납 비용이 없다’는 식으로 읽지 마세요. 상품명이 단기·무약정이어도 청구와 반납 조건을 확인합니다.</p>
   <ol>
     <li>원하는 사용 종료일 기준의 납부액을 계산합니다.</li>

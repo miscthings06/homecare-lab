@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -85,6 +86,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </div>
   <p>48개월 종료 후 사용할 새 필터는 넣지 않았습니다. 배송·설치·수리·전기요금·카드 할인·종료 비용도 제외했습니다. 실제로 비용이 없다고 확인한 것이 아니므로, 이 결과만으로 어느 방식이 더 싸다고 결론 내릴 수는 없습니다.</p>
   <p><strong>차액을 판단에 쓰는 방법:</strong> 구매에 배송·관리·수리 비용이 추가되고 렌탈의 제외 항목은 없다는 조건이라면, 구매 쪽 추가비용이 28만원일 때 두 합계가 같아집니다. 차액과 본인이 맡아야 할 관리 일을 함께 비교하세요. 렌탈에도 비용이 더 생기면 기준이 바뀝니다.</p>
+  <GuideComparison title="공기청정기 48개월 지출" unit="원" rows={[["렌탈 · 필터 포함",960000],["구매 · 본체 + 필터 3회",680000]]} note="구매 쪽에만 28만원이 더 들면 두 지출이 같아집니다." />
 
   <h2 id="section-5">5. 내 견적 두 개를 이 표에 옮겨 적으세요</h2>
   <div class="table-wrap">

@@ -18,6 +18,12 @@ const officialCaseRevision = JSON.parse(readFileSync('docs/water-official-case-r
 const caseDisplayRevision = JSON.parse(readFileSync('docs/water-case-display-revision.json', 'utf8'));
 const chartRevision = JSON.parse(readFileSync('docs/water-cost-chart-revision.json', 'utf8'));
 const revisedPublication = new Map([[chartRevision.path, chartRevision]]);
+const chartUpdates = JSON.parse(readFileSync('docs/guide-chart-revisions.json', 'utf8'));
+for (const update of chartUpdates) {
+  const previous = latestEditorial.get(update.path) ?? latestLayout.get(update.path) ?? latestRevisions.get(update.path);
+  assert.equal(update.previousSourceSha256, previous.sourceSha256, update.path);
+  revisedPublication.set(update.path, { ...latestLayout.get(update.path), ...update });
+}
 const built = { skip: !existsSync('dist/index.html') };
 test('home exposes calculation and articles, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');

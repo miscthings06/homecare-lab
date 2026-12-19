@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -36,6 +37,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>삼성전자서비스는 냉장고의 <strong>월간 표준 소비전력량</strong>을 정해진 시험 조건에서 측정한 값으로 설명하고, 라벨의 kWh/월과 정격소비전력을 구분합니다. 실제 사용량은 환경·운전 상태에 따라 달라질 수 있습니다. ‘1등급이면 모든 5등급 제품보다 몇 % 절약’이라는 공통 비율은 쓰지 않습니다.</p>
   <h3>설명용 가상 비교</h3>
   <p>비슷한 용도·용량의 후보 A와 B의 표시 전력량이 각각 월 24kWh와 30kWh라고 가정하면, 차이는 월 6kWh입니다. 이 차이가 일정하다고 가정한 6년의 합은 <strong>(30 − 24) × 12 × 6 = 432kWh</strong>입니다. 실제 제품 수치나 절감 보장이 아닙니다.</p>
+  <GuideComparison title="냉장고 후보별 월간 소비전력량" unit="kWh" rows={[["후보 A",24],["후보 B",30]]} note="월 6kWh 차이가 6년간 유지되면 누적 차이는 432kWh입니다." />
   <p>432kWh를 그대로 특정 원화 금액으로 바꾸지는 않습니다. 월별 가정 전체 사용량과 적용 요금이 필요합니다. 동일 냉장고를 구매와 렌탈로 비교한다면 운전 조건도 같게 두고 전기요금을 양쪽에 동일하게 처리합니다.</p>
   <h2 id="section-4">4. 구독 관리와 제품 보증을 구분합니다</h2>
   <div class="table-wrap"><table><thead><tr><th>견적서에 적을 것</th><th>구체적으로 물어볼 내용</th></tr></thead><tbody>

@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -31,6 +32,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <tr><td>120L</td><td>60병</td><td>60 × 700 = 42,000원</td><td>2,520,000원</td></tr>
     <tr><td>240L</td><td>120병</td><td>120 × 700 = 84,000원</td><td>5,040,000원</td></tr>
   </tbody></table></div>
+  <GuideComparison title="생수 사용량별 5년 지출" unit="원" rows={[["월 60L",1260000],["월 120L",2520000],["월 240L",5040000]]} note="2L 한 병 700원으로 60개월간 구매할 때의 금액입니다. 배송비와 할인은 제외했어요." />
   <p>가격과 사용량이 60개월 동안 일정하다는 단순 가정입니다. 실제로는 판매 묶음 단위, 배송 조건, 남는 재고와 가격 변화를 반영해야 합니다. 이 표만으로 생수가 언제나 비싸다고 결론 내리지 않습니다.</p>
   <h2 id="section-3">3. 정수기 세 가지 이용 방식을 나란히 놓으세요</h2>
   <div class="table-wrap"><table><thead><tr><th>방식</th><th>확인할 지출</th><th>직접 할 일</th></tr></thead><tbody>

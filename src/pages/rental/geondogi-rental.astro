@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -37,6 +38,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </ul>
   <h2 id="section-4">4. 더 비싼 관리 옵션은 ‘계약 전체 차액’으로 판단합니다</h2>
   <p><strong>가상 예시:</strong> 같은 건조기의 두 서비스 옵션이 월 4,000원 차이 나고 72개월 내내 적용된다면 추가 지출은 <strong>4,000 × 72 = 288,000원</strong>입니다. 실제 상품 요금이 아니라 옵션을 비교하는 계산 예시입니다.</p>
+  <GuideComparison title="건조기 관리 옵션의 누적 차액" unit="원" rows={[["1년",48000],["3년",144000],["6년",288000]]} note="월 4,000원 차이가 유지된다는 가정입니다. 중도 해지 비용은 제외합니다." />
   <p>두 옵션의 차이가 특별 관리 1회뿐인지, 방문 횟수·부품·수리 범위까지 다른지 표로 나눠보세요. 아직 제공 회차가 확인되지 않았다면 288,000원을 ‘청소 몇 회의 값’으로 나누지 않습니다. 중간에 해지할 계획이라면 그때까지 받을 서비스와 정산액을 함께 확인합니다.</p>
   <h2 id="section-5">5. 구매와 렌탈은 같은 제품·기간으로 합산합니다</h2>
   <p>구매에는 본체 실결제액, 설치와 키트, 선택한 관리비를 더합니다. 렌탈에는 행사 구간별 납부액, 별도 설치·관리·종료 비용을 더합니다. 동일 모델을 동일하게 사용할 때 전기요금이 구매 방식에서만 절약된다고 계산하면 안 됩니다.</p>

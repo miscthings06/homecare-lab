@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  unit: string;
+  rows: [string, number][];
+  note: string;
+  basis?: string;
+}
+const { title, unit, rows, note, basis } = Astro.props;
+const max = Math.max(...rows.map(([, value]) => value));
+const format = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 3 });
+---
+<figure class="guide-bars">
+  <figcaption>
+    <span class="brand">HOMECARE LAB　/　비교</span>
+    <span class:list={['basis', { example: !basis }]}>{basis ?? '가상 예시'}</span>
+    <strong>{title}</strong>
+  </figcaption>
+  <dl>
+    {rows.map(([label, value], index) => (
+      <div class="bar-row">
+        <dt>{label}</dt>
+        <dd>{format.format(value)}{unit}</dd>
+        <dd class="track" aria-hidden="true"><span class:list={{ alternate: index === 1 && rows.length === 2 }} style={{width: `${value / max * 92}%`}}></span></dd>
+      </div>
+    ))}
+  </dl>
+  <div class="bar-note">{note}</div>
+</figure>
+<style>
+  .guide-bars { margin: 22px 0; padding: clamp(14px,4vw,26px); background: #fff; border: 1px solid #dbe5df; border-radius: 16px; color: #203d33; line-height: 1.55; letter-spacing: -.025em; word-break: keep-all; overflow-wrap: anywhere; break-inside: avoid; }
+  .guide-bars figcaption { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; text-align:left; }
+  .brand { color:#536960; font-size:11px; letter-spacing:.1em; font-weight:800; }
+  .basis { font-size:12px; font-weight:700; background:#edf6f0; border-radius:6px; padding:4px 8px; }
+  .example { color:#805010; background:#fff5e5; }
+  .guide-bars strong { flex-basis:100%; font-size:clamp(18px,3vw,22px); line-height:1.4; letter-spacing:-.04em; }
+  .guide-bars dl { margin:16px 0; padding:0; }
+  .bar-row { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px 10px; margin-top:14px; }
+  .bar-row dt { color:#435d51; font-size:14px; }
+  .bar-row dd { margin:0 0 0 auto; font-weight:700; font-size:clamp(14px,3.6vw,16px); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .track { flex-basis:100%; background:#eef1ef; border-radius:4px; }
+  .track span { display:block; height:13px; border-radius:4px; background:#23735c; }
+  .track .alternate { background:#527192; }
+  .bar-note { border-top:1px solid #dbe5df; padding-top:12px; font-size:13px; color:#536960; }
+  @media print { .guide-bars { print-color-adjust:exact; } }
+</style>

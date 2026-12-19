@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -44,6 +45,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <tr><td>해지 후 대체 이용</td><td>180,000 + 15,000 × 24</td><td>540,000원</td></tr>
   </tbody></table></div>
   <p>이 가정에서는 종료안이 180,000원 적습니다. 하지만 대체 서비스가 같은 기능·편의를 주는지 따로 봐야 합니다. 양쪽의 추가 설치·소모품·수리·전기요금 등은 제외한 예시이므로 실제 견적에서 확인해야 합니다. ‘이전이 항상 더 싸다’는 결론을 내리기 위한 표가 아닙니다.</p>
+  <GuideComparison title="이사 후 24개월간 드는 비용" unit="원" rows={[["이전 설치 후 유지",720000],["해지 후 대체 이용",540000]]} note="대체 이용이 18만원 낮지만 추가 설치·수리비와 서비스 차이는 별도로 확인하세요." />
   <h2 id="section-5">이사 직후 확인할 마무리 항목</h2>
   <ul>
     <li>제품 외관과 구성품 인수 상태를 기록합니다.</li>

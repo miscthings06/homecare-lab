@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
@@ -41,6 +42,7 @@ const sources = [
 <ul><li>문틈에 용기나 포장재가 끼어 완전히 닫히지 않는지 봅니다.</li><li>냉기 출구를 식품으로 가리지 않았는지 설명서의 배치 안내와 비교합니다.</li><li>벽과의 간격·빌트인 설치 공간은 해당 모델 규격을 확인합니다. 모든 제품에 같은 10cm를 적용하지 않습니다.</li><li>문 패킹 손상, 반복적인 성에·누수·냉각 이상은 서비스 점검 대상입니다. 전기료만 보고 내부를 분해하지 않습니다.</li></ul>
 <h2 id="section-5">5. 전기료 때문에 새 제품을 살 때의 손익분기</h2>
 <p>가상으로 기존 제품 45kWh/월, 후보 제품 30kWh/월이라면 라벨상 차이는 연 180kWh입니다. 실제 절약액은 월별 전체 요금 차이로 추정해야 합니다. 그 결과를 연 36,000원이라고 <strong>가정</strong>하고 추가 교체비가 600,000원이라면 단순 회수기간은 600,000÷36,000≈16.7년입니다.</p>
+  <GuideComparison title="냉장고 교체 전후의 월 전력량" unit="kWh" rows={[["기존 제품",45],["교체 후보",30]]} note="월 15kWh 차이가 지속되면 1년간 180kWh입니다. 실제 절약액은 가정별 요금에 따라 달라집니다." />
 <p>이 예시는 제품 수명이나 절감 보증이 아닙니다. 고장 수리비·배송과 철거·잔존가치·향후 사용 기간은 별도로 판단해야 합니다. 멀쩡한 냉장고를 바꾸는 경우에는 새 제품의 전체 구입비를, 어차피 교체해야 한다면 후보 제품 사이의 가격 차이를 비교하는 편이 질문에 맞습니다.</p>
 <h3>오래된 제품이면 무조건 교체할까요?</h3><p>연식만으로 판단하지 않습니다. 현재 냉각 상태, 실측 사용량, 수리 견적, 필요한 용량을 함께 봅니다. 과거 글의 “10년이면 연 몇만 원 절약” 같은 보편적 보장은 삭제했습니다.</p>
   <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>

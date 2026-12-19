@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -31,6 +32,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <ul class="checklist"><li>방별 짐 사진, 대형 가구 크기, 가전 모델과 수량</li><li>양쪽 집 층수·엘리베이터·차량 진입 및 주차 조건</li><li>분해가 필요한 가구, 피아노·금고 등 특수품</li><li>보관이사 여부와 보관 기간·환경</li><li>날짜 변경·취소, 작업 지연·추가 작업의 비용 조건</li><li>부가세, 사다리차, 건물 사용료의 포함 여부</li></ul>
 <h2 id="section-3">견적을 같은 조건으로 맞추는 가상 계산</h2>
 <p><strong>설명용 가상 예시이며 시세가 아닙니다.</strong> A안 일반이사는 운반 600,000원에 자재 50,000원, 별도 조립 100,000원이 필요하면 합계 750,000원입니다. B안 포장이사는 같은 작업이 포함된 900,000원이라면 금전 차이는 150,000원입니다. 양쪽 모두 같은 거리·짐·사다리차 조건을 확인했다는 가정입니다.</p>
+  <GuideComparison title="같은 짐과 거리로 비교한 이사비" unit="원" rows={[["A · 일반이사 + 자재·조립",750000],["B · 포장이사",900000]]} note="차이는 15만원입니다. 직접 포장하고 정리하는 시간은 금액에 포함하지 않았어요." />
 <p>A안을 고를 때 직접 포장·정리할 시간과 도움을 줄 사람이 있는지 함께 적습니다. 확인하지 않은 설치비를 0원으로 넣으면 비교가 끝난 것처럼 보이므로, 미확인 항목이 남으면 <strong>잠정 합계</strong>로 표시하세요. 편의의 가치는 가족마다 달라 금액으로 강제 환산하지 않습니다.</p>
 <h2 id="section-4">파손 책임은 포장이사 이름만으로 결정되지 않습니다</h2>
 <p>사업자 책임으로 발생한 멸실·파손 등은 계약과 피해 사실에 따라 배상을 검토합니다. 보험 가입이 모든 피해의 자동 보상을 뜻하지 않으며, 보험이 없다고 업체의 책임이 없어지는 것도 아닙니다. 직접 포장한 물건도 운반 과정의 과실과 포장 상태를 함께 살펴야 합니다.</p>

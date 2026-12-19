@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -27,6 +28,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <h2 id="section-2">2. 코웨이 산식으로 계산해보는 가상 예시</h2>
   <p><strong>실제 고객 견적이 아닌 설명용 가정</strong>입니다. 산식에 적용되는 월 렌탈료가 30,000원이고, 의무사용기간이 정확히 1,080일 남았다고 가정합니다.</p>
   <p><strong>1,080일 × (30,000원 ÷ 30) × 10% = 108,000원</strong></p>
+  <GuideComparison title="남은 의무기간별 위약금 예시" unit="원" rows={[["360일 남음",36000],["720일 남음",72000],["1,080일 남음",108000]]} note="본문의 코웨이 정수기 산식에 월 3만원과 10%를 적용한 위약금만 표시합니다. 회수비 등을 더한 해지 총액은 미확인입니다." />
   <p>이 결과는 위약금 부분만 계산한 것입니다. 1,080일을 임의로 ‘실제 36개월’과 같다고 보지 않으며, 회수비나 반환금이 미확인이면 <strong>최종 해지비용도 미확인</strong>입니다. 해당 항목을 0원으로 채워 108,000원이 최종 청구액이라고 안내하면 안 됩니다.</p>
 
   <h2 id="section-3">3. 위약금만 내면 계약이 끝나나요?</h2>

@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -28,6 +29,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <p>계량기 사진은 정산을 돕는 기록이지 공급사 검침·계약 절차를 대신하지 않습니다. 이전 거주자의 미납이 표시되면 납부 주체와 사용 기간을 공급사·임대인에게 확인하고, 새 입주자 비용과 구분한 내역을 요청하세요.</p>
 <h2 id="section-3">연결비는 전국 공통 가격이 아닙니다</h2>
 <p>서울도시가스의 <strong>서울시 주택용 이사 전입 기본서비스</strong> 안내에는 일반호스 2m 6,000원, 휴즈콕 8,000원, 둘 다 없을 때 14,000원이 표시되어 있습니다(2026년 12월 2일 확인). 이는 해당 조건의 자재비 예시이며 전국 연결비·신규 배관 공사비가 아닙니다. 이사가 아닌 기기 교체, 특수호스, 추가 길이, 타 지역은 별도 조건을 확인하세요. 기존 자재 재사용 가능 여부는 작업자가 안전 상태를 확인해야 합니다.</p>
+  <GuideComparison title="전입 시 필요한 자재별 비용" unit="원" rows={[["일반호스 2m만",6000],["휴즈콕만",8000],["두 가지 모두",14000]]} note="서울시 주택용 전입 기본서비스의 자재비만 비교한 금액입니다." basis="서울도시가스 · 2026-12-02 확인" />
 <h2 id="section-4">차단된 집이면 모두 신규 공사인가요?</h2>
 <p>아닙니다. 기존 시설의 전입·재공급과 배관이 없는 건물의 신규 공급 공사는 다릅니다. 공실이었다는 이유만으로 가스안전공사 검사나 1~2주 공사가 반드시 필요하다고 단정할 수 없습니다. 공급사에 시설 상태를 설명하고 필요한 작업과 가능한 날짜를 확인하세요.</p>
 <h2 id="section-5">안전 연결과 이사 당일 대응</h2>

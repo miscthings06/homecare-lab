@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
@@ -50,6 +51,7 @@ const sources = [
 <div class="table-wrap"><table><caption>설정 변경 전후의 비교 양식</caption><thead><tr><th>항목</th><th>기록 이유</th></tr></thead><tbody>
 <tr><td>기간·일수·사용 MJ</td><td>일수 차이를 나눠 보고 원 단가 변화를 분리</td></tr><tr><td>외기온·재실 시간</td><td>날씨와 생활 차이 확인</td></tr><tr><td>모드·설정값</td><td>어떤 조건을 바꿨는지 확인</td></tr><tr><td>온수 사용·방 수</td><td>난방 외 사용과 가열 면적의 변화 확인</td></tr><tr><td>실내 체감·결로·불편</td><td>비용만 낮추고 필요한 환경을 잃지 않았는지 확인</td></tr></tbody></table></div>
 <p>가상으로 30일 동안 3,000MJ면 하루 100MJ, 다음 28일 동안 2,800MJ도 하루 100MJ입니다. 총 사용량은 줄었지만 일수로 나누면 같다는 예입니다. 이것만으로 단열이나 설정의 효과를 입증할 수는 없고 날씨 차이도 봐야 합니다.</p>
+  <GuideComparison title="검침 기간이 다를 때의 하루 평균 사용량" unit="MJ/일" rows={[["30일간 3,000MJ",100],["28일간 2,800MJ",100]]} note="총량은 줄었어도 하루 평균은 같아요. 난방 효과를 판단하려면 날씨도 함께 봐야 합니다." />
 <h3>1도 낮추면 7% 절약된다고 계산해도 되나요?</h3><p>개별 집의 보장 절감률로 사용하지 않습니다. “2도면 14%”처럼 선형으로 확장한 예시도 삭제했습니다. 보일러 교체 역시 연식만 아니라 안전 상태·수리 견적·실제 사용량과 교체 총비용을 함께 판단해야 합니다.</p>
 <p>외출·예약의 구체적인 차이는 <a href="/jeolryak/boiler-oechul-mode/">보일러 모드 확인 가이드</a>에서 이어집니다.</p>
   <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>

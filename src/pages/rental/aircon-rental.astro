@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -44,6 +45,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </ul>
   <h2 id="section-4">4. 여름에만 써도 계약 기간의 납부액을 계산합니다</h2>
   <p><strong>설명용 가상 계약:</strong> 월 36,000원을 60개월 내는 조건이라면 납부액은 36,000 × 60 = <strong>2,160,000원</strong>입니다. 매년 3개월 냉방한다고 36,000 × 3 × 5 = 540,000원으로 계산하지 않습니다. 사용을 멈춘 기간의 납부 유예는 별도 계약 조건이 확인된 경우에만 반영합니다.</p>
+  <GuideComparison title="여름에만 써도 요금은 매달 낸다면" unit="개월" rows={[["냉방 사용 · 연 3개월씩 5년",15],["계약상 납부 · 연 12개월씩 5년",60]]} note="납부 유예 없이 월 36,000원씩 60회 내면 총 216만원입니다." />
   <p>구매 쪽에는 본체 실결제액과 설치비, 선택한 관리비를 더합니다. 동일 모델·동일 운전 조건이면 전기 사용은 계약 방식이 아니라 제품 사용에 따른 항목이므로 <strong>구매에만 전기요금을 더하거나 렌탈에서 빼지 않습니다.</strong></p>
   <p>수리비·이전 설치비가 아직 없으면 ‘0원’ 대신 ‘미확인’으로 남기세요. 이사 계획이 있다면 남은 월 요금까지 포함한 유지안과 해지 정산액·대체 냉방비를 포함한 종료안을 비교합니다.</p>
   <h2 id="section-5">계약 전 남길 질문</h2>

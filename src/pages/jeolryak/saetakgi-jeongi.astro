@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
@@ -32,6 +33,7 @@ const sources = [
 <p>라벨에 1kg당 수치가 표시된 경우에는 단위를 먼저 확인해야 합니다. 이를 이미 1회 전체 사용량인 것처럼 쓰거나, 1회 전체 값에 다시 용량을 곱하면 계산이 틀립니다. 정확한 모델·제조시점·시험 조건을 함께 기록하세요.</p>
 <h2 id="section-2">2. 월 사용량은 코스별로 나누어 계산합니다</h2>
 <p>가상으로 한 코스의 1회 사용량을 0.6kWh, 한 달 사용 횟수를 16회라고 두면 <strong>0.6×16=9.6kWh</strong>입니다. 같은 횟수라도 삶음·온수·건조를 추가하면 다른 조건이 됩니다. 아래처럼 나눠 적으면 중복 계산을 피할 수 있습니다.</p>
+  <GuideComparison title="세탁 횟수에 따른 월 전력량" unit="kWh" rows={[["월 8회",4.8],["월 16회",9.6],["월 24회",14.4]]} note="같은 코스를 매번 0.6kWh로 계산했습니다. 온수나 건조를 추가하면 달라집니다." />
 <div class="table-wrap"><table><caption>내 세탁 기록 양식</caption><thead><tr><th>코스</th><th>1회 kWh</th><th>월 횟수</th><th>포함 범위</th></tr></thead><tbody>
 <tr><td>일반 세탁</td><td>라벨 또는 계측</td><td>직접 기록</td><td>세탁·헹굼·탈수</td></tr><tr><td>온수·특수 코스</td><td>별도 확인</td><td>직접 기록</td><td>가열 포함 여부</td></tr><tr><td>건조</td><td>별도 확인</td><td>직접 기록</td><td>결합 코스에 이미 포함됐는지</td></tr></tbody></table></div>
 <p>외부 온수 배관에서 공급받는 경우에는 물을 데우는 가스·열 비용이 세탁기 전기 측정값에 잡히지 않을 수 있습니다. “온수 세탁인데 전력량이 작다”는 이유만으로 전체 에너지 비용까지 낮다고 판단하지 마세요.</p>

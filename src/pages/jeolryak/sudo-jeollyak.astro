@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
@@ -30,6 +31,7 @@ const sources = [
 <h2 id="section-2">2. 샤워 절수량은 유량과 시간으로 계산합니다</h2>
 <p><strong>줄어드는 물(L) = 분당 유량(L/분) × 줄인 시간(분) × 횟수</strong>입니다. 샤워기의 유량 표기나 안전하게 받은 물의 양을 이용하세요. 측정하느라 물을 오래 버릴 필요는 없으며, 미끄러운 바닥과 뜨거운 물에 주의합니다.</p>
 <p>가상의 샤워 유량이 분당 8L이고, 한 번에 물을 흐르게 두는 시간을 2분 줄이며 월 30회 사용한다면 8×2×30=<strong>480L=0.48㎥</strong>입니다. 가족 모두에게 같은 횟수를 임의로 적용하지 말고 실제 총 횟수를 넣으세요.</p>
+  <GuideComparison title="샤워 시간을 줄였을 때 월 절수량" unit="L" rows={[["매회 1분 단축",240],["매회 2분 단축",480],["매회 3분 단축",720]]} note="분당 8L로 한 달에 30회 사용할 때 줄어드는 물의 양입니다." />
 <p>고지서에서 확인한 해당 구간의 사용량 연동 단가가 가상으로 총 2,000원/㎥라면 물 요금 감소분은 0.48×2,000=960원입니다. <strong>이 단가는 예시일 뿐 지역의 실제 요금이 아닙니다.</strong> 기본료처럼 사용량을 줄여도 그대로인 항목은 제외하고, 온수를 데우는 가스·전기 비용은 별도입니다.</p>
 <h2 id="section-3">3. 사용하지 않을 때 계량기가 움직이면 원인을 확인</h2>
 <p><a href="https://arisu.seoul.go.kr/home/sub?dsn=1704067100-012-212&amp;menukey=7201&amp;mode=view">아리수 공식 누수 안내</a>는 물을 쓰지 않을 때 계량기 별침이 도는 것을 누수 의심 신호로 설명합니다. 다음 순서로 확인하되 이것만으로 누수 위치를 확정하지 않습니다.</p>

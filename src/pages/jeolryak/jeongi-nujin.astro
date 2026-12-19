@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
@@ -40,6 +41,7 @@ const sources = [
 <tr><td>처음 200kWh까지</td><td>120.0원/kWh</td><td>105.0원/kWh</td><td>910원 / 730원</td></tr>
 <tr><td>다음 200kWh까지</td><td>214.6원/kWh</td><td>174.0원/kWh</td><td>1,600원 / 1,260원</td></tr>
 <tr><td>400kWh 초과분</td><td>307.3원/kWh</td><td>242.3원/kWh</td><td>7,300원 / 6,060원</td></tr></tbody></table></div>
+  <GuideComparison title="주택용 저압의 구간별 전력량 단가" unit="원/kWh" rows={[["처음 200kWh",120],["다음 200kWh",214.6],["400kWh 초과분",307.3]]} note="일반 계절 기준으로 각 구간에 해당하는 사용량에만 적용합니다. 기본요금과 세금 등은 별도입니다." basis="생활법령정보 · 본문 요금표 기준" />
 <p>기본요금은 사용량이 도달한 구간의 금액 하나를 적용합니다. 전력량요금처럼 910원+1,600원으로 누적하지 않습니다. 반대로 전력량요금은 전체 사용량에 마지막 구간 단가를 곱하지 않습니다.</p>
 <h3>계산 구조를 보는 가상 예시: 저압·일반 계절 350kWh</h3>
 <p>전력량요금 = 200×120.0 + 150×214.6 = <strong>56,190원</strong>. 기본요금 1,600원을 더하면 57,790원입니다. 이는 기후환경요금·연료비조정요금·부가가치세·전력산업기반기금·할인 등을 반영하기 전 금액입니다. <strong>57,790원을 실제 납부액으로 사용하면 안 됩니다.</strong></p>

@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
+import GuideComparison from '../components/GuideComparison.astro';
 import ArticleToc from '../components/ArticleToc.astro';
 import ArticleInfoCard from '../components/ArticleInfoCard.astro';
 ---
@@ -35,6 +36,7 @@ import ArticleInfoCard from '../components/ArticleInfoCard.astro';
 </tbody></table></div>
 <h2 id="section-3">기본 금액이 낮아도 합계가 다를 수 있습니다</h2>
 <p><strong>설명용 가상 예시</strong>로 A의 기본 작업 200,000원, 별도 작업 50,000원, 방문비 20,000원이 모두 부가세 포함이라면 합계는 270,000원입니다. 같은 작업이 모두 포함된 B가 260,000원이면 B가 10,000원 낮습니다. 이 숫자는 어떤 서비스의 평균 시세도 아니며, 제외 항목이 남았다면 비교가 완료된 것이 아닙니다.</p>
+  <GuideComparison title="같은 작업의 최종 견적" unit="원" rows={[["A · 기본 작업 + 별도 작업 + 방문비",270000],["B · 모두 포함",260000]]} note="세금 포함 기준으로 B가 1만원 낮아요." />
 <p>여러 업체 금액은 <a href="/calculator/#ipju">받은 견적 합산 도구</a>로 확인할 수 있습니다. 평수나 오염도만으로 시장 가격을 자동 추정하지 않습니다.</p>
 <h2 id="section-4">조건부 혜택은 기본 비용과 분리</h2>
 <p>제휴카드 할인에는 전월 실적·제외 실적·연회비·할인 기간이 있을 수 있습니다. 신규 가입 혜택도 지급일·의무 유지 기간·반환 조건을 확인해야 합니다. 못 받을 가능성이 있는 혜택을 기본 가격에서 먼저 빼거나, 불필요한 상품 추가로 받는 혜택을 순수 절감액으로 보지 마세요.</p>

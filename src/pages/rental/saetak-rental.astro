@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -37,6 +38,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>페이지의 영상·과거 안내와 현재 표의 서비스 명칭이 다를 수 있으므로, 가입하려는 모델의 상세 페이지와 계약서를 최종 기준으로 확인합니다. 표의 한 조건을 다른 가입 시점이나 다른 제조사에 적용하지 않습니다.</p>
   <h2 id="section-3">3. 받을 수 있는 서비스가 비교 기간 안에 있나요?</h2>
   <p>36개월 사용을 계획하는데 특별 관리가 48개월 차에 제공된다면, 36개월 비용 비교에서 이미 받은 서비스처럼 계산하지 않습니다. 미사용 서비스의 환급 여부도 자동으로 가정하지 말고 계약에 확인해야 합니다.</p>
+  <GuideComparison title="사용 종료와 특별 관리 시점" unit="개월 차" rows={[["사용 종료 예정",36],["특별 관리 제공 예정",48]]} note="사용을 마친 뒤 12개월 후에 제공되는 서비스는 3년간 받은 혜택에 넣지 않아요." />
   <p>구매 후 별도 관리서비스를 이용하는 안과 렌탈 관리 옵션을 비교할 때는 같은 작업·횟수를 맞춥니다. 별도 세척 가격을 아직 받지 않았다면 ‘연간 청소비 10만원’처럼 임의의 평균값을 넣지 않습니다.</p>
   <h2 id="section-4">4. 설치 견적에 빠지지 않아야 할 것</h2>
   <ul class="checklist">
