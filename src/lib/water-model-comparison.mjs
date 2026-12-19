@@ -2,6 +2,7 @@ import { summarizeProduct } from './water-brand-summary.mjs';
 import { waterHorizons } from './water-horizons.mjs';
 
 const valid = value => Number.isSafeInteger(value) && value >= 0 && value <= 100000000;
+export const unconfirmedExitLabel = '해지 추가비용 미확인';
 export function modelFields(product) {
   return [
     ...(product.purchase === null ? [{ key: 'purchase', label: '구매 견적', unit: '원' }] : []),

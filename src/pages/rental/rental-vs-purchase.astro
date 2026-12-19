@@ -5,7 +5,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 import { compareWaterHorizons, guideQuote, guideHorizonOptions } from '../../lib/water-horizons.mjs';
 import { products } from '../../data/water-products.mjs';
 import { getPriceReview } from '../../data/water-price-reviews.mjs';
-import { compareRecordedModel } from '../../lib/water-model-comparison.mjs';
+import { compareRecordedModel, unconfirmedExitLabel } from '../../lib/water-model-comparison.mjs';
 const [threeYears, sixYears] = compareWaterHorizons(guideQuote, guideHorizonOptions);
 const won = (value) => value === null ? '확인 필요' : `${value.toLocaleString('ko-KR')}원`;
 const calculator = '/calculator/water-purifier/';
@@ -50,13 +50,14 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
     <li><strong>렌탈:</strong> 첫 {lg.promoMonths}회 월 {won(lg.promo)}, 이후 월 {won(lg.rental)}. <a href={lg.sources[1].url}>LG 공식 구독</a> · <a href={campaign.url}>1년 할인 적용 조건</a></li>
     <li><strong>구매:</strong> 제품 회원가 {won(lg.purchase)} + 자가관리 케어십 첫 {lg.purchaseCareMonths}회 월 {won(lg.purchaseCareMonthly)}, 이후 월 {won(lg.purchaseAnnual / 12)}. <a href={lg.sources[0].url}>LG 공식 구매·케어십</a></li>
   </ul>
-  <p>전체 비교는 <strong><time datetime={lgReview.checkedAt}>{lgReview.checkedAt}</time> 공식 가격 기록</strong> 기준입니다. 12월 16일 공식몰에서 구매 회원가, 구매 케어십 첫 36회 요금, 구독의 할인·정상 월 요금과 첫 1년 할인 대상 모델을 다시 확인했습니다. 케어십 37회차 이후 요금은 이번 공개 화면에서 재확인하지 못해 12월 1일 기록을 적용했습니다. 카드·결합·포인트, 추가 설치비와 별도 만기 비용은 반영하지 않습니다.</p>
+  <p><strong>{lgReview.comparisonBasis}</strong><br />{lgReview.partialRecheck!.confirmedNote} 카드·결합·포인트, 추가 설치비와 별도 만기 비용은 반영하지 않습니다.</p>
   <div class="table-wrap"><table><caption>LG WD520AWB · 6년 구독 계약 기준</caption><thead>
     <tr><th scope="col">사용 기간</th><th scope="col">렌탈</th><th scope="col">구매 + 자가관리 케어십</th><th scope="col">비교 결과</th></tr>
   </thead><tbody>
-    <tr><th scope="row">3년 (36개월)</th><td>{won(lgThree.accrued)} + 해지 추가비용<br /><small>해지 추가비용 미확인</small></td><td>{won(lgThree.buy)}</td><td>해지 추가비용이 {won(lgThree.equalExitFee)}일 때 동일</td></tr>
+    <tr><th scope="row">3년 (36개월)</th><td>{won(lgThree.accrued)} + 해지 추가비용<br /><small>{unconfirmedExitLabel}</small></td><td>{won(lgThree.buy)}</td><td>해지 추가비용이 {won(lgThree.equalExitFee)}일 때 동일</td></tr>
     <tr><th scope="row">6년 (72개월)</th><td>{won(lgSix.rent)}<br /><small>만기 납부액</small></td><td>{won(lgSix.buy)}</td><td>이 조건에선 렌탈 지출이 <strong>{won(Math.abs(lgSix.difference!))}</strong> 적음</td></tr>
   </tbody></table></div>
+  <p class="case-price-note">{lgReview.partialRecheck!.laterCareNote}</p>
   <h3>3년 비교: 낸 돈과 해지할 때 낼 돈을 나눠 보세요</h3>
   <p>36회까지 낸 {won(lgThree.accrued)}은 해지 총액이 아닙니다. 위약금·회수비·할인 환수액 등 <strong>추가로 내는 돈만 합쳐서</strong> {won(lgThree.equalExitFee)}보다 낮으면 렌탈, 높으면 구매 지출이 적습니다. 실제 정산금은 견적이나 계약에 따라 달라집니다.</p>
   <h3>6년 비교: 37회차 이후의 관리요금을 확인하세요</h3>
@@ -133,6 +134,7 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
   }
 </script>
 <style>
+  .case-price-note { padding: 8px 12px; border-left: 3px solid #a87532; background: #fff5e5; color: #664617; font-size: .9rem; }
   .guide-duration-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
   .guide-duration-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid #9db9a9; border-radius: 8px; background: #fff; color: #235e50; font-weight: 700; }
   .guide-duration-links a:first-child { background: #235e50; color: white; }

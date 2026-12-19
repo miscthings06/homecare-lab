@@ -15,7 +15,8 @@ const latestEditorial = new Map(editorialReview.articles.map(article=>[article.p
 const publicationRestoration = JSON.parse(readFileSync('docs/article-publication-restoration-2026-12-09.json', 'utf8'));
 const waterGuideRevision = JSON.parse(readFileSync('docs/water-duration-guide-revision-2026-12-11.json', 'utf8'));
 const officialCaseRevision = JSON.parse(readFileSync('docs/water-official-case-revision-2026-12-16.json', 'utf8'));
-const revisedPublication = new Map([[officialCaseRevision.path, officialCaseRevision]]);
+const caseDisplayRevision = JSON.parse(readFileSync('docs/water-case-display-revision.json', 'utf8'));
+const revisedPublication = new Map([[caseDisplayRevision.path, caseDisplayRevision]]);
 const built = { skip: !existsSync('dist/index.html') };
 test('home exposes calculation and articles, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
@@ -67,6 +68,9 @@ test('all 62 URLs, dates and indexing choices remain; content and layout revisio
   assert.equal(officialCaseRevision.previousSourceSha256, waterGuideRevision.sourceSha256);
   assert.equal(officialCaseRevision.publishDate, waterGuideRevision.publishDate);
   assert.equal(officialCaseRevision.publishTime, waterGuideRevision.publishTime);
+  assert.equal(caseDisplayRevision.path, officialCaseRevision.path);
+  assert.equal(caseDisplayRevision.previousSourceSha256, officialCaseRevision.sourceSha256);
+  for (const field of ['publishDate', 'publishTime', 'reviewDate']) assert.equal(caseDisplayRevision[field], officialCaseRevision[field]);
   for (const editorial of latestEditorial.values()) {
     const previous = latestLayout.get(editorial.path);
     if (previous) assert.equal(editorial.previousSourceSha256, previous.sourceSha256, editorial.path);

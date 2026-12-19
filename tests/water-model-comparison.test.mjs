@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { products } from '../src/data/water-products.mjs';
-import { compareRecordedModel, modelFields } from '../src/lib/water-model-comparison.mjs';
+import { getPriceReview } from '../src/data/water-price-reviews.mjs';
+import { compareRecordedModel, modelFields, unconfirmedExitLabel } from '../src/lib/water-model-comparison.mjs';
 const model = id => products.find(item => item.id === id);
 const keys = product => modelFields(product).map(item => item.key);
 
@@ -12,6 +13,7 @@ test('LG immediately compares the 6-year maturity and asks only for the 3-year e
   const [three, six] = compareRecordedModel(lg);
   assert.equal(three.accrued, 866400);
   assert.equal(three.rent, null);
+  assert.ok(three.missing.includes('해지 추가비용'));
   assert.equal(three.buy, 1590000);
   assert.equal(three.equalExitFee, 723600);
   assert.equal(six.rent, 1906800);
@@ -57,8 +59,29 @@ test('official model guide publishes the same amounts, links directly to LG, and
   assert.match(calculator, /data-model-pick="lg-wd520awb"/);
   assert.match(guide, /id="quote-checklist"/);
   assert.match(guide, /id="quote-script"[^>]*readonly/);
-  assert.match(guide, /37회차 이후 요금은 이번 공개 화면에서 재확인하지 못해/);
+  const review = getPriceReview('lg-wd520awb');
+  assert.ok(guide.includes(review.comparisonBasis));
+  assert.ok(calculator.includes(review.comparisonBasis));
+  assert.ok(guide.includes(review.partialRecheck.laterCareNote));
+  assert.ok(calculator.includes(review.partialRecheck.laterCareNote));
+  assert.ok(guide.includes(unconfirmedExitLabel));
   for (const amount of ['866,400원', '1,590,000원', '723,600원', '1,906,800원', '2,184,000원', '277,200원', '496,800원']) {
     assert.ok(guide.includes(amount), amount);
   }
+});
+
+test('partial recheck does not advance the whole-record date or stale cutoff', () => {
+  const review = getPriceReview('lg-wd520awb', '2027-01-03T00:00:00+09:00');
+  assert.equal(review.checkedAt, '2026-12-01');
+  assert.equal(review.partialRecheck.date, '2026-12-16');
+  assert.equal(review.needsReview, true);
+  assert.match(review.label, /2026-12-01 전체 비교 기준 · 2026-12-16 일부 재확인/);
+});
+
+test('homepage hero links straight to the official case without altering AdSense verification', {skip: !existsSync('dist/index.html')}, () => {
+  const home = readFileSync('dist/index.html', 'utf8');
+  const guide = readFileSync('dist/rental/rental-vs-purchase/index.html', 'utf8');
+  const hero = home.slice(home.indexOf('<section class="home-intro'), home.indexOf('<section class="editorial-section'));
+  assert.match(hero, /href="\/rental\/rental-vs-purchase\/#section-2"[^>]*>정수기 3년·6년 비교 사례/);
+  for (const page of [home, guide]) assert.match(page, /name="google-adsense-account" content="ca-pub-6351448423579853"/);
 });
