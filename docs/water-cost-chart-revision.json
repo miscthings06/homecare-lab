@@ -1,0 +1,9 @@
+{
+  "path": "src/pages/rental/rental-vs-purchase.astro",
+  "previousSourceSha256": "e8bbe2d9605c29534cef0e11ae5c7ef049160583c986f86af8b03b686f5a199a",
+  "sourceSha256": "d5601cf9e294fa5099c1f13b9e730ba3da092435cb54dc5fd91bc2d7c160d12d",
+  "publishDate": "2026년 6월 3일",
+  "publishTime": "오후",
+  "reviewDate": "2026년 12월 16일",
+  "note": "Visualizes existing LG comparison above the detailed table without refreshing prices."
+}

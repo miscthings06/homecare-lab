@@ -65,6 +65,12 @@ test('official model guide publishes the same amounts, links directly to LG, and
   assert.ok(guide.includes(review.partialRecheck.laterCareNote));
   assert.ok(calculator.includes(review.partialRecheck.laterCareNote));
   assert.ok(guide.includes(unconfirmedExitLabel));
+  const chart = guide.split('id="water-cost-chart"')[1].split('</figure>')[0];
+  assert.ok(chart.includes(unconfirmedExitLabel));
+  assert.ok(chart.includes('866,400원 + 해지비'));
+  assert.ok(chart.includes('723,600원') && chart.includes('277,200원'));
+  assert.ok(chart.includes('?model=lg-wd520awb#model-picker'));
+  assert.ok(guide.indexOf('id="water-cost-chart"') < guide.indexOf('LG WD520AWB · 6년 구독 계약 기준'));
   for (const amount of ['866,400원', '1,590,000원', '723,600원', '1,906,800원', '2,184,000원', '277,200원', '496,800원']) {
     assert.ok(guide.includes(amount), amount);
   }
