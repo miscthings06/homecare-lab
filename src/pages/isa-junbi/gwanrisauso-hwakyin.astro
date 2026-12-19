@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -24,7 +25,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <p>공동주택관리법 시행령 제31조는 적용 대상 공동주택의 소유자가 사용자가 대신 낸 장기수선충당금을 반환하도록 하고, 납부 확인서 발급도 규정합니다. <strong>모든 오피스텔의 모든 수선 명목 비용이 같은 제도는 아닙니다.</strong> 건물 유형과 항목을 확인하고 납부내역을 보관하세요.</p>
 <p>이전 거주자 미납액이 섞여 있으면 사용 기간과 청구 근거를 나누어 요청합니다. 임차 입주와 주택 매수·경매 취득의 관리비 문제는 다를 수 있으므로, “미납은 누구에게도 절대 승계되지 않는다”라고 일반화하지 않습니다.</p>
 <h2 id="section-4">건물 생활 규칙 확인</h2>
-<ul class="checklist"><li>박스·포장재는 재질별 배출 방법, 폐가구는 별도 신고 경로 확인</li><li>가구 조립·공사 가능 시간과 사전 안내 절차 확인</li><li>지정 주차·방문 주차·추가 차량 비용 확인</li><li>공용 시설 이용료·예약·취소 규정 확인</li><li>누수·승강기 고장·출입 문제의 긴급 연락처 확인</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>박스·포장재는 재질별 배출 방법, 폐가구는 별도 신고 경로 확인</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>가구 조립·공사 가능 시간과 사전 안내 절차 확인</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>지정 주차·방문 주차·추가 차량 비용 확인</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>공용 시설 이용료·예약·취소 규정 확인</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>누수·승강기 고장·출입 문제의 긴급 연락처 확인</span></label></li>
+  </GuideChecklist>
 <p>건물 내부 규칙에 보편적인 “밤 10시부터 아침 6시” 제한을 임의로 적용하지 말고 실제 관리규약을 받으세요. 관리사무소 확인표의 날짜는 예약 계획이지 법정 기한이 아닙니다.</p>
 <h2 id="section-5">별도로 해야 할 전입신고</h2>
 <p>정부24 안내에 따르면 새 거주지에 전입한 날부터 14일 이내 신고해야 합니다. 온라인은 대리인 신청이 불가하고, 방문 대리 신청은 자격·서류를 확인해야 합니다. 관리사무소에 서류를 냈거나 출입 카드를 받았더라도 신고 완료 여부는 따로 확인하세요.</p>

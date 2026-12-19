@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -34,7 +35,12 @@ const sources = [
 
 <h2 id="section-1">1. 먼저 고지서에서 계약과 사용 기간을 찾으세요</h2>
 <p>같은 350kWh라도 주택용 저압인지 고압인지에 따라 요금표가 다릅니다. 아파트라면 관리사무소에 세대 전기료 산정 방식과 공동전기료의 구분을 물어보세요. 건물이 아파트라는 이유만으로 세대에 고압 요금을 직접 적용하면 안 됩니다. 검침 기간도 달력의 1일~말일과 다를 수 있습니다.</p>
-<ul><li>계약종별: 주택용 저압 / 고압 / 그 밖의 계약</li><li>사용 기간: 고지서의 시작일·종료일·검침일</li><li>사용량: 납부액이 아니라 kWh</li><li>별도 항목: 공동전기료, 할인, 미납액, TV수신료 등</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>계약종별: 주택용 저압 / 고압 / 그 밖의 계약</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>사용 기간: 고지서의 시작일·종료일·검침일</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>사용량: 납부액이 아니라 kWh</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>별도 항목: 공동전기료, 할인, 미납액, TV수신료 등</span></label></li>
+  </GuideChecklist>
 <h2 id="section-2">2. 전력량요금은 각 구간을 나누어 합산합니다</h2>
 <p><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1008/2-1-1-16/parsed/content.view.html?v=20261127">생활법령정보의 주택용 전기요금 안내</a>에서 확인한 일반 구간과 단가는 아래와 같습니다. <strong>전력량 단가만 표시한 표이며 최종 청구 단가가 아닙니다.</strong></p>
 <div class="table-wrap"><table><caption>일반 구간의 전력량요금·기본요금 — 여름 별도 구간 제외</caption><thead><tr><th>월 사용량 구간</th><th>저압 전력량요금</th><th>고압 전력량요금</th><th>기본요금 저압 / 고압</th></tr></thead><tbody>

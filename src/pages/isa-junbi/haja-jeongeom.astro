@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -18,7 +19,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <h2 id="section-1">청소·가구 반입 전에 기록할 구역</h2>
 <div class="table-wrap"><table><thead><tr><th>구역</th><th>관찰할 내용</th><th>무리해서 하지 않을 것</th></tr></thead><tbody><tr><td>벽·천장</td><td>얼룩·벽지 들뜸·누수 흔적의 위치와 범위</td><td>곰팡이나 마감을 뜯어 내부 원인을 단정</td></tr><tr><td>바닥</td><td>찍힘·들뜸·타일 균열, 이동 동선의 단차</td><td>바닥을 분해하거나 방수 성능을 임의 시험</td></tr><tr><td>욕실·주방</td><td>수전·배수 주변 물기, 문짝·경첩, 환기 작동</td><td>배관·전기기기 내부 분해</td></tr><tr><td>창문·문</td><td>개폐·잠금, 방충망, 유리 손상</td><td>외창 밖으로 몸을 내밀거나 무거운 창짝 탈거</td></tr><tr><td>옵션 가전</td><td>모델·일련번호·리모컨, 외관과 사용 가능한 기본 기능</td><td>안전 연결 전 가스기기 시험, 젖거나 파손된 콘센트 사용</td></tr></tbody></table></div>
 <h2 id="section-2">사진이 나중에도 이해되게 만드는 법</h2>
-<ol><li>방 전체 사진으로 위치를 보여주고 같은 부위의 근접 사진을 남깁니다.</li><li>“안방 창문 왼쪽 아래, 얼룩 가로 약 ○cm”처럼 장소와 관찰 사실을 적습니다. 원인을 모르면 “누수 확정” 대신 “물 얼룩 관찰”이라고 씁니다.</li><li>원본 사진·촬영일을 보관하고 임대인에게 날짜가 남는 방식으로 전달합니다. 수정본만 남기지 마세요.</li><li>답변, 방문 점검일, 수리 담당자와 비용 합의 여부를 같은 기록에 연결합니다.</li></ol>
+  <GuideChecklist id="guide-check" ordered>
+    <li><label><input type="checkbox" autocomplete="off" /><span>방 전체 사진으로 위치를 보여주고 같은 부위의 근접 사진을 남깁니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>“안방 창문 왼쪽 아래, 얼룩 가로 약 ○cm”처럼 장소와 관찰 사실을 적습니다. 원인을 모르면 “누수 확정” 대신 “물 얼룩 관찰”이라고 씁니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>원본 사진·촬영일을 보관하고 임대인에게 날짜가 남는 방식으로 전달합니다. 수정본만 남기지 마세요.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>답변, 방문 점검일, 수리 담당자와 비용 합의 여부를 같은 기록에 연결합니다.</span></label></li>
+  </GuideChecklist>
 <div class="table-wrap"><table><thead><tr><th>번호·위치</th><th>입주 시 상태·사진</th><th>알린 날짜·수신인</th><th>답변·조치 기한</th><th>완료 확인</th></tr></thead><tbody><tr><td>예: 주방-01</td><td>싱크대 아래 물기 / 사진 파일명</td><td>○월 ○일 / 임대인</td><td>원인 점검 요청, 비용 미합의</td><td>재점검 후 기록</td></tr></tbody></table></div>
 <h2 id="section-3">수리 책임과 원상회복 책임을 구분합니다</h2>
 <p>임대인의 사용·수익에 필요한 상태 유지 의무와 임차인의 관리·통지 의무, 퇴거 시 원상회복은 서로 다른 문제입니다. 비용 부담은 원인, 입주 당시 상태, 정상 사용에 따른 마모인지 과실인지, 계약 특약에 따라 달라집니다. 욕실·벽·바닥처럼 위치만 보고 한쪽 책임으로 정할 수 없습니다.</p>

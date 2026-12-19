@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -47,6 +48,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <tr><td>전체 총액 / 추가 승인 조건</td><td>______</td><td>______</td></tr>
 </tbody></table></div>
 <p><strong>비교 총액 = 각 실내기 작업비 합계 + 확정 부대비 − 확정 할인</strong>입니다. 공개된 동일 조건의 공식 요금 확인 없이 벽걸이·스탠드의 평균 가격이나 비용 차이 비율을 만들지 않았습니다. 항목이 빠져 있는 저렴한 견적과 범위가 넓은 견적을 그대로 비교하지 마세요.</p>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>실내기별 모델명과 대수를 적었다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>설치 위치와 작업 공간 사진을 준비했다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>팬·열교환기 등 세척 부품을 명시했다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>출장비와 재조립 후 작동 확인 여부를 물었다</span></label></li>
+  </GuideChecklist>
 <h2 id="section-5">청소 완료 후 같은 조건에서 확인</h2>
 <p>담당자와 작업 전 기록한 증상, 작동 모드, 누수·소음을 확인합니다. 내부를 직접 만지거나 외장을 다시 열어 볼 필요는 없습니다. 세척제 사용·건조·재사용 안내를 받고 이상이 남으면 사진과 기록으로 문의하세요. 모든 기기를 일정 시간 운전하면 냄새가 빠진다고 보장하지 않습니다.</p>
 <p>함께 보기: <a href="/cheongso/aircon-cheongso/">에어컨 청소 기본 안내</a> · <a href="/cheongso/system-aircon-cheongso/">천장형 작업 조건</a></p>

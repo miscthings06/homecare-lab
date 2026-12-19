@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -17,13 +18,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 
   <p>기존의 가전별 별점과 ‘부모님 댁에는 정수기·비데 렌탈이 가장 유리하다’는 추천은 평가 근거가 없어 삭제했습니다.</p>
   <h2 id="section-1">1. 계약 전, 실제 사용자가 확인할 다섯 가지</h2>
-  <ul class="checklist">
-    <li>지금 가장 불편한 일이 무엇인지, 새 기기가 그 일을 줄여주는지</li>
-    <li>글자·버튼·소리와 물받이·세탁물 투입 위치를 편하게 사용할 수 있는지</li>
-    <li>매장 시연이나 설명서로 기본 조작을 확인했는지</li>
-    <li>집 안 방문관리를 원하는지, 가능한 요일·시간대가 있는지</li>
-    <li>앱 없이도 일상 사용과 고객센터 접수가 가능한지</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>지금 가장 불편한 일이 무엇인지, 새 기기가 그 일을 줄여주는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>글자·버튼·소리와 물받이·세탁물 투입 위치를 편하게 사용할 수 있는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>매장 시연이나 설명서로 기본 조작을 확인했는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>집 안 방문관리를 원하는지, 가능한 요일·시간대가 있는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>앱 없이도 일상 사용과 고객센터 접수가 가능한지</span></label></li>
+  </GuideChecklist>
   <p>원격 기능이 있더라도 모든 조작·알림이 가족에게 공유된다고 가정하지 않습니다. 계정 연결, 본인 동의와 알림 수신 방법은 제품별로 확인하세요. 사용자가 동의하지 않은 계정 공유나 대신 계약하는 방식으로 진행하지 않습니다.</p>
   <h2 id="section-2">2. ‘자녀가 관리한다’를 구체적인 역할로 바꾸세요</h2>
   <div class="table-wrap"><table><thead><tr><th>역할</th><th>정할 사람·정보</th><th>업체에 확인할 것</th></tr></thead><tbody>

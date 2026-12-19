@@ -24,7 +24,24 @@ for (const update of chartUpdates) {
   assert.equal(update.previousSourceSha256, previous.sourceSha256, update.path);
   revisedPublication.set(update.path, { ...latestLayout.get(update.path), ...update });
 }
+const checklistUpdates = JSON.parse(readFileSync('docs/guide-checklist-revisions.json', 'utf8'));
+for (const update of checklistUpdates) {
+  const previous = revisedPublication.get(update.path) ?? latestEditorial.get(update.path) ?? latestLayout.get(update.path) ?? latestRevisions.get(update.path);
+  if (previous) assert.equal(update.previousSourceSha256, previous.sourceSha256, update.path);
+  const dates = revisedPublication.get(update.path) ?? latestLayout.get(update.path);
+  revisedPublication.set(update.path, { ...dates, ...update });
+}
 const built = { skip: !existsSync('dist/index.html') };
+test('all guide checklists have a working shortcut and checkable items', built, () => {
+  assert.equal(new Set(checklistUpdates.map(item => item.path)).size, 64);
+  for (const {path, sourceSha256} of checklistUpdates) {
+    const source = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+    assert.equal(createHash('sha256').update(source).digest('hex'), sourceSha256, path);
+    const html = readFileSync(path.replace('src/pages/', 'dist/').replace('.astro','/index.html'), 'utf8');
+    assert.ok(html.includes('href="#guide-check"') && html.includes('id="guide-check"'), path);
+    assert.ok(html.includes('type="checkbox"') && html.includes('선택 초기화'), path);
+  }
+});
 test('home exposes calculation and articles, while calculator retains both comparison tables', built, () => {
   const home = readFileSync('dist/index.html', 'utf8');
   for (const id of ['water-form', 'brand-comparison', 'self-care-comparison']) assert.ok(!home.includes(`id="${id}"`));

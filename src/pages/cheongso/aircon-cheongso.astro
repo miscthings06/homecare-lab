@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
@@ -102,12 +103,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <GuideComparison title="출장비를 더한 에어컨 청소비" unit="원" rows={[["A · 기본 10만원 + 출장 2만원",120000],["B · 출장비 포함",130000]]} note="기본요금 차이는 3만원이지만 최종 차이는 1만원이에요." />
 
   <h2 id="section-5">5. 예약 전·작업 후 확인할 기록</h2>
-  <ul class="checklist">
-    <li><strong>예약 전:</strong> 모델 라벨, 설치 공간, 기존 파손·오염을 촬영해 전달하고 포함 범위와 최종 금액을 서면으로 받습니다.</li>
-    <li><strong>추가 작업 전:</strong> 현장에서 변경할 항목과 비용을 설명받고 동의 여부를 정합니다.</li>
-    <li><strong>작업 후:</strong> 재조립 상태, 이상 소음·누수 여부, 작동 확인 결과와 재사용 시점을 작업자에게 확인합니다.</li>
-    <li><strong>문제 발생 시:</strong> 견적·작업내역·결제기록과 증상 발생 시점을 함께 보관해 재점검을 요청합니다.</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>예약 전:</strong> 모델 라벨, 설치 공간, 기존 파손·오염을 촬영해 전달하고 포함 범위와 최종 금액을 서면으로 받습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>추가 작업 전:</strong> 현장에서 변경할 항목과 비용을 설명받고 동의 여부를 정합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>작업 후:</strong> 재조립 상태, 이상 소음·누수 여부, 작동 확인 결과와 재사용 시점을 작업자에게 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>문제 발생 시:</strong> 견적·작업내역·결제기록과 증상 발생 시점을 함께 보관해 재점검을 요청합니다.</span></label></li>
+  </GuideChecklist>
 
   <h2 id="section-6">자주 묻는 질문</h2>
   <div class="faq-list">

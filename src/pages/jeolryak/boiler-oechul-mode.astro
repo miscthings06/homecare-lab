@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
@@ -43,7 +44,11 @@ const sources = [
 <p><a href="https://static.navienhouse.com/data/navienhouse/bbsupload/20260930/W1K0Q0Ekk.pdf#page=23">경동나비엔 설명서의 동파 방지 안내</a>는 전원 연결, 노출 배관 보온, 겨울 외출 시 가스·각방 밸브 조건을 함께 다룹니다. 내장 보호 기능이 있어도 집 밖의 모든 배관까지 보호된다는 뜻은 아닙니다.</p>
 <p>해당 모델이 요구하는 전기·가스·급수 조건을 확인하고, 장기 부재나 심한 한파라면 제조사·관리사무소에 현장 조건에 맞는 조치를 물어보세요. 임의로 열선이나 히터를 설치하거나 얼어 있는 배관을 가열하는 작업을 이 글의 일반 안내만으로 시행하지 않습니다.</p>
 <h2 id="section-5">5. 설정을 바꾼 뒤 확인할 세 가지</h2>
-<ol><li>표시창에 원하는 모드가 실제로 켜졌는지 확인합니다.</li><li>다음 재실 때 실내가 지나치게 춥거나 특정 방이 난방되지 않는지 봅니다.</li><li>같은 기간의 사용량을 기록합니다. 날씨·온수 사용·재실 시간이 다르면 단순 요금 비교로 절약 효과를 확정하지 않습니다.</li></ol>
+  <GuideChecklist id="guide-check" ordered>
+    <li><label><input type="checkbox" autocomplete="off" /><span>표시창에 원하는 모드가 실제로 켜졌는지 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>다음 재실 때 실내가 지나치게 춥거나 특정 방이 난방되지 않는지 봅니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>같은 기간의 사용량을 기록합니다. 날씨·온수 사용·재실 시간이 다르면 단순 요금 비교로 절약 효과를 확정하지 않습니다.</span></label></li>
+  </GuideChecklist>
 <p>환기구·배기통은 절약을 위한 밀폐 대상이 아닙니다. 손상이나 이상 작동은 전문 점검을 받으세요. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148907367">보일러 일산화탄소 예방 안내</a></p>
 <h3>가장 경제적인 설정을 숫자로 정해줄 수 있나요?</h3><p>집의 열손실과 조절기 동작을 확인하지 않고 하나의 온도·시간을 정할 수 없습니다. 이 글은 보편적인 ‘외출 4시간’·‘동파 안전 10℃’ 기준을 삭제하고 설명서를 읽는 순서로 바꿨습니다. 요금 자체의 비교는 <a href="/jeolryak/nanbangbi-jeollyak/">난방 고지서 확인법</a>을 이용하세요.</p>
   <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>

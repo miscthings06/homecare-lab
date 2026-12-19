@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
@@ -46,7 +47,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <h2 id="section-5">개통 가능 날짜도 비용과 함께 비교</h2>
 <p>이전은 7~14일, 신규는 14~28일처럼 고정된 처리 기간을 적용할 근거는 없습니다. 기사 일정과 건물 설비에 따라 달라집니다. 기존 회선을 해지하기 전에 새 설치 가능 여부와 확정 일정을 확인하고, 공백이 생기면 임시 통신 비용·데이터 한도도 고려하세요.</p>
 <h2 id="section-6">결정 전 마지막 질문</h2>
-<ul class="checklist"><li>같은 속도·TV 구성인가? 필요 없는 TV를 사은품 때문에 추가하지 않았나?</li><li>모바일 결합을 포함한 가족 전체 요금이 변하나?</li><li>공식 계약서와 판매처 혜택 조건을 각각 보관했나?</li><li>해지일과 개통일, 장비 반납 방법이 정해졌나?</li><li>비교 기간 끝에 남는 약정과 할인반환금을 별도로 적었나?</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>같은 속도·TV 구성인가? 필요 없는 TV를 사은품 때문에 추가하지 않았나?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>모바일 결합을 포함한 가족 전체 요금이 변하나?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>공식 계약서와 판매처 혜택 조건을 각각 보관했나?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>해지일과 개통일, 장비 반납 방법이 정해졌나?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>비교 기간 끝에 남는 약정과 할인반환금을 별도로 적었나?</span></label></li>
+  </GuideChecklist>
 <div class="cta-block" data-variant="article"><p>제휴 상담을 이용할 경우에도 위 비교 항목과 계약 조건을 직접 확인하세요.</p><a href="https://ajd.co.kr" rel="nofollow sponsored noopener" data-partner-cta="true">아정당 상담 페이지 보기</a><p>상담·계약은 해당 업체에서 진행됩니다. <a href="/affiliate-disclosure/">제휴 고지</a></p></div>
 
 <div class="related-posts">

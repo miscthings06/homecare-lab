@@ -1,0 +1,60 @@
+---
+interface Props { id: string; ordered?: boolean; start?: number }
+const { id, ordered = false, start } = Astro.props;
+const List = ordered ? 'ol' : 'ul';
+---
+<div class="guide-checks" id={id} role="group" aria-labelledby={id + '-label'}>
+  <div class="checks-heading">
+    <strong id={id + '-label'}>체크리스트</strong>
+    <output hidden aria-live="polite"></output>
+    <button type="button" hidden>선택 초기화</button>
+  </div>
+  <List start={start} style={start ? `counter-reset:task ${start - 1}` : undefined}><slot /></List>
+  <div class="checks-help">체크한 내용은 저장되지 않아요. 남겨두려면 <button type="button" data-print hidden>인쇄 / PDF 저장</button><noscript>브라우저 인쇄 기능</noscript>을 이용하세요.</div>
+</div>
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>('.guide-checks')) {
+    const boxes = [...group.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+    const count = group.querySelector('output')!;
+    const reset = group.querySelector('button')!;
+    const print = group.querySelector<HTMLButtonElement>('[data-print]')!;
+    function update() {
+      const done = boxes.filter(box => box.checked).length;
+      count.textContent = done + ' / ' + boxes.length + ' 확인';
+      reset.disabled = !done;
+    }
+    reset.hidden = count.hidden = print.hidden = false;
+    group.addEventListener('change', update);
+    window.addEventListener('pageshow', update);
+    reset.addEventListener('click', () => {
+      boxes.forEach(box => box.checked = false);
+      boxes[0].focus({preventScroll:true});
+      update();
+    });
+    print.addEventListener('click', () => window.print());
+    update();
+  }
+</script>
+<style>
+  .guide-checks { margin:20px 0; padding:12px clamp(12px,3vw,20px); border-radius:14px; border:1px solid #c3d9cf; background:#f3f8f5; color:#203d33; }
+  .checks-heading { display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; padding-bottom:10px; }
+  .checks-heading output { font-size:.82rem; font-weight:700; color:#215f4e; }
+  .guide-checks button { margin-left:auto; border:1px solid #a2beaf; background:white; color:#215f4e; border-radius:7px; min-height:44px; padding:6px 10px; font:inherit; font-size:.8rem; font-weight:700; cursor:pointer; }
+  .guide-checks button:disabled { color:#576f65; background:transparent; cursor:default; }
+  .guide-checks :is(ol,ul) { margin:0; padding:0; list-style:none; counter-reset:task; }
+  .guide-checks :global(li) { margin:0; padding:0; border-top:1px solid #d4e4dc; counter-increment:task; }
+  .guide-checks :global(label) { display:flex; align-items:flex-start; min-height:46px; padding:12px 0; gap:11px; cursor:pointer; line-height:1.65; font-size:.92rem; word-break:keep-all; overflow-wrap:anywhere; }
+  .guide-checks :global(input) { margin:2px 0 0; flex:none; width:20px; height:20px; accent-color:#235e50; cursor:pointer; }
+  .guide-checks :global(input:checked + span) { color:#215f4e; }
+  .guide-checks ol :global(label span)::before { content:counter(task) '. '; color:#235e50; font-weight:700; }
+  .checks-help { border-top:1px solid #d4e4dc; padding-top:10px; font-size:.8rem; line-height:1.7; color:#496358; }
+  @media print {
+    .guide-checks { background:white; color:black; }
+    .checks-heading { break-after:avoid; }
+    .guide-checks button, .checks-help { display:none; }
+    .guide-checks :global(li) { break-inside:avoid; }
+    .guide-checks :global(input) { display:none; }
+    .guide-checks :global(label)::before { content:'□'; font-weight:700; }
+    .guide-checks :global(label:has(input:checked))::before { content:'☑'; }
+  }
+</style>

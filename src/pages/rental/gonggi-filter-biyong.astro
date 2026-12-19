@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -45,6 +46,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <h2 id="section-4">4. 렌탈에서는 방문 횟수와 필터 제공 횟수를 따로 셉니다</h2>
   <p>방문이 6개월마다라고 해서 모든 필터를 매번 교체하는 것은 아닙니다. 계약서에서 <strong>필터 품목·수량·제공 회차</strong>를 확인하고, 이미 렌탈료에 포함된 필터비는 다시 더하지 않습니다. 자가관리형의 배송과 방문형의 청소·점검도 같은 서비스가 아닙니다.</p>
   <p>상담할 때는 “필터 포함인가요?”에서 끝내지 말고 “제 모델의 어느 필터가 몇 개씩, 몇 회차에 제공되나요? 추가 교체가 필요하면 어떻게 청구되나요?”라고 물어보세요.</p>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>본체 모델과 호환 필터 품번을 대조했다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>처음 제공되는 필터 수량을 확인했다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>교체할 달과 주문당 수량을 적었다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>배송비와 렌탈에 포함된 필터를 구분했다</span></label></li>
+  </GuideChecklist>
   <h2 id="section-5">확인하지 못한 비용을 표시하는 방법</h2>
   <p>‘현재 필터가 없음’과 ‘필터가 무료임’은 다릅니다. 품절·단종·대체 품번·정확한 호환을 확인하지 못하면 해당 유지비는 미확인으로 남깁니다. 임의의 다른 모델 단가를 넣어 구매가 저렴하다고 결론 내리지 않습니다.</p>
   <div class="related-posts"><h2 class="related-heading">함께 확인하기</h2><div class="related-grid">

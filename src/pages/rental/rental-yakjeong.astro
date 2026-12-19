@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -40,6 +41,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>분쟁이 있다면 <a href="https://www.kca.go.kr/odr/cm/in/rsltnCrtral.do" target="_blank" rel="noopener">한국소비자원 소비자분쟁해결기준 안내</a>를 참고하고 계약 자료를 준비해 상담받으세요. 이 글은 개별 계약의 효력이나 면제 여부를 판단하지 않습니다.</p>
   <h2 id="section-5">고객센터에 한 번에 물어볼 질문</h2>
   <blockquote>제 계약의 의무사용기간 종료일, 총 계약 종료일, 소유권 이전 조건을 각각 알려주세요. [해지 예정일] 기준 위약금·회수비·할인 및 사은품 반환·미납액·환급액을 항목별로 나눈 정산서와 적용 약관을 받고 싶습니다.</blockquote>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>의무사용 종료일과 마지막 납부일을 따로 적었다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>만기 소유권 이전과 반납 조건을 확인했다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>할인·사은품 반환 조건을 받았다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>만기 이후 관리비와 신청 절차를 확인했다</span></label></li>
+  </GuideChecklist>
   <p>관련 글: <a href="/rental/rental-haejibiyong/">공식 기준과 해지비용 예시</a> · <a href="/rental/jeongsugi-filter-rental/">구매 후 필터비와 관리비 구분</a></p>
 </div>
 </Layout>

@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
@@ -29,14 +30,26 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 </tbody></table></div>
 <h2 id="section-2">평수만으로 가격을 정하지 않는 이유</h2>
 <p>같은 집 크기여도 짐 부피·반출입 동선·거리·작업 시간·특수 물품이 다릅니다. 전국 평균이나 “포장이사는 항상 20~40% 비쌈”이라는 단가를 제공할 근거가 없어 기존 수치와 그래프를 걷어냈습니다. 업체에는 <strong>동일한 짐 목록과 양쪽 주소 조건</strong>을 보내세요.</p>
-<ul class="checklist"><li>방별 짐 사진, 대형 가구 크기, 가전 모델과 수량</li><li>양쪽 집 층수·엘리베이터·차량 진입 및 주차 조건</li><li>분해가 필요한 가구, 피아노·금고 등 특수품</li><li>보관이사 여부와 보관 기간·환경</li><li>날짜 변경·취소, 작업 지연·추가 작업의 비용 조건</li><li>부가세, 사다리차, 건물 사용료의 포함 여부</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>방별 짐 사진, 대형 가구 크기, 가전 모델과 수량</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>양쪽 집 층수·엘리베이터·차량 진입 및 주차 조건</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>분해가 필요한 가구, 피아노·금고 등 특수품</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>보관이사 여부와 보관 기간·환경</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>날짜 변경·취소, 작업 지연·추가 작업의 비용 조건</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>부가세, 사다리차, 건물 사용료의 포함 여부</span></label></li>
+  </GuideChecklist>
 <h2 id="section-3">견적을 같은 조건으로 맞추는 가상 계산</h2>
 <p><strong>설명용 가상 예시이며 시세가 아닙니다.</strong> A안 일반이사는 운반 600,000원에 자재 50,000원, 별도 조립 100,000원이 필요하면 합계 750,000원입니다. B안 포장이사는 같은 작업이 포함된 900,000원이라면 금전 차이는 150,000원입니다. 양쪽 모두 같은 거리·짐·사다리차 조건을 확인했다는 가정입니다.</p>
   <GuideComparison title="같은 짐과 거리로 비교한 이사비" unit="원" rows={[["A · 일반이사 + 자재·조립",750000],["B · 포장이사",900000]]} note="차이는 15만원입니다. 직접 포장하고 정리하는 시간은 금액에 포함하지 않았어요." />
 <p>A안을 고를 때 직접 포장·정리할 시간과 도움을 줄 사람이 있는지 함께 적습니다. 확인하지 않은 설치비를 0원으로 넣으면 비교가 끝난 것처럼 보이므로, 미확인 항목이 남으면 <strong>잠정 합계</strong>로 표시하세요. 편의의 가치는 가족마다 달라 금액으로 강제 환산하지 않습니다.</p>
 <h2 id="section-4">파손 책임은 포장이사 이름만으로 결정되지 않습니다</h2>
 <p>사업자 책임으로 발생한 멸실·파손 등은 계약과 피해 사실에 따라 배상을 검토합니다. 보험 가입이 모든 피해의 자동 보상을 뜻하지 않으며, 보험이 없다고 업체의 책임이 없어지는 것도 아닙니다. 직접 포장한 물건도 운반 과정의 과실과 포장 상태를 함께 살펴야 합니다.</p>
-<ol><li>계약 전 사업자 정보와 보상 절차·보험 적용 조건을 확인합니다.</li><li>운반 전 물품의 외관·작동 상태를 사진으로 남기고 고가품은 별도 고지합니다.</li><li>도착 후 수량·외관·설치 상태를 확인하고 이상은 현장에서 기록합니다.</li><li>늦게 발견했더라도 포기하지 말고 발견 즉시 사진·계약서·수리 견적과 함께 업체에 알립니다. 분쟁이 해결되지 않으면 1372 소비자상담을 이용할 수 있습니다.</li></ol>
+  <GuideChecklist id="guide-check-2" ordered>
+    <li><label><input type="checkbox" autocomplete="off" /><span>계약 전 사업자 정보와 보상 절차·보험 적용 조건을 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>운반 전 물품의 외관·작동 상태를 사진으로 남기고 고가품은 별도 고지합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>도착 후 수량·외관·설치 상태를 확인하고 이상은 현장에서 기록합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>늦게 발견했더라도 포기하지 말고 발견 즉시 사진·계약서·수리 견적과 함께 업체에 알립니다. 분쟁이 해결되지 않으면 1372 소비자상담을 이용할 수 있습니다.</span></label></li>
+  </GuideChecklist>
 <h2 id="section-5">어떤 방식이 나에게 맞을까요?</h2>
 <p>짐이 적고 포장 시간을 확보했다면 일반이사 견적을, 포장·정리까지 위임할 필요가 크다면 포장이사를 비교하세요. 단거리라는 이유로 파손 위험이 없거나, 포장이사라는 이유로 모든 설치가 해결되는 것은 아닙니다. <strong>최종 계약서에 내가 하지 않을 작업이 누락 없이 적혀 있는지</strong>가 선택의 마지막 기준입니다.</p>
 <div class="cta-block" data-variant="article"><p>제휴 상담을 이용할 경우에도 위 비교 항목과 계약 조건을 직접 확인하세요.</p><a href="https://ajd.co.kr" rel="nofollow sponsored noopener" data-partner-cta="true">아정당 상담 페이지 보기</a><p>상담·계약은 해당 업체에서 진행됩니다. <a href="/affiliate-disclosure/">제휴 고지</a></p></div>

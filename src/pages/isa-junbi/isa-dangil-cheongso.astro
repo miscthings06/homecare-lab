@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -25,7 +26,14 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <h2 id="section-4">첫날 가방은 이삿짐과 분리</h2>
 <p>계약서·신분증·휴대전화 충전기, 필요한 의약품과 복용 정보, 세면도구·갈아입을 옷·침구, 물과 간단한 식사 수단을 따로 준비합니다. 냉장·냉동 식품은 다른 정리보다 보관 상태를 먼저 살펴야 합니다. 설치가 늦어질 가능성이 있으면 식품량을 줄이고 보냉 대안을 마련하세요.</p>
 <h2 id="section-5">당일 확인할 짧은 목록</h2>
-<ul class="checklist"><li>출입 카드·도어락 인계와 필요한 보안 설정</li><li>짐 수량·외관 확인, 이상 사진·작업 기록</li><li>출입구·피난 동선을 박스로 막지 않기</li><li>바닥 물기·전선·포장재 등 걸림 요소 정리</li><li>정산 내역·추가 작업 동의·영수증 보관</li><li>전입신고 등 별도 행정 처리의 완료 여부 확인</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>출입 카드·도어락 인계와 필요한 보안 설정</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>짐 수량·외관 확인, 이상 사진·작업 기록</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>출입구·피난 동선을 박스로 막지 않기</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>바닥 물기·전선·포장재 등 걸림 요소 정리</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>정산 내역·추가 작업 동의·영수증 보관</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>전입신고 등 별도 행정 처리의 완료 여부 확인</span></label></li>
+  </GuideChecklist>
 <h2 id="section-6">늦게 하자를 발견했다면</h2>
 <p>입주 당일 기록이 가장 명확할 수 있지만 그날 발견하지 못했다고 모든 권리를 잃는 것은 아닙니다. 발견 시점과 상태를 남기고 임대인·사업자에게 신속히 통보하세요. 수리비와 책임은 계약 및 원인에 따라 확인해야 하며, 사진만으로 자동 배상되는 것은 아닙니다.</p>
 <div class="related-posts">

@@ -13,7 +13,8 @@ const { headings, firstTable, firstChecklist } = articleOutline(source);
 const cover = source.match(/\bcover=["']([^"']+)["']/)?.[1];
 const quickLinks = [
   firstTable && { id: firstTable.id, label: '첫 비교·확인표' },
-  firstChecklist && firstChecklist.id !== firstTable?.id && { id: firstChecklist.id, label: '목록·체크리스트' },
+  source.includes('<GuideChecklist ') ? { id: 'guide-check', label: '체크리스트' }
+    : firstChecklist && firstChecklist.id !== firstTable?.id && { id: firstChecklist.id, label: '목록·체크리스트' },
 ].filter(Boolean);
 ---
 {headings.length >= 3 && (

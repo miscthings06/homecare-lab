@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -18,12 +19,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 
   <p><a href="/calculator/water-purifier/"><strong>이미 정수기를 고르고 있다면: 모델별 확인 가격과 내 견적 비교 →</strong></a></p>
   <h2 id="section-1">1. 생수 영수증에서 필요한 숫자 네 가지</h2>
-  <ol>
-    <li>한 병 용량과 묶음당 병 수를 적습니다.</li>
-    <li>쿠폰·배송비를 반영한 실제 결제액을 확인합니다.</li>
-    <li>월초 재고 + 새로 산 양 − 월말 재고로 사용한 양을 계산합니다.</li>
-    <li>집 밖에서 마신 물이나 다른 용도의 물은 비교 범위를 정해 구분합니다.</li>
-  </ol>
+  <GuideChecklist id="guide-check" ordered>
+    <li><label><input type="checkbox" autocomplete="off" /><span>한 병 용량과 묶음당 병 수를 적습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>쿠폰·배송비를 반영한 실제 결제액을 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>월초 재고 + 새로 산 양 − 월말 재고로 사용한 양을 계산합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>집 밖에서 마신 물이나 다른 용도의 물은 비교 범위를 정해 구분합니다.</span></label></li>
+  </GuideChecklist>
   <p>묶음 상품의 리터당 단가는 <strong>실결제액 ÷ 총 용량</strong>으로 구합니다. 남은 생수를 모두 이번 달에 소비했다고 계산하면 월 비용이 과장될 수 있으므로, 지출과 소비량 기록을 함께 보세요.</p>
   <h2 id="section-2">2. 사용량이 달라질 때 생수 비용은 이렇게 바뀝니다</h2>
   <p><strong>아래는 실제 판매가·시장 평균이 아닌 설명용 가정입니다.</strong> 2L 한 병을 700원에 필요한 병 수만큼 살 수 있고, 배송비와 할인은 없으며 매월 같은 양을 사용한다고 가정합니다.</p>
@@ -42,12 +43,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </tbody></table></div>
   <p>LG 공식 안내도 자가관리 선택의 필터 배송과 방문관리를 구분합니다. <strong>‘필터를 직접 교체한다’와 ‘필터를 별도로 산다’는 같은 뜻이 아닙니다.</strong> 렌탈료나 케어십에 포함된 필터를 비용에 다시 더하지 마세요.</p>
   <h2 id="section-4">4. 정수기와 생수를 비교할 때 비용 밖의 차이도 남깁니다</h2>
-  <ul>
-    <li><strong>기능:</strong> 정수·냉수·온수·얼음 중 실제 필요한 기능을 고릅니다.</li>
-    <li><strong>공간:</strong> 정수기 설치·관리 공간과 생수 보관 공간을 각각 봅니다.</li>
-    <li><strong>관리:</strong> 정수기 필터·청소·고장 접수와 생수 주문·운반·용기 처리를 구분합니다.</li>
-    <li><strong>이사:</strong> 정수기 이전 설치와 남은 계약, 생수 배송지 변경의 차이를 확인합니다.</li>
-  </ul>
+  <GuideChecklist id="guide-check-2">
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>기능:</strong> 정수·냉수·온수·얼음 중 실제 필요한 기능을 고릅니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>공간:</strong> 정수기 설치·관리 공간과 생수 보관 공간을 각각 봅니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>관리:</strong> 정수기 필터·청소·고장 접수와 생수 주문·운반·용기 처리를 구분합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>이사:</strong> 정수기 이전 설치와 남은 계약, 생수 배송지 변경의 차이를 확인합니다.</span></label></li>
+  </GuideChecklist>
   <p>‘직수’라는 이름만으로 모든 냉·온수 경로에 저장 공간이 없거나 관리가 필요 없다고 판단하지 않습니다. 정확한 모델의 수조·유로 사양을 따로 확인하세요. 이 글은 어느 방식의 물이 더 건강하다는 평가를 하지 않습니다.</p>
   <h2 id="section-5">5. 실제 가격은 확인일과 미확인 항목을 함께 봅니다</h2>
   <p><a href="/calculator/water-purifier/">정수기 비교 도구</a>에는 모델·색상·관리 방식·기간과 제품별 가격 확인 기록이 있습니다. 현재 기록에는 2026-12-01 재확인 값과 현재 재확인하지 못한 과거 값이 섞여 있으므로, 모두 오늘 가격이라고 읽지 마세요.</p>

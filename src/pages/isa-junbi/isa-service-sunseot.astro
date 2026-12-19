@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -26,6 +27,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <p>청소 일정 조율과 통신 계약 변경·해지는 권한과 확인 절차가 다릅니다. 부모님 동의를 받고 사업자에게 대리 신청 가능 범위와 서류를 물어보세요. 정부24 온라인 전입신고는 대리 신청이 불가합니다. 방문 신청도 위임장만 있으면 누구나 가능하다고 단정하지 말고 관계·서류 조건을 확인합니다.</p>
 <h2 id="section-5">상담 후 남길 공통 메모</h2>
 <p>기관명 / 접수일 / 상담·예약번호 / 계약 명의 / 요청 작업 / 확정 날짜 / 비용과 제외 항목 / 변경·취소 방법 / 완료 확인을 기록합니다. 개인정보는 공개 댓글이나 비교 견적 게시판에 올리지 않고, 공식 채널에 필요한 범위만 제출하세요.</p>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>주소별 담당 기관이나 업체를 확인했다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>접수번호와 담당자 연락처를 남겼다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>신청일과 실제 방문일을 구분했다</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>변경·취소 방법과 비용을 확인했다</span></label></li>
+  </GuideChecklist>
 <h2 id="section-6">누구의 업무인지 불명확하면</h2>
 <p>“이사팀이 하겠지”라고 두지 말고 운반·철거·연결 담당을 각각 확인합니다. 빌트인·벽걸이·가스 작업은 현장 조건에 따라 별도 전문 작업이 필요합니다. 관리사무소가 접수를 도와줬더라도 통신·렌탈 계약 내용과 비용은 해당 사업자에게 직접 확인하세요.</p>
 <div class="related-posts">

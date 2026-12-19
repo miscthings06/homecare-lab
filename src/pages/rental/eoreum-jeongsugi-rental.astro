@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -27,12 +28,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </tbody></table></div>
   <p>예를 들어 코웨이의 <strong>2024년형 아이콘 얼음정수기 출시 자료</strong>는 일일 최대 약 600개 제빙, 큰 얼음 약 10g·작은 얼음 약 7g, 취침시간 제빙 중지를 별도로 설명합니다. ‘600개’를 저장통에 들어 있는 개수로 해석하지 않습니다. 이 수치는 과거 해당 제품의 제조사 발표이며, 현재 후보의 성능 보장이나 전 모델 공통 사양이 아닙니다.</p>
   <h2 id="section-2">2. 가족 수 대신 얼음을 쓰는 장면을 적어보세요</h2>
-  <ul>
-    <li>평일 한 번에 몇 잔을 만드는지, 하루 중 어느 시간에 몰리는지</li>
-    <li>주말 손님이 왔을 때 필요한 양과 평소 필요량의 차이</li>
-    <li>기존 냉장고 얼음이나 트레이로 해결하기 어려운 불편</li>
-    <li>취침 중 제빙 소리와 설치 위치에 대한 선호</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>평일 한 번에 몇 잔을 만드는지, 하루 중 어느 시간에 몰리는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>주말 손님이 왔을 때 필요한 양과 평소 필요량의 차이</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>기존 냉장고 얼음이나 트레이로 해결하기 어려운 불편</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>취침 중 제빙 소리와 설치 위치에 대한 선호</span></label></li>
+  </GuideChecklist>
   <p>‘4인 가족이면 얼음정수기’ 같은 일괄 추천 대신, 부족한 상황이 얼마나 자주 생기는지 확인하는 방법입니다. 기존 냉장고 기능과 겹친다면 새 계약으로 얻는 편의가 무엇인지 먼저 정리하세요.</p>
   <h2 id="section-3">3. W에 24시간을 곱하면 실제 월 전기요금이 되나요?</h2>
   <p>W는 전력, kWh는 일정 시간 동안 사용한 전력량입니다. 제품에 적힌 W가 계속 같은 크기로 소비된다는 전제가 없으면 단순히 24시간을 곱해 실제 사용량이라고 할 수 없습니다. 라벨의 전력량은 시험 조건의 값이며, 실제 사용 환경과도 구분해야 합니다.</p>
@@ -44,12 +45,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>이 차액에 확인된 전기·관리·설치 차이를 더하되, 모르는 항목은 미확인으로 남깁니다. 현재 홈케어랩 정수기 가격표의 냉온정수 모델 값을 얼음 모델 가격으로 대신 사용하지 마세요.</p>
   <h2 id="section-5">5. 관리 계약과 설치 공간 확인</h2>
   <p>같은 코웨이 2024년형 발표도 방문관리를 2개월 또는 4개월 선택으로 구분했습니다. 모든 얼음정수기를 ‘2개월 관리’로 묶지 않습니다. 후보 모델에서 얼음 생성부·저장부·배출부 중 어떤 곳을, 어느 회차에 관리하는지 확인하세요. 자동 살균 기능이 있다고 사용자 청소나 방문관리가 모두 없어지는 것은 아닙니다.</p>
-  <ul class="checklist">
-    <li>필터 배송과 얼음 관련 부품 관리가 각각 포함되는가?</li>
-    <li>설치 면적뿐 아니라 뚜껑·필터·물받이를 빼는 공간이 있는가?</li>
-    <li>장기간 사용하지 않을 때와 재사용할 때의 제조사 절차를 받았는가?</li>
-    <li>일일 제빙량과 저장량의 단위·시험 조건을 구분했는가?</li>
-  </ul>
+  <GuideChecklist id="guide-check-2">
+    <li><label><input type="checkbox" autocomplete="off" /><span>필터 배송과 얼음 관련 부품 관리가 각각 포함되는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>설치 면적뿐 아니라 뚜껑·필터·물받이를 빼는 공간이 있는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>장기간 사용하지 않을 때와 재사용할 때의 제조사 절차를 받았는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>일일 제빙량과 저장량의 단위·시험 조건을 구분했는가?</span></label></li>
+  </GuideChecklist>
   <div class="related-posts"><h2 class="related-heading">함께 확인하기</h2><div class="related-grid">
     <a href="/rental/jeongsugi-rental/" class="related-item">정수기·생수 비용 비교의 출발점</a>
     <a href="/rental/jeongsugi-filter-rental/" class="related-item">필터와 케어 비용의 차이</a>

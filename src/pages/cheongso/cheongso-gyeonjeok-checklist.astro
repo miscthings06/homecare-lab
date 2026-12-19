@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -17,37 +18,37 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 
 
 <h2 id="section-1">1. 집 상태를 같은 기준으로 전달하기</h2>
-<ol>
-<li><strong>면적은 어떤 기준으로 계산하나요?</strong> 내가 보내는 수치가 전용·공급 등 어떤 자료인지 밝히고 업체 기준을 확인합니다. 숫자가 다르면 확정 전에 다시 산정합니다.</li>
-<li><strong>공실과 짐이 있는 집의 작업 범위가 다른가요?</strong> 가구·생활짐의 위치와 이동 가능한 물건을 사진으로 보냅니다. 이동 책임도 정합니다.</li>
-<li><strong>집 구조에서 따로 확인할 부분이 있나요?</strong> 방·욕실·창·베란다·복층·계단을 목록으로 전달합니다. 평수만으로 구조를 추정하지 않습니다.</li>
-<li><strong>현재 오염과 기존 손상을 보셨나요?</strong> 기름때·얼룩·접착물과 함께 깨짐·들뜸·고장도 보냅니다. 거주 연수만으로 오염 정도를 대신하지 않습니다.</li>
-<li><strong>방문 확인이 필요한가요?</strong> 사진으로 확정할 수 없는 부위를 답변에 남겨 달라고 요청합니다. 방문 비용과 계약하지 않을 때 조건도 확인합니다.</li>
-</ol>
+  <GuideChecklist id="guide-check" ordered>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>면적은 어떤 기준으로 계산하나요?</strong> 내가 보내는 수치가 전용·공급 등 어떤 자료인지 밝히고 업체 기준을 확인합니다. 숫자가 다르면 확정 전에 다시 산정합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>공실과 짐이 있는 집의 작업 범위가 다른가요?</strong> 가구·생활짐의 위치와 이동 가능한 물건을 사진으로 보냅니다. 이동 책임도 정합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>집 구조에서 따로 확인할 부분이 있나요?</strong> 방·욕실·창·베란다·복층·계단을 목록으로 전달합니다. 평수만으로 구조를 추정하지 않습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>현재 오염과 기존 손상을 보셨나요?</strong> 기름때·얼룩·접착물과 함께 깨짐·들뜸·고장도 보냅니다. 거주 연수만으로 오염 정도를 대신하지 않습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>방문 확인이 필요한가요?</strong> 사진으로 확정할 수 없는 부위를 답변에 남겨 달라고 요청합니다. 방문 비용과 계약하지 않을 때 조건도 확인합니다.</span></label></li>
+  </GuideChecklist>
 <h2 id="section-2">2. 포함·제외 범위 확인하기</h2>
-<ol start="6">
-<li><strong>주방·욕실·바닥은 각각 어디까지인가요?</strong> 수납장 내부, 배수구, 가스레인지 주변 등 필요한 부위를 구체적으로 적습니다.</li>
-<li><strong>창틀·유리·방충망·외창은 각각 포함인가요?</strong> 실내외 면과 안전하게 접근할 수 없는 부위를 구분합니다.</li>
-<li><strong>가전은 외관만인가요, 내부 세척도 하나요?</strong> 모델명·분해 범위·고장 점검 여부를 나눠 확인합니다.</li>
-<li><strong>곰팡이·실리콘·줄눈은 청소인가요, 보수인가요?</strong> 표면 관리와 자재 교체·누수 점검을 한 항목으로 묶지 않습니다.</li>
-<li><strong>폐기물·보양재·스티커는 처리하나요?</strong> 수량·재질·사진을 보내고 수거·반출·폐기 비용과 손상 위험을 확인합니다.</li>
-</ol>
+  <GuideChecklist id="guide-check-2" ordered start={6}>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>주방·욕실·바닥은 각각 어디까지인가요?</strong> 수납장 내부, 배수구, 가스레인지 주변 등 필요한 부위를 구체적으로 적습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>창틀·유리·방충망·외창은 각각 포함인가요?</strong> 실내외 면과 안전하게 접근할 수 없는 부위를 구분합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>가전은 외관만인가요, 내부 세척도 하나요?</strong> 모델명·분해 범위·고장 점검 여부를 나눠 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>곰팡이·실리콘·줄눈은 청소인가요, 보수인가요?</strong> 표면 관리와 자재 교체·누수 점검을 한 항목으로 묶지 않습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>폐기물·보양재·스티커는 처리하나요?</strong> 수량·재질·사진을 보내고 수거·반출·폐기 비용과 손상 위험을 확인합니다.</span></label></li>
+  </GuideChecklist>
 <h2 id="section-3">3. 금액과 일정 확정하기</h2>
-<ol start="11">
-<li><strong>세금·출장·주차를 포함한 총액은 얼마인가요?</strong> 부대비가 빠진 기본가가 아니라 내가 선택한 범위의 합계를 받습니다.</li>
-<li><strong>추가금이 생기는 조건과 산정 방식은 무엇인가요?</strong> 고정 금액인지 현장 확인 항목인지 구분합니다. 미정 금액을 0원으로 보지 않습니다.</li>
-<li><strong>현장에서 범위가 바뀌면 작업 전 승인을 받나요?</strong> 사진·변경 내용·추가액을 문자 등으로 확인하는 방식을 합의합니다.</li>
-<li><strong>작업 시작·예상 종료·검수 시간은 어떻게 잡나요?</strong> 이삿짐·공사·가구 반입 일정과 겹치지 않게 조율하고 지연 연락 방법을 정합니다.</li>
-<li><strong>일정 변경·취소·현장 작업 불가 조건은 무엇인가요?</strong> 계약금, 환급 조건과 각 시점의 수수료를 서면으로 받습니다. 계약 방식별 적용 규정을 임의로 단정하지 않습니다.</li>
-</ol>
+  <GuideChecklist id="guide-check-3" ordered start={11}>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>세금·출장·주차를 포함한 총액은 얼마인가요?</strong> 부대비가 빠진 기본가가 아니라 내가 선택한 범위의 합계를 받습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>추가금이 생기는 조건과 산정 방식은 무엇인가요?</strong> 고정 금액인지 현장 확인 항목인지 구분합니다. 미정 금액을 0원으로 보지 않습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>현장에서 범위가 바뀌면 작업 전 승인을 받나요?</strong> 사진·변경 내용·추가액을 문자 등으로 확인하는 방식을 합의합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>작업 시작·예상 종료·검수 시간은 어떻게 잡나요?</strong> 이삿짐·공사·가구 반입 일정과 겹치지 않게 조율하고 지연 연락 방법을 정합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>일정 변경·취소·현장 작업 불가 조건은 무엇인가요?</strong> 계약금, 환급 조건과 각 시점의 수수료를 서면으로 받습니다. 계약 방식별 적용 규정을 임의로 단정하지 않습니다.</span></label></li>
+  </GuideChecklist>
 <h2 id="section-4">4. 계약 상대와 완료 후 대응 확인하기</h2>
-<ol start="16">
-<li><strong>실제 계약 업체와 현장 작업자는 누구인가요?</strong> 플랫폼·중개자·작업업체의 역할, 상호와 연락처를 구분합니다.</li>
-<li><strong>작업 중 손상되면 어떤 절차로 접수하나요?</strong> 담당 창구, 필요한 사진과 처리 절차를 확인합니다. 보험이 있다면 보장 대상·제외 범위를 묻되 보험 가입 자체를 배상 보장으로 해석하지 않습니다.</li>
-<li><strong>완료 검수는 어떤 목록으로 하나요?</strong> 계약한 부위별 확인 시간을 확보하고 불참 시 사진·대리 확인 방식을 정합니다.</li>
-<li><strong>재청소의 대상·접수 기간·제외 조건은 무엇인가요?</strong> 남은 오염과 기존 변색·손상을 구분해 설명받습니다. 모든 업체에 같은 A/S 기간이 있다고 가정하지 않습니다.</li>
-<li><strong>견적·계약·결제 내역을 남길 수 있나요?</strong> 실제 계약 상대가 확인되는 기록을 보관하고 플랫폼 예약이면 구매 확정·분쟁 접수 절차도 확인합니다.</li>
-</ol>
+  <GuideChecklist id="guide-check-4" ordered start={16}>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>실제 계약 업체와 현장 작업자는 누구인가요?</strong> 플랫폼·중개자·작업업체의 역할, 상호와 연락처를 구분합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>작업 중 손상되면 어떤 절차로 접수하나요?</strong> 담당 창구, 필요한 사진과 처리 절차를 확인합니다. 보험이 있다면 보장 대상·제외 범위를 묻되 보험 가입 자체를 배상 보장으로 해석하지 않습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>완료 검수는 어떤 목록으로 하나요?</strong> 계약한 부위별 확인 시간을 확보하고 불참 시 사진·대리 확인 방식을 정합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>재청소의 대상·접수 기간·제외 조건은 무엇인가요?</strong> 남은 오염과 기존 변색·손상을 구분해 설명받습니다. 모든 업체에 같은 A/S 기간이 있다고 가정하지 않습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>견적·계약·결제 내역을 남길 수 있나요?</strong> 실제 계약 상대가 확인되는 기록을 보관하고 플랫폼 예약이면 구매 확정·분쟁 접수 절차도 확인합니다.</span></label></li>
+  </GuideChecklist>
 <p>이 질문은 <a href="https://www.kca.go.kr/home/sub.do?menukey=4005&amp;mode=view&amp;no=1004542692" target="_blank" rel="noopener">소비자원의 청소서비스 피해예방 안내</a>와 <a href="https://www.kca.go.kr/home/sub.do?menukey=4004&amp;mode=view&amp;no=1003740241" target="_blank" rel="noopener">용역 플랫폼 거래 주의사항</a>를 참고해 홈케어랩이 구성했습니다. 공식 표준계약서나 법률 판단을 대신하는 문서는 아닙니다.</p>
 <h2 id="section-5">업체 답변을 한 장으로 정리</h2>
 <div class="table-wrap"><table><thead><tr><th>항목</th><th>업체 A</th><th>업체 B</th></tr></thead><tbody>

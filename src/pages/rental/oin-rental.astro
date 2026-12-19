@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -47,13 +48,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p><strong>욕실 전원 주의:</strong> 비데 콘센트가 없다고 연장선을 임의로 가져다 쓰지 마세요. 코웨이 BAS38-B 설명서는 접지된 전용 콘센트를 안내합니다. 다른 비데도 해당 설명서와 설치 담당자의 확인을 먼저 받아야 합니다.</p>
   <h2 id="section-5">5. 한 달 시험 기록으로 계약을 좁혀보세요</h2>
   <p>구매 전 가능한 범위에서 한 달간 현재 방식의 비용과 불편을 기록해보는 것이 홈케어랩의 제안입니다. 특정 제품 체험 결과나 절약 보장이 아닙니다.</p>
-  <ul class="checklist">
-    <li>사용 횟수와 현재 지출: 영수증·실제 결제 내역 기준</li>
-    <li>새 가전이 줄여줄 일: 운반·대기·관리 등 구체적인 작업</li>
-    <li>확정 지출: 카드 실적 할인 없이 감당 가능한 월 납부액</li>
-    <li>미확인 비용: 필터·이전·수리·종료 금액을 별도 표시</li>
-    <li>보류 조건: 설치 불가, 관리 시간 부족, 계약기간 불일치</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>사용 횟수와 현재 지출: 영수증·실제 결제 내역 기준</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>새 가전이 줄여줄 일: 운반·대기·관리 등 구체적인 작업</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>확정 지출: 카드 실적 할인 없이 감당 가능한 월 납부액</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>미확인 비용: 필터·이전·수리·종료 금액을 별도 표시</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>보류 조건: 설치 불가, 관리 시간 부족, 계약기간 불일치</span></label></li>
+  </GuideChecklist>
   <p>기존 글의 가전별 추천 별점, 평균 월 요금, 단기 렌탈 우위와 ‘1인 사용은 필터 교체를 늦춰도 된다’는 설명은 제거했습니다. 사용량이 적더라도 제조사 교체·관리 기준을 임의로 늘리지 않습니다.</p>
   <div class="related-posts"><h2 class="related-heading">다음 비교</h2><div class="related-grid">
     <a href="/rental/jeongsugi-rental/" class="related-item">정수기와 생수, 사용량으로 비교</a>

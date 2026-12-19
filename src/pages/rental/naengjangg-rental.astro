@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -26,12 +27,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   </tbody></table></div>
   <p>LG 공식 설치가이드는 모델과 조합별 도면을 제공하며, 제품 수치와 필요 공간을 구분합니다. 프리스탠딩·빌트인·페어 설치의 수치를 섞지 말고 정확한 모델의 도면을 사용하세요. 좁은 간격으로 설치되는 특정 시리즈의 설명을 다른 냉장고에 적용하면 안 됩니다.</p>
   <h2 id="section-2">2. 용량 숫자를 우리 집 수납 방식으로 번역합니다</h2>
-  <ul>
-    <li>냉장·냉동 각각 필요한 공간을 나눕니다.</li>
-    <li>큰 냄비·병·밀폐용기 등 자주 넣는 물건의 치수를 확인합니다.</li>
-    <li>선반 이동, 서랍 인출, 손잡이 위치를 실제 사용 높이에서 살펴봅니다.</li>
-    <li>정수·제빙 기능이 있으면 급수 연결과 소모품 관리도 별도로 확인합니다.</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>냉장·냉동 각각 필요한 공간을 나눕니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>큰 냄비·병·밀폐용기 등 자주 넣는 물건의 치수를 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>선반 이동, 서랍 인출, 손잡이 위치를 실제 사용 높이에서 살펴봅니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>정수·제빙 기능이 있으면 급수 연결과 소모품 관리도 별도로 확인합니다.</span></label></li>
+  </GuideChecklist>
   <p>가족 수만으로 필요한 리터 수를 고정하지 않습니다. 보관 습관과 구매 주기가 다르므로 기존 냉장고에서 부족한 구역을 먼저 적어보세요.</p>
   <h2 id="section-3">3. 효율등급과 월간소비전력량은 함께 봅니다</h2>
   <p>삼성전자서비스는 냉장고의 <strong>월간 표준 소비전력량</strong>을 정해진 시험 조건에서 측정한 값으로 설명하고, 라벨의 kWh/월과 정격소비전력을 구분합니다. 실제 사용량은 환경·운전 상태에 따라 달라질 수 있습니다. ‘1등급이면 모든 5등급 제품보다 몇 % 절약’이라는 공통 비율은 쓰지 않습니다.</p>

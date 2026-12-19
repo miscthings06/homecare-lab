@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -19,12 +20,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 
   <p>기존의 근거 없는 월 요금 범위, 평균 수리비, ‘5년 후 무조건 반납’ 설명을 제거했습니다. 이 글은 업체 순위가 아니라 두 견적의 빠진 항목을 찾는 안내입니다.</p>
   <h2 id="section-1">1. 같은 에어컨인지 확인하는 네 가지</h2>
-  <ul>
-    <li><strong>구성:</strong> 벽걸이·스탠드·2in1을 구분하고 실외기 포함 여부와 모델 조합을 기록합니다.</li>
-    <li><strong>설치:</strong> 일반 배관인지 매립 배관인지, 실외기를 어디에 놓는지 확인합니다.</li>
-    <li><strong>기능:</strong> 냉방 전용과 냉난방 제품, 표시 냉방면적·에너지 정보를 따로 비교합니다.</li>
-    <li><strong>서비스:</strong> 필터 관리, 부분 세척, 분해세척, 고장 수리를 각각 나눕니다.</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>구성:</strong> 벽걸이·스탠드·2in1을 구분하고 실외기 포함 여부와 모델 조합을 기록합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>설치:</strong> 일반 배관인지 매립 배관인지, 실외기를 어디에 놓는지 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>기능:</strong> 냉방 전용과 냉난방 제품, 표시 냉방면적·에너지 정보를 따로 비교합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>서비스:</strong> 필터 관리, 부분 세척, 분해세척, 고장 수리를 각각 나눕니다.</span></label></li>
+  </GuideChecklist>
   <h2 id="section-2">2. ‘설치 포함’을 항목별 금액으로 바꾸세요</h2>
   <p>LG 공식 설치 FAQ도 기본 설치와 배관 연장·추가 타공·실외기 앵글·배수 펌프 등 현장 추가 작업을 구분합니다. 아래는 그 비용 구조를 참고한 <strong>견적 요청표</strong>이며, 모든 집에서 각 작업이 필요하다는 뜻은 아닙니다.</p>
   <div class="table-wrap"><table><thead><tr><th>견적 항목</th><th>확인할 수량·조건</th><th>구매 / 렌탈에 각각 기록</th></tr></thead><tbody>
@@ -37,12 +38,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>외벽·배관 공사가 필요한 경우 임대인이나 관리사무소와 필요한 동의 절차도 먼저 확인하세요. 제품을 주문했다는 사실만으로 설치 가능 여부가 확정되지는 않습니다.</p>
   <h2 id="section-3">3. 방문 횟수와 분해세척 횟수는 다릅니다</h2>
   <p>2026-12-02 확인한 LG 스탠드형 에어컨 케어서비스 안내는 프리미엄의 방문 주기와 분해 케어 주기를 구분합니다. <strong>12개월 주기 방문, 36개월마다 분해 케어</strong>라는 설명이 있어 ‘매년 방문 = 매년 분해세척’으로 바꾸어 읽으면 안 됩니다. 실제 모델·가입 시점·서비스 유형의 계약 내용이 우선입니다.</p>
-  <ul class="checklist">
-    <li>어떤 부품을 분해하고, 실외기 관리는 포함되는가?</li>
-    <li>비교 기간 안에 실제 제공되는 세척은 몇 회인가?</li>
-    <li>방문을 미루거나 계약을 일찍 끝내면 예정 서비스는 어떻게 처리되는가?</li>
-    <li>수리의 보장 기간과 유상 처리 사유는 무엇인가?</li>
-  </ul>
+  <GuideChecklist id="guide-check-2">
+    <li><label><input type="checkbox" autocomplete="off" /><span>어떤 부품을 분해하고, 실외기 관리는 포함되는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>비교 기간 안에 실제 제공되는 세척은 몇 회인가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>방문을 미루거나 계약을 일찍 끝내면 예정 서비스는 어떻게 처리되는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>수리의 보장 기간과 유상 처리 사유는 무엇인가?</span></label></li>
+  </GuideChecklist>
   <h2 id="section-4">4. 여름에만 써도 계약 기간의 납부액을 계산합니다</h2>
   <p><strong>설명용 가상 계약:</strong> 월 36,000원을 60개월 내는 조건이라면 납부액은 36,000 × 60 = <strong>2,160,000원</strong>입니다. 매년 3개월 냉방한다고 36,000 × 3 × 5 = 540,000원으로 계산하지 않습니다. 사용을 멈춘 기간의 납부 유예는 별도 계약 조건이 확인된 경우에만 반영합니다.</p>
   <GuideComparison title="여름에만 써도 요금은 매달 낸다면" unit="개월" rows={[["냉방 사용 · 연 3개월씩 5년",15],["계약상 납부 · 연 12개월씩 5년",60]]} note="납부 유예 없이 월 36,000원씩 60회 내면 총 216만원입니다." />

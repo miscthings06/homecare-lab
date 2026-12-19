@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -47,12 +48,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 
   <h2 id="section-4">4. 지금 해지할지, 만료까지 쓸지 비교하기</h2>
   <p>‘6개월만 남으면 기다리는 편이 유리하다’는 공통 규칙은 없습니다. <strong>오늘 해지할 때의 정산액과 대체 이용비</strong>를, <strong>계속 낼 렌탈료와 만료 시 처리 비용</strong>에 비교해야 합니다. 기다리는 동안 제품을 실제로 사용할지도 고려하세요.</p>
-  <ol>
-    <li>같은 해지 예정일 기준의 항목별 정산서를 요청합니다.</li>
-    <li>의무사용기간 종료일과 총 계약 종료일을 각각 확인합니다.</li>
-    <li>만료 후 소유권 이전·반납·관리서비스 종료 조건을 확인합니다.</li>
-    <li>제품 하자나 서비스 미이행이 사유라면 접수·수리 기록을 보관하고 별도 해지 조건을 확인합니다.</li>
-  </ol>
+  <GuideChecklist id="guide-check" ordered>
+    <li><label><input type="checkbox" autocomplete="off" /><span>같은 해지 예정일 기준의 항목별 정산서를 요청합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>의무사용기간 종료일과 총 계약 종료일을 각각 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>만료 후 소유권 이전·반납·관리서비스 종료 조건을 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>제품 하자나 서비스 미이행이 사유라면 접수·수리 기록을 보관하고 별도 해지 조건을 확인합니다.</span></label></li>
+  </GuideChecklist>
   <p>코웨이 약관 제10조는 관리서비스 미이행에 대해 이행을 요구한 뒤에도 이행하지 않는 경우 등 고객 사유와 다른 조건을 둡니다. 단순한 불만이나 이사만으로 언제나 면제된다고 해석하지 마세요.</p>
 
   <h2 id="section-5">5. 정산액에 이견이 있다면</h2>

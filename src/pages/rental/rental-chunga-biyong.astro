@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -26,20 +27,20 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>LG 공식 구독 FAQ도 설치, 이전, 계약 종료 비용을 별도 상황으로 구분합니다. 위 표는 그 구조를 참고해 만든 확인 목록이며, 모든 항목이 동시에 청구된다는 뜻은 아닙니다. 기존의 ‘설치비 0~5만원’ 등 출처 없는 공통 범위는 제거했습니다.</p>
   <h2 id="section-2">2. ‘무료’ 옆에 유지 조건을 적습니다</h2>
   <p>등록비나 설치비가 면제되어도 일정 기간 안에 종료하면 반환 조건이 있는지 확인해야 합니다. 처음 내지 않았다는 사실과 어떤 상황에서도 내지 않는다는 것은 다릅니다.</p>
-  <ul class="checklist">
-    <li>면제되는 항목의 원래 명칭과 금액은 무엇인가?</li>
-    <li>면제를 유지해야 하는 기간과 예외 조건은 무엇인가?</li>
-    <li>계약 종료 때 제조사와 판매처가 각각 청구하는가?</li>
-    <li>이미 납부하거나 반환한 혜택을 중복 청구한 것은 아닌가?</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>면제되는 항목의 원래 명칭과 금액은 무엇인가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>면제를 유지해야 하는 기간과 예외 조건은 무엇인가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>계약 종료 때 제조사와 판매처가 각각 청구하는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>이미 납부하거나 반환한 혜택을 중복 청구한 것은 아닌가?</span></label></li>
+  </GuideChecklist>
   <h2 id="section-3">3. 첫 청구서가 월 요금과 다를 때 확인할 순서</h2>
-  <ol>
-    <li><strong>청구 대상 기간:</strong> 주문일·설치일·계약 시작일 중 어떤 날부터 산정됐는지 확인합니다.</li>
-    <li><strong>회차별 기본요금:</strong> 첫 달 일할 계산이나 초기 할인 적용 여부를 확인합니다.</li>
-    <li><strong>별도 항목:</strong> 자재·소모품·추가 서비스의 신청과 제공 기록을 대조합니다.</li>
-    <li><strong>할인 주체:</strong> 제조사 청구 할인과 카드사 청구 할인을 나눕니다.</li>
-    <li><strong>납부·환급:</strong> 이미 낸 금액과 선납·환급이 반영됐는지 확인합니다.</li>
-  </ol>
+  <GuideChecklist id="guide-check-2" ordered>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>청구 대상 기간:</strong> 주문일·설치일·계약 시작일 중 어떤 날부터 산정됐는지 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>회차별 기본요금:</strong> 첫 달 일할 계산이나 초기 할인 적용 여부를 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>별도 항목:</strong> 자재·소모품·추가 서비스의 신청과 제공 기록을 대조합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>할인 주체:</strong> 제조사 청구 할인과 카드사 청구 할인을 나눕니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span><strong>납부·환급:</strong> 이미 낸 금액과 선납·환급이 반영됐는지 확인합니다.</span></label></li>
+  </GuideChecklist>
   <p>예를 들어 LG 구독 FAQ는 가전 구독의 첫 달 사용분과 케어십 결제 방식을 다르게 안내합니다. 이 내용을 다른 업체의 첫 청구일에 그대로 적용하지 말고, 내 계약의 기산일과 결제 주기를 요청하세요.</p>
   <h2 id="section-4">4. 할인은 한 번만 빼고, 불확실한 혜택은 분리합니다</h2>
   <p>상품 실결제액이나 할인된 월 요금으로 이미 계산했다면 같은 할인액을 다시 빼지 않습니다. 포인트·사은품·카드 할인은 현금과 같다고 일괄 합산하지 말고 제공 주체와 사용 조건을 함께 적습니다.</p>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -25,7 +26,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <p>설치 내역이 없으면 안전한 위치에서 외관과 리모컨 사진을 찍어 업체에 보내세요. 제품을 열거나 천장 위로 들어가 모델명을 찾지 않습니다. 대수, 실내기 형식, 청소할 부위를 확인한 뒤 견적을 요청합니다.</p>
 <h2 id="section-2">건물 관리 조건이 먼저인 경우</h2>
 <p><a href="https://www.samsungsvc.co.kr/solution/28742" target="_blank" rel="noopener">삼성전자서비스 시스템 에어컨 안내</a>는 상가·학교 등 공동 관리 환경에서 전용 분전반으로 전원을 관리하는 경우를 설명합니다. 우리 건물의 전원 차단·복구 권한, 출입 시간, 중앙 제어 여부는 관리주체에 확인하세요. 청소자가 임의로 공용 설비를 조작할 수 있다는 의미가 아닙니다.</p>
-<ul><li>천장·점검구를 열어도 되는지, 작업 허가나 관리실 동행이 필요한지</li><li>전원 차단 대상과 영향을 받는 구역, 차단·복구 담당자</li><li>사다리·작업대 등 안전한 접근 방법과 가구 이동 담당</li><li>작업수·배수 처리, 바닥·가구·천장 마감 보양 방법</li><li>기존 누수나 천장 얼룩, 배수펌프 이상 등의 점검 이력</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>천장·점검구를 열어도 되는지, 작업 허가나 관리실 동행이 필요한지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>전원 차단 대상과 영향을 받는 구역, 차단·복구 담당자</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>사다리·작업대 등 안전한 접근 방법과 가구 이동 담당</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>작업수·배수 처리, 바닥·가구·천장 마감 보양 방법</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>기존 누수나 천장 얼룩, 배수펌프 이상 등의 점검 이력</span></label></li>
+  </GuideChecklist>
 <p>천장 높이만으로 추가금 비율을 일률 계산하지 않습니다. 필요한 장비와 작업 인원, 접근 조건을 업체가 확인한 뒤 금액을 제시하도록 요청하세요.</p>
 <h2 id="section-3">청소·배수 점검·덕트 작업을 분리해서 질문</h2>
 <div class="table-wrap"><table><thead><tr><th>항목</th><th>확인 질문</th></tr></thead><tbody>

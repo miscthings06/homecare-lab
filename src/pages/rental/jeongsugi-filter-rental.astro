@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -54,13 +55,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>키트 가격만 확인하고 ‘셀프관리는 연 5~10만원’처럼 일반화하지 않습니다. 케어십과 직접 구매는 서비스 범위도 다르므로, 필터비가 싸다는 이유만으로 같은 상품이라고 볼 수 없습니다.</p>
 
   <h2 id="section-4">4. 주문 전에 확인할 다섯 가지</h2>
-  <ol>
-    <li>본체 라벨의 전체 모델명을 확인합니다. 브랜드나 제품 별칭만으로 호환을 판단하지 않습니다.</li>
-    <li>지금 교체할 필터와 다음 교체 시점의 필터가 같은 구성인지 확인합니다.</li>
-    <li>렌탈·구매 혜택에 포함된 무상 필터와 배송 종료 시점을 확인합니다.</li>
-    <li>필터비 외 배송·설치·수리·철거비는 포함 여부를 별도로 기록합니다.</li>
-    <li>제조사의 교체 방법과 주기를 따릅니다. 임의의 공통 교체 주기를 모든 모델에 적용하지 않습니다.</li>
-  </ol>
+  <GuideChecklist id="guide-check" ordered>
+    <li><label><input type="checkbox" autocomplete="off" /><span>본체 라벨의 전체 모델명을 확인합니다. 브랜드나 제품 별칭만으로 호환을 판단하지 않습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>지금 교체할 필터와 다음 교체 시점의 필터가 같은 구성인지 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>렌탈·구매 혜택에 포함된 무상 필터와 배송 종료 시점을 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>필터비 외 배송·설치·수리·철거비는 포함 여부를 별도로 기록합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>제조사의 교체 방법과 주기를 따릅니다. 임의의 공통 교체 주기를 모든 모델에 적용하지 않습니다.</span></label></li>
+  </GuideChecklist>
   <p>코웨이도 <a href="https://www.coway.com/" target="_blank" rel="noopener">공식 사이트 하단 ‘계약/멤버십 약관 → 렌탈/구매계약약관’</a>에서 정기배송형 제품과 구매 제품의 서비스 조건을 구분합니다(2026-09-14판 제8조·제20조). 실제 적용 범위는 주문한 제품의 계약서를 확인하세요.</p>
 
   <h2 id="section-5">5. 렌탈과 구매를 같은 기간으로 비교하려면</h2>

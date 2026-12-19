@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 const sources = [
@@ -32,7 +33,13 @@ const sources = [
 
 
 <h2 id="section-1">1. 켜기 전: 냉방할 공간과 설비 상태</h2>
-<ul><li>실제로 사용할 방과 거실을 정합니다. 사용하지 않는 공간까지 냉방하고 있지 않은지 봅니다.</li><li>햇빛이 강한 창은 차양·커튼으로 조절하되 출입·대피와 환기에 지장이 없도록 합니다.</li><li>실내기 흡입·토출구를 가리는 가구나 천이 없는지 확인합니다.</li><li>실외기 주변의 장애물과 설치된 환기창 상태를 확인합니다. 실외기를 천이나 밀폐 덮개로 감싸지 않습니다.</li><li>필터는 해당 모델의 청소·건조 방법을 확인합니다. 세척할 수 없는 필터까지 물에 씻지 않습니다.</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>실제로 사용할 방과 거실을 정합니다. 사용하지 않는 공간까지 냉방하고 있지 않은지 봅니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>햇빛이 강한 창은 차양·커튼으로 조절하되 출입·대피와 환기에 지장이 없도록 합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>실내기 흡입·토출구를 가리는 가구나 천이 없는지 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>실외기 주변의 장애물과 설치된 환기창 상태를 확인합니다. 실외기를 천이나 밀폐 덮개로 감싸지 않습니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>필터는 해당 모델의 청소·건조 방법을 확인합니다. 세척할 수 없는 필터까지 물에 씻지 않습니다.</span></label></li>
+  </GuideChecklist>
 <p><a href="https://www.lge.co.kr/story/user-guide/4season-air-conditioners">LG전자 사용 가이드</a>도 설치 환경과 필터 관리, 모드 선택을 구분합니다. 일부 제품 기능·시험 조건에 대한 설명을 모든 제품의 절전 보장으로 읽지 마세요.</p>
 <h2 id="section-2">2. 사용 중: 설정 온도보다 실제 실내 상태 확인</h2>
 <p>설정 온도는 목표값이지 방 전체의 실측 온도가 아닙니다. 사람이 머무는 곳의 더위와 습도, 취침 환경을 확인하세요. 어린이·고령자·질환자 등에게 필요한 냉방을 일률적인 절약 설정 때문에 줄이지 않습니다.</p>

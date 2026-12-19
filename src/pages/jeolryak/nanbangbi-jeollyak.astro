@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -43,7 +44,12 @@ const sources = [
 <h2 id="section-3">3. 실내·온돌·온수는 다른 설정입니다</h2>
 <p>실내 모드는 조절기 주변 공기 온도, 온돌 모드는 난방수 온도를 기준으로 운전하는 방식입니다. 생활용 온수 설정은 샤워·세면의 물 온도와 관련된 별도 항목입니다. 제품에 따라 이름과 동작 방식이 달라 설명서를 확인해야 합니다.</p>
 <p>예를 들어 <a href="https://static.navienhouse.com/data/navienhouse/upload/products/product-doc/20240905100544283.pdf">경동나비엔 NR-60E 설명서</a>는 조절기가 외풍·직사광선·열원의 영향을 받으면 실내 온도 인식에 오차가 생길 수 있다고 안내합니다. “실내 모드가 어느 집에서나 가장 저렴하다”는 결론은 여기서 나오지 않습니다.</p>
-<ul><li>보일러 본체뿐 아니라 온도조절기 모델명을 확인합니다.</li><li>현재 실내·온돌·급탕 중 어떤 값을 바꾸는지 확인합니다.</li><li>한 번에 한 설정만 바꾸고 쾌적함과 사용량을 함께 기록합니다.</li><li>어린이·고령자 등에게 필요한 온도를 절감 목표 때문에 과도하게 낮추지 않습니다.</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>보일러 본체뿐 아니라 온도조절기 모델명을 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>현재 실내·온돌·급탕 중 어떤 값을 바꾸는지 확인합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>한 번에 한 설정만 바꾸고 쾌적함과 사용량을 함께 기록합니다.</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>어린이·고령자 등에게 필요한 온도를 절감 목표 때문에 과도하게 낮추지 않습니다.</span></label></li>
+  </GuideChecklist>
 <h2 id="section-4">4. 단열과 안전을 함께 점검합니다</h2>
 <p>창문 틈과 문틈의 불필요한 외풍을 점검하고, 필요한 곳의 커튼·보온을 검토하세요. 다만 <strong>보일러실의 환기구나 배기통을 찬바람이 들어온다는 이유로 막으면 안 됩니다.</strong> 배기통 이상·평소와 다른 소음이나 작동은 전문 점검 대상입니다. <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148907367">행정안전부 일산화탄소 예방 안내</a></p>
 <p>가스 냄새나 일산화탄소 경보 등 이상이 있으면 절약 점검을 중단하고 안전한 장소로 벗어난 뒤 긴급 신고·가스 공급사 안내를 받으세요. 가스 밸브·연소부·배기통 수리나 모델을 확인하지 않은 압력 조정·물 보충을 이 글대로 직접 시행하지 않습니다.</p>

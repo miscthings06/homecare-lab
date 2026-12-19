@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
+import GuideChecklist from '../components/GuideChecklist.astro';
 import ArticleToc from '../components/ArticleToc.astro';
 import ArticleInfoCard from '../components/ArticleInfoCard.astro';
 ---
@@ -16,7 +17,13 @@ import ArticleInfoCard from '../components/ArticleInfoCard.astro';
   <ArticleToc />
 
 <h2 id="section-1">오늘 바로 확인할 생활 동선</h2>
-<ul class="checklist"><li>침실·욕실 사이가 어둡거나 물건·전선에 걸릴 곳이 없는지</li><li>욕실 바닥 물기, 미끄러지는 깔개, 흔들리는 손잡이가 없는지</li><li>계단 난간과 현관에서 안정적으로 지지할 곳이 있는지</li><li>자주 사용하는 물건을 무리하게 높이 손을 뻗지 않고 꺼낼 수 있는지</li><li>연락처·전화·조명 스위치를 쉽게 찾고 사용할 수 있는지</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>침실·욕실 사이가 어둡거나 물건·전선에 걸릴 곳이 없는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>욕실 바닥 물기, 미끄러지는 깔개, 흔들리는 손잡이가 없는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>계단 난간과 현관에서 안정적으로 지지할 곳이 있는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>자주 사용하는 물건을 무리하게 높이 손을 뻗지 않고 꺼낼 수 있는지</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>연락처·전화·조명 스위치를 쉽게 찾고 사용할 수 있는지</span></label></li>
+  </GuideChecklist>
 <p>질병관리청의 가정용 점검표도 통로·문턱·조명·미끄럼 등의 환경을 확인하도록 구성되어 있습니다. 손잡이나 경사 보완재는 설치 조건과 허용 하중을 확인하고 필요한 경우 전문가와 상의하세요. 물건을 추가했는데 오히려 통로가 좁아지지 않는지도 살펴봅니다.</p>
 <h2 id="section-2">청소·가전 상태는 모델별로</h2>
 <div class="table-wrap"><table><thead><tr><th>항목</th><th>함께 확인</th><th>다음 행동</th></tr></thead><tbody>

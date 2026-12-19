@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import GuideComparison from '../../components/GuideComparison.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
@@ -30,12 +31,12 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
   <p>상담 전에는 두 모델 라벨과 설치할 곳의 폭·높이·깊이, 문을 연 사진을 준비하세요. 제품 자체 높이만 더하지 말고 키트와 필요한 여유 공간도 포함합니다.</p>
   <h2 id="section-3">3. 렌탈이어도 사용자가 맡는 필터 관리가 있습니다</h2>
   <p>LG 히트펌프 건조기 자가관리 안내는 내·외부 필터 관리와 세척 후 완전 건조, 필터 재장착을 설명합니다. 방문관리가 있다는 이유로 이를 생략하지 마세요. 콘덴서 관련 기능과 관리 방법도 모델별로 확인해야 하며, 설명서에 없는 내부 분해를 직접 시도하지 않습니다.</p>
-  <ul class="checklist">
-    <li>일상 필터 청소는 누가, 어떤 설명서 기준으로 하는가?</li>
-    <li>방문서비스는 점검·필터·내부 세척 중 무엇을 제공하는가?</li>
-    <li>서비스가 매 방문 때 제공되는지 특정 회차 한 번인지 구분했는가?</li>
-    <li>고장 수리 보장 기간과 제외 조건을 문서로 받았는가?</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>일상 필터 청소는 누가, 어떤 설명서 기준으로 하는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>방문서비스는 점검·필터·내부 세척 중 무엇을 제공하는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>서비스가 매 방문 때 제공되는지 특정 회차 한 번인지 구분했는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>고장 수리 보장 기간과 제외 조건을 문서로 받았는가?</span></label></li>
+  </GuideChecklist>
   <h2 id="section-4">4. 더 비싼 관리 옵션은 ‘계약 전체 차액’으로 판단합니다</h2>
   <p><strong>가상 예시:</strong> 같은 건조기의 두 서비스 옵션이 월 4,000원 차이 나고 72개월 내내 적용된다면 추가 지출은 <strong>4,000 × 72 = 288,000원</strong>입니다. 실제 상품 요금이 아니라 옵션을 비교하는 계산 예시입니다.</p>
   <GuideComparison title="건조기 관리 옵션의 누적 차액" unit="원" rows={[["1년",48000],["3년",144000],["6년",288000]]} note="월 4,000원 차이가 유지된다는 가정입니다. 중도 해지 비용은 제외합니다." />

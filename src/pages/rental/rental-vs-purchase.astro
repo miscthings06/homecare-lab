@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 import { compareWaterHorizons, guideQuote, guideHorizonOptions } from '../../lib/water-horizons.mjs';
@@ -132,13 +133,13 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
   <h3>납부가 끝난 뒤의 이용 조건 확인하기</h3>
   <p>기기를 계속 보유할 수 있는지, 반납해야 하는지, 관리 서비스를 별도로 신청해야 하는지 확인합니다. 반납 조건인데 이후 비용을 0원으로 계산하면 계속 정수기를 사용하는 비교가 아닙니다.</p>
   <h2 id="section-4">6. 금액 차이가 작다면 무엇을 볼까요?</h2>
-  <ul>
-    <li>필터를 직접 교체할 시간과 여건이 있는가?</li>
-    <li>방문 관리의 범위와 주기가 필요한 수준인가?</li>
-    <li>고장 시 보증 기간, 유상 수리 항목, 접수 절차는 무엇인가?</li>
-    <li>이사할 때 이전 설치가 가능한가? 비용은 얼마인가?</li>
-    <li>계약 종료 후 제품 소유권과 관리 방식은 어떻게 달라지는가?</li>
-  </ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>필터를 직접 교체할 시간과 여건이 있는가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>방문 관리의 범위와 주기가 필요한 수준인가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>고장 시 보증 기간, 유상 수리 항목, 접수 절차는 무엇인가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>이사할 때 이전 설치가 가능한가? 비용은 얼마인가?</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>계약 종료 후 제품 소유권과 관리 방식은 어떻게 달라지는가?</span></label></li>
+  </GuideChecklist>
   <h2 id="section-5">계산 근거와 한계</h2>
   <p><a href={`${calculator}#guide-example-3-6`}>가상 예시를 계산기에서 열기</a>를 누르면 가상 입력값과 3년·6년 결과가 그대로 열립니다. 내 견적으로 바꿀 때는 각 종료 시점의 추가비용을 따로 입력하세요. 구매 관리비는 월할 계산하며, 전기·수도요금·잔존가치·이자·물가 상승·미입력 수리비는 반영하지 않습니다.</p>
   <p>실제 모델의 가격과 확인일은 <a href={`${calculator}#official-products`}>제품별 가격 확인 기록</a>에서 보세요. 기록을 불러와도 계약별 조기 종료 금액은 비워둡니다. 확인하지 못한 비용을 0원으로 간주하지 않습니다.</p>

@@ -1,5 +1,6 @@
 ﻿---
 import Layout from '../../layouts/Layout.astro';
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import ArticleToc from '../../components/ArticleToc.astro';
 import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 ---
@@ -30,7 +31,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <h2 id="section-6">옵션은 버리지 말고 소유부터 확인</h2>
 <p>임대인 소유 냉장고나 렌탈 정수기는 본인이 폐기할 수 없습니다. 내 소유 제품이라도 수거 품목·규격·철거 조건을 확인해야 합니다. 소형 제품 하나가 무조건 방문수거되는 것은 아니므로 <a href="/isa-junbi/pye-gajeon/">폐가전 신청 안내</a>를 참고하세요.</p>
 <h2 id="section-7">입주 후 마무리</h2>
-<ul class="checklist"><li>기존 하자·계량기·옵션 가전 기록을 임대인과 공유</li><li>전입신고는 전입일부터 14일 이내, 실제 처리 완료 확인</li><li>보증금 보호를 위한 인도·주민등록·확정일자 요건 별도 확인</li><li>기존 집 자동이체와 새 집 첫 청구서 확인</li><li>문·출입 카드·우편·택배·주소 변경 마무리</li></ul>
+  <GuideChecklist id="guide-check">
+    <li><label><input type="checkbox" autocomplete="off" /><span>기존 하자·계량기·옵션 가전 기록을 임대인과 공유</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>전입신고는 전입일부터 14일 이내, 실제 처리 완료 확인</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>보증금 보호를 위한 인도·주민등록·확정일자 요건 별도 확인</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>기존 집 자동이체와 새 집 첫 청구서 확인</span></label></li>
+    <li><label><input type="checkbox" autocomplete="off" /><span>문·출입 카드·우편·택배·주소 변경 마무리</span></label></li>
+  </GuideChecklist>
 <p>행정 신고와 보증금 보호는 동일한 절차가 아니므로 <a href="/isa-junbi/isa-checklist/">전체 이사 체크리스트</a>의 설명을 함께 확인하세요.</p>
 <div class="related-posts">
     <h2 class="related-heading">관련 글</h2>
