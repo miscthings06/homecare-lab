@@ -1,0 +1,578 @@
+{
+  "bumonim-homecare": {
+    "kind": "group",
+    "title": "부모님 댁에서 함께 살펴볼 곳",
+    "items": [
+      {"target":"section-1","icon":"home","label":"생활 동선","note":"현관에서 욕실까지 걸으며 걸림과 조명 확인"},
+      {"target":"section-2","icon":"tool","label":"가전 상태","note":"모델명과 불편한 증상을 함께 기록"},
+      {"target":"section-3","icon":"people","label":"원격 관리","note":"누가 무엇을 볼지 먼저 동의받기"}
+    ]
+  },
+  "homeservice-biyong": {
+    "kind": "flow",
+    "title": "견적 두 장을 같은 기준으로 맞추려면",
+    "items": [
+      {"target":"section-1","icon":"list","label":"단위 통일","note":"한 번 맡기는 작업과 월 납부액 구분"},
+      {"target":"section-3","icon":"money","label":"총액 합산","note":"방문비와 별도 작업비까지 더하기"},
+      {"target":"section-4","icon":"tag","label":"혜택 분리","note":"조건을 충족해야 받는 할인은 따로 표시"}
+    ]
+  },
+  "aircon-cheongso": {
+    "kind": "group",
+    "title": "에어컨 상태에 따라 달라지는 첫 조치",
+    "items": [
+      {"target":"section-1","icon":"filter","label":"필터에 먼지","note":"설명서에서 분리·세척 가능 여부 확인"},
+      {"target":"section-3","icon":"tool","label":"작동에 이상","note":"청소 예약보다 서비스 점검이 필요한지 문의"},
+      {"target":"section-4","icon":"list","label":"분해세척 의뢰","note":"세척 부품과 출장비를 견적서에 구분"}
+    ]
+  },
+  "aircon-type-cheongso": {
+    "kind": "flow",
+    "title": "에어컨 사진 한 장에 더할 정보",
+    "items": [
+      {"target":"section-1","icon":"camera","label":"형태와 대수","note":"벽걸이·스탠드·천장형을 나눠 촬영"},
+      {"target":"section-2","icon":"list","label":"세척 부품","note":"필터 외에 팬과 열교환기도 포함되는지 질문"},
+      {"target":"section-5","icon":"check","label":"완료 확인","note":"각 기기를 같은 조건으로 작동해 보기"}
+    ]
+  },
+  "changtul-cheongso": {
+    "kind": "group",
+    "title": "창문 한 칸을 세 구역으로 나눠 보세요",
+    "items": [
+      {"target":"section-1","icon":"home","label":"창틀과 레일","note":"모서리와 틈새가 작업 범위인지 확인"},
+      {"target":"section-2","icon":"filter","label":"유리와 방충망","note":"재질에 맞는 관리법을 각각 확인"},
+      {"target":"section-3","icon":"tool","label":"손이 안 닿는 외창","note":"몸을 내밀지 말고 별도 작업 가능 여부 문의"}
+    ]
+  },
+  "cheongso-checklist-all": {
+    "kind": "flow",
+    "title": "청소 당일, 기록이 필요한 세 순간",
+    "items": [
+      {"target":"section-2","icon":"camera","label":"시작 전","note":"기존 흠집과 오염을 위치별로 촬영"},
+      {"target":"section-3","icon":"money","label":"범위 변경 시","note":"추가 작업과 금액을 확인한 뒤 승인"},
+      {"target":"section-4","icon":"check","label":"완료 시","note":"미완료 구역과 재방문 일정을 따로 기록"}
+    ]
+  },
+  "cheongso-gyeonjeok-checklist": {
+    "kind": "flow",
+    "title": "업체마다 같은 답을 받기 위한 질문 순서",
+    "items": [
+      {"target":"section-1","icon":"camera","label":"집 상태 전달","note":"면적·구조와 오염 사진을 똑같이 보내기"},
+      {"target":"section-2","icon":"list","label":"작업 범위","note":"기본 작업과 제외 구역을 나눠 받기"},
+      {"target":"section-3","icon":"money","label":"최종 결제액","note":"세금과 현장 추가금 조건까지 서면 확인"}
+    ]
+  },
+  "cheongso-upche-hugi": {
+    "kind": "group",
+    "title": "별점보다 먼저 볼 후기 속 단서",
+    "items": [
+      {"target":"section-1","icon":"home","label":"작업 일치","note":"우리 집과 같은 서비스와 범위인가요?"},
+      {"target":"section-4","icon":"tag","label":"이해관계","note":"체험·할인 등 작성 혜택이 있나요?"},
+      {"target":"section-5","icon":"check","label":"사후 대응","note":"불만이 생긴 뒤 해결 과정이 남아 있나요?"}
+    ]
+  },
+  "hood-biyong": {
+    "kind": "group",
+    "title": "후드 청소 견적에서 분리할 부위",
+    "items": [
+      {"target":"section-1","icon":"filter","label":"필터","note":"세척형인지 교체형인지 모델별 확인"},
+      {"target":"section-3","icon":"tool","label":"팬과 내부","note":"직접 관리 가능한 범위와 점검 대상 구분"},
+      {"target":"section-4","icon":"list","label":"배기 경로","note":"덕트 작업이 기본 견적에 포함되는지 질문"}
+    ]
+  },
+  "ipju-cheongso-biyong": {
+    "kind": "flow",
+    "title": "입주청소 기본가를 결제액으로 바꾸기",
+    "items": [
+      {"target":"section-1","icon":"home","label":"조건 맞추기","note":"같은 면적·구조·오염 사진 전달"},
+      {"target":"section-2","icon":"list","label":"누락 찾기","note":"가전 내부와 창 등 제외된 작업 표시"},
+      {"target":"section-3","icon":"money","label":"합계 비교","note":"필요한 추가 작업과 세금까지 합산"}
+    ]
+  },
+  "ipju-cheongso-chukaiyogeum": {
+    "kind": "flow",
+    "title": "현장에서 추가금을 요청받았다면",
+    "items": [
+      {"target":"section-2","icon":"camera","label":"대상 확인","note":"기존 견적과 달라진 위치와 상태 기록"},
+      {"target":"section-3","icon":"money","label":"금액 확인","note":"산정 기준과 최종 합계를 작업 전에 질문"},
+      {"target":"section-4","icon":"check","label":"승인 기록","note":"합의한 작업·금액·시각을 문자로 남기기"}
+    ]
+  },
+  "isa-cheongso": {
+    "kind": "flow",
+    "title": "나가는 집과 들어갈 집의 인계 순서",
+    "items": [
+      {"target":"section-1","icon":"home","label":"두 집 구분","note":"퇴거용과 입주용 작업 목록을 따로 준비"},
+      {"target":"section-3","icon":"clock","label":"시간 배정","note":"짐을 뺀 뒤 청소와 검수 시간을 확보"},
+      {"target":"section-6","icon":"camera","label":"인계 확인","note":"집별로 남은 오염과 기존 손상을 촬영"}
+    ]
+  },
+  "mattress-cheongso": {
+    "kind": "group",
+    "title": "매트리스 한 개도 부위별로 확인하세요",
+    "items": [
+      {"target":"section-2","icon":"filter","label":"커버","note":"분리 가능 여부와 세탁 라벨 확인"},
+      {"target":"section-2","icon":"home","label":"폼과 본체","note":"커버 세탁법을 충전재에 그대로 적용하지 않기"},
+      {"target":"section-5","icon":"list","label":"프레임","note":"하부와 양면 작업·운반비를 별도로 질문"}
+    ]
+  },
+  "saetak-cheongso": {
+    "kind": "flow",
+    "title": "세탁기 냄새가 날 때 확인 순서",
+    "items": [
+      {"target":"section-1","icon":"list","label":"모델 확인","note":"전용 코스와 세척제 사용 조건 대조"},
+      {"target":"section-3","icon":"camera","label":"증상 기록","note":"언제 냄새와 찌꺼기가 생기는지 기록"},
+      {"target":"section-4","icon":"tool","label":"분해 의뢰","note":"세척 대상과 재조립 후 시험 범위 확인"}
+    ]
+  },
+  "saetak-type-cheongso": {
+    "kind": "group",
+    "title": "세탁기 종류별로 다른 확인 지점",
+    "items": [
+      {"target":"section-3","icon":"drop","label":"드럼형","note":"패킹과 잔수 필터의 관리 조건 확인"},
+      {"target":"section-4","icon":"tool","label":"통돌이형","note":"거름망 외에 분리 가능한 부품 확인"},
+      {"target":"section-4","icon":"list","label":"복합형","note":"세탁부와 건조부의 관리 범위 구분"}
+    ]
+  },
+  "sofa-cheongso": {
+    "kind": "flow",
+    "title": "소파 얼룩, 의뢰 전에 정리할 정보",
+    "items": [
+      {"target":"section-1","icon":"tag","label":"소재 확인","note":"제품명과 커버 옵션·세탁 라벨 확인"},
+      {"target":"section-3","icon":"camera","label":"얼룩 기록","note":"발생 시점과 이미 사용한 세정제 기록"},
+      {"target":"section-5","icon":"clock","label":"재사용 시점","note":"충전재 건조와 착석 가능 조건 문의"}
+    ]
+  },
+  "system-aircon-cheongso": {
+    "kind": "flow",
+    "title": "천장형 에어컨은 방별로 관리하세요",
+    "items": [
+      {"target":"section-1","icon":"home","label":"위치별 목록","note":"각 방의 실내기 형태와 대수 기록"},
+      {"target":"section-2","icon":"list","label":"건물 협의","note":"출입·작업 시간과 관리실 승인 확인"},
+      {"target":"section-6","icon":"check","label":"개별 검수","note":"각 실내기의 작동과 배수 상태 확인"}
+    ]
+  },
+  "wonroom-ipju-cheongso": {
+    "kind": "group",
+    "title": "원룸 견적에 빠지기 쉬운 공간",
+    "items": [
+      {"target":"section-2","icon":"home","label":"옵션 가전","note":"외부 닦기와 냉장고 내부 청소 구분"},
+      {"target":"section-3","icon":"tool","label":"복층과 창","note":"높은 곳과 외창 접근이 가능한지 확인"},
+      {"target":"section-3","icon":"drop","label":"욕실","note":"배수구와 환기구 작업 범위 문의"}
+    ]
+  },
+  "yoksil-gompalgi": {
+    "kind": "group",
+    "title": "욕실 얼룩은 상태에 따라 나눠 보세요",
+    "items": [
+      {"target":"section-3","icon":"drop","label":"표면 오염","note":"타일과 천장 재질에 맞는 관리법 확인"},
+      {"target":"section-1","icon":"camera","label":"반복되는 물기","note":"다시 젖는 위치와 시점을 사진으로 기록"},
+      {"target":"section-4","icon":"tool","label":"누수·손상 의심","note":"표면 청소와 원인 점검·보수 견적 분리"}
+    ]
+  },
+  "bumonim-isa-jeongeom": {
+    "kind": "flow",
+    "title": "부모님과 함께 정할 새집 준비 순서",
+    "items": [
+      {"target":"section-1","icon":"home","label":"동선 확인","note":"현관부터 침실과 욕실까지 함께 걸어보기"},
+      {"target":"section-3","icon":"people","label":"사용성 확인","note":"가전 높이와 조작부를 직접 확인하기"},
+      {"target":"section-6","icon":"check","label":"입주 후","note":"실제로 불편한 지점을 다시 살피기"}
+    ]
+  },
+  "dosigas": {
+    "kind": "flow",
+    "title": "이사할 때 도시가스 예약은 두 건으로",
+    "items": [
+      {"target":"section-1","icon":"clock","label":"일정 예약","note":"두 주소의 관할 공급사와 방문 시간 확인"},
+      {"target":"section-2","icon":"home","label":"나가는 집","note":"전출 작업과 사용요금 정산 확인"},
+      {"target":"section-5","icon":"check","label":"들어가는 집","note":"담당자의 연결·안전 확인 후 사용"}
+    ]
+  },
+  "gwanrisauso-hwakyin": {
+    "kind": "flow",
+    "title": "관리사무소에 연락할 세 시점",
+    "items": [
+      {"target":"section-1","icon":"clock","label":"이사 전","note":"승강기와 차량 진입 시간 예약"},
+      {"target":"section-2","icon":"home","label":"입주 당일","note":"출입 수단과 제출 서류 대조"},
+      {"target":"section-3","icon":"money","label":"첫 청구서","note":"관리비 시작일과 정산 내역 확인"}
+    ]
+  },
+  "haja-jeongeom": {
+    "kind": "flow",
+    "title": "나중에도 위치를 찾을 수 있는 하자 기록",
+    "items": [
+      {"target":"section-1","icon":"home","label":"공간 표시","note":"방 이름과 벽면 위치를 먼저 적기"},
+      {"target":"section-2","icon":"camera","label":"사진 두 장","note":"전체 위치와 손상 부위를 나눠 찍기"},
+      {"target":"section-6","icon":"list","label":"전달 기록","note":"사진과 요청 사항을 보내고 답변 보관"}
+    ]
+  },
+  "homeservice-dday": {
+    "kind": "flow",
+    "title": "이사 당일 작업이 겹치지 않게 잡는 법",
+    "items": [
+      {"target":"section-1","icon":"clock","label":"퇴실 확인","note":"빈집이 되는 실제 시각부터 확인"},
+      {"target":"section-2","icon":"drop","label":"청소와 검수","note":"건조·환기 시간까지 반입 전에 확보"},
+      {"target":"section-3","icon":"people","label":"지연 공유","note":"다음 작업팀과 변경 시각·대기료 조율"}
+    ]
+  },
+  "internet-isa": {
+    "kind": "flow",
+    "title": "인터넷 이전, 예약부터 개통까지",
+    "items": [
+      {"target":"section-1","icon":"list","label":"기존 계약","note":"명의와 약정·결합 조건 확인"},
+      {"target":"section-2","icon":"home","label":"새 주소","note":"설치 가능 여부와 배선 환경 확인"},
+      {"target":"section-5","icon":"check","label":"개통 후","note":"인터넷과 결합 서비스 작동 확인"}
+    ]
+  },
+  "internet-sinyu-vs-isa": {
+    "kind": "group",
+    "title": "가입 혜택과 함께 비교할 세 가지",
+    "items": [
+      {"target":"section-1","icon":"home","label":"설치 조건","note":"같은 주소에서 같은 속도가 가능한지 확인"},
+      {"target":"section-2","icon":"money","label":"해지 정산","note":"장비 반환과 할인 반환 항목을 구분"},
+      {"target":"section-5","icon":"clock","label":"개통 공백","note":"가능한 방문일과 임시 이용비 확인"}
+    ]
+  },
+  "isa-checklist": {
+    "kind": "flow",
+    "title": "이사 준비 달력",
+    "items": [
+      {"target":"section-1","icon":"clock","label":"한 달 전부터","note":"계약과 반출입 조건을 정리"},
+      {"target":"section-2","icon":"list","label":"두 주 전부터","note":"가져갈 짐과 처분할 물건 분류"},
+      {"target":"section-4","icon":"check","label":"이사 당일","note":"반출 전 상태와 반입 후 파손 확인"}
+    ]
+  },
+  "isa-dangil-cheongso": {
+    "kind": "flow",
+    "title": "청소팀에서 이사팀으로 넘기는 순서",
+    "items": [
+      {"target":"section-1","icon":"home","label":"빈집 확보","note":"짐이 빠진 공간과 기존 하자 확인"},
+      {"target":"section-2","icon":"drop","label":"청소·검수","note":"먼저 끝내야 할 공간과 건조 상태 확인"},
+      {"target":"section-3","icon":"tool","label":"가전 반입","note":"놓을 위치와 실제 연결 작업 구분"}
+    ]
+  },
+  "isa-service-sunseot": {
+    "kind": "group",
+    "title": "어디에 먼저 연락할까요?",
+    "items": [
+      {"target":"section-1","icon":"home","label":"승강기·주차","note":"건물 관리 주체에 작업 가능 시간 문의"},
+      {"target":"section-2","icon":"tool","label":"가스·인터넷","note":"주소별 공급사와 통신사에 방문 예약"},
+      {"target":"section-3","icon":"clock","label":"방문 일정","note":"접수 완료와 기사 방문 확정을 구분"}
+    ]
+  },
+  "pojang-isa": {
+    "kind": "group",
+    "title": "이사 견적서에서 담당자를 적을 세 가지 일",
+    "items": [
+      {"target":"section-1","icon":"list","label":"포장","note":"상자 준비와 물건별 포장을 누가 맡나요?"},
+      {"target":"section-1","icon":"tool","label":"분리·조립","note":"가구 조립과 가전 연결도 포함되나요?"},
+      {"target":"section-1","icon":"home","label":"정리","note":"짐을 놓기만 하나요, 수납까지 하나요?"}
+    ]
+  },
+  "pye-gajeon": {
+    "kind": "flow",
+    "title": "폐가전 수거 전에 막히기 쉬운 세 단계",
+    "items": [
+      {"target":"section-1","icon":"list","label":"수거 분류","note":"품목·수량과 동시 배출 조건 확인"},
+      {"target":"section-3","icon":"tool","label":"철거 여부","note":"고정 설치 제품의 사전 철거 주체 확인"},
+      {"target":"section-4","icon":"clock","label":"인계 예약","note":"방문 시간과 실제 수거 위치 합의"}
+    ]
+  },
+  "sinhonjip-junbi": {
+    "kind": "flow",
+    "title": "두 집의 살림을 합치는 순서",
+    "items": [
+      {"target":"section-1","icon":"list","label":"중복 찾기","note":"두 사람이 가진 가전과 계약을 한 표에 기록"},
+      {"target":"section-4","icon":"home","label":"공간 확인","note":"현관·통로와 설치 자리 치수 확인"},
+      {"target":"section-5","icon":"money","label":"계약 정리","note":"남은 납부액과 해지 정산을 비교한 뒤 결정"}
+    ]
+  },
+  "wonroom-isa-junbi": {
+    "kind": "group",
+    "title": "원룸 계약 후 따로 확인할 것",
+    "items": [
+      {"target":"section-2","icon":"home","label":"인터넷","note":"관리비에 포함된 서비스와 품질 확인"},
+      {"target":"section-3","icon":"clock","label":"도시가스","note":"전입 방문이 필요한지 미리 문의"},
+      {"target":"section-6","icon":"camera","label":"옵션 물품","note":"소유자와 입주 당시 상태를 기록"}
+    ]
+  },
+  "aircon-jeongi": {
+    "kind": "flow",
+    "title": "에어컨을 켜면 얼마가 더 나올까?",
+    "items": [
+      {"target":"section-2","icon":"bolt","label":"추가 사용량","note":"평균 전력과 실제 가동 시간으로 계산"},
+      {"target":"section-3","icon":"home","label":"집 전체 합계","note":"기존 사용량에 냉방 전력량을 더하기"},
+      {"target":"section-3","icon":"money","label":"요금 차이","note":"같은 조건에서 사용 전후 총요금 비교"}
+    ]
+  },
+  "boiler-oechul-mode": {
+    "kind": "flow",
+    "title": "외출 모드를 누르기 전 확인 순서",
+    "items": [
+      {"target":"section-1","icon":"tag","label":"모델 찾기","note":"본체와 조절기 모델명을 따로 확인"},
+      {"target":"section-2","icon":"list","label":"기능 대조","note":"해당 설명서에서 외출 모드가 하는 일 확인"},
+      {"target":"section-4","icon":"home","label":"동파 방지","note":"버튼 설정과 별개로 제조사 예방 조건 점검"}
+    ]
+  },
+  "daegi-jeonryok": {
+    "kind": "flow",
+    "title": "대기전력 절감량을 계산하는 순서",
+    "items": [
+      {"target":"section-2","icon":"bolt","label":"차단 대상","note":"상시 작동이 필요한 기기는 제외"},
+      {"target":"section-3","icon":"clock","label":"차단 시간","note":"실제로 대기 상태인 시간만 적용"},
+      {"target":"section-4","icon":"money","label":"순 절감량","note":"제어 플러그가 쓰는 전력량 차감"}
+    ]
+  },
+  "energy-voucher": {
+    "kind": "flow",
+    "title": "에너지바우처 신청 전후 확인 순서",
+    "items": [
+      {"target":"section-1","icon":"people","label":"대상 확인","note":"소득 조건과 세대원 조건을 함께 대조"},
+      {"target":"section-3","icon":"list","label":"신청 구분","note":"자동 신청인지 새로 신청해야 하는지 확인"},
+      {"target":"section-5","icon":"money","label":"사용 확인","note":"지원 총액과 남은 잔액·실제 차감액 구분"}
+    ]
+  },
+  "gogoyul-hwanbul": {
+    "kind": "flow",
+    "title": "고효율 가전 결제 전 확인 순서",
+    "items": [
+      {"target":"section-1","icon":"people","label":"사업 구분","note":"지원 연도와 가구 자격부터 대조"},
+      {"target":"section-3","icon":"tag","label":"제품 대조","note":"정확한 모델명과 등급 적용 기준 확인"},
+      {"target":"section-4","icon":"camera","label":"증빙 확보","note":"판매처에 거래 내역과 영수증 발급 문의"}
+    ]
+  },
+  "gonggi-jeongi": {
+    "kind": "group",
+    "title": "공기청정기 사양표에서 따로 볼 숫자",
+    "items": [
+      {"target":"section-1","icon":"home","label":"사용 면적","note":"설치할 공간과 표준사용면적 비교"},
+      {"target":"section-2","icon":"bolt","label":"평균 전력","note":"실제 가동 모드와 시간으로 전력량 추정"},
+      {"target":"section-4","icon":"filter","label":"필터 관리","note":"세척 가능 부품과 교체용 필터 구분"}
+    ]
+  },
+  "jeongi-nujin": {
+    "kind": "flow",
+    "title": "전기요금 고지서 읽는 순서",
+    "items": [
+      {"target":"section-1","icon":"list","label":"계약 확인","note":"주택용 저압인지 고압인지 구분"},
+      {"target":"section-3","icon":"clock","label":"계절 확인","note":"검침 기간 중 여름 구간 적용 여부 확인"},
+      {"target":"section-2","icon":"bolt","label":"구간별 계산","note":"각 구간에 해당하는 사용량만 나눠 계산"}
+    ]
+  },
+  "jesiugi-jeongi": {
+    "kind": "group",
+    "title": "제습기 사양표의 세 단위",
+    "items": [
+      {"target":"section-1","icon":"drop","label":"L","note":"같은 시험 조건에서 제거하는 물의 양"},
+      {"target":"section-2","icon":"bolt","label":"L/kWh","note":"전력 1kWh로 제거할 수 있는 물의 양"},
+      {"target":"section-3","icon":"clock","label":"kWh","note":"사용 시간과 일수에 따른 누적 전력량"}
+    ]
+  },
+  "naengjangg-jeongi": {
+    "kind": "flow",
+    "title": "전기료만 보고 냉장고를 바꾸기 전에",
+    "items": [
+      {"target":"section-2","icon":"bolt","label":"사용량 확인","note":"라벨과 실제 측정 기간을 구분"},
+      {"target":"section-4","icon":"tool","label":"기존 제품 점검","note":"설치 공간과 문이 닫히는 상태 확인"},
+      {"target":"section-5","icon":"money","label":"회수기간","note":"추가 교체비를 연간 예상 절약액으로 나누기"}
+    ]
+  },
+  "nanbangbi-jeollyak": {
+    "kind": "flow",
+    "title": "난방비가 줄었는지 비교하는 법",
+    "items": [
+      {"target":"section-1","icon":"home","label":"난방 방식","note":"개별·지역 등 우리 집의 공급 방식 확인"},
+      {"target":"section-2","icon":"list","label":"단위 통일","note":"계량기 부피와 고지서 열량 구분"},
+      {"target":"section-5","icon":"clock","label":"하루 평균","note":"검침 일수로 나눈 뒤 날씨 차이 확인"}
+    ]
+  },
+  "saetakgi-jeongi": {
+    "kind": "flow",
+    "title": "세탁부터 건조까지 전력량 기록하기",
+    "items": [
+      {"target":"section-1","icon":"tag","label":"코스별 기록","note":"같은 코스의 한 번 사용량 확인"},
+      {"target":"section-2","icon":"clock","label":"월간 환산","note":"코스마다 실행 횟수를 곱해 합산"},
+      {"target":"section-4","icon":"bolt","label":"건조 포함","note":"별도 건조기 사용분이 빠지거나 겹치지 않게 확인"}
+    ]
+  },
+  "sudo-jeollyak": {
+    "kind": "flow",
+    "title": "절수 효과를 금액으로 바꾸는 순서",
+    "items": [
+      {"target":"section-2","icon":"drop","label":"절수량","note":"분당 유량에 줄인 시간과 횟수를 곱하기"},
+      {"target":"section-2","icon":"list","label":"단위 맞추기","note":"리터를 고지서의 세제곱미터로 환산"},
+      {"target":"section-1","icon":"money","label":"단가 확인","note":"지역별 사용량 연동 요금과 기본료 구분"}
+    ]
+  },
+  "tv-jeongi": {
+    "kind": "group",
+    "title": "TV 주변에서 전기를 쓰는 세 항목",
+    "items": [
+      {"target":"section-1","icon":"bolt","label":"화면","note":"밝기와 시청 모드에 따라 달라지는 전력"},
+      {"target":"section-3","icon":"home","label":"주변 기기","note":"셋톱박스·사운드바의 별도 사용량"},
+      {"target":"section-4","icon":"clock","label":"종료 후","note":"패널 관리가 필요한 모델인지 확인"}
+    ]
+  },
+  "yeorim-jeongi": {
+    "kind": "flow",
+    "title": "냉방 전후로 확인할 세 가지",
+    "items": [
+      {"target":"section-1","icon":"home","label":"켜기 전","note":"냉방할 공간과 열이 들어오는 곳 확인"},
+      {"target":"section-2","icon":"bolt","label":"사용 중","note":"설정 숫자보다 실내 상태와 체감 확인"},
+      {"target":"section-4","icon":"clock","label":"끈 뒤","note":"자동 건조와 관리 기능의 작동 조건 확인"}
+    ]
+  },
+  "aircon-rental": {
+    "kind": "group",
+    "title": "설치 포함 견적에서 따로 물어볼 것",
+    "items": [
+      {"target":"section-2","icon":"tool","label":"배관과 타공","note":"기본 길이와 추가 작업 단가 확인"},
+      {"target":"section-2","icon":"home","label":"실외기 자리","note":"앵글과 배수 작업 포함 여부 확인"},
+      {"target":"section-3","icon":"filter","label":"관리 범위","note":"방문 점검과 분해세척 횟수 구분"}
+    ]
+  },
+  "bidet-rental": {
+    "kind": "flow",
+    "title": "비데 계약 전 확인 순서",
+    "items": [
+      {"target":"section-1","icon":"home","label":"설치 환경","note":"변기 치수와 급수·전원 위치 전달"},
+      {"target":"section-2","icon":"filter","label":"관리 항목","note":"필터 교체와 방문 서비스 범위 확인"},
+      {"target":"section-4","icon":"money","label":"계약 비교","note":"같은 사용 기간의 관리비까지 합산"}
+    ]
+  },
+  "bumonim-rental": {
+    "kind": "group",
+    "title": "부모님 댁 렌탈, 누가 무엇을 맡을까요?",
+    "items": [
+      {"target":"section-1","icon":"people","label":"실제 사용자","note":"조작과 관리가 편한지 직접 확인"},
+      {"target":"section-2","icon":"list","label":"계약 담당","note":"변경 신청 권한과 명의 조건 확인"},
+      {"target":"section-4","icon":"money","label":"비용 담당","note":"월 납부액과 제품별 종료일 기록"}
+    ]
+  },
+  "eoreum-jeongsugi-rental": {
+    "kind": "group",
+    "title": "얼음정수기에서 헷갈리기 쉬운 숫자",
+    "items": [
+      {"target":"section-1","icon":"drop","label":"제빙량","note":"일정 시간 동안 만들 수 있는 양"},
+      {"target":"section-1","icon":"home","label":"저장량","note":"한 번에 보관할 수 있는 양"},
+      {"target":"section-2","icon":"people","label":"필요량","note":"가족이 한꺼번에 사용할 얼음의 양"}
+    ]
+  },
+  "geondogi-rental": {
+    "kind": "group",
+    "title": "건조기 설치·관리 역할 나누기",
+    "items": [
+      {"target":"section-2","icon":"home","label":"설치 기사","note":"직렬 설치 부품과 현장 조건 확인"},
+      {"target":"section-3","icon":"filter","label":"사용자","note":"설명서에 따른 필터 관리 범위 확인"},
+      {"target":"section-4","icon":"tool","label":"관리 서비스","note":"방문 횟수와 실제 제공 작업 확인"}
+    ]
+  },
+  "gonggi-filter-biyong": {
+    "kind": "flow",
+    "title": "필터 주문 달력 만들기",
+    "items": [
+      {"target":"section-1","icon":"tag","label":"호환 확인","note":"본체 모델과 필터 품번을 함께 대조"},
+      {"target":"section-2","icon":"filter","label":"종류 구분","note":"세척 부품은 교체 목록에서 분리"},
+      {"target":"section-3","icon":"clock","label":"주문일 계산","note":"기본 제공분을 빼고 필요한 수량과 배송비 합산"}
+    ]
+  },
+  "gonggi-rental": {
+    "kind": "group",
+    "title": "렌탈료에 포함된 관리의 범위",
+    "items": [
+      {"target":"section-2","icon":"filter","label":"필터","note":"품번과 실제 배송 횟수 확인"},
+      {"target":"section-3","icon":"people","label":"방문 관리","note":"방문 점검과 분해세척 구분"},
+      {"target":"section-3","icon":"tool","label":"수리","note":"무상 적용 기간과 제외 사유 확인"}
+    ]
+  },
+  "jeongsugi-filter-rental": {
+    "kind": "flow",
+    "title": "필터값을 두 번 더하지 않으려면",
+    "items": [
+      {"target":"section-1","icon":"list","label":"계약 범위","note":"필터 배송 포함 여부와 종료일 확인"},
+      {"target":"section-2","icon":"tag","label":"부품 대조","note":"본체의 전체 모델명과 키트 호환 확인"},
+      {"target":"section-3","icon":"clock","label":"구입 횟수","note":"무상 제공분을 제외한 주문만 합산"}
+    ]
+  },
+  "jeongsugi-rental": {
+    "kind": "flow",
+    "title": "생수 영수증을 정수기와 비교하는 법",
+    "items": [
+      {"target":"section-1","icon":"drop","label":"리터당 단가","note":"실제 결제액을 묶음 총용량으로 나누기"},
+      {"target":"section-2","icon":"clock","label":"기간 맞추기","note":"한 달 소비량을 같은 사용 기간으로 환산"},
+      {"target":"section-3","icon":"money","label":"관리비 반영","note":"정수기 요금에 포함되지 않은 관리비만 추가"}
+    ]
+  },
+  "naengjangg-rental": {
+    "kind": "flow",
+    "title": "냉장고 치수를 재는 세 구역",
+    "items": [
+      {"target":"section-1","icon":"home","label":"반입 경로","note":"현관과 복도에서 가장 좁은 곳 측정"},
+      {"target":"section-1","icon":"tool","label":"설치 자리","note":"제품 치수에 필요한 여유 공간 반영"},
+      {"target":"section-1","icon":"list","label":"사용 공간","note":"문과 서랍을 열 때 간섭 여부 확인"}
+    ]
+  },
+  "oin-rental": {
+    "kind": "flow",
+    "title": "혼자 사는 집에서 렌탈을 결정하는 순서",
+    "items": [
+      {"target":"section-1","icon":"home","label":"기존 옵션","note":"집에 딸린 가전과 소유자 확인"},
+      {"target":"section-2","icon":"clock","label":"계약 길이","note":"거주 예정 기간과 납부 기간 비교"},
+      {"target":"section-4","icon":"tool","label":"설치 가능성","note":"제품 도면과 실제 설치 자리 대조"}
+    ]
+  },
+  "rental-chunga-biyong": {
+    "kind": "flow",
+    "title": "월 요금 밖에서 돈이 드는 시점",
+    "items": [
+      {"target":"section-1","icon":"tool","label":"처음 설치할 때","note":"등록비와 환경별 추가 설치비 확인"},
+      {"target":"section-1","icon":"home","label":"이사할 때","note":"철거·운반·재설치 비용 구분"},
+      {"target":"section-1","icon":"money","label":"계약을 끝낼 때","note":"반납·회수비와 혜택 반환 조건 확인"}
+    ]
+  },
+  "rental-haejibiyong": {
+    "kind": "group",
+    "title": "해지 정산서에서 분리할 항목",
+    "items": [
+      {"target":"section-1","icon":"list","label":"위약금","note":"가입 당시 약관과 남은 의무기간 확인"},
+      {"target":"section-3","icon":"money","label":"별도 청구액","note":"회수비와 할인·사은품 반환액 확인"},
+      {"target":"section-3","icon":"clock","label":"마지막 이용료","note":"당월분과 미납액이 포함됐는지 확인"}
+    ]
+  },
+  "rental-isa-transfer": {
+    "kind": "flow",
+    "title": "렌탈 가전을 옮기기 전 예약 순서",
+    "items": [
+      {"target":"section-1","icon":"people","label":"담당 구분","note":"철거·운반·재설치를 맡을 곳 지정"},
+      {"target":"section-2","icon":"home","label":"새집 확인","note":"설치 가능 환경과 추가 작업 문의"},
+      {"target":"section-3","icon":"clock","label":"일정 조율","note":"철거일과 재설치일을 각각 확정"}
+    ]
+  },
+  "rental-vs-purchase": {
+    "kind": "flow",
+    "title": "정수기 견적에서 먼저 맞출 세 가지",
+    "items": [
+      {"target":"section-1","icon":"tag","label":"제품 조건","note":"같은 모델과 관리 방식으로 맞추기"},
+      {"target":"section-2","icon":"clock","label":"사용 기간","note":"3년 반납과 6년 만기를 나눠 보기"},
+      {"target":"quote-checklist","icon":"money","label":"종료 정산","note":"이미 낸 돈을 제외한 해지 추가비용 요청"}
+    ]
+  },
+  "rental-yakjeong": {
+    "kind": "group",
+    "title": "계약서에서 구분할 세 날짜",
+    "items": [
+      {"target":"section-1","icon":"clock","label":"의무사용 종료","note":"중도해지 부담이 달라지는 시점"},
+      {"target":"section-1","icon":"money","label":"납부 종료","note":"마지막 월 요금을 내는 시점"},
+      {"target":"section-2","icon":"home","label":"소유권 이전","note":"반납 없이 보유할 수 있는지 확인"}
+    ]
+  },
+  "saetak-rental": {
+    "kind": "group",
+    "title": "세탁기 관리 서비스에서 구분할 작업",
+    "items": [
+      {"target":"section-2","icon":"drop","label":"통살균","note":"기기 자체 코스의 관리 범위"},
+      {"target":"section-2","icon":"people","label":"방문 점검","note":"기사가 확인하고 관리하는 부품"},
+      {"target":"section-3","icon":"tool","label":"분해세척","note":"계약 중 제공 회차와 실제 사용 기간 비교"}
+    ]
+  }
+}

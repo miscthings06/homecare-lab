@@ -1,5 +1,6 @@
 ---
 import { articleHref, articleOutline } from '../lib/article-navigation.mjs';
+import GuideVisual from './GuideVisual.astro';
 
 const sources = import.meta.glob([
   '../pages/{cheongso,rental,isa-junbi,jeolryak}/*.astro',
@@ -26,6 +27,7 @@ const quickLinks = [
   </nav>
 )}
 {cover && <figure class="article-support-cover"><img src={cover} alt="" width="1200" height="630" loading="lazy" decoding="async" /><figcaption>AI로 만든 주제 이미지 · 실제 시공·제품 사진이 아닙니다.</figcaption></figure>}
+<GuideVisual slug={path.split('/').filter(Boolean).at(-1)!} />
 <script>
   import { createArticlePrintController } from '../lib/article-print.mjs';
   const button = document.querySelector<HTMLButtonElement>('[data-article-print]');
