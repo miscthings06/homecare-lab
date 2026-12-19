@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import GuideThumbnail from '../components/GuideThumbnail.astro';
 import { articleTopics, buildArticleCatalog, latestPublished } from '../lib/article-catalog.mjs';
 const articleSources = import.meta.glob('./{cheongso,rental,isa-junbi,jeolryak}/*.astro', { eager: true, query: '?raw', import: 'default' });
 const generalSources = import.meta.glob('./{homeservice-biyong,bumonim-homecare}.astro', { eager: true, query: '?raw', import: 'default' });
@@ -21,13 +22,6 @@ const buildFeatured = (entries: string[][]) => entries.flatMap(([href, title, su
 });
 const shelves = [{ title: '추천 가이드', articles: buildFeatured(recommendations) },
   { title: '최근 업데이트', articles: buildFeatured(updates).sort((a, b) => b.updated.localeCompare(a.updated)) }];
-const categoryShapes = {
-  '/rental/': 'M23 14h26a5 5 0 0 1 5 5v37H18V19a5 5 0 0 1 5-5ZM18 34h36M32 34v8h8v-8m-4 12c-2 3-5 5-5 9a5 5 0 0 0 10 0c0-4-3-6-5-9ZM24 23h4m6 0h4',
-  '/cheongso/': 'm46 14-18 24m-4-2 11 7-9 15H15v-8l9-14ZM13 24h12m-6-6v12m31 11h10m-5-5v10',
-  '/isa-junbi/': 'm14 26 22-11 22 11v25L36 62 14 51V26Zm0 0 22 11 22-11M36 37v25M26 20l22 11v11',
-  '/jeolryak/': 'm40 13-19 28h14l-3 18 19-29H37l3-17ZM14 19h8m-4-4v8m33 28h8m-4-4v8',
-  '/general/': 'm12 34 24-20 24 20M18 30v27h36V30M29 57V40h14v17',
-};
 ---
 <Layout title="생활비 가이드 전체 글 — 청소·렌탈·이사·절약" description="홈케어랩의 생활비 가이드 64편을 제목과 요약으로 한눈에 살펴보세요. 청소, 가전렌탈, 이사, 생활비 절감 정보를 검색하고 내 조건으로 계산할 수 있습니다.">
   <div class="container guide-hub">
@@ -59,7 +53,7 @@ const categoryShapes = {
       <div class="result-status"><p id="guide-search-status" role="status" aria-live="polite">{articles.length}편 · 발행일 최신순</p><button type="button" class="hub-button outline" id="guide-search-clear" hidden>초기화</button></div>
       <ul id="guide-article-list" class="article-list">{articles.map(article => <li data-guide-path={article.href} data-guide-category={article.category} data-guide-search={article.searchText}>
         <article class="guide-row">
-          <span class="row-icon" data-category={article.category} aria-hidden="true"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d={categoryShapes[article.category] ?? categoryShapes['/general/']} /></svg></span>
+          <GuideThumbnail article={article} />
           <div class="row-copy"><p class="row-category" data-category={article.category}>{article.categoryLabel}</p><h3><a href={article.href}>{article.title}</a></h3><p class="article-excerpt">{article.excerpt}</p></div>
           {article.publishIso && <p class="publish-date"><time datetime={article.publishIso}>{article.publishIso.replaceAll('-', '.')}</time> 발행</p>}
         </article>
@@ -144,7 +138,7 @@ const categoryShapes = {
   [data-category='/isa-junbi/']{--topic-ink:#785a2f;--topic-bg:#f5ebd9}
   [data-category='/jeolryak/']{--topic-ink:#67548a;--topic-bg:#eee8f6}
   [data-category='/general/']{--topic-ink:#51635a;--topic-bg:#e9eeeb}
-  .category-tag,.row-icon{color:var(--topic-ink,#235e50);background:var(--topic-bg,#e3efe7);border-radius:7px}
+  .category-tag{color:var(--topic-ink,#235e50);background:var(--topic-bg,#e3efe7);border-radius:7px}
   .category-tag{font-size:.8rem;font-weight:750;padding:3px 8px}
   .search-label{font-weight:700;display:block;font-size:.9rem;margin-bottom:7px}
   .search-row{display:flex;gap:8px;max-width:680px}
@@ -158,9 +152,7 @@ const categoryShapes = {
   .result-status{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#536a5e;font-size:.85rem;min-height:42px;margin-top:8px}
   .article-list{list-style:none;padding:0;margin:0;border-top:1px solid #d5e1d8}
   .article-list>li{list-style:none;margin:0;border-bottom:1px solid #d5e1d8;min-width:0}
-  .guide-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:4px 13px;padding:12px 0}
-  .row-icon{display:grid;place-items:center;width:42px;height:42px}
-  .row-icon svg{width:28px;height:28px}
+  .guide-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:4px 13px;padding:12px 0}
   .row-category{color:var(--topic-ink,#235e50);font-size:.8rem;font-weight:750}
   .row-copy h3{margin:3px 0}
   .article-excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;overflow-wrap:anywhere}
@@ -177,9 +169,7 @@ const categoryShapes = {
     .featured-photo{height:100%;min-height:100px;aspect-ratio:auto}
     .featured-copy{gap:6px;padding:10px 12px}
     .featured-copy p{display:none}
-    .guide-row{grid-template-columns:36px minmax(0,1fr);align-items:start;gap:4px 10px;padding:11px 0}
-    .row-icon{width:36px;height:36px;margin-top:4px}
-    .row-icon svg{width:25px;height:25px}
+    .guide-row{grid-template-columns:clamp(68px,20vw,90px) minmax(0,1fr);align-items:start;gap:4px 10px;padding:11px 0}
     .publish-date{grid-column:2}
   }
 </style>

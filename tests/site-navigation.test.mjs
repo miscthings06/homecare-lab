@@ -25,7 +25,8 @@ for (const update of chartUpdates) {
   revisedPublication.set(update.path, { ...latestLayout.get(update.path), ...update });
 }
 const checklistUpdates = JSON.parse(readFileSync('docs/guide-checklist-revisions.json', 'utf8'));
-for (const update of checklistUpdates) {
+const thumbnailUpdates = JSON.parse(readFileSync('docs/guide-thumbnail-revisions.json', 'utf8'));
+for (const update of [...checklistUpdates, ...thumbnailUpdates]) {
   const previous = revisedPublication.get(update.path) ?? latestEditorial.get(update.path) ?? latestLayout.get(update.path) ?? latestRevisions.get(update.path);
   if (previous) assert.equal(update.previousSourceSha256, previous.sourceSha256, update.path);
   const dates = revisedPublication.get(update.path) ?? latestLayout.get(update.path);
@@ -34,7 +35,8 @@ for (const update of checklistUpdates) {
 const built = { skip: !existsSync('dist/index.html') };
 test('all guide checklists have a working shortcut and checkable items', built, () => {
   assert.equal(new Set(checklistUpdates.map(item => item.path)).size, 64);
-  for (const {path, sourceSha256} of checklistUpdates) {
+  for (const {path} of checklistUpdates) {
+    const {sourceSha256} = revisedPublication.get(path);
     const source = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
     assert.equal(createHash('sha256').update(source).digest('hex'), sourceSha256, path);
     const html = readFileSync(path.replace('src/pages/', 'dist/').replace('.astro','/index.html'), 'utf8');

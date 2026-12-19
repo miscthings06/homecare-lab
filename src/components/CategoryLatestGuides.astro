@@ -1,5 +1,6 @@
 ---
 import { articleTopics, buildArticleCatalog, latestPublished } from '../lib/article-catalog.mjs';
+import GuideThumbnail from './GuideThumbnail.astro';
 interface Props { category: string }
 const { category } = Astro.props;
 const sources = import.meta.glob('../pages/{cheongso,rental,isa-junbi,jeolryak}/*.astro', { eager: true, query: '?raw', import: 'default' });
@@ -10,6 +11,7 @@ const label = articleTopics.find(topic => topic.key === category)?.label;
   <h2 id="latest-guides-title">{label} 전체 글 ({articles.length}편)</h2>
   <p>발행일 최신순</p>
   <ul>{articles.map(article => <li data-latest-guide={article.href}>
+    <GuideThumbnail article={article} />
     <a href={article.href}>{article.title}</a>
     {article.publishIso && <time datetime={article.publishIso}>{article.publishIso.replaceAll('-', '.')} 발행</time>}
   </li>)}</ul>
@@ -19,8 +21,12 @@ const label = articleTopics.find(topic => topic.key === category)?.label;
   .latest-guides h2 { margin-bottom: 6px; }
   .latest-guides p, .latest-guides time { color: #536a5e; font-size: .86rem; }
   .latest-guides ul { list-style: none; margin: 9px 0 0; padding: 0; border-top: 1px solid #d5e1d8; }
-  .latest-guides ul li { list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 5px 14px; margin: 0; padding: 9px 0; border-bottom: 1px solid #d5e1d8; }
+  .latest-guides ul li { list-style: none; display: grid; grid-template-columns: 88px minmax(0,1fr) auto; align-items: center; gap: 5px 14px; margin: 0; padding: 9px 0; border-bottom: 1px solid #d5e1d8; }
   .latest-guides a { font-weight: 650; color: #235e50; word-break: keep-all; overflow-wrap: anywhere; }
   .latest-guides time { white-space: nowrap; }
-  @media (max-width: 600px) { .latest-guides ul li { flex-direction: column; } }
+  @media (max-width: 620px) {
+    .latest-guides ul li { grid-template-columns: clamp(68px,20vw,88px) minmax(0,1fr); column-gap: 10px; }
+    .latest-guides ul li > :global(span) { grid-row: span 2; }
+    .latest-guides time { grid-column: 2; }
+  }
 </style>
