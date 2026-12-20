@@ -42,7 +42,8 @@ test('sitemap dates reflect substantive guide and calculator changes, not deploy
   for (const path of ['/calculator/water-purifier/', '/rental/rental-vs-purchase/', '/bumonim-homecare/']) {
     assert.equal(dates.get(path), '2026-12-20', path);
   }
-  assert.ok(!dates.has('/about/'));
+  assert.equal(dates.get('/about/'), '2026-12-21');
+  assert.ok(!dates.has('/calculator/'));
 });
 
 test('error template remains explicitly noindex and omits active Google ads', built, () => {

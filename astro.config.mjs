@@ -9,6 +9,9 @@ const modified = new Map(guides.map(({ path }) => [
   path.replace(/^src\/pages/, '').replace(/\.astro$/, '/'), '2026-12-20',
 ]));
 modified.set('/calculator/water-purifier/', '2026-12-20');
+for (const page of ['about', 'contact', 'privacy', 'terms', 'affiliate-disclosure', 'disclaimer', 'sitemap']) {
+  modified.set(`/${page}/`, '2026-12-21');
+}
 
 export default defineConfig({
   site: 'https://www.homecare-lab.co.kr',

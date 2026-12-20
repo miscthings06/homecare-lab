@@ -11,53 +11,64 @@ const publisherLd = {
   "knowsAbout": ["입주청소 비용", "가전 렌탈 비용", "이사 준비", "전기요금 누진제", "생활비 절감"]
 };
 ---
-<Layout
-  title="홈케어랩 소개 — 운영 목적과 편집 기준"
-  description="홈케어랩은 청소·가전렌탈·이사준비·생활비 절감 비용 기준을 정리하는 독립 정보 사이트입니다. 사이트를 만든 이유와 정보 작성 과정을 안내합니다."
->
+<Layout title="홈케어랩 소개 | 생활비 비교와 가격 검토 기준" description="홈케어랩은 청소와 이사 견적, 가전 렌탈과 구매 비용을 어떤 기준으로 비교할까요? 공식 가격과 가상 예시의 차이, 확인되지 않은 관리비를 다루는 방법, 정수기 총비용 계산 사례와 오류 정정 과정을 구체적으로 안내합니다.">
   <div class="article-wrap about-page">
     <div class="breadcrumb"><a href="/">홈</a><span>›</span><strong>소개</strong></div>
-    <div class="article-meta"><span class="badge badge-blue">사이트 안내</span> &nbsp;최종 수정: <time datetime="2026-12-09">2026년 12월 9일</time></div>
+    <div class="article-meta"><span class="badge badge-blue">사이트 안내</span> &nbsp;최종 수정: <time datetime="2026-12-21">2026년 12월 21일</time></div>
 
     <h1>홈케어랩 소개·비교 기준</h1>
-    <p class="article-lead">홈케어랩은 청소·이사·가전 비용을 알아보는 분이 견적에 무엇이 포함되고 실제로 얼마를 내는지 비교할 수 있도록 돕는 1인 운영 정보 사이트입니다.</p>
+    <p class="article-lead">홈케어랩은 청소·이사·가전 비용을 알아보는 분이 견적에 무엇이 포함되고 실제로 얼마를 내는지 비교할 수 있도록 돕는 1인 운영 정보 사이트입니다. 월 요금이 더 낮아도 계약 종료까지 낼 금액이 더 클 수 있어, 같은 기간과 서비스 범위를 기준으로 비교합니다.</p>
     <p><a href="/guides/">청소·가전렌탈·이사·생활비 가이드 보기</a> · <a href="/calculator/water-purifier/">정수기 렌탈·구매 계산기</a></p>
 
     <h2>누가 운영하나요?</h2>
     <p>‘홈케어랩 편집’은 이 사이트에서 사용하는 편집 명칭입니다. 공인 시험기관이나 제조사를 대표하지 않으며 청소·렌탈 등 서비스의 제공, 예약 및 결제는 하지 않습니다.</p>
 
     <h2>어떤 근거로 비교하나요?</h2>
+    <h3>금액 옆의 표시를 먼저 읽어주세요</h3>
     <ul>
       <li><strong>공식 자료:</strong> 제조사·공공기관 안내와 공개 약관을 확인하고, 가격이 적용되는 모델과 조건, 확인일을 함께 표시합니다.</li>
       <li><strong>예상 비용:</strong> 계산에 사용한 가정과 제외 항목을 표시합니다. 가상 예시는 실제 견적이나 평균 시세가 아닙니다.</li>
       <li><strong>미확인 비용:</strong> 알 수 없는 구매가·관리비는 무료로 처리하지 않습니다. 총비용 산출에 필요한 값이 빠져 있다면 확인이 필요하다고 표시합니다.</li>
     </ul>
+    <h3>검토일과 가격 확인일은 왜 다른가요?</h3>
     <p>글의 검토일은 내용을 점검한 날짜입니다. 모든 가격과 약관을 그날 다시 확인했다는 뜻은 아니므로, 수치 옆에 표시된 확인일과 적용 범위를 함께 봐주세요.</p>
 
     <section id="comparison-method" class="about-example" aria-labelledby="comparison-method-title">
       <h2 id="comparison-method-title">비교 예시: 정수기 렌탈과 구매</h2>
       <p>렌탈료와 구매가는 먼저 같은 사용 기간으로 맞춥니다. 그 기간 동안 나가는 필터·관리 비용과 필요한 설치비·종료 비용까지 비교합니다. 모델·관리 방식·약정 조건이 다르면 동일한 조건으로 보지 않습니다.</p>
-      <p>사용자가 입력한 견적으로 계산하며, 전기·수도요금이나 입력하지 않은 수리비 등은 포함되지 않을 수 있습니다. 결과는 브랜드 순위나 최저가 보증이 아닙니다.</p>
+      <h3>월 요금이 낮으면 총비용도 낮을까요?</h3>
+      <p>아래는 같은 정수기를 36개월 사용한다고 가정한 계산 예시입니다. 두 방식 모두 설치비가 없고 36개월 뒤 별도 정산 없이 사용을 마칠 수 있다고 가정했습니다. 실제 제품의 판매가는 아닙니다.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">구분</th><th scope="col">계산 과정</th><th scope="col">36개월 합계</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">렌탈</th><td>첫 6개월 월 1만 원 + 이후 30개월 월 3만 원, 관리 포함</td><td>96만 원</td></tr>
+          <tr><th scope="row">구매</th><td>본체 80만 원 + 필터 4만 원씩 3회</td><td>92만 원</td></tr>
+        </tbody>
+      </table></div>
+      <p>첫 달 렌탈료만 36배 하면 36만 원으로 보이지만 실제 가정한 합계는 96만 원입니다. 구매 쪽에만 출장비가 4만 원 더 들면 두 비용이 같아집니다. 그래서 차액이 작을수록 빠진 항목부터 살펴봅니다.</p>
+      <h3>내 견적에 적용하는 순서</h3>
+      <ol><li>같은 모델인지, 방문관리와 직접 교체 중 어느 방식인지 확인합니다.</li><li>할인 종료일과 의무사용 종료일을 구분합니다. 6년 약정을 3년만 쓰면 중도 해지 정산이 남을 수 있습니다.</li><li>구매 시 기본 제공되는 필터는 제외하고 추가 구매할 수량만 셉니다.</li><li>예상 차액보다 미확인 비용이 클 수 있다면 업체에 먼저 물어봅니다.</li></ol>
+      <p>계산기는 모델별 기록이나 사용자가 입력한 견적으로 계산하며, 전기·수도요금이나 입력하지 않은 수리비 등은 포함되지 않을 수 있습니다. 결과는 브랜드 순위나 최저가 보증이 아닙니다.</p>
       <p><a href="/calculator/water-purifier/#calculation-method">상세 계산식과 제외 항목 보기</a></p>
     </section>
 
     <section aria-labelledby="about-faq">
       <h2 id="about-faq">홈케어랩에 대해 자주 묻는 질문</h2>
       <details class="about-question">
-        <summary>직접 제품을 써보고 추천하나요?</summary>
+        <summary><h3>직접 제품을 써보고 추천하나요?</h3></summary>
         <p>기본적으로 공식 자료와 공개 약관을 바탕으로 비교합니다. 직접 사용하거나 상담·견적을 받은 경험은 확인 가능한 기록이 있을 때만 표시합니다. AI로 만든 사진형 표지는 실제 시공·제품 사진이나 사용 경험의 증거가 아닙니다.</p>
       </details>
       <details class="about-question">
-        <summary>표에 있는 가격으로 실제 계약할 수 있나요?</summary>
+        <summary><h3>표에 있는 가격으로 실제 계약할 수 있나요?</h3></summary>
         <p>표의 공식 가격은 표시된 확인일과 조건의 기록입니다. 행사, 관리 방식, 약정에 따라 달라질 수 있으므로 실제 계약 금액과 혜택은 업체의 최신 견적서에서 확인해주세요.</p>
       </details>
       <details class="about-question">
-        <summary>제휴 링크를 이용하면 홈케어랩에 수수료가 생기나요?</summary>
+        <summary><h3>제휴 링크를 이용하면 홈케어랩에 수수료가 생기나요?</h3></summary>
         <p>일부 제휴 링크로 서비스를 신청하면 운영자에게 수수료가 발생할 수 있습니다. 홈케어랩은 이용자에게 별도 소개비를 청구하지 않지만 제휴 경로가 최저가라고 보장하지 않습니다. 제휴 링크는 애드센스와 별개입니다. <a href="/affiliate-disclosure/">광고·제휴 고지 보기</a></p>
         <p>{adsenseEnabled ? '이 배포본은 Google AdSense 광고 코드를 활성화했습니다. 실제 광고 표시 여부는 Google의 심사·광고 제공 상태에 따라 달라집니다.' : '현재 홈케어랩은 광고 코드를 비활성화한 상태로, 애드센스 광고를 게재하지 않습니다.'}</p>
       </details>
       <details class="about-question">
-        <summary>가격이나 정보가 잘못됐다면 어디에 알려주나요?</summary>
+        <summary><h3>가격이나 정보가 잘못됐다면 어디에 알려주나요?</h3></summary>
         <p><a href="/contact/">문의·정정 요청 페이지</a>로 글 주소와 확인이 필요한 항목을 알려주세요. 공개된 공식 안내를 함께 알려주시면 참고해 검토합니다. 오류가 확인되면 해당 문장과 계산 전제를 함께 고칩니다.</p>
         <p>예를 들어 <a href="/cheongso/ipju-cheongso-biyong/">입주청소 비용 글</a>은 이전 직접 견적과 금액표의 증빙을 확보하지 못해 정정하고, 견적 항목을 직접 비교하는 안내로 바꿨습니다.</p>
       </details>
@@ -76,6 +87,7 @@ const publisherLd = {
   .about-question { border-top: 1px solid var(--border); }
   .about-question:last-child { border-bottom: 1px solid var(--border); }
   .about-question summary { min-height: 44px; padding: 12px 6px; font-weight: 700; cursor: pointer; }
+  .about-question summary h3 { display: inline; font: inherit; margin: 0; }
   .about-question summary:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
   .about-question p { margin: 0 6px 14px; }
 </style>
