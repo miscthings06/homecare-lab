@@ -12,7 +12,7 @@ import ArticleInfoCard from '../components/ArticleInfoCard.astro';
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><strong>홈서비스 비용 기준표</strong></div>
   <h1 id="article-title">홈서비스 비용 비교표 — 같은 작업, 같은 기간으로 맞추세요</h1>
-  <p class="article-lead">청소·이사·렌탈·인터넷의 가격을 한 표에 놓을 때 중요한 것은 평균 금액보다 <strong>무엇을 포함했는지</strong>입니다. 이 페이지는 홈케어랩이 직접 수집한 전국 시세표가 아닙니다. 실제 견적을 받았을 때 빠진 비용을 찾기 위한 입력 기준입니다.</p>
+  <p class="article-lead">청소는 작업 한 건, 이사는 두 집 사이의 운반과 정리, 렌탈과 인터넷은 쓸 기간 전체를 기준으로 견적을 맞추세요. 이 페이지는 홈케어랩이 직접 수집한 전국 시세표가 아닙니다. 실제 견적을 받았을 때 빠진 비용을 찾기 위한 입력 기준입니다.</p>
   <div class="article-meta article-meta-duplicate"><span class="badge badge-blue">통합 가이드</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="공식 절차와 항목별 비교 원칙 확인. 조사 근거 없는 전국 평균 가격·할인율 제거" sources={[{"label":"생활법령정보 이사 분쟁 예방","url":"https://www.easylaw.go.kr/CSA/template/hwp/csm/666/3-2-2-12/parsed/content.view.html?v=20261125"},{"label":"스마트초이스 반환금 안내","url":"https://api.smartchoice.or.kr/smc/guide/discountRefundProduct.do"}]} />
   <ArticleToc />
@@ -25,6 +25,8 @@ import ArticleInfoCard from '../components/ArticleInfoCard.astro';
 <tr><td>인터넷</td><td>속도·TV 구성·비교 기간·가족 결합</td><td>기존 해지 정산·장비·월요금 차이</td><td><a href="/isa-junbi/internet-sinyu-vs-isa/">이전 vs 신규</a></td></tr>
 <tr><td>이사</td><td>짐 목록·거리·양쪽 동선·포장 범위</td><td>조립·전문 설치·사다리차·보관</td><td><a href="/isa-junbi/pojang-isa/">이사 방식 비교</a></td></tr>
 </tbody></table></div>
+  <h3>할인받기 전 견적을 남겨야 하는 이유</h3>
+  <p>서비스 하나를 취소하면 남은 작업의 결제액도 달라질 수 있습니다. 예를 들어 이사 일정이 바뀌어 청소만 먼저 진행할 때도 묶음 가격이 유지되는지 물어보세요. 따로 받았던 견적과 변경된 최종액을 비교하면 취소한 작업의 가격을 전부 돌려받는 경우와 할인까지 다시 계산하는 경우를 구별할 수 있습니다.</p>
 <h2 id="section-2">실제 견적을 옮겨 적는 양식</h2>
 <div class="table-wrap"><table><thead><tr><th>항목</th><th>A 업체·구매안</th><th>B 업체·렌탈안</th></tr></thead><tbody>
 <tr><td>확인 날짜·유효기간</td><td>직접 기입</td><td>직접 기입</td></tr>
@@ -51,6 +53,13 @@ import ArticleInfoCard from '../components/ArticleInfoCard.astro';
 <p>제품 설명서가 허용하는 필터·표면 관리는 직접 할 수 있지만, 같은 청소라는 이유로 고전압 부품·가스·냉매·배관·고소 작업까지 대신할 수는 없습니다. 모델별 관리 지침, 필요한 도구와 자신의 작업 가능 범위를 확인하세요. 정해진 연 1회 분해 청소를 모든 가전에 일괄 권하지 않습니다.</p>
 <h2 id="section-6">견적을 받기 전 한 문장</h2>
 <p>“첨부한 사진·모델·범위 기준으로 부가세 포함 총액과 제외 항목, 추가 금액이 생기는 조건, 취소·재작업·파손 대응 절차를 문서로 부탁드립니다.” 포함 범위가 다르면 낮은 숫자보다 조건을 먼저 맞추세요.</p>
+<h2 id="guide-faq">홈서비스 견적 자주 묻는 질문</h2>
+<h3>두 서비스를 한날에 부르면 얼마나 아낄 수 있나요?</h3>
+<p>할인율 대신 중복되는 항목을 찾습니다. 가령 청소와 가전 관리를 따로 맡기면 각각 15만 원과 8만 원이고 묶음 가격은 21만 원이라고 해보겠습니다. 묶음 쪽이 2만 원 저렴해 보여도 단독 견적에 있던 내부 세척이 빠지고 이를 추가할 때 3만 원이 들면 총액은 24만 원입니다. 똑같은 작업을 받는 조건에서는 오히려 1만 원 비쌉니다. 이 숫자는 계산을 위한 가정입니다.</p>
+<h3>견적서를 두 장 받으면 어떻게 맞춰 보나요?</h3>
+<p>업체 이름을 가리고 부위별로 한 줄씩 옮겨 적으세요. 냉장고라면 문 겉면, 선반, 서랍, 고무 패킹으로 나눕니다. 한쪽에만 적힌 작업은 다른 쪽에서 빠졌다고 단정하지 말고 그 작업까지 넣은 금액을 다시 받습니다.</p>
+<h3>재방문이 필요할 때 생기는 비용도 넣나요?</h3>
+<p>예약 단계에서는 별도 칸에 두세요. 작업 누락을 바로잡는 방문과 부품 도착 후 마무리하는 방문은 성격이 다릅니다. 각각 출장비가 붙는지와 다시 시간을 비워야 하는지를 확인하면 비용 차이가 작을 때 선택 기준이 됩니다.</p>
 <div class="related-posts">
     <h2 class="related-heading">카테고리별 상세 가이드</h2>
     <div class="related-grid">

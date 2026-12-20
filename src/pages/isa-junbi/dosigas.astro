@@ -13,7 +13,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>도시가스 이전·명의변경</strong></div>
   <h1 id="article-title">도시가스 이전·명의변경 — 예약, 정산, 안전 연결을 나눠 확인하세요</h1>
-  <p class="article-lead">이사 때 도시가스는 <strong>기존 집의 사용 종료·정산</strong>과 <strong>새 집의 사용계약·안전 연결</strong>을 각각 처리합니다. 명의만 바꾸면 모든 절차가 끝나는 것은 아닙니다. 공급이 끊긴 배관을 임의로 열거나 가스레인지를 직접 연결하지 마세요.</p>
+  <p class="article-lead">도시가스 이전은 이전 집에서 마지막으로 쓴 요금을 정산하는 일과 새집에서 가스를 쓸 준비를 하는 일로 나뉩니다. 명의만 바꾸면 모든 절차가 끝나는 것은 아닙니다. 공급이 끊긴 배관을 임의로 열거나 가스레인지를 직접 연결하지 마세요.</p>
   <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 20일" publishTime="오후" reviewDate="2026년 12월 2일" reviewCriteria="서울도시가스 전출입·예약 안내와 한국가스안전공사의 이사철 안전 안내 대조. 비용은 적용 지역을 구분" sources={[{"label":"서울도시가스 전출입 서비스","url":"https://www.seoulgas.co.kr/front/customer/checkInOut"},{"label":"서울도시가스 예약 제한","url":"https://www.seoulgas.co.kr/mobile/nonCustomer/reserveInOut"},{"label":"한국가스안전공사 막음조치 안내","url":"https://www.kgs.or.kr/seoul/hea/board.do?searchBoardSn=102804"}]} />
   <ArticleToc />
@@ -26,6 +26,8 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <li><label><input type="checkbox" autocomplete="off" /><span>예약 문자와 담당 고객센터 연락처를 저장합니다. 신청 완료와 실제 방문 확정은 구분합니다.</span></label></li>
   </GuideChecklist>
 <p><strong>당일 신청을 전제로 잡지 마세요.</strong> 예를 들어 서울도시가스 모바일 예약은 전입·전출 모두 당일 예약이 불가하다고 안내합니다. 다른 공급사의 접수 마감과 주말 운영은 해당 회사에서 확인해야 합니다.</p>
+  <h3>두 주소의 정산 자료를 구별하는 방법</h3>
+  <p>이사한 날 받은 영수증에는 주소의 동·호수와 사용 종료 시점을 표시해 두세요. 새집 사용 개시 자료를 따로 보관하면 공급사가 같아도 어느 세대에서 생긴 청구인지 확인할 수 있습니다.</p>
 <h2 id="section-2">나가는 집과 들어가는 집의 완료 기준</h2>
 <div class="table-wrap"><table><thead><tr><th>구분</th><th>확인할 일</th><th>남길 기록</th></tr></thead><tbody>
 <tr><td>나가는 집</td><td>검침·사용요금 정산, 철거가 필요한 기기의 전문 작업·막음조치, 자동이체 처리</td><td>최종 검침 사진, 정산 영수증, 전출 처리 확인</td></tr>
@@ -43,6 +45,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <h2 id="section-6">상담할 때 읽어줄 메모</h2>
 <p>“○월 ○일에 ○주소에서 전출/전입합니다. 취사 기기는 ○○이고 난방 방식은 ○○입니다. 철거·막음조치/연결이 필요한지, 방문 가능 시간과 입회 조건, 자재비·시공비, 정산·자동이체 처리 방법을 알려주세요.”</p>
 <p>전기·수도도 개별 고지인지 관리비 합산인지 먼저 구분합니다. 가스 예약만으로 다른 공공요금이나 주민등록 전입신고가 함께 처리되지는 않습니다.</p>
+<h2 id="guide-faq">도시가스 이전 자주 묻는 질문</h2>
+<h3>나가는 집과 새집의 예약번호가 하나뿐이면 충분한가요?</h3>
+<p>번호 개수보다 접수 내역을 보세요. 이전 주소에는 사용 종료와 정산, 새 주소에는 사용 시작과 필요한 연결 작업이 각각 표시되는지 확인합니다. 공급사가 달라지는 이사라면 한쪽 예약 문자만 보고 두 주소의 일정이 모두 잡혔다고 생각하기 쉽습니다.</p>
+<h3>인덕션을 쓰면 도시가스 신청을 생략해도 되나요?</h3>
+<p>취사와 난방을 따로 보세요. 주방에 가스레인지가 없어도 개별 가스보일러를 쓰는 집일 수 있습니다. 관리사무소에 난방과 온수 방식을 묻고 공급사에 해당 주소의 사용 절차를 확인하세요.</p>
+<h3>정산한 뒤에도 돈이 빠져나갔다면요?</h3>
+<p>출금일만 보고 중복으로 판단하지 마세요. 정산 영수증의 사용 종료일과 뒤늦게 받은 청구서의 사용 기간, 고객번호를 맞춰 봅니다. 겹치는 기간이 있다면 두 자료를 함께 제시해 공급사에 내역을 요청하세요.</p>
 <div class="related-posts">
     <h2 class="related-heading">관련 글</h2>
     <div class="related-grid">

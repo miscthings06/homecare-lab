@@ -36,7 +36,7 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>렌탈 vs 구매</strong></div>
   <h1 id="article-title">정수기 렌탈과 구매, 총비용으로 비교하는 방법</h1>
-  <p class="article-lead">같은 정수기라도 3년 뒤 반납할 때와 6년 만기까지 쓸 때 더 적게 드는 쪽은 달라질 수 있습니다. 월 렌탈료와 제품값만 비교하지 말고, 사용 기간별 관리비와 계약을 끝낼 때 추가로 낼 금액을 함께 보세요.</p>
+  <p class="article-lead">정수기 렌탈과 구매의 비용 차이는 중도 반납할 때의 정산액과 구매 후 관리에 드는 돈에 따라 달라집니다. 월 렌탈료와 제품값만 비교하지 말고, 사용 기간별 관리비와 계약을 끝낼 때 추가로 낼 금액을 함께 보세요.</p>
   <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오후" reviewDate="2026년 12월 16일" author="홈케어랩 편집" reviewCriteria="LG 공식몰 공개 조건 재점검 및 36·72개월 총비용과 해지비 손익 기준 검산" sources={[...lg.sources, campaign]} sourceNote="공개 가격을 바탕으로 계산한 사례입니다. 직접 받은 견적이나 제품 사용 후기가 아닙니다. 전체 비교 기준은 2026년 12월 1일 공식 가격 기록이며, 12월 16일에는 공개 화면에서 확인 가능한 항목을 재점검했습니다." />
   <ArticleToc />
 
@@ -142,8 +142,16 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
   </GuideChecklist>
   <h2 id="section-5">계산 근거와 한계</h2>
   <p><a href={`${calculator}#guide-example-3-6`}>가상 예시를 계산기에서 열기</a>를 누르면 가상 입력값과 3년·6년 결과가 그대로 열립니다. 내 견적으로 바꿀 때는 각 종료 시점의 추가비용을 따로 입력하세요. 구매 관리비는 월할 계산하며, 전기·수도요금·잔존가치·이자·물가 상승·미입력 수리비는 반영하지 않습니다.</p>
+  <h3>가상 견적과 실제 모델 가격 구별하기</h3>
   <p>실제 모델의 가격과 확인일은 <a href={`${calculator}#official-products`}>제품별 가격 확인 기록</a>에서 보세요. 기록을 불러와도 계약별 조기 종료 금액은 비워둡니다. 확인하지 못한 비용을 0원으로 간주하지 않습니다.</p>
   <p><a href="/calculator/water-purifier/#calculation-method">전체 계산식과 가정 확인 →</a></p>
+<h2 id="guide-faq">정수기 렌탈과 구매 자주 묻는 질문</h2>
+<h3>3년 결과와 6년 결과가 다르면 어느 쪽을 봐야 하나요?</h3>
+<p>실제로 계약을 끝낼 수 있는 시점을 기준으로 보세요. 3년 뒤 이사하더라도 새집에서 계속 쓰면 반납이 아니라 이전입니다. 3년 해지비 대신 이전 비용과 이후 납부액을 넣어야 합니다.</p>
+<h3>구매한 제품은 6년 뒤에도 남는데 왜 중고 가격을 빼지 않나요?</h3>
+<p>비교표는 그때까지 실제로 나갈 돈을 보여줍니다. 판매를 전제로 한다면 비슷한 연식의 거래 가능 금액에서 철거와 운송비를 뺀 순수 회수액만 별도 계산하세요. 렌탈 쪽의 만기 소유권도 같은 기준으로 봅니다.</p>
+<h3>필터를 직접 바꾸면 가이드 금액과 달라지나요?</h3>
+<p>방문관리 비용을 그대로 둔 채 필터값을 더하면 중복될 수 있습니다. 관리 서비스가 끝나는 달을 기준으로 앞쪽에는 서비스 요금, 뒤쪽에는 직접 살 부품과 별도 점검비를 넣으세요.</p>
   <div class="related-posts"><h2 class="related-heading">다음으로 확인할 것</h2><div class="related-grid">
     <a href="/calculator/water-purifier/" class="related-item">내 견적 총비용 비교</a>
     <a href="/rental/jeongsugi-filter-rental/" class="related-item">정수기 필터·관리 주기</a>

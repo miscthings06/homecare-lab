@@ -11,7 +11,7 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/isa-junbi/">이사준비</a><span>›</span><strong>부모님 집 이사 전 안전 점검</strong></div>
   <h1 id="article-title">부모님 이사 전 안전 점검 — 직접 걷는 동선부터 확인하세요</h1>
-  <p class="article-lead">새 가전을 많이 설치하는 것보다 부모님이 실제로 <strong>침대에서 화장실까지, 현관에서 주방까지</strong> 편하게 이동하고 사용할 수 있는지가 먼저입니다. 아래 내용은 가정 환경 확인용이며 개인의 낙상 위험 진단이나 전문 안전점검을 대신하지 않습니다. 부모님의 의견과 익숙한 생활 방식을 함께 반영하세요.</p>
+  <p class="article-lead">부모님 이사 전에는 가구가 다 들어가는지보다 가구를 놓고도 침대에서 화장실까지 편하게 오갈 수 있는지 먼저 보세요. 아래 내용은 가정 환경 확인용이며 개인의 낙상 위험 진단이나 전문 안전점검을 대신하지 않습니다. 부모님의 의견과 익숙한 생활 방식을 함께 반영하세요.</p>
   <div class="article-meta article-meta-duplicate"><span class="badge badge-orange">이사준비</span> &nbsp;최종 검토: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 31일" publishTime="오전" reviewDate="2026년 12월 2일" reviewCriteria="질병관리청 낙상 예방, 가스 안전·정부24 대리 신청 조건 확인. 임의 공사비·제품 교체 권유 제거" sources={[{"label":"질병관리청 낙상 예방","url":"https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1743"},{"label":"한국가스안전공사 이사 안전","url":"https://www.kgs.or.kr/seoul/hea/board.do?searchBoardSn=102804"},{"label":"정부24 전입신고","url":"https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13100000016&CappBizSubType=1"}]} />
   <ArticleToc />
@@ -19,6 +19,8 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
 <h2 id="section-1">함께 걸으며 확인할 동선</h2>
 <div class="table-wrap"><table><thead><tr><th>구간</th><th>관찰할 내용</th><th>우선 조치</th></tr></thead><tbody><tr><td>침실→화장실</td><td>어두운 곳, 문턱, 바닥 물건·전선</td><td>조명·통로 확보, 걸림 요소 정리</td></tr><tr><td>욕실</td><td>젖은 바닥, 들뜨는 매트, 지지할 곳</td><td>물기 제거, 미끄럼·고정 상태 확인</td></tr><tr><td>현관·계단</td><td>문 여는 힘, 난간, 신발 신을 공간</td><td>안정적으로 지지할 수 있는 환경 검토</td></tr><tr><td>주방</td><td>높은 수납장, 조작 버튼·잔열 표시</td><td>자주 쓰는 물건을 무리 없이 닿는 위치에</td></tr><tr><td>외부 이동</td><td>승강기·쓰레기장·택배함까지 거리와 단차</td><td>실제로 이용 가능한지 함께 확인</td></tr></tbody></table></div>
 <p>질병관리청은 가정 내 물기·미끄러운 바닥·문턱 등의 위험 요인을 줄이고 적절한 안전용품을 활용하도록 안내합니다. 손잡이 설치는 벽체·고정 방식·허용 하중·사용자의 동작을 확인할 수 있는 전문가와 상의하세요. 흡착식·접착식이라는 이유만으로 체중을 지탱하는 고정형 손잡이와 동등하다고 볼 수 없습니다.</p>
+  <h3>익숙한 배치를 남길 곳</h3>
+  <p>새집에서도 침대 옆 안경과 전화기를 두는 방향, 현관에서 열쇠를 놓는 위치는 익숙한 쪽으로 맞춰 보세요. 자주 찾는 물건을 정리한 뒤에는 부모님께 직접 꺼내고 다시 놓기 편한지 여쭤보는 것이 가족이 정한 수납 순서보다 유용합니다.</p>
 <h2 id="section-2">공사·구매 전에 확인할 것</h2>
 <ul><li>임차 주택이라면 타공·문턱 변경 등 작업에 필요한 동의와 복구 조건</li><li>제품의 안전 기준·사용 목적·설치 조건과 총 견적</li><li>손잡이·매트가 새 걸림 요소를 만들지 않는지</li><li>설치 후 사용 방법을 부모님이 이해하고 실제로 사용할 수 있는지</li></ul>
 <p>이 페이지에는 근거 없는 손잡이·매트 공사 시세를 제시하지 않습니다. 제품값만 아니라 설치·벽 보강·철거·복구가 포함된 견적을 받으세요.</p>
@@ -38,6 +40,13 @@ import ArticleInfoCard from '../../components/ArticleInfoCard.astro';
     <li><label><input type="checkbox" autocomplete="off" /><span>최근 넘어짐·어지러움이 있으면 의료진과 상담할 필요가 있는지</span></label></li>
   </GuideChecklist>
 <p>의약품을 일률적으로 추가 비축하도록 권하지 않습니다. 복용 중인 약과 보관·복용 방법은 의료진·약사 안내를 따르세요.</p>
+<h2 id="guide-faq">부모님 이사 준비 자주 묻는 질문</h2>
+<h3>평면도에서 방이 더 넓은데 가구를 그대로 옮겨도 될까요?</h3>
+<p>방 넓이보다 가구를 놓고 남는 통로를 비교하세요. 침대 끝에서 방문까지, 방문에서 화장실까지 이동하는 방향을 그려 봅니다. 문이 열리는 자리와 서랍을 끝까지 당긴 자리를 표시하면 도면상 비어 보이던 공간이 실제로도 남는지 알 수 있습니다.</p>
+<h3>이삿날 부모님이 현장에 오래 있기 어렵다면요?</h3>
+<p>큰 가구의 위치와 자주 쓰는 물건의 높이는 전날 결정해 사진에 표시합니다. 당일에는 여러 사람이 따로 답하지 않도록 변경 사항을 받아 부모님께 확인할 가족 한 명을 정하세요.</p>
+<h3>짐을 다 푼 뒤 다시 볼 곳은요?</h3>
+<p>낮에 정한 배치를 저녁에도 확인하세요. 침대에서 조명 스위치까지 가는 길에 상자가 남아 있거나, 충전선이 통로를 가로지르지 않는지 살핍니다. 다음 날에는 직접 써 보신 뒤 불편한 위치를 한 번 더 조정하세요.</p>
 <div class="related-posts">
     <h2 class="related-heading">관련 글</h2>
     <div class="related-grid">

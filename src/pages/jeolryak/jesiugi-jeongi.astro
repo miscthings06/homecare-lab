@@ -23,7 +23,7 @@ const sources = [
 <div class="article-wrap">
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/jeolryak/">생활비절감</a></div>
   <h1 id="article-title">제습기 전기요금과 용량 — L/일·L/kWh를 구분해 비교</h1>
-  <p class="article-lead">제습기의 ‘16L’는 물통에 한 번에 16L가 들어간다는 뜻이 아닐 수 있습니다. 하루 제습능력, 물통 크기, 전기 사용량은 서로 다른 숫자입니다. 이 세 가지를 구분하면 큰 제품과 작은 제품을 더 공정하게 비교할 수 있습니다.</p>
+  <p class="article-lead">제습기 사양에 적힌 16L가 하루 동안 제거할 수 있는 물의 양이라면 물통을 비우는 횟수는 별도의 물통 용량을 봐야 알 수 있습니다. 하루 제습능력, 물통 크기, 전기 사용량은 서로 다른 숫자입니다. 이 세 가지를 구분하면 큰 제품과 작은 제품을 더 공정하게 비교할 수 있습니다.</p>
   <div class="article-meta article-meta-duplicate"><span class="badge badge-purple">생활비절감</span> · 최종 수정: 2026년 12월 2일</div>
   <ArticleInfoCard publishDate="2026년 5월 27일" publishTime="오후" reviewDate="2026년 12월 2일" author="홈케어랩 편집" reviewCriteria="한국에너지공단 제습기 신고정보의 제습효율·능력·전력량 항목, LG전자 제습기 작동 안내" sources={sources} sourceNote="모든 평형에 맞는 용량이나 월 요금을 정한 글이 아닙니다. 가상 계산과 공식 시험값의 용도를 구분했으며 실제 습도 변화·소비량은 측정하지 않았습니다." />
   <ArticleToc />
@@ -36,6 +36,8 @@ const sources = [
 <tr><td>제습효율 L/kWh</td><td>전기 1kWh로 제거하는 수분량</td><td>같은 시험 조건에서 비교. 큰 숫자가 같은 전기량으로 더 많은 물 제거</td></tr>
 <tr><td>소비전력 W</td><td>운전 중 전기를 쓰는 속도</td><td>낮은 W만으로 동일한 일을 더 적은 전기로 끝낸다고 결론 내리지 않음</td></tr></tbody></table></div>
 <p><a href="https://eep.energy.or.kr/certification/certi_view_145.aspx?no=283240186">공단에 등록된 쿠쿠 DH-YNL1652FEB 사례</a>에는 제습효율 2.47L/kWh, 정격제습능력 16.9L, 1시간소비전력량 285Wh가 따로 나옵니다. 이는 등록된 시험값을 읽는 예시이며 판매가격·실사용 성능 비교나 추천 순위가 아닙니다.</p>
+  <h3>서로 다른 물통 크기를 비교할 때</h3>
+  <p>카탈로그에서 물통의 전체 용량과 만수로 운전을 멈추는 기준이 구분돼 있는지 보세요. 만수 기준을 찾기 어렵다면 물통의 겉보기 크기만으로 연속 운전 시간을 정하지 않는 것이 좋습니다.</p>
 <h2 id="section-2">2. 목표가 같아야 효율 비교가 됩니다</h2>
 <p>가상의 동일 시험 조건에서 수분 10L를 제거하고 효율이 A제품 2L/kWh, B제품 2.5L/kWh라면 산술상 필요한 전기는 A 5kWh, B 4kWh입니다. 이 계산은 단위의 뜻을 설명할 뿐, 실제 방의 습기 유입과 온도 변화까지 재현하지 않습니다.</p>
   <GuideComparison title="물 10L를 제거하는 데 필요한 전력량" unit="kWh" rows={[["A · 제습효율 2L/kWh",5],["B · 제습효율 2.5L/kWh",4]]} note="같은 시험 조건에서 효율이 높은 B가 1kWh 덜 씁니다. 실제 방에서 측정한 값은 아닙니다." />
@@ -56,6 +58,13 @@ const sources = [
     <li><label><input type="checkbox" autocomplete="off" /><span>필터 청소와 물통 관리는 해당 모델의 방법을 따릅니다.</span></label></li>
   </GuideChecklist>
 <h3>소음이 낮은 모드가 전기도 적게 쓸까요?</h3><p>순간 전력이 낮아도 필요한 제습 시간이 늘 수 있습니다. 같은 목표 습도에 도달한 후의 누적 사용량으로 비교해야 합니다. 일률적인 평형별 용량표·절감률 대신 이 비교 기준을 사용하세요.</p>
+<h2 id="guide-faq">제습기 용량과 전기료 자주 묻는 질문</h2>
+<h3>물통을 두 번 비우면 제습량도 두 배인가요?</h3>
+<p>비운 횟수만으로는 알 수 없습니다. 처음에 남은 물과 마지막에 남긴 물을 함께 봐야 합니다. 가령 빈 통으로 시작해 2L씩 두 번 버리고 끝날 때 0.5L가 남았다면 모인 물은 4.5L입니다. 이때 3kWh를 썼다면 집에서 관찰한 값은 1kWh당 1.5L입니다. 시험실 효율과 같은 뜻은 아닙니다.</p>
+<h3>빨래가 많은 날의 수치를 기준으로 제품을 사도 될까요?</h3>
+<p>일상 제습이 목적인지 실내 건조가 주된 목적인지에 따라 다릅니다. 빨래를 널지 않은 날과 널었던 날을 분리하고 각 조건에서 목표 습도까지 걸린 시간과 사용량을 적어 보세요.</p>
+<h3>효율이 높은데 물통이 작으면 어떤 점이 불편한가요?</h3>
+<p>집을 비우는 시간과 물통이 차는 시간을 비교하세요. 자동으로 멈춘 뒤 오랫동안 비울 수 없다면 하루 제습능력이 커도 원하는 시간에 운전하지 못합니다. 연속 배수는 설치 장소가 설명서 조건에 맞는 경우에만 고려합니다.</p>
   <div class="related-posts"><h2 id="section-6">이어 읽기</h2><div class="related-grid"><a class="related-item" href="/jeolryak/">생활비 절감 전체 안내</a><a class="related-item" href="/jeolryak/jeongi-nujin/">전기요금 구간 읽는 법</a></div></div>
 </div>
 </Layout>
