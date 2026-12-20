@@ -4,16 +4,16 @@ import { waterSpecs } from '../data/water-specs.mjs';
 ---
 <dialog id="purifier-gallery" aria-label="정수기 일러스트 확대">
   <div class="bar">
-    <strong>홈케어랩 일러스트</strong>
+    <strong role="status" data-position></strong>
     <form method="dialog"><button type="submit">닫기 ×</button></form>
   </div>
   <div class="stage" aria-live="polite" aria-atomic="true">
-    {products.map(({id,brand,model}, i) => {
+    {products.map(({id,brand,model}) => {
       const spec = waterSpecs[id];
       return <figure data-slide={id} hidden>
         <svg viewBox="0 0 160 180" aria-hidden="true"><use href={'#drawing-'+id} /></svg>
         <figcaption>
-          <small>{i+1} / {products.length} · {spec.color}</small>
+          <small>{spec.color} · 일러스트</small>
           <b>{brand} {spec.title}</b>
           <span>{model}</span>
           <p>폭 {spec.size[0]} · 깊이 {spec.size[1]} · 높이 {spec.size[2]} mm</p>
@@ -25,6 +25,7 @@ import { waterSpecs } from '../data/water-specs.mjs';
     <button type="button" data-step="-1">← 이전</button>
     <button type="button" data-step="1">다음 →</button>
   </div>
+  <button type="button" data-switch hidden>전체 모델 보기</button>
   <p>좌우로 넘겨보세요. 실제 제품은 공식 사진에서 확인하세요.</p>
 </dialog>
 <script>
@@ -32,18 +33,38 @@ import { waterSpecs } from '../data/water-specs.mjs';
   const dialog = document.querySelector<HTMLDialogElement>('#purifier-gallery')!;
   const stage = dialog.querySelector<HTMLElement>('.stage')!;
   const slides = [...dialog.querySelectorAll<HTMLElement>('[data-slide]')];
+  const position = dialog.querySelector<HTMLElement>('[data-position]')!;
+  const toggle = dialog.querySelector<HTMLButtonElement>('[data-switch]')!;
+  let chosen: HTMLElement[] = [];
+  let visible = slides;
   let current = 0;
   function show(index: number) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide,i) => slide.hidden = i !== current);
+    current = (index + visible.length) % visible.length;
+    slides.forEach(slide => slide.hidden = slide !== visible[current]);
+    position.textContent = (visible === slides ? '전체 모델' : '선택한 제품 비교') +
+      ' · ' + (current + 1) + '/' + visible.length;
   }
+  function setGroup(group: HTMLElement[], target: HTMLElement) {
+    visible = group;
+    toggle.hidden = chosen.length < 2;
+    toggle.textContent = group === slides ? '선택한 모델만 보기' : '전체 모델 보기';
+    show(Math.max(0, group.indexOf(target)));
+  }
+  toggle.addEventListener('click', () => {
+    setGroup(visible === slides ? chosen : slides, visible[current]);
+  });
   if (typeof dialog.showModal === 'function') {
     document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach(button => {
       const index = slides.findIndex(slide => slide.dataset.slide === button.dataset.zoom);
       if (index < 0) return;
       button.hidden = false;
       button.addEventListener('click', () => {
-        show(index);
+        const pressed = document.querySelectorAll<HTMLElement>('#model-compare [data-choice][aria-pressed="true"]');
+        const ids = new Set(Array.from(pressed, el => el.dataset.choice));
+        chosen = slides.filter(slide => ids.has(slide.dataset.slide));
+        // Opening an unselected card must still show that exact model.
+        const target = slides[index];
+        setGroup(chosen.length >= 2 && chosen.includes(target) ? chosen : slides, target);
         dialog.showModal();
         dialog.scrollTop = 0;
       });
@@ -84,10 +105,13 @@ import { waterSpecs } from '../data/water-specs.mjs';
   .bar:first-child{position:sticky;top:-14px;background:white;z-index:1;padding-block:5px}
   button{cursor:pointer;font:inherit;font-weight:700;min-height:44px;border-radius:10px;padding:6px 14px;border:1px solid #c6d9cf;background:#fff;color:#215d4e}
   button[data-step]{flex:1;background:#205948;color:white;border:none}
+  button[data-switch]{width:100%;margin-top:8px;background:#edf6f2}
+  [data-position]{font-size:clamp(.86rem,4vw,1rem)}
+  form{flex-shrink:0}
   .stage{text-align:center;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
   figure{margin:6px 0 16px}
   figure[hidden]{display:none}
-  svg{display:block;width:100%;height:clamp(175px,43vh,390px);height:clamp(175px,43dvh,390px);background:linear-gradient(145deg,#f4f7f5,#e4ede9);border-radius:12px;margin-bottom:12px}
+  svg{display:block;width:100%;height:36vh;height:clamp(145px,94dvh - 368px,390px);background:linear-gradient(145deg,#f4f7f5,#e4ede9);border-radius:12px;margin-bottom:12px}
   b,span{display:block}
   b{font-size:1.13rem;line-height:1.6}
   span,small,p{font-size:.84rem;color:#49645c}
@@ -95,7 +119,7 @@ import { waterSpecs } from '../data/water-specs.mjs';
   dialog>p{font-size:.76rem}
   @media(max-height:480px) and (orientation:landscape){
     figure{display:flex;align-items:center;gap:10px}
-    svg{width:42%;height:40dvh;margin:0}
+    svg{width:42%;height:clamp(92px,94dvh - 212px,180px);margin:0}
     figcaption{flex:1}
     dialog>p{display:none}
   }
