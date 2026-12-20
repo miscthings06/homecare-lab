@@ -26,7 +26,7 @@ test('arithmetic tools and editorial lists no longer claim invented market evide
 test('every built page has one heading, unique IDs and existing internal resources',built,()=>{
   const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(resolve(dir,x.name)):[resolve(dir,x.name)]);
   const pages=walk(resolve('dist')).filter(p=>p.endsWith('.html'));
-  assert.equal(pages.length,80);
+  assert.equal(pages.length,88);
   for(const file of pages){
     const html=read(file);
     assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,file);

@@ -1,0 +1,171 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Links from '../../components/ApplianceLinks.astro';
+import Gallery from '../../components/PurifierGallery.astro';
+import Diagram from '../../components/ApplianceDiagram.astro';
+import { categories, checked } from '../../data/appliances.mjs';
+export function getStaticPaths(){
+  return categories.map(c=>({params:{device:c.slug},props:{c}}));
+}
+const {c}=Astro.props;
+const money = (n:number)=>n.toLocaleString('ko-KR')+'원';
+const items=c.models.map((m,i)=>({...m,id:c.slug+i,model:m.id,color:'비교용 도식',detail:m.spec}));
+const lg=items[0].brand==='LG전자';
+---
+<Layout title={c.name+' 렌탈 vs 구매 | 3년·6년 비교'} description={c.question+' '+items[0].brand+' '+c.name+' 3종의 공식 가격과 사양을 확인하고 직접 관리하거나 방문 관리를 받을 때의 비용을 계산하세요.'}>
+<div class="container lab">
+<a href="/calculator/">생활비 계산기</a> / 가전 비교
+<Links/>
+<header><small>{items[0].brand} 3종 · 공식 자료 확인 {checked}</small>
+<h1>{c.name} 렌탈 vs 구매</h1>
+<h2>{c.question}</h2><p>{c.tip}</p></header>
+<section id="model-compare">
+<h2>비교할 모델 선택</h2>
+<p>2~3개를 고르세요. 선택한 모델의 그림을 확대하면 그 모델끼리 넘겨볼 수 있어요. <a href="#results">비용표 바로 보기 ↓</a></p>
+<div class="filters"><label>구매 예산 (만원)<input id="budget" type="number" min="0" step="any" placeholder="예: 150" inputmode="decimal"/></label>
+{c.slug==='air'&&<label>사용할 공간 (평)<input id="area" type="number" min="0" step="any" placeholder="예: 12" inputmode="decimal"/></label>}
+<span role="status" id="fit"></span></div>
+<div class="cards">
+{items.map((m,i)=><article data-area={m.area}>
+<Diagram slug={c.slug} i={i} id={m.id} area={m.area}/>
+<div class="info"><strong>{m.title}</strong><small>{m.model}</small>
+<p>{m.spec}</p><span>구매 {money(m.buy)}<br/>월 {money(m.monthly)} · {m.term}개월</span></div>
+<button data-choice={m.id} aria-pressed={i<2?'true':'false'} aria-label={m.title+' 비교'}>{i<2?'✓ 선택됨':'비교 추가'}</button>
+<button data-zoom={m.id} hidden aria-label={m.title+' 그림 확대'}>그림 확대</button>
+<div class="sources"><a href={m.photo} target="_blank" rel="noopener">공식 사진·렌탈 ↗</a><a href={m.purchase} target="_blank" rel="noopener">구매가 ↗</a></div>
+</article>)}
+</div>
+<small>그림은 기능을 구분하는 도식으로 실제 외형·색상·크기 비율과 다릅니다.</small>
+<Gallery category={c.name} items={items}/>
+<noscript>모델 선택과 비용 계산은 자바스크립트를 켜 주세요.</noscript>
+<h2>3년·6년 비용 비교</h2>
+<p>구매 관리 방식은 아래에서 바꿀 수 있어요. 미확인 금액이 있으면 소계로 표시하고 유불리를 판정하지 않습니다.</p>
+<div class="filters"><label>구매 후 관리<select id="mode"><option value="self">직접 관리</option><option value="visit">방문 관리</option></select></label>
+<a href="#quotes">내 견적 입력 ↓</a></div>
+<div id="results" aria-live="polite"></div>
+<div class="guide"><b>금액은 어떻게 읽나요?</b>
+<p>{lg?'LG전자 기준가와 6년 구독 가정입니다. 표시 월 구독료는 케어 유형과 주기에 따라 달라집니다.':'쿠쿠 공식몰 일시불 가격과 제품 상세의 기본 렌탈료 기준입니다. 특가·면제·관리 옵션에 따라 목록 가격과 다를 수 있습니다.'} 카드 할인과 사은품은 제외했습니다.</p>
+<p>렌탈 = 월 요금 × 사용 개월(계약 기간까지만) + 기간별 추가비. 구매 = 일시불 + 연 관리비 × 사용 연수 + 구매 부대비. 사용 종료 시 정산하는 경우를 가정하며 중고 잔존가치는 빼지 않습니다.</p></div>
+<h2 id="quotes">내 견적과 미확인 비용</h2>
+<p>금액은 원 단위입니다. 무료 또는 포함이면 0을 입력하세요. {c.care} 등 별도 비용은 구매와 렌탈 양쪽에 빠짐없이 넣으세요. 방문 서비스는 실제 가입이 가능한 경우에만 비교하세요.</p>
+<form id="estimate-form">
+{items.map(m=><details data-id={m.id}>
+<summary>{m.title} · {m.model}</summary>
+<div class="fields">
+{[['buy','구매가',m.buy],['monthly','월 렌탈료',m.monthly],['term','계약 기간 (개월)',m.term],['extra','구매 설치·배송 등 일회비'],['self','직접 관리 연간 총액'],['visit','방문 관리 연간 총액'],['r3','3년 렌탈 추가비 합계'],['r6','6년 렌탈 추가비 합계']].map(([key,label,value])=><label>{label}<input name={String(key)} type="number" inputmode="numeric" min={key==='term'?1:0} max={key==='term'?240:1000000000} step="1" placeholder="미확인" value={value} required={value!==undefined}/></label>)}
+</div><p>렌탈 추가비는 해당 시점까지의 설치·소모품·관리비와 해지 정산금 또는 만기 이후 사용비를 합친 금액입니다. 6년 칸에는 3년 해지비를 더하지 마세요.</p></details>)}
+<div class="filters"><button type="reset">견적 초기화</button><a href="#results">결과 다시 보기 ↑</a></div></form>
+</section></div></Layout>
+<script>
+import {compare,matches} from '../../lib/appliance-cost.mjs';
+const root=document.querySelector<HTMLElement>('#model-compare')!;
+const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+const quotes=[...root.querySelectorAll<HTMLDetailsElement>('details')];
+const mode=root.querySelector<HTMLSelectElement>('#mode')!;
+const results=root.querySelector<HTMLElement>('#results')!;
+const won=(v:number)=>v.toLocaleString('ko-KR')+'원';
+function render(){
+  const budget=root.querySelector<HTMLInputElement>('#budget')!;
+  const area=root.querySelector<HTMLInputElement>('#area');
+  const valid=budget.validity.valid&&(!area||area.validity.valid);
+  const active=buttons.map(b=>b.getAttribute('aria-pressed')==='true');
+  const count=active.filter(Boolean).length;
+  let hits=0;
+  const table=document.createElement('table');
+  function row(values:string[],heading=false){
+    const tr=table.insertRow();
+    for(const v of values){
+      const cell=document.createElement(heading?'th':'td');
+      cell.innerText=v;
+      tr.append(cell);
+    }
+  }
+  const columns:string[][]=[];
+  buttons.forEach((b,i)=>{
+    const card=b.closest('article')!;
+    const form=quotes[i];
+    form.hidden=!active[i];
+    b.disabled=count===1&&active[i];
+    b.textContent=active[i]?'✓ 선택됨':'비교 추가';
+    const num=(name:string)=>form.querySelector<HTMLInputElement>('[name="'+name+'"]')!.valueAsNumber;
+    const buy=num('buy'), monthly=num('monthly'),term=num('term');
+    const fit=valid&&(budget.value!==''||area?.value)&&Number.isFinite(buy)&&matches(
+      {buy,area:Number(card.dataset.area)},budget.value===''?Infinity:budget.valueAsNumber*10000,area?.valueAsNumber);
+    card.classList.toggle('match',!!fit);
+    if(fit) hits++;
+    if(!active[i])return;
+    const col=[card.querySelector('strong')!.innerText,card.querySelector('p')!.innerText];
+    for(const y of [3,6]){
+      const rentalExtra=num('r'+y);
+      const annual=num(mode.value);
+      const extra=num('extra');
+      const invalid=['buy','monthly','term','extra',mode.value,'r'+y].some(key=>!form.querySelector<HTMLInputElement>('[name="'+key+'"]')!.validity.valid);
+      if(invalid){col.push('입력 확인','입력 확인','금액·개월 확인');continue;}
+      const {rent,purchase,delta}=compare({buy,monthly,term,annual:Number.isFinite(annual)?annual:null,extra:Number.isFinite(extra)?extra:null,rentalExtra:Number.isFinite(rentalExtra)?rentalExtra:null},y);
+      const months=12*y;
+      col.push(won(rent)+(Number.isFinite(rentalExtra)?'':'\n소계 · '+(months<term?'해지 등 미확인':months>term?'만기 후 등 미확인':'추가비 미확인')),
+      won(purchase)+(Number.isFinite(annual)&&Number.isFinite(extra)?'':'\n소계 · '+(!Number.isFinite(annual)?'관리비 미확인':'부대비 미확인')),
+      delta===null?'비용 입력 필요':delta===0?'같은 비용':(delta>0?'구매':'렌탈')+' 유리\n'+won(Math.abs(delta)));
+    }
+    columns.push(col);
+  });
+  root.querySelector('#fit')!.textContent=!valid?'조건을 확인하세요':budget.value||area?.value?'조건 충족 '+hits+'개 · 입력 구매가 기준':'';
+  ['모델','특징','3년 렌탈','3년 구매','3년 차이','6년 렌탈','6년 구매','6년 차이'].forEach((label,i)=>row([label,...columns.map(col=>col[i])],!i));
+  results.replaceChildren(table);
+}
+buttons.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));render()});
+root.oninput=render;
+const estimate=root.querySelector<HTMLFormElement>('#estimate-form')!;
+estimate.onreset=()=>requestAnimationFrame(render);
+estimate.onsubmit=e=>e.preventDefault();
+render();
+</script>
+<style>
+.lab{max-width:990px;padding-block:24px 70px;color:#203c36}
+.lab a{color:#205948;font-weight:700}
+header,.guide{background:#eaf3ee;padding:22px;border-radius:16px}
+.lab h1{font-size:clamp(1.45rem,4vw,2.3rem);margin:6px 0 18px;line-height:1.35}
+.lab h2{font-size:1.22rem;margin:28px 0 6px}
+header h2{margin-top:0!important;font-size:1.05rem!important}
+.lab p{margin:6px 0;line-height:1.7;word-break:keep-all}
+.lab small{display:block;font-size:.82rem;color:#46665e;overflow-wrap:anywhere}
+.cards,.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+article,details{border-radius:15px;border:1px solid #cbdcd6;background:white;padding:14px}
+article{display:grid;gap:7px;grid-template-rows:auto 1fr auto auto auto;position:relative}
+article.match:before{content:'조건 충족';position:absolute;top:10px;left:10px;background:#ffe1a0;padding:3px 9px;border-radius:7px;font-size:.8rem;color:#523b12}
+article:has([aria-pressed=true]){border-color:#205948;box-shadow:inset 0 0 0 1px #205948}
+.info{font-size:.92rem}
+.info strong{font-size:1.04rem}
+.filters,.sources{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
+.sources{justify-content:space-between;margin:0;font-size:.83rem}
+.sources a{padding:7px 0}
+label{display:grid;gap:4px;font-size:.86rem;min-width:0;font-weight:bold}
+input,select,.lab button{background:white;border:1px solid #aec7bb;border-radius:10px;min-height:44px;color:#205948;font-size:16px;padding:7px 9px;min-width:0;width:100%}
+.filters label{width:165px;max-width:100%}
+.lab button{font-weight:bold;cursor:pointer}
+.lab button[aria-pressed=true]{background:#205948;color:white}
+.filters button{width:auto}
+#model-compare{padding:12px 0;scroll-margin-top:80px}
+#results,#quotes{scroll-margin-top:100px}
+#results{overflow-x:auto;margin-bottom:16px}
+#results :global(table){width:100%;table-layout:fixed;border-collapse:collapse;background:white;font-size:clamp(.8rem,2vw,1rem)}
+#results :global(td),#results :global(th){text-align:center;padding:12px 3px;border:1px solid #dae6df;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
+#results :global(th){background:#205948;color:white}
+#results :global(tr:nth-child(3n+2) td){background:#eff5f1}
+#results :global(tr>:first-child){width:16%;font-weight:bold}
+.guide,details p{font-size:.89rem}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:680px){
+.lab{padding-inline:10px}
+.cards{grid-template-columns:1fr}
+article{grid-template-columns:36% 1fr;grid-template-rows:auto auto auto;align-items:center}
+.sources{grid-column:1/-1;justify-content:space-around}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.filters label{width:46%}
+.lab button{font-size:.88rem;padding:6px}
+#results :global(table){font-size:clamp(11px,3.25vw,14px);font-variant-numeric:tabular-nums}
+#results :global(td),#results :global(th){padding:10px 1px}
+header,.guide{padding:14px}
+}
+</style>

@@ -1,4 +1,5 @@
 ---
+import ApplianceLinks from '../components/ApplianceLinks.astro';
 import Layout from '../layouts/Layout.astro';
 import { buildArticleCatalog, articleTopics } from '../lib/article-catalog.mjs';
 
@@ -43,6 +44,11 @@ const sections = articleTopics.filter(topic => topic.key in topicPicks).map(topi
     </div>
   </section>
 
+  <section class="container" id="appliances" style="padding-top:24px;scroll-margin-top:90px">
+    <h2>가전 렌탈·구매 비교</h2>
+    <p>모델을 골라 사양과 3년·6년 비용을 비교하세요.</p>
+    <ApplianceLinks/>
+  </section>
   <section class="editorial-section container" aria-labelledby="featured-heading">
     <div class="section-heading"><div><p class="eyebrow">결정 전에 읽어보세요</p><h2 id="featured-heading">지금 필요한 생활비 가이드</h2></div><a class="action-button action-outline all-articles-button" href="/guides/">전체 {articles.length}편 보기 <span aria-hidden="true">→</span></a></div>
     <div class="featured-grid">

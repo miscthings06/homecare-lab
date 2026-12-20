@@ -1,22 +1,26 @@
 ---
-import { products } from '../data/water-products.mjs';
+import { products as water } from '../data/water-products.mjs';
 import { waterSpecs } from '../data/water-specs.mjs';
+const { items, category = '정수기' } = Astro.props;
+const products = items ?? water.map(({id,brand,model}) => {
+  const {title,color,size} = waterSpecs[id];
+  return {id,brand,model,title,color,detail:`폭 ${size[0]} · 깊이 ${size[1]} · 높이 ${size[2]} mm`};
+});
 ---
-<dialog id="purifier-gallery" aria-label="정수기 일러스트 확대">
+<dialog id="purifier-gallery" aria-label={category+' 일러스트 확대'}>
   <div class="bar">
     <strong role="status" data-position></strong>
     <form method="dialog"><button type="submit">닫기 ×</button></form>
   </div>
   <div class="stage" aria-live="polite" aria-atomic="true">
-    {products.map(({id,brand,model}) => {
-      const spec = waterSpecs[id];
+    {products.map(({id,brand,model,title,color,detail}) => {
       return <figure data-slide={id} hidden>
         <svg viewBox="0 0 160 180" aria-hidden="true"><use href={'#drawing-'+id} /></svg>
         <figcaption>
-          <small>{spec.color} · 일러스트</small>
-          <b>{brand} {spec.title}</b>
+          <small>{color} · 일러스트</small>
+          <b>{brand} {title}</b>
           <span>{model}</span>
-          <p>폭 {spec.size[0]} · 깊이 {spec.size[1]} · 높이 {spec.size[2]} mm</p>
+          <p>{detail}</p>
         </figcaption>
       </figure>;
     })}

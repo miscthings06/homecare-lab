@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { categories, checked } from './src/data/appliances.mjs';
 import { readFileSync } from 'node:fs';
 
 // Substantive changes only: guide rewrite 8d3a9de, calculator price review 18b334a.
@@ -9,6 +10,7 @@ const modified = new Map(guides.map(({ path }) => [
   path.replace(/^src\/pages/, '').replace(/\.astro$/, '/'), '2026-12-20',
 ]));
 modified.set('/calculator/water-purifier/', '2026-12-21');
+for (const {slug} of categories) modified.set('/calculator/'+slug+'/', checked);
 for (const page of ['about', 'contact', 'privacy', 'terms', 'affiliate-disclosure', 'disclaimer', 'sitemap']) {
   modified.set(`/${page}/`, '2026-12-21');
 }

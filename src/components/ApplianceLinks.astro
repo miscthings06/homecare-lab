@@ -1,0 +1,13 @@
+---
+import { categories } from '../data/appliances.mjs';
+---
+<nav class="appliances" aria-label="가전별 렌탈 구매 비교">
+  <a href="/calculator/water-purifier/#model-compare" aria-current={Astro.url.pathname.includes('water-purifier')?'page':undefined}>정수기</a>
+  {categories.map(c=><a href={'/calculator/'+c.slug+'/'} aria-current={Astro.url.pathname==='/calculator/'+c.slug+'/'?'page':undefined}>{c.name}</a>)}
+</nav>
+<style>
+.appliances{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 26px}
+.appliances a{display:grid;place-items:center;background:white;border:1px solid #bed4cb;color:#1e564b;border-radius:10px;font-size:.94rem;text-decoration:none;font-weight:700;min-height:46px}
+.appliances a:hover,.appliances a[aria-current]{background:#205948;color:white}
+@media(max-width:720px){.appliances{grid-template-columns:repeat(3,1fr);gap:5px}.appliances a{font-size:clamp(12px,3.6vw,15px)}}
+</style>
