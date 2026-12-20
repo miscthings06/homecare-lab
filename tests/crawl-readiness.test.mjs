@@ -35,6 +35,16 @@ test('sitemap contains every indexable built page and excludes noindex pages', b
   assert.deepEqual([...urls].sort(), expected.sort());
 });
 
+test('sitemap dates reflect substantive guide and calculator changes, not deployment time', built, () => {
+  const xml = readFileSync('dist/sitemap-0.xml', 'utf8');
+  const dates = new Map([...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(.*?)<\/lastmod>/g)]
+    .map(([, url, date]) => [new URL(url).pathname, date.slice(0, 10)]));
+  for (const path of ['/calculator/water-purifier/', '/rental/rental-vs-purchase/', '/bumonim-homecare/']) {
+    assert.equal(dates.get(path), '2026-12-20', path);
+  }
+  assert.ok(!dates.has('/about/'));
+});
+
 test('error template remains explicitly noindex and omits active Google ads', built, () => {
   const html = readFileSync('dist/404.html', 'utf8');
   assert.ok(html.includes('content="noindex, follow"'));

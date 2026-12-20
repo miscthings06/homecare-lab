@@ -1,9 +1,22 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readFileSync } from 'node:fs';
+
+// Substantive changes only: guide rewrite 8d3a9de, calculator price review 18b334a.
+// Update individual paths on later revisions; never use the build clock.
+const guides = JSON.parse(readFileSync(new URL('./docs/guide-depth-revisions.json', import.meta.url), 'utf8'));
+const modified = new Map(guides.map(({ path }) => [
+  path.replace(/^src\/pages/, '').replace(/\.astro$/, '/'), '2026-12-20',
+]));
+modified.set('/calculator/water-purifier/', '2026-12-20');
 
 export default defineConfig({
   site: 'https://www.homecare-lab.co.kr',
   integrations: [sitemap({
+    serialize(item) {
+      const lastmod = modified.get(new URL(item.url).pathname);
+      return lastmod ? { ...item, lastmod } : item;
+    },
     filter: (page) => ![
       'https://www.homecare-lab.co.kr/jeolryak/tv-jeongi/',
       'https://www.homecare-lab.co.kr/jeolryak/naengjangg-jeongi/',
