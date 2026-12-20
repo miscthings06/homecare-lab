@@ -2,12 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import WaterComparison from '../../components/WaterComparison.astro';
 import WaterModelPicker from '../../components/WaterModelPicker.astro';
+import WaterSideBySide from '../../components/WaterSideBySide.astro';
 ---
 <Layout title="정수기 렌탈 vs 구매 총비용 계산기" description="코웨이·LG·쿠쿠·SK매직 공식 정수기 가격과 조건을 확인하세요. 미확인 구매가·관리비는 내 견적으로 입력하고 초기 할인과 만기 총액을 비교합니다.">
   <div class="container tool-page">
     <nav aria-label="현재 위치"><a href="/">홈</a> / <a href="/calculator/">계산기</a> / 정수기 비교</nav>
     <h1>정수기 렌탈·구매 계산기</h1>
-    <p>모델을 선택하고 렌탈과 구매의 3년·6년 예상 지출을 비교하세요.</p>
+    <p>3년·6년 렌탈과 구매 비용을 비교하세요. <a href="#model-picker">한 모델만 계산하기 ↓</a></p>
+    <WaterSideBySide />
     <WaterModelPicker />
     <details id="advanced-water-tool" class="advanced-tool">
       <summary>상세 견적 계산기 · 브랜드 가격표</summary>

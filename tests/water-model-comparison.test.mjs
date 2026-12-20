@@ -2,10 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { products } from '../src/data/water-products.mjs';
+import { waterSpecs } from '../src/data/water-specs.mjs';
 import { getPriceReview } from '../src/data/water-price-reviews.mjs';
 import { compareRecordedModel, modelFields, unconfirmedExitLabel } from '../src/lib/water-model-comparison.mjs';
 const model = id => products.find(item => item.id === id);
 const keys = product => modelFields(product).map(item => item.key);
+
+test('side-by-side comparison covers each priced variant, photo and both horizons', {skip: !existsSync('dist/index.html')}, () => {
+  const html = readFileSync('dist/calculator/water-purifier/index.html','utf8');
+  assert.deepEqual(Object.keys(waterSpecs).sort(), products.map(p => p.id).sort());
+  assert.equal(new Set(Object.values(waterSpecs).map(p => p.photo)).size, 5);
+  assert.ok(html.includes('id="model-compare"'));
+  for (const p of products) {
+    const spec = waterSpecs[p.id];
+    assert.ok(html.includes('data-choice="' + p.id + '"'));
+    assert.ok(html.includes('href="' + spec.photo + '"'));
+    assert.equal(spec.size.length, 3);
+    assert.ok(spec.size.every(n => Number.isInteger(n) && n > 0));
+    for (const key of ['36rent','36buy','72rent','72buy']) {
+      assert.ok(html.includes('data-col="' + p.id + '" data-cost="' + key + '"'));
+    }
+  }
+});
 
 test('partial amounts distinguish unknowns from zero and balance at the stated threshold', () => {
   const coway = model('coway-icon3');

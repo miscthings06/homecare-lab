@@ -5,7 +5,7 @@ const money = (n) => `${n.toLocaleString('ko-KR')}원`;
 const examples = [...products].sort((a, b) => Number(b.id === 'lg-wd520awb') - Number(a.id === 'lg-wd520awb'));
 ---
 <section id="model-picker" class="picker" aria-labelledby="model-picker-title">
-  <h2 id="model-picker-title">어떤 모델을 비교할까요?</h2>
+  <h2 id="model-picker-title">한 모델의 렌탈과 구매 비교</h2>
   <p>모델을 고르면 입력 없이 확인된 3년·6년 비용부터 보여드려요.</p>
   <div class="model-cards" role="group" aria-label="정수기 모델 선택">
     {examples.map(product => <button type="button" data-model-pick={product.id} aria-pressed="false" aria-controls="model-costs" disabled>

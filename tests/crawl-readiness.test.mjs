@@ -39,7 +39,8 @@ test('sitemap dates reflect substantive guide and calculator changes, not deploy
   const xml = readFileSync('dist/sitemap-0.xml', 'utf8');
   const dates = new Map([...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(.*?)<\/lastmod>/g)]
     .map(([, url, date]) => [new URL(url).pathname, date.slice(0, 10)]));
-  for (const path of ['/calculator/water-purifier/', '/rental/rental-vs-purchase/', '/bumonim-homecare/']) {
+  assert.equal(dates.get('/calculator/water-purifier/'), '2026-12-21');
+  for (const path of ['/rental/rental-vs-purchase/', '/bumonim-homecare/']) {
     assert.equal(dates.get(path), '2026-12-20', path);
   }
   assert.equal(dates.get('/about/'), '2026-12-21');
