@@ -17,6 +17,7 @@ test('side-by-side comparison covers each priced variant, photo and both horizon
     const spec = waterSpecs[p.id];
     assert.ok(html.includes('data-choice="' + p.id + '"'));
     assert.ok(html.includes('href="' + spec.photo + '"'));
+    assert.ok(html.includes('data-illustration="' + p.id + '"'));
     assert.equal(spec.size.length, 3);
     assert.ok(spec.size.every(n => Number.isInteger(n) && n > 0));
     for (const key of ['36rent','36buy','72rent','72buy']) {
