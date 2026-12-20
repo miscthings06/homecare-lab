@@ -4,18 +4,18 @@ import { readFileSync, existsSync } from 'node:fs';
 import { products } from '../src/data/water-products.mjs';
 import { priceReviews, getPriceReview, priceReviewAttemptedAt } from '../src/data/water-price-reviews.mjs';
 const read = path => readFileSync(path, 'utf8');
-const today = '2026-12-01T12:00:00+09:00';
+const today = '2026-12-20T12:00:00+09:00';
 
-test('successful price checks and blocked rechecks retain different dates', () => {
-  assert.equal(priceReviewAttemptedAt, '2026-12-01');
+test('product prices and unavailable filter prices retain different dates', () => {
+  assert.equal(priceReviewAttemptedAt, '2026-12-20');
   assert.deepEqual(Object.keys(priceReviews).sort(), products.map(p => p.id).sort());
   for (const p of products) {
     const r = getPriceReview(p.id, today);
     assert.ok(r.note.length > 20);
-    assert.equal(r.checkedAt, p.brand === '쿠쿠' ? '2026-10-21' : '2026-12-01');
-    assert.equal(r.needsReview, p.brand === '쿠쿠');
+    assert.equal(r.checkedAt, '2026-12-20');
+    assert.equal(r.needsReview, false);
   }
-  assert.equal(getPriceReview('coway-icon3', '2027-01-02T00:00:00+09:00').needsReview, true);
+  assert.equal(getPriceReview('coway-icon3', '2027-01-21T00:00:00+09:00').needsReview, true);
   assert.equal(getPriceReview('coway-icon3', '2026-11-30T00:00:00+09:00').needsReview, true);
   assert.throws(() => getPriceReview('missing-model'));
   const unavailable = products[0].careEvidence.items.find(item => item.available === false);
@@ -50,10 +50,10 @@ test('cost guides use explicitly fictional arithmetic and scoped primary evidenc
 test('reviewed output keeps historic warnings, official links and disabled ad disclosures', { skip: !existsSync('dist/index.html') }, () => {
   const tool = read('dist/calculator/water-purifier/index.html');
   assert.ok(tool.includes('현재 필터 가격 재확인 필요'));
-  assert.ok(tool.includes('2026-12-01 가격 확인'));
-  assert.ok(tool.includes('2026-10-21 가격 확인 · 현재 조건 재확인 필요'));
+  assert.ok(tool.includes('2026-12-20 가격 확인'));
+  assert.ok(tool.includes('확인 당시 일시불 구매 일시품절'));
   assert.ok(/id="price-stale"[^>]*>/.test(tool));
-  assert.ok(!/id="price-stale"[^>]*hidden/.test(tool), 'historic-price warning must survive without JavaScript');
+  assert.equal(!/id="price-stale"[^>]*hidden/.test(tool), products.some(p => getPriceReview(p.id).needsReview));
   for (const path of ['about', 'affiliate-disclosure', 'privacy']) {
     const html = read(`dist/${path}/index.html`);
     assert.ok(html.includes('광고 코드를 비활성화'), path);

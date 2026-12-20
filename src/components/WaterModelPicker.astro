@@ -64,8 +64,8 @@ const examples = [...products].sort((a, b) => Number(b.id === 'lg-wd520awb') - N
       add(costs, 'dt', row.buy === null ? '구매 소계' : '구매 총비용'); add(costs, 'dd', money(row.buyBase));
       const used = ['purchase', 'annual', 'exit'+row.months, 'accrued'+row.months].some(key => inputs[key] != null);
       add(card, 'small', used ? '내 입력값 반영 · 예상 지출' : '공식 가격 기록 기준');
-      if (review.partialRecheck && row.months > active.purchaseCareMonths) {
-        add(card, 'p', review.partialRecheck.laterCareNote).classList.add('model-cost-warning');
+      if (review.availability) {
+        add(card, 'p', review.availability).classList.add('model-cost-warning');
       }
       if (row.difference !== null) {
         add(card, 'strong', row.difference === 0 ? '예상 지출 같음' : `${row.difference > 0 ? '구매가' : '렌탈이'} ${money(Math.abs(row.difference))} 적음`);

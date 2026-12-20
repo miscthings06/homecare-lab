@@ -1,0 +1,32 @@
+[
+  {
+    "path": "src/pages/bumonim-homecare.astro",
+    "sourceSha256": "794dcb9e8f9ff0c7da2b23e3d3f6f7eb459645e64ccc5adeb97523c9db8fb2de",
+    "previousSourceSha256": "646526731686f903c89ea752f409817cc70904507bca6c3d14f3d8d622806881",
+    "reviewDate": "2026년 12월 2일"
+  },
+  {
+    "path": "src/pages/isa-junbi/bumonim-isa-jeongeom.astro",
+    "sourceSha256": "38292164d74b70f3a3ad9421399a9814683a368da6b57953931da6301982e69b",
+    "previousSourceSha256": "04e7b722a0b8f4808b3868e887c0e94cc25b6cdddcd508d34a3dcb5bc58dd8d6",
+    "reviewDate": "2026년 12월 2일"
+  },
+  {
+    "path": "src/pages/rental/jeongsugi-filter-rental.astro",
+    "sourceSha256": "d2c37493febc1bd8743f42ca9006db404ee8b0007c33eda2b2b6fa0c2c2df2c5",
+    "previousSourceSha256": "966a5fd3cdac32ad4ad1fdf190df94faaa77c0a652bb4f6ec9ac05df5a77b55a",
+    "reviewDate": "2026년 12월 1일"
+  },
+  {
+    "path": "src/pages/rental/jeongsugi-rental.astro",
+    "sourceSha256": "4a7121f6f54ef1c763c2c6ae6e709139720d32d14cae0e8df8926448a9908099",
+    "previousSourceSha256": "49771e46b85d252e9febf88385aa4beaa9e10db1b4ee59cdf847878f68b4024e",
+    "reviewDate": "2026년 12월 2일"
+  },
+  {
+    "path": "src/pages/rental/rental-vs-purchase.astro",
+    "sourceSha256": "3bfdc4a729faa9a0e5bc5eb1551b044606a9a01c9209fd703a683766d6739463",
+    "previousSourceSha256": "5b80ce76daa54de11db6de0d285ba2b4648855d6a6716192fdf5d3d307762249",
+    "reviewDate": "2026년 12월 20일"
+  }
+]

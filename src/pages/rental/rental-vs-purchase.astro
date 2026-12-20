@@ -37,7 +37,7 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
   <div class="breadcrumb"><a href="/">홈</a><span>›</span><a href="/rental/">가전렌탈</a><span>›</span><strong>렌탈 vs 구매</strong></div>
   <h1 id="article-title">정수기 렌탈과 구매, 총비용으로 비교하는 방법</h1>
   <p class="article-lead">정수기 렌탈과 구매의 비용 차이는 중도 반납할 때의 정산액과 구매 후 관리에 드는 돈에 따라 달라집니다. 월 렌탈료와 제품값만 비교하지 말고, 사용 기간별 관리비와 계약을 끝낼 때 추가로 낼 금액을 함께 보세요.</p>
-  <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오후" reviewDate="2026년 12월 16일" author="홈케어랩 편집" reviewCriteria="LG 공식몰 공개 조건 재점검 및 36·72개월 총비용과 해지비 손익 기준 검산" sources={[...lg.sources, campaign]} sourceNote="공개 가격을 바탕으로 계산한 사례입니다. 직접 받은 견적이나 제품 사용 후기가 아닙니다. 전체 비교 기준은 2026년 12월 1일 공식 가격 기록이며, 12월 16일에는 공개 화면에서 확인 가능한 항목을 재점검했습니다." />
+  <ArticleInfoCard publishDate="2026년 6월 3일" publishTime="오후" reviewDate="2026년 12월 20일" author="홈케어랩 편집" reviewCriteria="LG 공식몰 공개 조건 재점검 및 36·72개월 총비용과 해지비 손익 기준 검산" sources={[...lg.sources, campaign]} sourceNote="공개 가격을 바탕으로 계산한 사례입니다. 직접 받은 견적이나 제품 사용 후기가 아닙니다. 공식몰의 구매·구독 가격과 1~84회차 케어십 요금을 확인했습니다." />
   <ArticleToc />
 
 
@@ -59,7 +59,7 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
     <li><strong>렌탈:</strong> 첫 {lg.promoMonths}회 월 {won(lg.promo)}, 이후 월 {won(lg.rental)}. <a href={lg.sources[1].url}>LG 공식 구독</a> · <a href={campaign.url}>1년 할인 적용 조건</a></li>
     <li><strong>구매:</strong> 제품 회원가 {won(lg.purchase)} + 자가관리 케어십 첫 {lg.purchaseCareMonths}회 월 {won(lg.purchaseCareMonthly)}, 이후 월 {won(lg.purchaseAnnual / 12)}. <a href={lg.sources[0].url}>LG 공식 구매·케어십</a></li>
   </ul>
-  <p><strong>{lgReview.comparisonBasis}</strong><br />{lgReview.partialRecheck!.confirmedNote} 카드·결합·포인트, 추가 설치비와 별도 만기 비용은 반영하지 않습니다.</p>
+  <p><strong>{lgReview.label}</strong><br />{lgReview.note} 카드·결합·포인트, 추가 설치비와 별도 만기 비용은 반영하지 않습니다.</p>
   <figure class="cost-chart" id="water-cost-chart" aria-labelledby="cost-chart-title">
     <figcaption>
       <span class="chart-brand">HOMECARE LAB　/　비용 비교</span>
@@ -80,7 +80,7 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
         ))}
         <div class="chart-note">
           {early ? <>해지비가 <b>{won(lgThree.equalExitFee)}</b>이면 두 지출이 같아요. 이보다 낮으면 렌탈, 높으면 구매가 유리해요.</> :
-            <>구매 케어십 37회차 이후 요금은 재확인하지 못해 {lgReview.checkedAt} 기록인 <b>월 {won(lg.purchaseAnnual / 12)}</b>을 적용했어요.</>}
+            <>공식 케어십 상세표의 37~84회차 요금 <b>월 {won(lg.purchaseAnnual / 12)}</b>을 적용했어요.</>}
         </div>
       </section>
     ))}
@@ -93,7 +93,7 @@ const quoteScript = `안녕하세요. 같은 정수기를 렌탈하거나 구매
     <tr><th scope="row">3년 (36개월)</th><td>{won(lgThree.accrued)} + 해지 추가비용<br /><small>{unconfirmedExitLabel}</small></td><td>{won(lgThree.buy)}</td><td>해지 추가비용이 {won(lgThree.equalExitFee)}일 때 동일</td></tr>
     <tr><th scope="row">6년 (72개월)</th><td>{won(lgSix.rent)}<br /><small>만기 납부액</small></td><td>{won(lgSix.buy)}</td><td>이 조건에선 렌탈 지출이 <strong>{won(Math.abs(lgSix.difference!))}</strong> 적음</td></tr>
   </tbody></table></div>
-  <p class="case-price-note">{lgReview.partialRecheck!.laterCareNote}</p>
+  <p class="case-price-note">{lgReview.availability} · 재입고 시 가격과 혜택을 다시 확인하세요.</p>
   <h3>3년 비교: 낸 돈과 해지할 때 낼 돈을 나눠 보세요</h3>
   <p>36회까지 낸 {won(lgThree.accrued)}은 해지 총액이 아닙니다. 위약금·회수비·할인 환수액 등 <strong>추가로 내는 돈만 합쳐서</strong> {won(lgThree.equalExitFee)}보다 낮으면 렌탈, 높으면 구매 지출이 적습니다. 실제 정산금은 견적이나 계약에 따라 달라집니다.</p>
   <h3>6년 비교: 37회차 이후의 관리요금을 확인하세요</h3>

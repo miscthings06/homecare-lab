@@ -18,7 +18,7 @@ export const products = [
       note: '2026-12-01 재확인: 6개월차 키트는 140,000원, 12개월차 키트 페이지는 판매중인 제품이 아니라고 표시됩니다. 160,000원은 2026-10-21 과거 기록입니다. 대체 부품·현재 가격 확인 전에는 반복 구매 예산을 산출하지 않습니다. 멤버십 요금·배송비도 별도 확인해야 합니다.',
     },
     rentalTotal: 2200800,
-    sources: [{ label: '코웨이 공식 가격', url: 'https://www.coway.com/product/detail?optno=2&prdno=1384' }],
+    sources: [{ label: '코웨이 공식 가격', url: 'https://www.coway.com/product/detail?prdno=1384' }],
     notes: '7년 약정·소유권 이전, 자가 필터 교체 6개월 기준. 자동이체 및 약정 할인 반영, 등록비 10만원 PRE-PASS 면제 조건. 조기 해지 시 면제액 환수 가능. 구매는 1년 무상 서비스 이후 관리비 별도 확인.',
     care: '구매 첫 12개월 무상 방문관리(4개월). 6개월차 키트 140,000원 재확인 · 12개월차 키트 판매 중 아님 · 이후 총관리비·대체 필터 견적 필요',
   },
@@ -42,12 +42,12 @@ export const products = [
     model: 'WD520AWB', option: '카밍 크림 화이트 · 냉온정 · 자가관리',
     purchase: 1410000, rental: 28900, promo: 14400, promoMonths: 12, term: 72,
     purchaseCareMonths: 36, purchaseCareMonthly: 5000, purchaseAnnual: 198000, purchaseCareVerifiedMonths: 84,
-    rentalTotal: 1906800, careCheckedAt: '2026-12-01',
+    rentalTotal: 1906800, careCheckedAt: '2026-12-20',
     sources: [
       { label: 'LG 공식 구매 가격', url: 'https://www.lge.co.kr/product/water-purifiers/wd520awb?modelId=MD09951827&pdpType=PURCHASE' },
       { label: 'LG 공식 구독 가격', url: 'https://www.lge.co.kr/product/care-solutions/water-purifiers/wd520awb?modelId=MD09951827&pdpType=SUBSCRIPTION' },
     ],
-    notes: '6년 계약·방문없음/자가관리 기준. 구매는 회원할인가이며 앱 쿠폰·결제일 할인 제외. 필수 케어십은 1~36회 월 5,000원, 37~84회 월 16,500원. 기본 설치 무료, 환경별 추가 비용 별도. 구매 총비용은 현재 회원가와 해당 케어십을 합산하므로 구독 페이지의 일시불 비교 금액과 다를 수 있습니다.',
+    notes: '6년 계약·방문없음/자가관리 기준. 구매는 회원할인가이며 앱 쿠폰·결제일 할인 제외. 필수 케어십은 1~36회 월 5,000원, 37~84회 월 16,500원. 기본 설치 무료, 환경별 추가 비용 별도. 구매 총비용은 확인일 회원가와 해당 케어십을 합산하므로 구독 페이지의 일시불 비교 금액과 다를 수 있습니다.',
     care: '구매 케어십: 첫 36개월 월 5,000원 → 37~84개월 월 16,500원',
   },
   {

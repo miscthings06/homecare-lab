@@ -88,8 +88,8 @@ test('official model guide publishes the same amounts, links directly to LG, and
   const review = getPriceReview('lg-wd520awb');
   assert.ok(guide.includes(review.comparisonBasis));
   assert.ok(calculator.includes(review.comparisonBasis));
-  assert.ok(guide.includes(review.partialRecheck.laterCareNote));
-  assert.ok(calculator.includes(review.partialRecheck.laterCareNote));
+  assert.ok(guide.includes(review.availability));
+  assert.ok(calculator.includes(review.availability));
   assert.ok(guide.includes(unconfirmedExitLabel));
   const chart = guide.split('id="water-cost-chart"')[1].split('</figure>')[0];
   assert.ok(chart.includes(unconfirmedExitLabel));
@@ -102,12 +102,13 @@ test('official model guide publishes the same amounts, links directly to LG, and
   }
 });
 
-test('partial recheck does not advance the whole-record date or stale cutoff', () => {
-  const review = getPriceReview('lg-wd520awb', '2027-01-03T00:00:00+09:00');
-  assert.equal(review.checkedAt, '2026-12-01');
-  assert.equal(review.partialRecheck.date, '2026-12-16');
-  assert.equal(review.needsReview, true);
-  assert.match(review.label, /2026-12-01 전체 비교 기준 · 2026-12-16 일부 재확인/);
+test('LG care and product rates have the same verification date', () => {
+  const review = getPriceReview('lg-wd520awb', '2026-12-20T12:00:00+09:00');
+  assert.equal(review.checkedAt, '2026-12-20');
+  assert.equal(model('lg-wd520awb').careCheckedAt, review.checkedAt);
+  assert.match(review.note, /16,500/);
+  assert.equal(review.needsReview, false);
+  assert.equal(getPriceReview('lg-wd520awb', '2027-01-21').needsReview, true);
 });
 
 test('homepage hero links straight to the official case without altering AdSense verification', {skip: !existsSync('dist/index.html')}, () => {
