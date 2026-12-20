@@ -4,7 +4,7 @@ const {id} = Astro.props;
 const dark = id === 'coway-icon2';
 const paint = (name:string) => 'url(#' + id + '-' + name + ')';
 ---
-<svg viewBox="0 0 160 180" aria-hidden="true" data-illustration={id} xmlns="http://www.w3.org/2000/svg">
+<svg id={'drawing-'+id} viewBox="0 0 160 180" aria-hidden="true" data-illustration={id} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id={id+'-metal'}>
       <stop stop-color="#535857"/><stop offset=".28" stop-color="#fefefe"/><stop offset=".52" stop-color="#c8caca"/><stop offset=".8" stop-color="#626766"/><stop offset="1" stop-color="#f8f8f7"/>

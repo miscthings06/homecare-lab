@@ -1,0 +1,102 @@
+---
+import { products } from '../data/water-products.mjs';
+import { waterSpecs } from '../data/water-specs.mjs';
+---
+<dialog id="purifier-gallery" aria-label="정수기 일러스트 확대">
+  <div class="bar">
+    <strong>홈케어랩 일러스트</strong>
+    <form method="dialog"><button type="submit">닫기 ×</button></form>
+  </div>
+  <div class="stage" aria-live="polite" aria-atomic="true">
+    {products.map(({id,brand,model}, i) => {
+      const spec = waterSpecs[id];
+      return <figure data-slide={id} hidden>
+        <svg viewBox="0 0 160 180" aria-hidden="true"><use href={'#drawing-'+id} /></svg>
+        <figcaption>
+          <small>{i+1} / {products.length} · {spec.color}</small>
+          <b>{brand} {spec.title}</b>
+          <span>{model}</span>
+          <p>폭 {spec.size[0]} · 깊이 {spec.size[1]} · 높이 {spec.size[2]} mm</p>
+        </figcaption>
+      </figure>;
+    })}
+  </div>
+  <div class="bar">
+    <button type="button" data-step="-1">← 이전</button>
+    <button type="button" data-step="1">다음 →</button>
+  </div>
+  <p>좌우로 넘겨보세요. 실제 제품은 공식 사진에서 확인하세요.</p>
+</dialog>
+<script>
+  import { swipeStep } from '../lib/purifier-swipe.mjs';
+  const dialog = document.querySelector<HTMLDialogElement>('#purifier-gallery')!;
+  const stage = dialog.querySelector<HTMLElement>('.stage')!;
+  const slides = [...dialog.querySelectorAll<HTMLElement>('[data-slide]')];
+  let current = 0;
+  function show(index: number) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide,i) => slide.hidden = i !== current);
+  }
+  if (typeof dialog.showModal === 'function') {
+    document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach(button => {
+      const index = slides.findIndex(slide => slide.dataset.slide === button.dataset.zoom);
+      if (index < 0) return;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        show(index);
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    });
+  }
+  dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b =>
+    b.addEventListener('click', () => show(current + Number(b.dataset.step))));
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(current + (e.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  let start: PointerEvent | null = null;
+  stage.addEventListener('pointerdown', e => {
+    start = e.isPrimary && e.button === 0 ? e : null;
+    if (start) stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointerup', e => {
+    if (start?.pointerId !== e.pointerId) return;
+    const step = swipeStep(e.clientX - start.clientX, e.clientY - start.clientY);
+    start = null;
+    if (step) show(current + step);
+  });
+  stage.addEventListener('pointercancel', () => start = null);
+  dialog.addEventListener('close', () => start = null);
+</script>
+<style>
+  :global(html:has(#purifier-gallery[open])){overflow:hidden}
+  dialog{width:min(460px,94vw);max-width:none;max-height:94vh;max-height:94dvh;margin:auto;border:none;border-radius:18px;padding:14px;background:#fff;color:#183e36;overscroll-behavior:contain}
+  dialog::backdrop{background:rgba(12,31,26,.68)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .bar:first-child{position:sticky;top:-14px;background:white;z-index:1;padding-block:5px}
+  button{cursor:pointer;font:inherit;font-weight:700;min-height:44px;border-radius:10px;padding:6px 14px;border:1px solid #c6d9cf;background:#fff;color:#215d4e}
+  button[data-step]{flex:1;background:#205948;color:white;border:none}
+  .stage{text-align:center;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+  figure{margin:6px 0 16px}
+  figure[hidden]{display:none}
+  svg{display:block;width:100%;height:clamp(175px,43vh,390px);height:clamp(175px,43dvh,390px);background:linear-gradient(145deg,#f4f7f5,#e4ede9);border-radius:12px;margin-bottom:12px}
+  b,span{display:block}
+  b{font-size:1.13rem;line-height:1.6}
+  span,small,p{font-size:.84rem;color:#49645c}
+  p{text-align:center;margin:8px 0 0;line-height:1.45;word-break:keep-all}
+  dialog>p{font-size:.76rem}
+  @media(max-height:480px) and (orientation:landscape){
+    figure{display:flex;align-items:center;gap:10px}
+    svg{width:42%;height:40dvh;margin:0}
+    figcaption{flex:1}
+    dialog>p{display:none}
+  }
+</style>

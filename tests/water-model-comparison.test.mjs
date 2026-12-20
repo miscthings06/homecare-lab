@@ -3,10 +3,18 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { products } from '../src/data/water-products.mjs';
 import { waterSpecs } from '../src/data/water-specs.mjs';
+import { swipeStep } from '../src/lib/purifier-swipe.mjs';
 import { getPriceReview } from '../src/data/water-price-reviews.mjs';
 import { compareRecordedModel, modelFields, unconfirmedExitLabel } from '../src/lib/water-model-comparison.mjs';
 const model = id => products.find(item => item.id === id);
 const keys = product => modelFields(product).map(item => item.key);
+
+test('gallery ignores taps and vertical drags, and supports both directions', () => {
+  assert.equal(swipeStep(5, 3), 0);
+  assert.equal(swipeStep(-50, 70), 0);
+  assert.equal(swipeStep(-80, 15), 1);
+  assert.equal(swipeStep(85, -8), -1);
+});
 
 test('side-by-side comparison covers each priced variant, photo and both horizons', {skip: !existsSync('dist/index.html')}, () => {
   const html = readFileSync('dist/calculator/water-purifier/index.html','utf8');
@@ -18,6 +26,10 @@ test('side-by-side comparison covers each priced variant, photo and both horizon
     assert.ok(html.includes('data-choice="' + p.id + '"'));
     assert.ok(html.includes('href="' + spec.photo + '"'));
     assert.ok(html.includes('data-illustration="' + p.id + '"'));
+    assert.ok(html.includes('data-zoom="' + p.id + '"'));
+    assert.ok(html.includes('data-slide="' + p.id + '"'));
+    assert.ok(html.includes('href="#drawing-' + p.id + '"'));
+    assert.ok(html.includes('href="' + spec.photo + '" target="_blank"'));
     assert.equal(spec.size.length, 3);
     assert.ok(spec.size.every(n => Number.isInteger(n) && n > 0));
     for (const key of ['36rent','36buy','72rent','72buy']) {
