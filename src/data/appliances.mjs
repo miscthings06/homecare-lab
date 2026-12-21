@@ -1,5 +1,6 @@
-export const checked = '2026-12-21';
-export const categories = [
+import {options} from './brand-options.mjs';
+export const checked = '2026-12-22';
+const original = [
   {
     "slug": "air",
     "name": "공기청정기",
@@ -361,3 +362,9 @@ export const categories = [
     ]
   }
 ];
+
+export const categories = original.map(c=>{
+  const base = c.models.map((m,drawing)=>({...m,drawing,verified:'2026-12-21'}));
+  const added = options[c.slug].map((m,drawing)=>({...m,drawing,verified:checked,alternative:true}));
+  return {...c, models:[base[0],added[0],base[1],added[1],base[2]]};
+});

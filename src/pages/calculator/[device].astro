@@ -1,38 +1,39 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Alternative from '../../components/BrandDrawing.astro';
 import Links from '../../components/ApplianceLinks.astro';
 import Gallery from '../../components/PurifierGallery.astro';
 import Diagram from '../../components/ApplianceDiagram.astro';
-import { categories, checked } from '../../data/appliances.mjs';
+import { categories } from '../../data/appliances.mjs';
 export function getStaticPaths(){
   return categories.map(c=>({params:{device:c.slug},props:{c}}));
 }
 const {c}=Astro.props;
 const money = (n:number)=>n.toLocaleString('ko-KR')+'원';
 const items=c.models.map((m,i)=>({...m,id:c.slug+i,model:m.id,color:'비교용 도식',detail:m.spec}));
-const lg=items[0].brand==='LG전자';
+const brands=[...new Set(items.map(m=>m.brand))].join(' · ');
 ---
-<Layout title={c.name+' 렌탈 vs 구매 | 3년·6년 비교'} description={c.question+' '+items[0].brand+' '+c.name+' 3종의 공식 가격과 사양을 확인하고 직접 관리하거나 방문 관리를 받을 때의 비용을 계산하세요.'}>
+<Layout title={c.name+' 렌탈 vs 구매 | 3년·6년 비교'} description={c.question+' '+brands+' '+c.name+' 5종의 공식 가격과 사양을 확인하고 직접 관리하거나 방문 관리를 받을 때의 비용을 계산하세요.'}>
 <div class="container lab">
 <a href="/calculator/">생활비 계산기</a> / 가전 비교
 <Links/>
-<header><small>{items[0].brand} 3종 · 공식 자료 확인 {checked}</small>
+<header><small>{brands} · {items.length}종 비교</small>
 <h1>{c.name} 렌탈 vs 구매</h1>
 <h2>{c.question}</h2><p>{c.tip}</p></header>
 <section id="model-compare">
 <h2>비교할 모델 선택</h2>
-<p>2~3개를 고르세요. 선택한 모델의 그림을 확대하면 그 모델끼리 넘겨볼 수 있어요. <a href="#results">비용표 바로 보기 ↓</a></p>
+<p>2~3개를 고르세요. 3개를 고른 뒤에는 하나를 해제해 교체하세요. 선택한 모델의 그림을 확대하면 그 모델끼리 넘겨볼 수 있어요. <a href="#results">비용표 바로 보기 ↓</a></p>
 <div class="filters"><label>구매 예산 (만원)<input id="budget" type="number" min="0" step="any" placeholder="예: 150" inputmode="decimal"/></label>
 {c.slug==='air'&&<label>사용할 공간 (평)<input id="area" type="number" min="0" step="any" placeholder="예: 12" inputmode="decimal"/></label>}
 <span role="status" id="fit"></span></div>
 <div class="cards">
 {items.map((m,i)=><article data-area={m.area}>
-<Diagram slug={c.slug} i={i} id={m.id} area={m.area}/>
-<div class="info"><strong>{m.title}</strong><small>{m.model}</small>
-<p>{m.spec}</p><span>구매 {money(m.buy)}<br/>월 {money(m.monthly)} · {m.term}개월</span></div>
-<button data-choice={m.id} aria-pressed={i<2?'true':'false'} aria-label={m.title+' 비교'}>{i<2?'✓ 선택됨':'비교 추가'}</button>
-<button data-zoom={m.id} hidden aria-label={m.title+' 그림 확대'}>그림 확대</button>
-<div class="sources"><a href={m.photo} target="_blank" rel="noopener">공식 사진·렌탈 ↗</a><a href={m.purchase} target="_blank" rel="noopener">구매가 ↗</a></div>
+{m.alternative?<Alternative slug={c.slug} variant={m.drawing} id={m.id}/>:<Diagram slug={c.slug} i={m.drawing} id={m.id} area={m.area}/>}
+<div class="info"><strong>{m.brand} {m.title}</strong><small>{m.model}</small>
+<p>{m.spec}</p><span>{m.brand==='이케아'?'판매가':m.brand==='스마트카라'?'소비자가':'구매 기준가'} {money(m.buy)}<br/>{m.monthly==null?'렌탈료 미확인':'월 '+money(m.monthly)+' · '+m.term+'개월'}</span><small>공식 자료 확인 {m.verified}</small></div>
+<button data-choice={m.id} aria-pressed={i<2?'true':'false'} aria-label={m.brand+' '+m.title+' 비교'}>{i<2?'✓ 선택됨':'비교 추가'}</button>
+<button data-zoom={m.id} hidden aria-label={m.brand+' '+m.title+' 그림 확대'}>그림 확대</button>
+<div class="sources"><a href={m.photo} target="_blank" rel="noopener">{m.monthly?'공식 사진·렌탈':m.purchase===m.photo?'공식 사진·구매가':'공식 사진'} ↗</a>{m.purchase!==m.photo&&<a href={m.purchase} target="_blank" rel="noopener">구매가 ↗</a>}</div>
 </article>)}
 </div>
 <small>그림은 기능을 구분하는 도식으로 실제 외형·색상·크기 비율과 다릅니다.</small>
@@ -44,15 +45,15 @@ const lg=items[0].brand==='LG전자';
 <a href="#quotes">내 견적 입력 ↓</a></div>
 <div id="results" aria-live="polite"></div>
 <div class="guide"><b>금액은 어떻게 읽나요?</b>
-<p>{lg?'LG전자 기준가와 6년 구독 가정입니다. 표시 월 구독료는 케어 유형과 주기에 따라 달라집니다.':'쿠쿠 공식몰 일시불 가격과 제품 상세의 기본 렌탈료 기준입니다. 특가·면제·관리 옵션에 따라 목록 가격과 다를 수 있습니다.'} 카드 할인과 사은품은 제외했습니다.</p>
+<p>제조사별 일시불·정상가 기준으로 회원가, 카드 할인, 사은품은 제외했습니다. {c.slug==='styler'?'삼성은 아로마시트 포함 묶음 상품의 공식 목록 기준가입니다. ':c.slug==='mattress'?'이케아는 매트리스 단품의 표시 판매가로, 방문 서비스가 포함된 조건이 아닙니다. ':c.slug==='food'?'스마트카라는 행사 판매가와 다른 소비자가 기준입니다. ':''}월 요금은 관리 주기와 약정에 따라 달라집니다. 렌탈료 미확인은 구매 전용이라는 뜻이 아닙니다. 월 요금과 기간을 입력하면 렌탈도 계산합니다.</p>
 <p>렌탈 = 월 요금 × 사용 개월(계약 기간까지만) + 기간별 추가비. 구매 = 일시불 + 연 관리비 × 사용 연수 + 구매 부대비. 사용 종료 시 정산하는 경우를 가정하며 중고 잔존가치는 빼지 않습니다.</p></div>
 <h2 id="quotes">내 견적과 미확인 비용</h2>
 <p>금액은 원 단위입니다. 무료 또는 포함이면 0을 입력하세요. {c.care} 등 별도 비용은 구매와 렌탈 양쪽에 빠짐없이 넣으세요. 방문 서비스는 실제 가입이 가능한 경우에만 비교하세요.</p>
 <form id="estimate-form">
 {items.map(m=><details data-id={m.id}>
-<summary>{m.title} · {m.model}</summary>
+<summary>{m.brand} {m.title} · {m.model}</summary>
 <div class="fields">
-{[['buy','구매가',m.buy],['monthly','월 렌탈료',m.monthly],['term','계약 기간 (개월)',m.term],['extra','구매 설치·배송 등 일회비'],['self','직접 관리 연간 총액'],['visit','방문 관리 연간 총액'],['r3','3년 렌탈 추가비 합계'],['r6','6년 렌탈 추가비 합계']].map(([key,label,value])=><label>{label}<input name={String(key)} type="number" inputmode="numeric" min={key==='term'?1:0} max={key==='term'?240:1000000000} step="1" placeholder="미확인" value={value} required={value!==undefined}/></label>)}
+{[['buy','구매가',m.buy],['monthly','월 렌탈료',m.monthly],['term','계약 기간 (개월)',m.term],['extra','구매 설치·배송 등 일회비'],['self','직접 관리 연간 총액'],['visit','방문 관리 연간 총액'],['r3','3년 렌탈 추가비 합계'],['r6','6년 렌탈 추가비 합계']].map(([key,label,value])=><label>{label}<input name={String(key)} type="number" inputmode="numeric" min={key==='term'?1:0} max={key==='term'?240:1000000000} step="1" placeholder="미확인" value={value} required={key==='buy'}/></label>)}
 </div><p>렌탈 추가비는 해당 시점까지의 설치·소모품·관리비와 해지 정산금 또는 만기 이후 사용비를 합친 금액입니다. 6년 칸에는 3년 해지비를 더하지 마세요.</p></details>)}
 <div class="filters"><button type="reset">견적 초기화</button><a href="#results">결과 다시 보기 ↑</a></div></form>
 </section></div></Layout>
@@ -85,8 +86,8 @@ function render(){
     const card=b.closest('article')!;
     const form=quotes[i];
     form.hidden=!active[i];
-    b.disabled=count===1&&active[i];
-    b.textContent=active[i]?'✓ 선택됨':'비교 추가';
+    b.disabled=(count===1&&active[i])||(count>=3&&!active[i]);
+    b.textContent=active[i]?'✓ 선택됨':count>=3?'3개 선택 중':'비교 추가';
     const num=(name:string)=>form.querySelector<HTMLInputElement>('[name="'+name+'"]')!.valueAsNumber;
     const buy=num('buy'), monthly=num('monthly'),term=num('term');
     const fit=valid&&(budget.value!==''||area?.value)&&Number.isFinite(buy)&&matches(
@@ -103,7 +104,7 @@ function render(){
       if(invalid){col.push('입력 확인','입력 확인','금액·개월 확인');continue;}
       const {rent,purchase,delta}=compare({buy,monthly,term,annual:Number.isFinite(annual)?annual:null,extra:Number.isFinite(extra)?extra:null,rentalExtra:Number.isFinite(rentalExtra)?rentalExtra:null},y);
       const months=12*y;
-      col.push(won(rent)+(Number.isFinite(rentalExtra)?'':'\n소계 · '+(months<term?'해지 등 미확인':months>term?'만기 후 등 미확인':'추가비 미확인')),
+      col.push(rent===null?'월 요금·기간 미확인':won(rent)+(Number.isFinite(rentalExtra)?'':'\n소계 · '+(months<term?'해지 등 미확인':months>term?'만기 후 등 미확인':'추가비 미확인')),
       won(purchase)+(Number.isFinite(annual)&&Number.isFinite(extra)?'':'\n소계 · '+(!Number.isFinite(annual)?'관리비 미확인':'부대비 미확인')),
       delta===null?'비용 입력 필요':delta===0?'같은 비용':(delta>0?'구매':'렌탈')+' 유리\n'+won(Math.abs(delta)));
     }
@@ -145,6 +146,12 @@ input,select,.lab button{background:white;border:1px solid #aec7bb;border-radius
 .lab button{font-weight:bold;cursor:pointer}
 .lab button[aria-pressed=true]{background:#205948;color:white}
 .filters button{width:auto}
+.lab button:disabled{cursor:default}
+.lab button:disabled[aria-pressed=false]{background:#eee;color:#555}
+.info strong{display:block;word-break:keep-all}
+.info small:last-child{margin-top:6px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:940px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #model-compare{padding:12px 0;scroll-margin-top:80px}
 #results,#quotes{scroll-margin-top:100px}
 #results{overflow-x:auto;margin-bottom:16px}
