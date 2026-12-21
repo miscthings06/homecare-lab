@@ -363,8 +363,10 @@ const original = [
   }
 ];
 
+import more from './more-brands.mjs';
 export const categories = original.map(c=>{
   const base = c.models.map((m,drawing)=>({...m,drawing,verified:'2026-12-21'}));
   const added = options[c.slug].map((m,drawing)=>({...m,drawing,verified:checked,alternative:true}));
-  return {...c, models:[base[0],added[0],base[1],added[1],base[2]]};
+  const extra = (more[c.slug]??[]).map(m=>({...m,verified:checked}));
+  return {...c, models:[base[0],added[0],...extra,base[1],added[1],base[2]]};
 });

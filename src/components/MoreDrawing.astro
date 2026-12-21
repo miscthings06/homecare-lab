@@ -1,0 +1,111 @@
+---
+const {id,art:a}=Astro.props;
+const paint=(k:string)=>'url(#'+id+'-'+k+')';
+const palettes={
+  white:['#c1c3c4','#fff','#f6f6f4','#bdbdb9'],
+  metal:['#888e90','#f0efeb','#c6c6c3','#606365'],
+  sand:['#af957a','#eddbc6','#d9c2ab','#93775b'],
+  ink:['#141619','#494c51','#27292d','#08090b'],
+  clay:['#823b2e','#eb9269','#cb6640','#773323'],
+  sage:['#425054','#97a29f','#77827c','#374242']
+};
+const w=paint('white'),m=paint('metal'),s=paint('sand'),b=paint('ink'),t=paint('clay');
+const lines=Array.from({length:32},(_,i)=>i);
+---
+<svg viewBox="0 0 160 180" aria-hidden="true">
+<defs>
+{Object.entries(palettes).map(([k,v])=><linearGradient id={id+'-'+k} x2="100%" y2="8%">
+{v.map((c,i)=><stop offset={[0,.23,.78,1][i]} stop-color={c}/>)}</linearGradient>)}
+<pattern id={id+'-holes'} width="3" height="4" patternUnits="userSpaceOnUse"><circle cx=".7" cy="1" r=".55" fill="#666"/><circle cx="2.2" cy="3" r=".55" fill="#666"/></pattern>
+<pattern id={id+'-quilt'} width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 5L8 0L16 5L8 10Z" stroke="#ccc5bb" stroke-width=".65" fill="#fff" opacity=".65"/></pattern>
+<radialGradient id={id+'-shadow'}><stop stop-opacity=".26"/><stop offset="1" stop-opacity="0"/></radialGradient>
+</defs>
+<g id={'drawing-'+id}>
+<ellipse cx="80" cy={a.endsWith('m')?137:157} rx="74" ry="11" fill={paint('shadow')}/>
+{a==='ca'&&<g>
+<path d="M38 26L58 17H123V149L105 158H38Z" fill={s}/>
+<path d="M105 26L123 17V149L105 158Z" fill="#876e58"/>
+<path d="M42 25L59 18H118L104 25Z" fill="#614a39"/>
+{lines.map(i=><path d={`M${45+i*1.86} 25l15 -6`} stroke="#c4aa91" stroke-width=".85"/>)}
+<path d="M40 29H104V155H40Z" fill="#dfccb5" opacity=".56" stroke="#f9e8ce"/>
+<path d="M110 28V150M114 26V148M118 24V146" stroke="#493c33" stroke-width="1.2"/>
+<rect x="67" y="38" width="9" height="1.6" fill="#958574"/></g>}
+{a==='sa'&&<g>
+<rect x="58" y="14" width="44" height="145" rx="4" fill={m}/>
+<rect x="58" y="14" width="44" height="10" rx="3" fill={b}/>
+{lines.map(i=><path d={`M${60+i*1.28} 26v128`} stroke="#414342" stroke-width=".55"/>)}
+<path d="M76 19h8" stroke="#c4ebff"/></g>}
+{a==='ka'&&<g>
+<ellipse cx="80" cy="151" rx="38" ry="9" fill={m}/>
+<path d="M40 35H120V145C120 159 40 159 40 145Z" fill={w}/>
+<path d="M40 78Q80 94 120 78V145C120 159 40 159 40 145Z" fill={paint('holes')}/>
+<ellipse cx="80" cy="35" rx="40" ry="10" fill="#fff"/>
+<ellipse cx="80" cy="35" rx="36" ry="8" fill={b}/>
+{lines.slice(0,4).map(i=><ellipse cx="80" cy="35" rx={31-i*5} ry={6-i} fill="none" stroke="#949798" stroke-width=".7"/>)}
+<circle cx="80" cy="57" r="3" fill="#99d8f8"/></g>}
+{(a==='cb'||a==='kb')&&<g transform={a==='cb'?'rotate(8 80 90)':''}>
+<rect x="26" y="56" width="32" height="14" fill={m}/>
+<rect x={a==='cb'?20:13} y="46" width={a==='cb'?18:25} height={a==='cb'?80:96} rx={a==='cb'?9:4} fill={w} stroke="#abadaf"/>
+{lines.slice(0,7).map(i=><circle cx={a==='cb'?29:25} cy={58+i*10} r="2.6" fill={['#a9caca','#c59e89','#93abbd'][i]||'#c0c4c7'}/>)}
+<rect x="42" y="25" width="97" height="62" rx={a==='cb'?16:6} fill={w} stroke="#b8b9b9"/>
+<rect x="60" y="33" width="60" height="12" rx="5" fill={a==='cb'?'#e1e3e2':'#fafafa'}/>
+<path d="M43 58Q90 53 137 58C153 192 29 192 43 58" fill={w} stroke="#aaabad" stroke-width="2"/>
+<path d="M46 54Q90 50 135 54C149 186 32 186 46 54Z" fill="#fcfcfc" stroke="#dadada"/>
+<path d="M81 65h18" stroke="#aaa"/></g>}
+
+{['rr','sr','er'].includes(a)&&<g>
+<rect x="27" y={a==='sr'?17:32} width="106" height={a==='sr'?131:116} rx="8" fill={a==='er'?b:a==='rr'?m:w}/>
+{a==='er'?<g>{[30,81].map(x=><g><rect x={x} y="28" width="49" height="41" rx="4" fill={m} opacity=".52"/><rect x={x+16} y="29" width="17" height="3" fill="#dfa875"/></g>)}</g>:<path d={a==='sr'?'M31 19H129':'M28 75H132'} stroke="#545454" stroke-width={a==='sr'?4:1}/>}
+<rect x="33" y="99" width="94" height="46" rx="6" fill="#18191b"/>
+<rect x="73" y="84" width="14" height="1.4" fill="#939596"/>
+<ellipse cx="80" cy="150" rx="49" ry="10" fill="#191919"/>
+<rect x="29" y="126" width="102" height="27" rx="10" fill={a==='er'?b:w}/>
+<ellipse cx="80" cy="126" rx="51" ry="11" fill={a==='er'?'#38383a':'#fdfdfc'} stroke="#aaa" stroke-width=".5"/>
+{a==='er'?<path d="M55 121L80 128L105 121M80 128V135" stroke="#bf9767" fill="none"/>:<ellipse cx="80" cy="121" rx="14" ry="4" fill={m}/>}
+<rect x={a==='sr'?75:62} y="136" width={a==='sr'?10:36} height={a==='sr'?17:12} rx="4" fill="#101115"/>
+<circle cx="80" cy="142" r="3" fill="#334655" stroke="#809299"/></g>}
+{a==='rf'&&<g>
+<rect x="41" y="15" width="78" height="82" rx="16" fill={b}/>
+<rect x="47" y="21" width="66" height="58" rx="16" fill="#151619" stroke="#666"/>
+<ellipse cx="80" cy="49" rx="24" ry="19" fill={b}/>
+<rect x="31" y="76" width="98" height="82" rx="17" fill={b}/>
+<ellipse cx="80" cy="79" rx="49" ry="18" fill="#222"/>
+<ellipse cx="80" cy="79" rx="39" ry="15" fill={m}/>
+<ellipse cx="80" cy="80" rx="33" ry="12" fill={b}/>
+<path d="M37 95Q80 110 123 95" stroke="#111" fill="none"/>
+<rect x="71" y="113" width="18" height="2" fill="#bbb"/></g>}
+{a==='mf'&&<g>
+<path d="M37 48Q37 42 66 28H114Q123 28 123 40V138Q123 146 94 158H46Q37 158 37 149Z" fill={w}/>
+<rect x="37" y="46" width="64" height="112" rx="13" fill="#fcfaf3"/>
+<path d="M37 56H101L123 41" stroke="#968d7c" fill="none"/>
+<rect x="74" y="35" width="21" height="5" rx="3" fill="#414140"/>
+<circle cx="69" cy="76" r="8" fill={w} stroke="#c9c5ba"/>
+<path d="M60 142h18" stroke="#b7ab97"/></g>}
+{a.endsWith('m')&&<g>
+<path d="M7 80L74 102L153 70V104Q153 110 74 139L7 115Z" fill={a==='cm'?s:'#b08b81'}/>
+<path d="M74 103V139L7 115V80" fill="#433126" opacity=".18"/>
+<path d="M7 79L88 48L153 70L74 104Z" fill="#fdfbf7" stroke="#dcd7ce" stroke-width="3"/>
+<path d="M7 79L88 48L153 70L74 104Z" fill={paint('quilt')}/>
+<path d="M7 85L74 110L153 76M7 111L74 135L153 102" stroke="#fff6ed" stroke-width="2" fill="none"/>
+<path d="M31 99l17 6v9l-17 -6Z" fill="#fdfaf5"/></g>}
+{['bc','cc','gc'].includes(a)&&<g>
+{a==='gc'?<path d="M81 117V147L47 158L112 142L119 158L81 147" stroke="#292929" stroke-width="6" fill="none"/>:<rect x="44" y="119" width="85" height="34" rx="12" fill={b}/>}
+<path d="M30 46Q35 5 88 21Q144 32 138 108Q129 146 69 135Q30 128 30 46" fill={a==='bc'?w:a==='gc'?t:paint('sage')}/>
+<path d="M40 51Q35 22 72 27Q113 33 106 77L95 112H40Q28 100 47 86Z" fill={a==='bc'?s:t}/>
+<path d="M47 46Q70 40 95 53L87 90Q70 98 55 87Z" fill={a==='bc'?w:t} stroke="#69372e" stroke-opacity=".32"/>
+<rect x="46" y="30" width="42" height="22" rx="9" fill={a==='cc'?b:a==='gc'?t:w} transform="rotate(9 67 41)"/>
+<path d="M25 74Q40 56 46 86L44 109H25Z" fill={a==='bc'?w:a==='cc'?paint('sage'):t}/>
+<path d="M41 91Q72 83 99 101L89 120Q23 128 41 91" fill={a==='bc'?w:t}/>
+<path d="M82 114Q91 65 128 76Q147 110 108 131Q78 144 82 114" fill={a==='bc'?s:a==='cc'?paint('sage'):t} stroke="#48382e" stroke-opacity=".35"/>
+{a!=='gc'&&[19,53].map(x=><g transform={a==='bc'&&x===19?'rotate(23 44 114) translate(-4 -13)':''}>
+<rect x={x} y="106" width="35" height="53" rx="11" fill={a==='bc'?w:t}/>
+<rect x={x+7} y="109" width="21" height="39" rx="9" fill={a==='bc'?s:b}/>
+<path d={`M${x+5} 140h25v11h-25Z`} fill={a==='bc'?w:t}/></g>)}</g>}
+{a.endsWith('d')&&<g>
+<rect x="32" y="29" width="96" height="130" fill={b}/>
+<rect x="30" y="23" width="100" height="124" rx="2" fill={a==='kd'?m:w} stroke="#bbb"/>
+{a==='kd'?<g><rect x="30" y="26" width="100" height="16" fill={b}/><rect x="66" y="40" width="28" height="7" rx="3" fill="#393939"/>
+{lines.slice(0,7).map(i=><circle cx={84+i*6} cy="34" r="1.5" fill="#ddd"/>)}</g>:<rect x="32" y="25" width="96" height="120" fill="#fff" opacity=".74"/>}</g>}
+</g>
+</svg>
+<style>svg{display:block;width:100%;height:155px;background:radial-gradient(ellipse at 50% 90%,#fdfbf7,#e9e6df);border-radius:12px}</style>
