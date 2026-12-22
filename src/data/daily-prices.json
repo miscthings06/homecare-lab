@@ -483,6 +483,12 @@
       "date": "2026-12-22",
       "source": "https://www.cowayrental.net/product/detail.html?product_no=949",
       "label": "코웨이24시 · 일시불"
+    },
+    "monthly": {
+      "price": 48900,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=949",
+      "label": "코웨이24시 · 9년 서비스프리 할인 전"
     }
   },
   "BA52-A": {
@@ -589,6 +595,33 @@
     "buy": {
       "price": 1955400,
       "date": "2026-12-22"
+    }
+  },
+  "CFD-FFF201DCGW": {
+    "key": "[\"CFD-FFF201DCGW\",60,749000,28900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=1565\"],null,null,null,\"2L · 눌음 방지\"]",
+    "buy": {
+      "price": 749000,
+      "date": "2026-12-22",
+      "source": "https://www.yes24.com/product/goods/195764781",
+      "label": "예스24 · 할인 전 판매가"
+    }
+  },
+  "CFD-FFF301DCGW": {
+    "key": "[\"CFD-FFF301DCGW\",60,789000,30900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=1567\"],null,null,null,\"3L · 눌음 방지\"]",
+    "buy": {
+      "price": 818000,
+      "date": "2026-12-22",
+      "source": "https://onnurideal.com/products/ONP-080043",
+      "label": "온누리핫딜 · 단품 판매가"
+    }
+  },
+  "CFD-C151MODG": {
+    "key": "[\"CFD-C151MODG\",48,999000,36900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=386\"],null,null,null,\"12.5L · 발효 소멸식\"]",
+    "buy": {
+      "price": 959000,
+      "date": "2026-12-22",
+      "source": "https://cuckooinspure.com/shop_view/?idx=182",
+      "label": "쿠쿠 인스퓨어 판매처 · 일시불"
     }
   }
 }
