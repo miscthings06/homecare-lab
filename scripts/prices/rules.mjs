@@ -26,6 +26,7 @@ export function parse(m,field,page){
        one(t,/할인 전 기준가 ([\d,]+) ?원/g)??one(t,/([\d,]+) ?원 기준가 상세/g);
      break;
    case '삼성전자':
+     if(t.includes('재입고 알림 신청')||t.includes('현재 판매 중인 상품이 아닙니다'))return {error:'availability'};
      price=one(t,id==='DW30FB305CE0'?/회원가\s*([\d,]+) ?원/g:/기준가\s*([\d,]+) ?원/g);
      break;
    case '스마트카라':case '린클':case '미닉스':
@@ -34,7 +35,10 @@ export function parse(m,field,page){
    case '코지마':case '바디프랜드':case '노비타':
      price=one(t,/판매가\s*([\d,]+) ?원/g);break;
    case '이케아':
-     if(t.includes('150x200 cm'))price=one(t,/150x200 cm\s*[₩￦] ?([\d,]+)\s*가격/g);
+     {
+       const main=t.split('상품평:')[0].match(/150x200 cm\s*[₩￦] ?([\d,]+) 가격 [₩￦] (\d+) ?$/);
+       if(main&&num(main[1])===Number(main[2]))price=num(main[1]);
+     }
      break;
    case '에코백스':
      if(t.includes('DEX68 화이트'))price=one(t,/최저가 ([\d,]+) 원 최저가 구매하기/g);

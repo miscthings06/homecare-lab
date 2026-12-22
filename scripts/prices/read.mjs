@@ -2,10 +2,10 @@ import robots from 'robots-parser';
 import {setTimeout as wait} from 'node:timers/promises';
 import {parse} from './rules.mjs';
 const agent='HomecareLabPriceCheck';
-const policy=new Map(),pages=new Map(),queues=new Map();
+const policy=new Map(),pages=new Map(),queues=new Map(),failures=new Map();
 let browser;
 const pause=ms=>wait(ms);
-export async function close(){await browser?.close()}
+export async function close(){if(browser)await browser.then(b=>b.close(),()=>{})}
 async function permitted(u){
  const path=u.origin+'/robots.txt';
  if(!policy.has(path))policy.set(path,(async()=>{
@@ -20,9 +20,9 @@ async function permitted(u){
 async function render(url){
  if(!browser){
    const {chromium}=await import('playwright-core');
-   browser=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
+   browser??=chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true,timeout:15000});
  }
- const page=await browser.newPage({locale:'ko-KR',serviceWorkers:'block',acceptDownloads:false});
+ const page=await (await browser).newPage({locale:'ko-KR',serviceWorkers:'block',acceptDownloads:false});
  try{
    await page.route('**/*',route=>{
      const r=route.request();
@@ -30,21 +30,29 @@ async function render(url){
      if(r.isNavigationRequest()&&new URL(r.url()).origin!==new URL(url).origin)return route.abort();
      return route.continue();
    });
-   const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:23000});
+   const r=await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});
    if(!r.ok())return {error:'http-'+r.status()};
    await pause(2800);
-   return await page.evaluate(()=>({
+   const options=[];
+   for(const item of ['4년','5년','6년','7년','6개월마다','자가관리']){
+     if(await page.getByRole('radio',{name:item,checked:true}).count())options.push(item);
+   }
+   return await page.evaluate(options=>({
      text:document.body.innerText.slice(0,160000),
-     options:[...document.querySelectorAll('input[type=radio]:checked')].map(x=>x.labels[0]?.innerText??'').join(' '),
+     options:options.join(' '),
      ...(/searchWord/.test(location.pathname)?{cards:[...document.querySelectorAll('li')].filter(x=>x.innerText.length<450).map(x=>x.innerText)}:{})
-   }));
+   }),options);
  }finally{await page.close()}
 }
-async function request(url,dynamic){
+async function request(url,dynamic,redirects=0){
  const u=new URL(url);
  if(u.protocol!=='https:'||!await permitted(u))return {error:'policy'};
  if(dynamic&&process.env.PRICE_BROWSER==='1')return render(url);
  const r=await fetch(u,{signal:AbortSignal.timeout(18000),headers:{'User-Agent':agent+'/1.0 (+https://www.homecare-lab.co.kr/)'},redirect:'manual'});
+ if([301,302,307,308].includes(r.status)&&redirects<2&&r.headers.has('location')){
+   const target=new URL(r.headers.get('location'),u);
+   if(target.origin===u.origin)return request(target.href,dynamic,redirects+1);
+ }
  if(!r.ok)return {error:'http-'+r.status};
  if(!r.headers.get('content-type')?.includes('text/html'))return {error:'content'};
  const html=await r.text();
@@ -57,8 +65,16 @@ export async function read(m,field){
  if(!pages.has(url)){
    const dynamic=m.brand==='쿠쿠'||m.brand==='삼성전자'||m.brand==='노비타'||(m.brand==='LG전자'&&field==='monthly');
    const key=m.brand;
-   const work=(queues.get(key)??Promise.resolve()).then(()=>request(url,dynamic))
-     .catch(e=>({error:e.message==='policy'?'policy':e.name==='TimeoutError'?'timeout':'network'}));
+   const work=(queues.get(key)??Promise.resolve()).then(async()=>{
+     const origin=new URL(url).origin;
+     const consecutive=failures.get(origin)??0;
+     if(consecutive>=3)return {error:'paused'};
+     const result=await request(url,dynamic)
+       .catch(e=>({error:e.message==='policy'?'policy':e.name==='TimeoutError'?'timeout':'network'}));
+     const unavailable=['network','timeout','http-403','http-503'].includes(result.error);
+     failures.set(origin,result.error==='http-429'?3:unavailable?consecutive+1:0);
+     return result;
+   });
    queues.set(key,work.then(()=>pause(1500)));
    pages.set(url,work);
  }

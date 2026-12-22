@@ -1,6 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {assess,check,parse} from '../scripts/prices/rules.mjs';
+test('same-sized bedding on the IKEA page cannot replace the mattress',()=>{
+ const text='504.700.60 150x200 cm ￦ 259,000 가격 ￦ 259000 상품평: 4.2 150x200 cm ￦ 23,900 가격 ￦ 23900';
+ assert.equal(parse({id:'504.700.60',brand:'이케아'},'buy',{text}).price,259000);
+});
 test('threshold includes both boundaries; rejected observations are never a new baseline',()=>{
  for(const price of [80000,120000,200000])assert.equal(check(100000,{price}),'threshold');
  for(const price of [80001,119999,100000])assert.equal(check(100000,{price}),null);

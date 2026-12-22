@@ -10,7 +10,10 @@ const now=new Date(),date=new Date(now.getTime()+9*3600000).toISOString().slice(
 const path='src/data/daily-prices.json';
 const next=JSON.parse(readFileSync(path,'utf8'));
 const rows=[];
-const pending=[...models];
+// Interleave brands so workers do not all wait on the same store's queue.
+const groups=Object.values(Object.groupBy(models,m=>m.brand));
+const pending=[];
+while(groups.some(g=>g.length))for(const g of groups)if(g.length)pending.push(g.shift());
 async function worker(){
  while(pending.length){
    const raw=pending.shift(), water=!!raw.model,old=current(raw);
@@ -32,14 +35,15 @@ async function worker(){
    }
    if(record.buy||record.monthly)next[m.id]=record;
    rows.push({id:m.id,brand:m.brand,term:m.term,buyURL:m.buy==null?null:m.buyURL,monthlyURL:m.monthly==null?null:m.monthlyURL,fields});
+   if(rows.length%10===0)console.log('Checked '+rows.length+'/'+models.length);
  }
 }
 try{await Promise.all(Array.from({length:8},worker))}finally{await close()}
 rows.sort((a,b)=>a.id.localeCompare(b.id,'en'));
 const problems=rows.filter(row=>Object.values(row.fields).some(f=>f.error));
 const changes=rows.filter(row=>Object.values(row.fields).some(f=>f.accepted&&f.observed!==f.before));
-const messages={policy:'자동 수집 제한',network:'연결 실패',timeout:'시간 초과',model:'모델 불일치',label:'가격 항목 미확인',availability:'판매 상태 확인',contract:'계약 확인 필요',invalid:'금액 오류',threshold:'20% 이상 변동'};
-const summary=['# 홈케어랩 가격 점검 · '+date,'대상 '+rows.length+'개 / 확인 필요 '+problems.length+'개 / 변경 후보 '+changes.length+'개','',
+const messages={paused:'판매처 응답 제한으로 보류',policy:'자동 수집 제한',network:'연결 실패',timeout:'시간 초과',model:'모델 불일치',label:'가격 항목 미확인',availability:'판매 상태 확인',contract:'계약 확인 필요',invalid:'금액 오류',threshold:'20% 이상 변동'};
+const summary=['# 홈케어랩 가격 점검 · '+date,'대상 '+rows.length+'개 / 전체 확인 '+(rows.length-problems.length)+'개 / 확인 필요 '+problems.length+'개 / 변경 후보 '+changes.length+'개','',
  '|브랜드 · 모델|항목|기존 → 수집 (원)|결과|','|---|---|---|---|'];
 for(const row of rows)for(const [f,v] of Object.entries(row.fields)){
  const url=f==='buy'?row.buyURL:row.monthlyURL;
@@ -52,6 +56,6 @@ if(process.env.GITHUB_STEP_SUMMARY)writeFileSync(process.env.GITHUB_STEP_SUMMARY
 if(process.env.GITHUB_OUTPUT)writeFileSync(process.env.GITHUB_OUTPUT,'alerts='+problems.length+'\nchanges='+changes.length+'\n',{flag:'a'});
 if(process.argv.includes('--apply')){
  mkdirSync('price-history',{recursive:true});
- writeFileSync('price-history/'+date+'.json',JSON.stringify({at:now.toISOString(),rows})+'\n');
+ writeFileSync('price-history/'+date+'.json',JSON.stringify({at:now.toISOString(),rows},null,2)+'\n');
  writeFileSync(path,JSON.stringify(next,null,2)+'\n');
 }
