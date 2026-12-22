@@ -26,7 +26,7 @@ async function render(url){
  try{
    if(!browser){
      const {chromium}=await import('playwright-core');
-     browser??=chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true,timeout:15000});
+     browser??=chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true,timeout:60000});
    }
    page=await (await browser).newPage({locale:'ko-KR',serviceWorkers:'block',acceptDownloads:false});
  }catch(cause){throw new BrowserSetupError('가격 수집용 브라우저 초기화 실패',{cause})}
