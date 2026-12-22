@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T01:59:35.575Z",
+  "at": "2026-12-22T02:12:00.556Z",
   "rows": [
     {
       "id": "504.700.60",
@@ -148,15 +148,21 @@
       "fields": {
         "buy": {
           "before": 850000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 850000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=1089",
+          "label": "코웨이24시 · 일시불"
         },
         "monthly": {
           "before": 30900,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 27900,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=1089",
+          "label": "코웨이24시 · 2개월 방문 · 초기 행사 제외"
         }
       }
     },
@@ -169,9 +175,12 @@
       "fields": {
         "buy": {
           "before": 1920000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 1920000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=997",
+          "label": "코웨이24시 · 일시불"
         }
       }
     },
@@ -313,15 +322,21 @@
       "fields": {
         "buy": {
           "before": 760000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 760000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=1125",
+          "label": "코웨이24시 · 일시불"
         },
         "monthly": {
           "before": 19400,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 19400,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-coway-bidet-ba52-a",
+          "label": "왜더내 · 자가관리"
         }
       }
     },
@@ -334,9 +349,12 @@
       "fields": {
         "buy": {
           "before": 850000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 850000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=921",
+          "label": "코웨이24시 · 일시불"
         }
       }
     },
@@ -702,21 +720,27 @@
       "fields": {
         "buy": {
           "before": 1260000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 1260000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=1021",
+          "label": "코웨이24시 · 6색 공통가"
         },
         "monthly": {
           "before": 27900,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 27900,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=1021",
+          "label": "코웨이24시 · 6색 공통가"
         },
         "promo": {
           "before": 10000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 10000,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -729,21 +753,27 @@
       "fields": {
         "buy": {
           "before": 1310000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 1310000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=1085",
+          "label": "코웨이24시 · 6색 공통가"
         },
         "monthly": {
           "before": 28900,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 28900,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=1085",
+          "label": "코웨이24시 · 6색 공통가"
         },
         "promo": {
           "before": 10000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 10000,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -786,15 +816,29 @@
       "fields": {
         "buy": {
           "before": 3750000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 3750000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=949",
+          "label": "코웨이24시 · 일시불"
         },
         "monthly": {
           "before": 49900,
           "observed": null,
-          "error": "policy",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "policy",
+          "source": "https://wjplaza.com/shopmain.asp?item=3263",
+          "offers": [
+            {
+              "care": "퀸 · 서비스프리",
+              "months": 108,
+              "listed": 48900,
+              "monthly": 46900,
+              "promo": "판매처 할인 · 적용 기간 확인 필요"
+            }
+          ]
         }
       }
     },
@@ -807,15 +851,29 @@
       "fields": {
         "buy": {
           "before": 1540000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 1540000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.cowayrental.net/product/detail.html?product_no=929",
+          "label": "코웨이24시 · 일시불"
         },
         "monthly": {
           "before": 20900,
           "observed": null,
-          "error": "policy",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "policy",
+          "source": "https://wjplaza.com/shopmain.asp?item=3235",
+          "offers": [
+            {
+              "care": "퀸 · 서비스프리",
+              "months": 108,
+              "listed": 19900,
+              "monthly": 17900,
+              "promo": "판매처 할인 · 적용 기간 확인 필요"
+            }
+          ]
         }
       }
     },
@@ -1160,7 +1218,7 @@
         "buy": {
           "before": 664700,
           "observed": null,
-          "error": "policy",
+          "error": "http-403",
           "accepted": false
         }
       }

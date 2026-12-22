@@ -430,5 +430,103 @@
       "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G043405&cate1=&cate2=&depth=",
       "label": "티앤씨렌탈 · 일시불"
     }
+  },
+  "AP-2026B": {
+    "key": "[\"AP-2026B\",72,850000,30900,[\"https://coway.com/product/detail?optno=1&prdno=1438\",\"https://coway.com/product/detail?optno=1&prdno=1438\"],null,null,null,\"66㎡ · 2개월 방문\"]",
+    "buy": {
+      "price": 850000,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=1089",
+      "label": "코웨이24시 · 일시불"
+    },
+    "monthly": {
+      "price": 27900,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=1089",
+      "label": "코웨이24시 · 2개월 방문 · 초기 행사 제외"
+    }
+  },
+  "CMQ-ST01EH": {
+    "key": "[\"CMQ-ST01EH\",108,1540000,20900,[\"https://www.coway.com/product/detail?prdno=1082\",\"https://www.coway.com/product/detail?prdno=1082\"],null,null,null,\"퀸 · 엑스트라하드 · 서비스프리\"]",
+    "buy": {
+      "price": 1540000,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=929",
+      "label": "코웨이24시 · 일시불"
+    }
+  },
+  "AP-4025D": {
+    "key": "[\"AP-4025D\",null,1920000,null,[\"https://coway.com/product/detail?optno=1&prdno=1219\",\"https://coway.com/product/detail?optno=1&prdno=1219\"],null,null,null,\"133㎡ · 상하 4D 입체 청정\"]",
+    "buy": {
+      "price": 1920000,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=997",
+      "label": "코웨이24시 · 일시불"
+    }
+  },
+  "CMQ-SP01S": {
+    "key": "[\"CMQ-SP01S\",108,3750000,49900,[\"https://www.coway.com/product/detail?optno=2&prdno=1111\",\"https://www.coway.com/product/detail?optno=2&prdno=1111\"],null,null,null,\"퀸 · 소프트 기본형 · 서비스프리\"]",
+    "buy": {
+      "price": 3750000,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=949",
+      "label": "코웨이24시 · 일시불"
+    }
+  },
+  "BA52-A": {
+    "key": "[\"BA52-A\",84,760000,19400,[\"https://www.coway.com/product/detail?prdno=1524\",\"https://www.coway.com/product/detail?prdno=1524\"],null,null,null,\"노즐 분리 · 자가관리\"]",
+    "buy": {
+      "price": 760000,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=1125",
+      "label": "코웨이24시 · 일시불"
+    },
+    "monthly": {
+      "price": 19400,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-coway-bidet-ba52-a",
+      "label": "왜더내 · 자가관리"
+    }
+  },
+  "BAS37-D": {
+    "key": "[\"BAS37-D\",null,850000,null,[\"https://www.coway.com/product/detail?optno=1&prdno=1594\",\"https://www.coway.com/product/detail?optno=1&prdno=1594\"],null,null,null,\"버블 세정 · 분리형 리모컨\"]",
+    "buy": {
+      "price": 850000,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=921",
+      "label": "코웨이24시 · 일시불"
+    }
+  },
+  "CHP-7220N_BG": {
+    "key": "[\"CHP-7220N_BG\",84,1310000,28900,[\"https://www.coway.com/product/detail?prdno=1384\"],10000,12,null,\"크림 베이지 · 냉온정 · 자가관리\"]",
+    "buy": {
+      "price": 1310000,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=1085",
+      "label": "코웨이24시 · 6색 공통가"
+    },
+    "monthly": {
+      "price": 28900,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=1085",
+      "label": "코웨이24시 · 6색 공통가"
+    },
+    "promo": 10000
+  },
+  "CHP-7211N_V2/GR": {
+    "key": "[\"CHP-7211N_V2/GR\",84,1260000,27900,[\"https://www.coway.com/product/detail?optno=6&prdno=1494\"],10000,12,null,\"페블 그레이 · 냉온정 · 자가관리\"]",
+    "buy": {
+      "price": 1260000,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=1021",
+      "label": "코웨이24시 · 6색 공통가"
+    },
+    "monthly": {
+      "price": 27900,
+      "date": "2026-12-22",
+      "source": "https://www.cowayrental.net/product/detail.html?product_no=1021",
+      "label": "코웨이24시 · 6색 공통가"
+    },
+    "promo": 10000
   }
 }
