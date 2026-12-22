@@ -343,5 +343,92 @@
       "price": 51900,
       "date": "2026-12-22"
     }
+  },
+  "AC-11L10FEW(S)": {
+    "key": "[\"AC-11L10FEW(S)\",60,329000,20900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=1453\"],null,null,null,\"11평형 · 에너지 1등급\"]",
+    "monthly": {
+      "price": 20900,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-air-purifier-ac-11l10few-s",
+      "label": "왜더내 · 자가관리"
+    }
+  },
+  "AC-14L10FEW(S)": {
+    "key": "[\"AC-14L10FEW(S)\",60,579000,21900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=860\"],null,null,null,\"14평형 · 에너지 2등급\"]",
+    "monthly": {
+      "price": 21900,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-air-purifier-ac-14l10few-s",
+      "label": "왜더내 · 자가관리"
+    }
+  },
+  "AC-40AB10FNW(S)": {
+    "key": "[\"AC-40AB10FNW(S)\",72,1790000,43900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=461\"],null,null,null,\"40평형 · 광역 청정\"]",
+    "monthly": {
+      "price": 43900,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-air-purifier-ac-40ab10fnw-s",
+      "label": "왜더내 · 자가관리"
+    }
+  },
+  "CBT-QSFA1410RW(S)": {
+    "key": "[\"CBT-QSFA1410RW(S)\",72,990000,28400,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EB%B9%84%EB%8D%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=1477\"],null,null,null,\"스팀 방식\"]",
+    "monthly": {
+      "price": 28400,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-bidet-cbt-qsfa1410rw-s",
+      "label": "왜더내 · 자가관리"
+    }
+  },
+  "CBT-IS1031RW": {
+    "key": "[\"CBT-IS1031RW\",60,329000,24900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EB%B9%84%EB%8D%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=187\"],null,null,null,\"전기분해 · 리모컨\"]",
+    "buy": {
+      "price": 329000,
+      "date": "2026-12-22",
+      "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G017518&cate1=&cate2=&depth=",
+      "label": "티앤씨렌탈 · 일시불"
+    },
+    "monthly": {
+      "price": 24900,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-bidet-cbt-is1031rw",
+      "label": "왜더내 · 자가관리"
+    }
+  },
+  "CBT-QS1041RW(S)": {
+    "key": "[\"CBT-QS1041RW(S)\",60,549000,27900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EB%B9%84%EB%8D%B0\",\"https://www.cuckoo.co.kr/rental/productView?idx=449\"],null,null,null,\"리모컨 조작\"]",
+    "monthly": {
+      "price": 27900,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-bidet-cbt-qs1041rw-s",
+      "label": "왜더내 · 자가관리"
+    }
+  },
+  "CRVC-CAC1620W": {
+    "key": "[\"CRVC-CAC1620W\",null,1650000,null,[\"https://www.cuckoo.co.kr/mall/productView?productNo=9540\",\"https://www.cuckoo.co.kr/mall/productView?productNo=9540\"],null,null,null,\"16,200Pa · 온수 세척 · 열풍 건조\"]",
+    "buy": {
+      "price": 1650000,
+      "date": "2026-12-22",
+      "source": "https://m.wstore.co.kr/goods/goods_view.php?goodsNo=133457043",
+      "label": "WSTORE · 할인 전"
+    }
+  },
+  "CRVC-BAC1010TNW": {
+    "key": "[\"CRVC-BAC1010TNW\",null,1350000,null,[\"https://www.cuckoo.co.kr/mall/productView?productNo=10165\",\"https://www.cuckoo.co.kr/mall/productView?productNo=10165\"],null,null,null,\"10,000Pa · 올인원 스테이션\"]",
+    "buy": {
+      "price": 1350000,
+      "date": "2026-12-22",
+      "source": "https://onnurishop.co.kr/shop/goods/1782317",
+      "label": "온누리쇼핑 · 할인 전"
+    }
+  },
+  "CMS-J310BR": {
+    "key": "[\"CMS-J310BR\",72,2490000,48900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EC%95%88%EB%A7%88%EC%9D%98%EC%9E%90\",\"https://www.cuckoo.co.kr/rental/productView?idx=504\"],null,null,null,\"브라운 · 가구형\"]",
+    "buy": {
+      "price": 2490000,
+      "date": "2026-12-22",
+      "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G043405&cate1=&cate2=&depth=",
+      "label": "티앤씨렌탈 · 일시불"
+    }
   }
 }

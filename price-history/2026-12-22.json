@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T01:34:55.285Z",
+  "at": "2026-12-22T01:53:44.163Z",
   "rows": [
     {
       "id": "504.700.60",
@@ -46,9 +46,12 @@
         },
         "monthly": {
           "before": 20900,
-          "observed": null,
-          "error": "http-403",
-          "accepted": false
+          "observed": 20900,
+          "error": null,
+          "accepted": true,
+          "primaryError": "http-403",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-air-purifier-ac-11l10few-s",
+          "label": "왜더내 · 자가관리"
         }
       }
     },
@@ -67,9 +70,12 @@
         },
         "monthly": {
           "before": 21900,
-          "observed": null,
-          "error": "http-403",
-          "accepted": false
+          "observed": 21900,
+          "error": null,
+          "accepted": true,
+          "primaryError": "http-403",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-air-purifier-ac-14l10few-s",
+          "label": "왜더내 · 자가관리"
         }
       }
     },
@@ -88,9 +94,12 @@
         },
         "monthly": {
           "before": 43900,
-          "observed": null,
-          "error": "paused",
-          "accepted": false
+          "observed": 43900,
+          "error": null,
+          "accepted": true,
+          "primaryError": "paused",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-air-purifier-ac-40ab10fnw-s",
+          "label": "왜더내 · 자가관리"
         }
       }
     },
@@ -442,15 +451,21 @@
       "fields": {
         "buy": {
           "before": 329000,
-          "observed": null,
-          "error": "paused",
-          "accepted": false
+          "observed": 329000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G017518&cate1=&cate2=&depth=",
+          "label": "티앤씨렌탈 · 일시불"
         },
         "monthly": {
           "before": 24900,
-          "observed": null,
-          "error": "paused",
-          "accepted": false
+          "observed": 24900,
+          "error": null,
+          "accepted": true,
+          "primaryError": "paused",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-bidet-cbt-is1031rw",
+          "label": "왜더내 · 자가관리"
         }
       }
     },
@@ -469,9 +484,12 @@
         },
         "monthly": {
           "before": 27900,
-          "observed": null,
-          "error": "paused",
-          "accepted": false
+          "observed": 27900,
+          "error": null,
+          "accepted": true,
+          "primaryError": "paused",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-bidet-cbt-qs1041rw-s",
+          "label": "왜더내 · 자가관리"
         }
       }
     },
@@ -490,9 +508,12 @@
         },
         "monthly": {
           "before": 28400,
-          "observed": null,
-          "error": "paused",
-          "accepted": false
+          "observed": 28400,
+          "error": null,
+          "accepted": true,
+          "primaryError": "paused",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-bidet-cbt-qsfa1410rw-s",
+          "label": "왜더내 · 자가관리"
         }
       }
     },
@@ -575,8 +596,18 @@
         "monthly": {
           "before": 36900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G041061&cate1=&cate2=&depth=",
+          "offers": [
+            {
+              "monthly": 26900,
+              "care": "self",
+              "cycle": "",
+              "promo": ""
+            }
+          ]
         }
       }
     },
@@ -596,8 +627,17 @@
         "monthly": {
           "before": 28900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://rensense.co.kr/product/cuckoo-cfd-fff201dcgw/",
+          "offers": [
+            {
+              "monthly": 12600,
+              "care": "이니렌탈 기본 A/S",
+              "asOf": "2026년 12월"
+            }
+          ]
         }
       }
     },
@@ -617,8 +657,24 @@
         "monthly": {
           "before": 30900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G052635&cate1=&cate2=&depth=",
+          "offers": [
+            {
+              "monthly": 25900,
+              "care": "self",
+              "cycle": "12개월택배",
+              "promo": ""
+            },
+            {
+              "monthly": 27900,
+              "care": "visit",
+              "cycle": "6개월방문",
+              "promo": ""
+            }
+          ]
         }
       }
     },
@@ -772,15 +828,28 @@
       "fields": {
         "buy": {
           "before": 2490000,
-          "observed": null,
-          "error": "paused",
-          "accepted": false
+          "observed": 2490000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G043405&cate1=&cate2=&depth=",
+          "label": "티앤씨렌탈 · 일시불"
         },
         "monthly": {
           "before": 48900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G043405&cate1=&cate2=&depth=",
+          "offers": [
+            {
+              "monthly": 38900,
+              "care": "visit",
+              "cycle": "12개월방문",
+              "promo": "12개월반값"
+            }
+          ]
         }
       }
     },
@@ -800,8 +869,18 @@
         "monthly": {
           "before": 40900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G050289&cate1=&cate2=&depth=",
+          "offers": [
+            {
+              "monthly": 30900,
+              "care": "visit",
+              "cycle": "12개월방문",
+              "promo": "12개월반값"
+            }
+          ]
         }
       }
     },
@@ -821,8 +900,18 @@
         "monthly": {
           "before": 55900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G050288&cate1=&cate2=&depth=",
+          "offers": [
+            {
+              "monthly": 45900,
+              "care": "self",
+              "cycle": "셀프관리",
+              "promo": "12개월반값"
+            }
+          ]
         }
       }
     },
@@ -836,8 +925,16 @@
         "monthly": {
           "before": 29900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-water-purifier-cp-ss011wsv-s",
+          "offers": [
+            {
+              "monthly": 48900,
+              "care": "자가관리 · 면제 및 할인 미적용"
+            }
+          ]
         }
       }
     },
@@ -857,8 +954,16 @@
         "monthly": {
           "before": 18900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-water-purifier-cp-ts011ws-s",
+          "offers": [
+            {
+              "monthly": 34900,
+              "care": "자가관리 · 면제 및 할인 미적용"
+            }
+          ]
         }
       }
     },
@@ -878,8 +983,36 @@
         "monthly": {
           "before": 35900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G051236&cate1=&cate2=&depth=",
+          "offers": [
+            {
+              "monthly": 21900,
+              "care": "self",
+              "cycle": "셀프관리",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 24900,
+              "care": "visit",
+              "cycle": "12개월방문",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 26900,
+              "care": "visit",
+              "cycle": "6개월방문",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 28900,
+              "care": "visit",
+              "cycle": "4개월방문",
+              "promo": "6개월반값"
+            }
+          ]
         }
       }
     },
@@ -899,8 +1032,36 @@
         "monthly": {
           "before": 44900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G047540&cate1=&cate2=&depth=",
+          "offers": [
+            {
+              "monthly": 29900,
+              "care": "self",
+              "cycle": "셀프관리",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 32900,
+              "care": "visit",
+              "cycle": "12개월방문",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 34900,
+              "care": "visit",
+              "cycle": "6개월방문",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 36900,
+              "care": "visit",
+              "cycle": "4개월방문",
+              "promo": "6개월반값"
+            }
+          ]
         }
       }
     },
@@ -920,8 +1081,36 @@
         "monthly": {
           "before": 27900,
           "observed": null,
-          "error": "paused",
-          "accepted": false
+          "error": "dealer-only",
+          "accepted": false,
+          "primaryError": "paused",
+          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G051251&cate1=&cate2=&depth=",
+          "offers": [
+            {
+              "monthly": 18900,
+              "care": "self",
+              "cycle": "셀프관리",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 21900,
+              "care": "visit",
+              "cycle": "12개월방문",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 23900,
+              "care": "visit",
+              "cycle": "6개월방문",
+              "promo": "6개월반값"
+            },
+            {
+              "monthly": 25900,
+              "care": "visit",
+              "cycle": "4개월방문",
+              "promo": "6개월반값"
+            }
+          ]
         }
       }
     },
@@ -934,9 +1123,12 @@
       "fields": {
         "buy": {
           "before": 1350000,
-          "observed": null,
-          "error": "paused",
-          "accepted": false
+          "observed": 1350000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "paused",
+          "source": "https://onnurishop.co.kr/shop/goods/1782317",
+          "label": "온누리쇼핑 · 할인 전"
         }
       }
     },
@@ -949,9 +1141,12 @@
       "fields": {
         "buy": {
           "before": 1650000,
-          "observed": null,
-          "error": "paused",
-          "accepted": false
+          "observed": 1650000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "paused",
+          "source": "https://m.wstore.co.kr/goods/goods_view.php?goodsNo=133457043",
+          "label": "WSTORE · 할인 전"
         }
       }
     },
