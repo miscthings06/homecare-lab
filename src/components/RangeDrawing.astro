@@ -87,12 +87,13 @@ const ice=['lw','cw','kw'].includes(v);
 {v==='gc'?<rect x="19" y="106" width="62" height="48" rx="22" fill={w} stroke="#bcb7b4"/>:
 [14,48].map(x=><g><rect x={x} y="105" width="34" height="51" rx="8" fill={v==='cc'?b:c}/><rect x={x+7} y="108" width="21" height="33" rx="6" fill={v==='cc'?t:w}/>
 <path d={`M${x+4} 139h26v11h-26Z`} fill={v==='cc'?b:c}/></g>)}</g>}
-{['sd','kd','lg2'].includes(v)&&<g transform={v==='lg2'?'translate(18 0) scale(.78 1)':'translate(0 27) scale(1 .82)'}>
+{['sd','md6','lg2'].includes(v)&&<g transform={v==='lg2'?'translate(18 0) scale(.78 1)':'translate(0 27) scale(1 .82)'}>
 <rect x="20" y="27" width="120" height="131" rx="3" fill={v==='lg2'?b:w} stroke="#bbb"/>
-<rect x="20" y="27" width="120" height={v==='lg2'?114:107} fill={v==='sd'?c:v==='kd'?w:s}/>
+<rect x="20" y="27" width="120" height={v==='lg2'?114:107} fill={v==='sd'?c:v==='md6'?w:s}/>
 <path d="M20 134H140" stroke="#242424" stroke-width="1.6"/>
-{v!=='sd'&&<rect x="21" y="37" width="118" height="11" fill={v==='kd'?b:s}/>}
-{seq.slice(0,9).map(i=><circle cx={48+i*8} cy="42" r="1.2" fill={v==='kd'?'white':'#696868'}/>)}
+{v==='lg2'&&<rect x="21" y="37" width="118" height="11" fill={s}/>}
+{v==='md6'&&<g><circle cx="123" cy="52" r="8" fill={w} stroke="#ccc"/><path d="M75 53H108" stroke="#aaa" stroke-dasharray="3 2"/></g>}
+{v!=='md6'&&seq.slice(0,9).map(i=><circle cx={48+i*8} cy="42" r="1.2" fill="#696868"/>)}
 {v==='lg2'&&<path d="M22 50H138" stroke="#4d4d4d" stroke-width="4"/>}</g>}
 {ice&&<g>
 <path d="M37 27L58 15H122V146L103 158H37Z" fill={v==='kw'?s:w} stroke="#b6b5b2"/>

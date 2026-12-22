@@ -75,25 +75,33 @@ export default {
       "id": "Qrevo Curv 2 Flow",
       "title": "큐레보 커브 2 플로우",
       "spec": "20,000Pa · 롤러 물걸레",
-      "buy": null,
+      "buy": 1490000,
       "monthly": null,
       "term": null,
       "area": 0,
       "photo": "https://kr.roborock.com/pages/roborock-qrevo-curv-2-flow",
-      "purchase": "https://kr.roborock.com/pages/roborock-qrevo-curv-2-flow"
+      "purchase": "https://www.gsshop.com/prd/prd.gs?lseq=361587&prdid=1105083251",
+      "source": "GS SHOP · 한의코퍼레이션",
+      "label": "총판 기본가",
+      "priceNote": "상품쿠폰 적용 시 1,090,000원. 비교에는 쿠폰 전 가격을 반영합니다.",
+      "priceChecked": "2026-12-22"
     },
     {
       "variant": "er3",
       "brand": "에코백스",
       "id": "DEEBOT T80 OMNI WHITE",
       "title": "디봇 T80 옴니",
-      "spec": "18,000Pa · 오즈모 롤러 · 화이트",
-      "buy": null,
+      "spec": "화이트 단품 · DEX68 · 18,000Pa",
+      "buy": 664700,
       "monthly": null,
       "term": null,
       "area": 0,
       "photo": "https://www.ecovacs.com/kr/deebot-robotic-vacuum-cleaner/deebot-t80-omni-white",
-      "purchase": "https://www.ecovacs.com/kr/deebot-robotic-vacuum-cleaner/deebot-t80-omni-white"
+      "purchase": "https://prod.danawa.com/info/?pcode=91345565",
+      "source": "다나와 · best가전",
+      "label": "시장 참고가",
+      "priceNote": "멤버십 적립 전 가격입니다. 판매자와 국내 A/S 조건을 확인하세요.",
+      "priceChecked": "2026-12-22"
     },
     {
       "variant": "sr",
@@ -254,17 +262,20 @@ export default {
       "purchase": "https://www.lge.co.kr/product/dishwashers/dub61tbe"
     },
     {
-      "variant": "kd",
-      "brand": "SK매직",
-      "id": "DWA61R0P00MS",
-      "title": "카운터탑",
-      "spec": "6인용 · 폭 536mm · 판매 여부 미확인",
-      "buy": null,
+      "variant": "md6",
+      "brand": "마이디어",
+      "id": "MDWMT0601W-AE-KR",
+      "title": "자동문열림 6인용",
+      "spec": "6인용 · 자동 문 열림",
+      "buy": 469000,
       "monthly": null,
       "term": null,
       "area": 0,
-      "photo": "https://qr.skmagic.com/2019/model/DWA/DWA61R0P00MS/Manual.htm",
-      "purchase": "https://qr.skmagic.com/2019/model/DWA/DWA61R0P00MS/Manual.htm"
+      "photo": "https://store.ohou.se/goods/4146631",
+      "purchase": "https://store.ohou.se/goods/4146631",
+      "source": "오늘의집 · 마이디어 본사직영",
+      "label": "본사직영 판매가",
+      "priceChecked": "2026-12-22"
     }
   ]
 };

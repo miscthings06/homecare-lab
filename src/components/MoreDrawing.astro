@@ -55,7 +55,7 @@ const lines=Array.from({length:32},(_,i)=>i);
 
 {['rr','sr','er'].includes(a)&&<g>
 <rect x="27" y={a==='sr'?17:32} width="106" height={a==='sr'?131:116} rx="8" fill={a==='er'?b:a==='rr'?m:w}/>
-{a==='er'?<g>{[30,81].map(x=><g><rect x={x} y="28" width="49" height="41" rx="4" fill={m} opacity=".52"/><rect x={x+16} y="29" width="17" height="3" fill="#dfa875"/></g>)}</g>:<path d={a==='sr'?'M31 19H129':'M28 75H132'} stroke="#545454" stroke-width={a==='sr'?4:1}/>}
+{a==='er'?<g><rect x="29" y="34" width="102" height="57" rx="4" fill="#3d4046"/><path d="M29 44H131" stroke="#14161a"/><path d="M105 35h24v21Z" fill="#666a70"/><path d="M74 40h12" stroke="#ddd"/></g>:<path d={a==='sr'?'M31 19H129':'M28 75H132'} stroke="#545454" stroke-width={a==='sr'?4:1}/>}
 <rect x="33" y="99" width="94" height="46" rx="6" fill="#18191b"/>
 <rect x="73" y="84" width="14" height="1.4" fill="#939596"/>
 <ellipse cx="80" cy="150" rx="49" ry="10" fill="#191919"/>
@@ -101,10 +101,10 @@ const lines=Array.from({length:32},(_,i)=>i);
 <rect x={x} y="106" width="35" height="53" rx="11" fill={a==='bc'?w:t}/>
 <rect x={x+7} y="109" width="21" height="39" rx="9" fill={a==='bc'?s:b}/>
 <path d={`M${x+5} 140h25v11h-25Z`} fill={a==='bc'?w:t}/></g>)}</g>}
-{a.endsWith('d')&&<g>
+{['sd','md12'].includes(a)&&<g>
 <rect x="32" y="29" width="96" height="130" fill={b}/>
-<rect x="30" y="23" width="100" height="124" rx="2" fill={a==='kd'?m:w} stroke="#bbb"/>
-{a==='kd'?<g><rect x="30" y="26" width="100" height="16" fill={b}/><rect x="66" y="40" width="28" height="7" rx="3" fill="#393939"/>
+<rect x="30" y="23" width="100" height="124" rx="2" fill={w} stroke="#bbb"/>
+{a==='md12'?<g><rect x="30" y="26" width="100" height="16" fill={b}/><path d="M30 43H130L127 50H33Z" fill={m}/><path d="M30 147H130" stroke="#777"/><text x="47" y="37" font-size="6" fill="#eee">2:30</text>
 {lines.slice(0,7).map(i=><circle cx={84+i*6} cy="34" r="1.5" fill="#ddd"/>)}</g>:<rect x="32" y="25" width="96" height="120" fill="#fff" opacity=".74"/>}</g>}
 </g>
 </svg>

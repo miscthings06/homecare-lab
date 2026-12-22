@@ -4,7 +4,7 @@ import {categories} from '../src/data/appliances.mjs';
 import {compare,matches} from '../src/lib/appliance-cost.mjs';
 import {readFileSync,existsSync} from 'node:fs';
 
-test('eight comparisons have distinct products and official pages',()=>{
+test('eight comparisons have distinct products and documented sources',()=>{
   assert.equal(categories.length,8);
   const ids=new Set();
   for(const c of categories){
@@ -16,7 +16,15 @@ test('eight comparisons have distinct products and official pages',()=>{
     assert.notEqual(c.models[0].brand,c.models[1].brand);
     for(const m of c.models){
       ids.add(m.id);
-      for(const link of [m.photo,m.purchase]) assert.match(link,/^https:\/\/(?:www\.)?(?:(cuckoo|lge|novita|bodyfriend|ceragemmall)\.co\.kr|samsung\.com\/sec|ikea\.com\/kr\/ko|smartcara\.com|(?:coway|(?:qr\.)?skmagic|kr\.roborock|ecovacs|(?:m\.)?reencle|kyowonwells|cozyma)\.com|minix\.life)\//);
+      for(const link of [m.photo,m.purchase]) {
+        if(m.source && link===m.purchase){
+          const url=new URL(link);
+          assert.equal(url.protocol,'https:');
+          assert.ok(['www.e-himart.co.kr','www.gsshop.com','prod.danawa.com','www.11st.co.kr','store.ohou.se'].includes(url.hostname));
+          continue;
+        }
+        assert.match(link,/^https:\/\/(?:www\.)?(?:(cuckoo|lge|novita|bodyfriend|ceragemmall)\.co\.kr|samsung\.com\/sec|ikea\.com\/kr\/ko|smartcara\.com|(?:coway|(?:qr\.)?skmagic|kr\.roborock|ecovacs|(?:m\.)?reencle|kyowonwells|cozyma)\.com|minix\.life)\//);
+      }
       assert.ok((m.buy===null||m.buy>0)&&((m.monthly===null&&m.term===null)||(m.monthly>0&&m.term>=36)));
     }
     if(existsSync('dist/sitemap-0.xml')){
@@ -26,6 +34,22 @@ test('eight comparisons have distinct products and official pages',()=>{
     }
   }
   assert.equal(ids.size,76);
+});
+test('all six refreshed listings carry dated prices into the comparison',()=>{
+  const items=categories.flatMap(c=>c.models).filter(m=>m.source);
+  assert.equal(items.length,6);
+  for(const c of categories.filter(c=>['dish','robot'].includes(c.slug))){
+    const file='dist/calculator/'+c.slug+'/index.html';
+    for(const m of c.models){
+      assert.ok(m.buy>0);
+      if(!m.source)continue;
+      assert.equal(m.priceChecked,'2026-12-22');
+      assert.equal(compare(m,6).purchase,m.buy);
+      if(!existsSync(file))continue;
+      const card=readFileSync(file,'utf8').split('<article ').find(s=>s.includes(m.id+'</small>'));
+      for(const value of [m.source,m.priceChecked,m.buy.toLocaleString('ko-KR'),m.purchase.split('&')[0]])assert.ok(card?.includes(value),m.id+' '+value);
+    }
+  }
 });
 test('costs stop at term and unknown inputs prevent verdict',()=>{
   const m={monthly:10000,term:48,buy:500000};

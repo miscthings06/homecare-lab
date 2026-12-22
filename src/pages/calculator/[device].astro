@@ -34,10 +34,15 @@ const brands=[...new Set(items.map(m=>m.brand))].join(' · ');
 {items.map((m,i)=><article data-model-card id={'card-'+m.id} data-area={m.area}>
 {m.variant?<RangeDrawing id={m.id} variant={m.variant}/>:m.art?<MoreDrawing art={m.art} id={m.id}/>:m.alternative?<Alternative slug={c.slug} variant={m.drawing} id={m.id}/>:<Diagram slug={c.slug} i={m.drawing} id={m.id} area={m.area}/>}
 <div class="info"><small class="grade"></small><strong>{m.brand} {m.title}</strong><small>{m.model}</small>
-<p>{m.spec}</p><span>{m.buy==null?'구매가 미확인':(m.label??(m.brand==='이케아'?'판매가':m.brand==='스마트카라'?'소비자가':'구매 기준가'))+' '+money(m.buy)}<br/>{m.monthly==null?'렌탈료 미확인':'월 '+money(m.monthly)+' · '+m.term+'개월'}</span><small>공식 자료 확인 {m.verified}</small></div>
+<p>{m.spec}</p><span>{m.buy==null?'구매가 미확인':(m.label??(m.brand==='이케아'?'판매가':m.brand==='스마트카라'?'소비자가':'구매 기준가'))+' '+money(m.buy)}<br/>{m.monthly==null?'렌탈료 미확인':'월 '+money(m.monthly)+' · '+m.term+'개월'}</span>{m.source?<small class="price-meta">가격 확인 <time datetime={m.priceChecked}>{m.priceChecked}</time>{m.priceNote&&<span>{m.priceNote}</span>}</small>:<small>공식 자료 확인 {m.verified}</small>}</div>
 <button data-choice={m.id} aria-pressed={i<2?'true':'false'} aria-label={m.brand+' '+m.title+' 비교'}>{i<2?'✓ 선택됨':'비교 추가'}</button>
 <button data-zoom={m.id} hidden aria-label={m.brand+' '+m.title+' 그림 확대'}>그림 확대</button>
-<div class="sources"><a href={m.photo} target="_blank" rel="noopener">{(m.art==='kd'||m.variant==='kd')?'공식 설명서':m.monthly?'공식 사진·렌탈':m.buy==null?'공식 사진·사양':m.purchase===m.photo?'공식 제품·가격':'공식 사진'} ↗</a>{m.purchase!==m.photo&&<a href={m.purchase} target="_blank" rel="noopener">구매가 ↗</a>}</div>
+<div class="sources">
+{m.source?<>{m.photo!==m.purchase&&<a href={m.photo} target="_blank" rel="noopener">제조사 사양 ↗</a>}
+<a href={m.purchase} target="_blank" rel="noopener">가격 출처 · {m.source} ↗</a></>:<>
+<a href={m.photo} target="_blank" rel="noopener">{m.monthly?'공식 사진·렌탈':m.buy==null?'공식 사진·사양':m.purchase===m.photo?'공식 제품·가격':'공식 사진'} ↗</a>
+{m.purchase!==m.photo&&<a href={m.purchase} target="_blank" rel="noopener">구매가 ↗</a>}</>}
+</div>
 </article>)}
 </div>
 <small>그림은 기능을 구분하는 도식으로 실제 외형·색상·크기 비율과 다릅니다.</small>
@@ -49,7 +54,7 @@ const brands=[...new Set(items.map(m=>m.brand))].join(' · ');
 <a href="#quotes">내 견적 입력 ↓</a></div>
 <div id="results" aria-live="polite"></div>
 <div class="guide"><b>금액은 어떻게 읽나요?</b>
-<p>{c.slug==='chair'?'바디프랜드는 행사 기준 일시불·월 요금입니다. 행사 종료 시 견적을 바꿔 주세요. ':c.slug==='mattress'?'비렉스 공식 페이지에서는 퀸을 선택하세요. 기본 싱글과 가격이 다릅니다. ':c.slug==='dish'?'SK매직은 설명서 기반 사양 비교용으로 판매 여부를 확인하지 못했습니다. ':''}별도 표기가 없으면 제조사 기준가이며 카드 할인, 사은품은 제외했습니다. {c.slug==='styler'?'삼성은 아로마시트 포함 묶음 상품의 공식 목록 기준가입니다. ':c.slug==='mattress'?'이케아는 매트리스 단품의 표시 판매가로, 방문 서비스가 포함된 조건이 아닙니다. ':c.slug==='food'?'스마트카라는 행사 판매가와 다른 소비자가 기준입니다. ':''}월 요금은 관리 주기와 약정에 따라 달라집니다. 렌탈료 미확인은 구매 전용이라는 뜻이 아닙니다. 월 요금과 기간을 입력하면 렌탈도 계산합니다.</p>
+<p>{c.slug==='chair'?'바디프랜드는 행사 기준 일시불·월 요금입니다. 행사 종료 시 견적을 바꿔 주세요. ':c.slug==='mattress'?'비렉스 공식 페이지에서는 퀸을 선택하세요. 기본 싱글과 가격이 다릅니다. ':c.slug==='dish'?'마이디어는 오늘의집 본사직영 판매가입니다. 제주·도서산간 배송 조건을 확인하세요. ':''}{['dish','robot'].includes(c.slug)&&'판매처 가격은 확인일 기준이며 실시간 가격과 다를 수 있습니다. 결제 예정가는 내 견적에서 수정하세요. '}별도 표기가 없으면 제조사 기준가이며 카드 할인, 사은품은 제외했습니다. {c.slug==='styler'?'삼성은 아로마시트 포함 묶음 상품의 공식 목록 기준가입니다. ':c.slug==='mattress'?'이케아는 매트리스 단품의 표시 판매가로, 방문 서비스가 포함된 조건이 아닙니다. ':c.slug==='food'?'스마트카라는 행사 판매가와 다른 소비자가 기준입니다. ':''}월 요금은 관리 주기와 약정에 따라 달라집니다. 렌탈료 미확인은 구매 전용이라는 뜻이 아닙니다. 월 요금과 기간을 입력하면 렌탈도 계산합니다.</p>
 <p>렌탈 = 월 요금 × 사용 개월(계약 기간까지만) + 기간별 추가비. 구매 = 일시불 + 연 관리비 × 사용 연수 + 구매 부대비. 사용 종료 시 정산하는 경우를 가정하며 중고 잔존가치는 빼지 않습니다.</p></div>
 <h2 id="quotes">내 견적과 미확인 비용</h2>
 <p>금액은 원 단위입니다. 무료 또는 포함이면 0을 입력하세요. {c.care} 등 별도 비용은 구매와 렌탈 양쪽에 빠짐없이 넣으세요. 방문 서비스는 실제 가입이 가능한 경우에만 비교하세요.</p>
@@ -146,7 +151,9 @@ article{scroll-margin-top:90px}
 .info strong{font-size:1.04rem}
 .filters,.sources{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
 .sources{justify-content:space-between;margin:0;font-size:.83rem}
-.sources a{padding:7px 0}
+.sources a{display:flex;align-items:center;min-height:44px;padding:6px 0;overflow-wrap:anywhere}
+.price-meta span{display:block;margin-top:5px;line-height:1.5}
+.sources{column-gap:8px;row-gap:0}
 label{display:grid;gap:4px;font-size:.86rem;min-width:0;font-weight:bold}
 input,select,.lab button{background:white;border:1px solid #aec7bb;border-radius:10px;min-height:44px;color:#205948;font-size:16px;padding:7px 9px;min-width:0;width:100%}
 .filters label{width:165px;max-width:100%}

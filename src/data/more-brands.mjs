@@ -74,13 +74,16 @@ export default {
       "brand": "로보락",
       "id": "S10 MaxV Ultra Steam",
       "title": "S10 MaxV 울트라 스팀",
-      "spec": "최대 36,000Pa · 스팀 세척",
-      "buy": null,
+      "spec": "화이트 · 스팀 모델 · 36,000Pa",
+      "buy": 1690000,
       "monthly": null,
       "term": null,
       "area": 0,
       "photo": "https://kr.roborock.com/products/%EB%A1%9C%EB%B3%B4%EB%9D%BD-s10-maxv-steam-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0",
-      "purchase": "https://kr.roborock.com/products/%EB%A1%9C%EB%B3%B4%EB%9D%BD-s10-maxv-steam-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0"
+      "purchase": "https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0072677644&stonType=PC&storeTp=12",
+      "source": "롯데하이마트",
+      "label": "판매처 판매가",
+      "priceChecked": "2026-12-22"
     },
     {
       "art": "sr",
@@ -98,15 +101,19 @@ export default {
     {
       "art": "er",
       "brand": "에코백스",
-      "id": "DEEBOT X8 PRO OMNI BLACK",
-      "title": "디봇 X8 프로 옴니",
-      "spec": "18,000Pa · 롤러 물걸레",
-      "buy": null,
+      "id": "DEEBOT X8 PRO OMNI BLACK DEX56",
+      "title": "디봇 X8 프로 옴니 직배수",
+      "spec": "블랙 · 직배수 전용 · 18,000Pa",
+      "buy": 1090000,
       "monthly": null,
       "term": null,
       "area": 0,
       "photo": "https://www.ecovacs.com/kr/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni-black",
-      "purchase": "https://www.ecovacs.com/kr/deebot-robotic-vacuum-cleaner/deebot-x8-pro-omni-black"
+      "purchase": "https://www.11st.co.kr/products/7978291939",
+      "source": "11번가 · 에코백스 공식판매스토어",
+      "label": "본사직영 판매가",
+      "priceNote": "직배수 설치가 필요합니다. 별도 시공비는 견적에 더하세요.",
+      "priceChecked": "2026-12-22"
     }
   ],
   "food": [
@@ -226,17 +233,20 @@ export default {
       "purchase": "https://www.samsung.com/sec/dishwashers/built-in-dw80f75k1usws-d2c/DW80F75K1USWS/"
     },
     {
-      "art": "kd",
-      "brand": "SK매직",
-      "id": "DWA-7303D",
-      "title": "식기세척기",
-      "spec": "한식 8~12인용 · 판매 여부 미확인",
-      "buy": null,
+      "art": "md12",
+      "brand": "마이디어",
+      "id": "MDWEF1233G-KR",
+      "title": "자동문열림 12인용",
+      "spec": "12인용 · 자동 문 열림",
+      "buy": 739000,
       "monthly": null,
       "term": null,
       "area": 0,
-      "photo": "https://qr.skmagic.com/2019/model/DWA/DWA7303D01SL/Manual.htm",
-      "purchase": "https://qr.skmagic.com/2019/model/DWA/DWA7303D01SL/Manual.htm"
+      "photo": "https://store.ohou.se/goods/4147641",
+      "purchase": "https://store.ohou.se/goods/4147641",
+      "source": "오늘의집 · 마이디어 본사직영",
+      "label": "본사직영 판매가",
+      "priceChecked": "2026-12-22"
     }
   ]
 };
