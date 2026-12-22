@@ -18,6 +18,10 @@
     "buy": {
       "price": 1319000,
       "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 36400,
+      "date": "2026-12-22"
     }
   },
   "ACL20C1ASKWH": {
@@ -42,6 +46,10 @@
     "key": "[\"B94AHB\",72,1970000,39900,[\"https://www.lge.co.kr/product/vacuum-cleaners/b94ahb-1\",\"https://www.lge.co.kr/product/care-solutions/vacuum-cleaners/b94ahb-1\"],null,null,null,\"프리스탠딩 · 최대 10,000Pa\"]",
     "buy": {
       "price": 1970000,
+      "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 39900,
       "date": "2026-12-22"
     }
   },
@@ -92,6 +100,10 @@
     "buy": {
       "price": 1990000,
       "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 49900,
+      "date": "2026-12-22"
     }
   },
   "SC-D0209": {
@@ -113,6 +125,10 @@
     "buy": {
       "price": 2190000,
       "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 53900,
+      "date": "2026-12-22"
     }
   },
   "MR976/MR776/MR576": {
@@ -133,6 +149,10 @@
     "key": "[\"MH67BR\",72,2200000,49100,[\"https://www.lge.co.kr/product/massage-chairs/mh67br\",\"https://www.lge.co.kr/product/care-solutions/massage-chairs/mh67br\"],null,null,null,\"전신형 · 등·허리 온열\"]",
     "buy": {
       "price": 2200000,
+      "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 49100,
       "date": "2026-12-22"
     }
   },
@@ -191,12 +211,20 @@
     "buy": {
       "price": 3290000,
       "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 25400,
+      "date": "2026-12-22"
     }
   },
   "SC5MRR42S": {
     "key": "[\"SC5MRR42S\",72,1590000,32900,[\"https://www.lge.co.kr/product/lg-styler/sc5mrr42s\",\"https://www.lge.co.kr/product/care-solutions/lg-styler/sc5mrr42s\"],null,null,null,\"5벌 · 클레이 브라운\"]",
     "buy": {
       "price": 1590000,
+      "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 32900,
       "date": "2026-12-22"
     }
   },
@@ -205,12 +233,20 @@
     "buy": {
       "price": 2240000,
       "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 46900,
+      "date": "2026-12-22"
     }
   },
   "SC5MRR62S": {
     "key": "[\"SC5MRR62S\",72,2040000,39900,[\"https://www.lge.co.kr/product/lg-styler/sc5mrr62s\",\"https://www.lge.co.kr/product/care-solutions/lg-styler/sc5mrr62s\"],null,null,null,\"5벌 + 바지 1벌 · 클레이 브라운\"]",
     "buy": {
       "price": 2040000,
+      "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 39900,
       "date": "2026-12-22"
     }
   },
@@ -242,12 +278,20 @@
     "buy": {
       "price": 2290000,
       "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 43500,
+      "date": "2026-12-22"
     }
   },
   "DUE6BGE": {
     "key": "[\"DUE6BGE\",72,2290000,43500,[\"https://www.lge.co.kr/product/dishwashers/due6bge\",\"https://www.lge.co.kr/product/care-solutions/dishwashers/due6bge\"],null,null,null,\"14인용 · 열풍+스팀 · 1등급\"]",
     "buy": {
       "price": 2290000,
+      "date": "2026-12-22"
+    },
+    "monthly": {
+      "price": 43500,
       "date": "2026-12-22"
     }
   },
@@ -290,6 +334,13 @@
     "key": "[\"DW80F75K1USWS\",null,1910000,null,[\"https://www.samsung.com/sec/dishwashers/built-in-dw80f75k1usws-d2c/DW80F75K1USWS/\",\"https://www.samsung.com/sec/dishwashers/built-in-dw80f75k1usws-d2c/DW80F75K1USWS/\"],null,null,null,\"14인용 · 필터 내장형\"]",
     "buy": {
       "price": 1910000,
+      "date": "2026-12-22"
+    }
+  },
+  "WD722RH": {
+    "key": "[\"WD722RH\",72,null,51900,[\"https://www.lge.co.kr/product/care-solutions/water-purifiers/wd722rh?modelId=MD10612831&pdpType=SUBSCRIPTION\"],0,0,null,null]",
+    "monthly": {
+      "price": 51900,
       "date": "2026-12-22"
     }
   }

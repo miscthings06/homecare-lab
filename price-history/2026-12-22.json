@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T01:03:33.304Z",
+  "at": "2026-12-22T01:34:55.285Z",
   "rows": [
     {
       "id": "504.700.60",
@@ -211,9 +211,9 @@
         },
         "monthly": {
           "before": 36400,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 36400,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -247,9 +247,9 @@
         },
         "monthly": {
           "before": 39900,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 39900,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -268,9 +268,9 @@
         },
         "monthly": {
           "before": 49900,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 49900,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -289,9 +289,9 @@
         },
         "monthly": {
           "before": 53900,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 53900,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -354,7 +354,7 @@
       "monthlyURL": null,
       "fields": {
         "buy": {
-          "before": 549000,
+          "before": 465000,
           "observed": 465000,
           "error": null,
           "accepted": true
@@ -1030,9 +1030,9 @@
         },
         "monthly": {
           "before": 43500,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 43500,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1066,9 +1066,9 @@
         },
         "monthly": {
           "before": 43500,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 43500,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1147,9 +1147,9 @@
         },
         "monthly": {
           "before": 25400,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 25400,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1168,9 +1168,9 @@
         },
         "monthly": {
           "before": 49100,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 49100,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1339,9 +1339,9 @@
         },
         "monthly": {
           "before": 46900,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 46900,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1360,9 +1360,9 @@
         },
         "monthly": {
           "before": 32900,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 32900,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1381,9 +1381,9 @@
         },
         "monthly": {
           "before": 39900,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 39900,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1425,7 +1425,7 @@
       "monthlyURL": null,
       "fields": {
         "buy": {
-          "before": 1360000,
+          "before": 1410000,
           "observed": 1410000,
           "error": null,
           "accepted": true
@@ -1483,9 +1483,9 @@
       "fields": {
         "monthly": {
           "before": 51900,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 51900,
+          "error": null,
+          "accepted": true
         }
       }
     },
