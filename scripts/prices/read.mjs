@@ -4,6 +4,7 @@ import {parse,lgPlan,minixList,minixPrice} from './rules.mjs';
 import {alternate,dealer} from './cuckoo.mjs';
 import {cowaySource,cowayPrice} from './coway.mjs';
 import {backupSource,backupPrice} from './extra.mjs';
+import {retailSource,retailPrice} from './retail.mjs';
 const agent='HomecareLabPriceCheck';
 const policy=new Map(),pages=new Map(),queues=new Map(),failures=new Map();
 let browser;
@@ -77,15 +78,20 @@ async function request(url,dynamic,redirects=0){
 async function load(m,url){
  if(!pages.has(url)){
    const key=new URL(url).origin;
-   const dynamic=key==='https://www.cuckoo.co.kr'||m.brand==='삼성전자'||m.brand==='노비타'||(m.id==='WD520AWB'&&url===m.monthlyURL);
+   const dynamic=key==='https://www.cuckoo.co.kr'||key==='https://www.samsung.com'||m.brand==='노비타'||(m.id==='WD520AWB'&&url===m.monthlyURL);
    const work=(queues.get(key)??Promise.resolve()).then(async()=>{
      const origin=new URL(url).origin;
      const consecutive=failures.get(origin)??0;
      if(consecutive>=3)return {error:'paused'};
-     const result=await request(url,dynamic).catch(e=>{
+     const attempt=()=>request(url,dynamic).catch(e=>{
        if(e instanceof BrowserSetupError)throw e;
        return {error:e.message==='policy'?'policy':e.name==='TimeoutError'?'timeout':'network'};
      });
+     let result=await attempt();
+     if(origin==='https://www.bodyfriend.co.kr'&&['network','timeout'].includes(result.error)){
+       await pause(2000);
+       result=await attempt();
+     }
      const unavailable=['network','timeout','http-403','http-503'].includes(result.error);
      failures.set(origin,result.error==='http-429'?3:unavailable?consecutive+1:0);
      return result;
@@ -112,6 +118,13 @@ async function primaryReading(m,field){
 }
 export async function read(m,field){
  const first=await primaryReading(m,field);
+ const retailer=retailSource(m,field);
+ if(retailer&&['http-403','http-404','http-503','policy','network','timeout','paused','label','dealer-only'].includes(first.error)){
+   const page=await load(m,retailer);
+   const result=page.error?page:retailPrice(m,field,page,first);
+   if(!result.error)return {...result,primaryError:first.error};
+   if(!backupSource(m,field))return {...result,source:retailer,primaryError:first.error};
+ }
  const source=backupSource(m,field);
  if(!source||!['policy','http-301','http-302','http-403','http-404','http-503','paused','network','timeout','label','dealer-only'].includes(first.error))return first;
  const page=await load(m,source);

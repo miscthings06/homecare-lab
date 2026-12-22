@@ -2,6 +2,26 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {alternate,dealer} from '../scripts/prices/cuckoo.mjs';
 import {backupPrice} from '../scripts/prices/extra.mjs';
+import {retailPrice} from '../scripts/prices/retail.mjs';
+test('retail fallback excludes coupons, conflicting totals and unrelated SKUs',()=>{
+ const m={brand:'삼성전자',id:'AX100DB900UDD'};
+ const text='삼성 BESPOKE 큐브 공기청정기 AX100DB900UDD 총 상품금액 981,000 원 구매하기 장바구니 할인 · 혜택 모두보기 팝업 닫기 정상가 1,599,000원 즉시할인 618,000원 할인가 981,000원';
+ assert.equal(retailPrice(m,'buy',{text}).price,1599000);
+ for(const bad of [text.replace('618','6180'),text.replace(m.id,'AX100DB900UD'),text+' 판매종료'])assert.ok(retailPrice(m,'buy',{text:bad}).error);
+ const dish={brand:'쿠쿠',id:'CDW-BS1410BDGE'};
+ const listing='CDW-BS1410BDGE | 온누리핫딜 그레이 CDW-BS1410BDGE 핫딜가 768,800원 소비자가 1,190,000원 35 % 수량 1 담기 구매하기';
+ const result=retailPrice(dish,'buy',{text:listing});
+ assert.equal(result.price,1190000);
+ assert.equal(check(1590000,result),'threshold');
+});
+test('signature mattress compares two matching service-free tables',()=>{
+ const m={brand:'코웨이 비렉스',id:'CMQ-SP01S',term:108};
+ const text='모델명 CMQ-SP01S 월 렌탈료 46,900원 렌탈료 베이직케어 5년 66,900원 렌탈료 서비스프리 5년 64,900원 → 62,900원 7년 54,900원 → 52,900원 9년 48,900원 → 46,900원 제휴카드할인 사이즈 1,500 X 2,000 X 370 mm';
+ const read=t=>retailPrice(m,'monthly',{text:t},{offers:[{months:108,care:'퀸 · 서비스프리',listed:48900,monthly:46900}]});
+ assert.equal(read(text).price,48900);
+ assert.ok(read(text.replace('48,900','47,900')).error);
+ assert.ok(read(text.replace('서비스프리','스페셜체인지')).error);
+});
 test('backup prices isolate the exact product, price basis and service plan',()=>{
  const m={id:'The Flender mini',brand:'미닉스'};
  const name='미닉스 음식물처리기 더 플렌더 mini 건조 분쇄';
