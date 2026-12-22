@@ -250,5 +250,47 @@
       "price": 2290000,
       "date": "2026-12-22"
     }
+  },
+  "504.700.60": {
+    "key": "[\"504.700.60\",null,259000,null,[\"https://www.ikea.com/kr/ko/p/vesteroey-pocket-sprung-mattress-extra-firm-light-blue-50470060/\",\"https://www.ikea.com/kr/ko/p/vesteroey-pocket-sprung-mattress-extra-firm-light-blue-50470060/\"],null,null,null,\"150×200cm · 포켓스프링 · 두께 20cm\"]",
+    "buy": {
+      "price": 259000,
+      "date": "2026-12-22"
+    }
+  },
+  "804.535.87": {
+    "key": "[\"804.535.87\",null,119000,null,[\"https://www.ikea.com/kr/ko/p/vadsoe-sprung-mattress-extra-firm-light-blue-80453587/\",\"https://www.ikea.com/kr/ko/p/vadsoe-sprung-mattress-extra-firm-light-blue-80453587/\"],null,null,null,\"150×200cm · 스프링 · 두께 17cm\"]",
+    "buy": {
+      "price": 119000,
+      "date": "2026-12-22"
+    }
+  },
+  "BD-H900HS": {
+    "key": "[\"BD-H900HS\",null,549000,null,[\"https://novita.co.kr/product/20000000066\",\"https://novita.co.kr/product/20000000066\"],null,null,null,\"401×540×148mm · 리모컨 IPX7\"]",
+    "buy": {
+      "price": 465000,
+      "date": "2026-12-22"
+    }
+  },
+  "VR80F01ADG": {
+    "key": "[\"VR80F01ADG\",null,1760000,null,[\"https://www.samsung.com/sec/vacuum-cleaners/jetbot-vr80f01ad-d2c/VR80F01ADG/\",\"https://www.samsung.com/sec/vacuum-cleaners/jetbot-vr80f01ad-d2c/VR80F01ADG/\"],null,null,null,\"물걸레 자동 세척·스팀 살균\"]",
+    "buy": {
+      "price": 1760000,
+      "date": "2026-12-22"
+    }
+  },
+  "VR70F00AGG": {
+    "key": "[\"VR70F00AGG\",null,1360000,null,[\"https://www.samsung.com/sec/vacuum-cleaners/jetbot-vr70f00ag-d2c/VR70F00AGG/\",\"https://www.samsung.com/sec/vacuum-cleaners/jetbot-vr70f00ag-d2c/VR70F00AGG/\"],null,null,null,\"고온 세척 · 스팀 살균 · 열풍 건조\"]",
+    "buy": {
+      "price": 1410000,
+      "date": "2026-12-22"
+    }
+  },
+  "DW80F75K1USWS": {
+    "key": "[\"DW80F75K1USWS\",null,1910000,null,[\"https://www.samsung.com/sec/dishwashers/built-in-dw80f75k1usws-d2c/DW80F75K1USWS/\",\"https://www.samsung.com/sec/dishwashers/built-in-dw80f75k1usws-d2c/DW80F75K1USWS/\"],null,null,null,\"14인용 · 필터 내장형\"]",
+    "buy": {
+      "price": 1910000,
+      "date": "2026-12-22"
+    }
   }
 }
