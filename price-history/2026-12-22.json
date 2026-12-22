@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T02:12:00.556Z",
+  "at": "2026-12-22T02:25:08.151Z",
   "rows": [
     {
       "id": "504.700.60",
@@ -156,7 +156,7 @@
           "label": "코웨이24시 · 일시불"
         },
         "monthly": {
-          "before": 30900,
+          "before": 27900,
           "observed": 27900,
           "error": null,
           "accepted": true,
@@ -245,8 +245,11 @@
         "buy": {
           "before": 1599000,
           "observed": null,
-          "error": "label",
-          "accepted": false
+          "error": "model",
+          "accepted": false,
+          "primaryError": "label",
+          "source": "https://www.samsung.com/sec/air-cleaner/all-air-cleaner/",
+          "label": "삼성닷컴 · 기준가"
         }
       }
     },
@@ -418,15 +421,15 @@
       "fields": {
         "buy": {
           "before": 4600000,
-          "observed": 4600000,
-          "error": null,
-          "accepted": true
+          "observed": null,
+          "error": "network",
+          "accepted": false
         },
         "monthly": {
           "before": 84000,
-          "observed": 84000,
-          "error": null,
-          "accepted": true
+          "observed": null,
+          "error": "network",
+          "accepted": false
         }
       }
     },
@@ -895,19 +898,12 @@
         },
         "monthly": {
           "before": 48900,
-          "observed": null,
-          "error": "dealer-only",
-          "accepted": false,
+          "observed": 48900,
+          "error": null,
+          "accepted": true,
           "primaryError": "paused",
-          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G043405&cate1=&cate2=&depth=",
-          "offers": [
-            {
-              "monthly": 38900,
-              "care": "visit",
-              "cycle": "12개월방문",
-              "promo": "12개월반값"
-            }
-          ]
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-massage-chair-cms-j310br",
+          "label": "왜더내 · 방문관리"
         }
       }
     },
@@ -926,19 +922,12 @@
         },
         "monthly": {
           "before": 40900,
-          "observed": null,
-          "error": "dealer-only",
-          "accepted": false,
+          "observed": 40900,
+          "error": null,
+          "accepted": true,
           "primaryError": "paused",
-          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G050289&cate1=&cate2=&depth=",
-          "offers": [
-            {
-              "monthly": 30900,
-              "care": "visit",
-              "cycle": "12개월방문",
-              "promo": "12개월반값"
-            }
-          ]
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-massage-chair-cms-k310wb",
+          "label": "왜더내 · 방문관리"
         }
       }
     },
@@ -957,19 +946,12 @@
         },
         "monthly": {
           "before": 55900,
-          "observed": null,
-          "error": "dealer-only",
-          "accepted": false,
+          "observed": 55900,
+          "error": null,
+          "accepted": true,
           "primaryError": "paused",
-          "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G050288&cate1=&cate2=&depth=",
-          "offers": [
-            {
-              "monthly": 45900,
-              "care": "self",
-              "cycle": "셀프관리",
-              "promo": "12개월반값"
-            }
-          ]
+          "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-massage-chair-cms-l310gg",
+          "label": "왜더내 · 방문관리"
         }
       }
     },
@@ -1218,7 +1200,7 @@
         "buy": {
           "before": 664700,
           "observed": null,
-          "error": "http-403",
+          "error": "policy",
           "accepted": false
         }
       }
@@ -1247,9 +1229,9 @@
       "fields": {
         "buy": {
           "before": 1605400,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 1605400,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1262,9 +1244,9 @@
       "fields": {
         "buy": {
           "before": 1955400,
-          "observed": null,
-          "error": "label",
-          "accepted": false
+          "observed": 1955400,
+          "error": null,
+          "accepted": true
         }
       }
     },
@@ -1436,9 +1418,12 @@
       "fields": {
         "buy": {
           "before": 639000,
-          "observed": null,
-          "error": "http-302",
-          "accepted": false
+          "observed": 639000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "http-302",
+          "source": "https://www.29cm.co.kr/products/3440983",
+          "label": "29CM · 할인 전"
         }
       }
     },
@@ -1496,9 +1481,12 @@
       "fields": {
         "buy": {
           "before": 1490000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 1490000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://www.29cm.co.kr/products/3734755",
+          "label": "29CM · 할인 전"
         }
       }
     },
@@ -1541,9 +1529,12 @@
       "fields": {
         "buy": {
           "before": 1690000,
-          "observed": null,
-          "error": "policy",
-          "accepted": false
+          "observed": 1690000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "policy",
+          "source": "https://kr.roborock.com/products/%EB%A1%9C%EB%B3%B4%EB%9D%BD-s10-maxv-steam-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0",
+          "label": "로보락 공식몰 · 화이트"
         }
       }
     },
@@ -1649,9 +1640,12 @@
       "fields": {
         "buy": {
           "before": 759000,
-          "observed": null,
-          "error": "http-302",
-          "accepted": false
+          "observed": 759000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "http-302",
+          "source": "https://www.29cm.co.kr/products/3661573",
+          "label": "29CM · 할인 전"
         }
       }
     },
@@ -1664,9 +1658,12 @@
       "fields": {
         "buy": {
           "before": 499000,
-          "observed": null,
-          "error": "http-302",
-          "accepted": false
+          "observed": 499000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "http-302",
+          "source": "https://www.29cm.co.kr/products/4094191",
+          "label": "29CM · 할인 전"
         }
       }
     },

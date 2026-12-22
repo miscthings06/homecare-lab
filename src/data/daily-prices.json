@@ -78,7 +78,9 @@
     "key": "[\"MNFD-120 시리즈\",null,639000,null,[\"https://minix.life/product/%EB%AF%B8%EB%8B%89%EC%8A%A4-%EC%9D%8C%EC%8B%9D%EB%AC%BC-%EC%B2%98%EB%A6%AC%EA%B8%B0-%EB%8D%94%ED%94%8C%EB%A0%8C%EB%8D%94-pro/244/\",\"https://minix.life/product/%EB%AF%B8%EB%8B%89%EC%8A%A4-%EC%9D%8C%EC%8B%9D%EB%AC%BC-%EC%B2%98%EB%A6%AC%EA%B8%B0-%EB%8D%94%ED%94%8C%EB%A0%8C%EB%8D%94-pro/244/\"],null,null,\"소비자가\",\"최대 2L · 건조 분쇄형\"]",
     "buy": {
       "price": 639000,
-      "date": "2026-12-22"
+      "date": "2026-12-22",
+      "source": "https://www.29cm.co.kr/products/3440983",
+      "label": "29CM · 할인 전"
     }
   },
   "Reencle Prime": {
@@ -92,7 +94,9 @@
     "key": "[\"The Flender mini\",null,499000,null,[\"https://minix.life/product/detail.html?product_no=652\",\"https://minix.life/product/detail.html?product_no=652\"],null,null,\"소비자가\",\"1.5L · 1인 가구용\"]",
     "buy": {
       "price": 499000,
-      "date": "2026-12-22"
+      "date": "2026-12-22",
+      "source": "https://www.29cm.co.kr/products/4094191",
+      "label": "29CM · 할인 전"
     }
   },
   "B95AWBH": {
@@ -117,7 +121,9 @@
     "key": "[\"The Flender MAX\",null,759000,null,[\"https://minix.life/product/detail.html?product_no=436\",\"https://minix.life/product/detail.html?product_no=436\"],null,null,\"소비자가\",\"3L · 대용량 내솥\"]",
     "buy": {
       "price": 759000,
-      "date": "2026-12-22"
+      "date": "2026-12-22",
+      "source": "https://www.29cm.co.kr/products/3661573",
+      "label": "29CM · 할인 전"
     }
   },
   "B95AWBTH": {
@@ -429,6 +435,12 @@
       "date": "2026-12-22",
       "source": "https://cuckoo.tncrental.co.kr/shop/goods_view.php?goods=G043405&cate1=&cate2=&depth=",
       "label": "티앤씨렌탈 · 일시불"
+    },
+    "monthly": {
+      "price": 48900,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-massage-chair-cms-j310br",
+      "label": "왜더내 · 방문관리"
     }
   },
   "AP-2026B": {
@@ -528,5 +540,55 @@
       "label": "코웨이24시 · 6색 공통가"
     },
     "promo": 10000
+  },
+  "S10 MaxV Ultra Steam": {
+    "key": "[\"S10 MaxV Ultra Steam\",null,1690000,null,[\"https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0072677644&stonType=PC&storeTp=12\",\"https://kr.roborock.com/products/%EB%A1%9C%EB%B3%B4%EB%9D%BD-s10-maxv-steam-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0\"],null,null,\"판매처 판매가\",\"화이트 · 스팀 모델 · 36,000Pa\"]",
+    "buy": {
+      "price": 1690000,
+      "date": "2026-12-22",
+      "source": "https://kr.roborock.com/products/%EB%A1%9C%EB%B3%B4%EB%9D%BD-s10-maxv-steam-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0",
+      "label": "로보락 공식몰 · 화이트"
+    }
+  },
+  "Qrevo Curv 2 Flow": {
+    "key": "[\"Qrevo Curv 2 Flow\",null,1490000,null,[\"https://www.gsshop.com/prd/prd.gs?lseq=361587&prdid=1105083251\",\"https://kr.roborock.com/pages/roborock-qrevo-curv-2-flow\"],null,null,\"총판 기본가\",\"20,000Pa · 롤러 물걸레\"]",
+    "buy": {
+      "price": 1490000,
+      "date": "2026-12-22",
+      "source": "https://www.29cm.co.kr/products/3734755",
+      "label": "29CM · 할인 전"
+    }
+  },
+  "CMS-K310WB": {
+    "key": "[\"CMS-K310WB\",72,1990000,40900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EC%95%88%EB%A7%88%EC%9D%98%EC%9E%90\",\"https://www.cuckoo.co.kr/rental/productView?idx=1441\"],null,null,null,\"3D 마사지 · 슬라이딩\"]",
+    "monthly": {
+      "price": 40900,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-massage-chair-cms-k310wb",
+      "label": "왜더내 · 방문관리"
+    }
+  },
+  "CMS-L310GG": {
+    "key": "[\"CMS-L310GG\",72,2990000,55900,[\"https://www.cuckoo.co.kr/searchWord?searchWord=%EC%95%88%EB%A7%88%EC%9D%98%EC%9E%90\",\"https://www.cuckoo.co.kr/rental/productView?idx=1440\"],null,null,null,\"그레이지 · 전신 마사지\"]",
+    "monthly": {
+      "price": 55900,
+      "date": "2026-12-22",
+      "source": "https://xn--220bu3cu10a.store/web/p/rental-cuckoo-massage-chair-cms-l310gg",
+      "label": "왜더내 · 방문관리"
+    }
+  },
+  "DF18CB8600ERA1": {
+    "key": "[\"DF18CB8600ERA1\",null,1605400,null,[\"https://www.samsung.com/sec/airdresser/all-airdresser/\",\"https://www.samsung.com/sec/airdresser/package-df18cb8600era1-d2c/DF18CB8600ERA1/\"],null,null,null,\"3~5벌 · 새틴 베이지 · 아로마시트 포함\"]",
+    "buy": {
+      "price": 1605400,
+      "date": "2026-12-22"
+    }
+  },
+  "DF24CB9900CRA1": {
+    "key": "[\"DF24CB9900CRA1\",null,1955400,null,[\"https://www.samsung.com/sec/airdresser/all-airdresser/\",\"https://www.samsung.com/sec/airdresser/package-df24cb9900cra1-d2c/DF24CB9900CRA1/\"],null,null,null,\"5~9벌 · 크리스탈 미러 · 아로마시트 포함\"]",
+    "buy": {
+      "price": 1955400,
+      "date": "2026-12-22"
+    }
   }
 }
