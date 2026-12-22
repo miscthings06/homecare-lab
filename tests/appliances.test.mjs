@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {categories} from '../src/data/appliances.mjs';
+import {alternate} from '../scripts/prices/cuckoo.mjs';
 import {compare,matches} from '../src/lib/appliance-cost.mjs';
 import {readFileSync,existsSync} from 'node:fs';
 
@@ -16,7 +17,18 @@ test('eight comparisons have distinct products and documented sources',()=>{
     assert.notEqual(c.models[0].brand,c.models[1].brand);
     for(const m of c.models){
       ids.add(m.id);
+      if(m.monthlySource){
+        assert.ok(m.monthlySourceLabel&&m.monthlyDate);
+        assert.equal(m.monthlySource,alternate(m,'monthly'));
+        assert.equal(new URL(m.monthlySource).hostname,'xn--220bu3cu10a.store');
+      }
       for(const link of [m.photo,m.purchase]) {
+        if(m.buySourceLabel&&link===m.purchase){
+          assert.ok(m.buyDate&&m.photo!==link);
+          assert.equal(link,alternate(m,'buy'));
+          assert.ok(['CBT-IS1031RW','CMS-J310BR','CRVC-BAC1010TNW','CRVC-CAC1620W'].includes(m.id));
+          continue;
+        }
         if(m.source && link===m.purchase){
           const url=new URL(link);
           assert.equal(url.protocol,'https:');
