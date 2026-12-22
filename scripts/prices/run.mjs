@@ -27,11 +27,13 @@ async function worker(){
    const readings={};
    for(const f of ['buy','monthly'])if(m[f]!=null)readings[f]=await read(m,f);
    const fields=assess(m,readings);
+   if(readings.buy?.primaryError)fields.buy.primaryError=readings.buy.primaryError;
+   if(readings.buy?.source)fields.buy.source=readings.buy.source;
    const record={...old,key:quoteKey(raw)};
    for(const [field,v] of Object.entries(fields)){
      if(!v.accepted)continue;
      if(field==='promo')record.promo=v.observed;
-     else record[field]={price:v.observed,date};
+     else record[field]={price:v.observed,date,...(v.source?{source:v.source}:{})};
    }
    if(record.buy||record.monthly)next[m.id]=record;
    rows.push({id:m.id,brand:m.brand,term:m.term,buyURL:m.buy==null?null:m.buyURL,monthlyURL:m.monthly==null?null:m.monthlyURL,fields});
@@ -46,7 +48,7 @@ const messages={paused:'판매처 응답 제한으로 보류',policy:'자동 수
 const summary=['# 홈케어랩 가격 점검 · '+date,'대상 '+rows.length+'개 / 전체 확인 '+(rows.length-problems.length)+'개 / 확인 필요 '+problems.length+'개 / 변경 후보 '+changes.length+'개','',
  '|브랜드 · 모델|항목|기존 → 수집 (원)|결과|','|---|---|---|---|'];
 for(const row of rows)for(const [f,v] of Object.entries(row.fields)){
- const url=f==='buy'?row.buyURL:row.monthlyURL;
+ const url=v.source??(f==='buy'?row.buyURL:row.monthlyURL);
  const label={buy:'구매',monthly:'월 요금',promo:'초기 할인료'}[f];
  const status=v.error?(messages[v.error]??v.error):!v.accepted?'관련 금액 보류':v.before===v.observed?'유지':'변경 후보';
  if(v.error||v.before!==v.observed)summary.push('|['+row.brand+' '+row.id+']('+url+')|'+label+'|'+v.before+' → '+(v.observed??'—')+'|'+status+'|');

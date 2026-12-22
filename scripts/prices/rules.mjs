@@ -2,6 +2,24 @@
 // currency value on a page (it could be an accessory or a card offer).
 const clean=s=>s.toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
 const num=s=>s?Number(s.replaceAll(',','')):null;
+// Match the selected radio group, not the first (or cheapest) listed plan.
+const lgPlans={
+ AS305DWWA:'00/012',B94AHB:'12/007',B95AWBH:'12/007',B95AWBTH:'12/007',
+ DFE6BGE:'12/003',DUE6BGE:'12/003',MH21RRY:'36/003',MH67BR:'12/003',
+ SC5MBR60S:'12/003',SC5MRR42S:'12/003',SC5MRR62S:'12/003',WD722RH:'06/'
+};
+export function lgPlan(html){
+ const markup=html.replace(/<!--[\s\S]*?-->|<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+ const title=markup.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]??'';
+ const selected=[...markup.matchAll(/<input\b[^>]*>/gi)].map(m=>m[0]).filter(t=>/\schecked(?:\s|=|\/?>)/i.test(t)&&/\stype="radio"/i.test(t));
+ function value(group){
+   const hits=selected.filter(t=>t.includes('name="subscription-'+group+'"'));
+   if(!hits.length)return '';
+   const v=hits[0].match(/\svalue="(\d+)"/)?.[1];
+   return hits.length===1&&v&&hits[0].includes('id="subscription-'+group+'-'+v+'"')?v:null;
+ }
+ return {title,months:value('contract-term'),cycle:value('care-cycle'),care:value('care-type')};
+}
 const aliases={
  'BFR-7223':'뉴팔콘S','BFR-M8080':'메디컬팬텀 2026','CGM EMCG-2402':'파우제 M6',
  'PAUSE M4':'파우제 M4','Reencle Gravity W':'그래비티W','Reencle Prime':'린클 프라임',
@@ -12,6 +30,21 @@ const one=(t,re)=>{
  const amounts=new Set([...t.matchAll(re)].map(m=>num(m[1])));
  return amounts.size===1?[...amounts][0]:null;
 };
+export const minixList='https://minix.life/product/list.html?cate_no=84';
+export function minixPrice(id,html){
+ const code={'MNFD-120 시리즈':'137','The Flender MAX':'436','The Flender mini':'652'}[id];
+ if(!code)return {error:'model'};
+ const cards=html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
+   .split(/<li\s+id="anchorBoxId_/).slice(1).filter(x=>x.startsWith(code+'"'));
+ if(cards.length!==1)return {error:'model'};
+ const card=cards[0],text=card.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
+ const title=text.match(/상품명\s*:\s*(.*?)\s*소비자가/)?.[1];
+ if(!title||clean(title)!==clean('미닉스 음식물 처리기 '+aliases[id]))return {error:'model'};
+ if(/품절|판매종료|sold[_ -]?out/i.test(card))return {error:'availability'};
+ const price=one(text,/소비자가\s*:\s*([\d,]+)원\s+판매가/g);
+ if(!price||Number(card.split('>')[0].match(/data-custom="(\d+)"/)?.[1])!==price)return {error:'label'};
+ return {price,source:minixList};
+}
 export function parse(m,field,page){
  const t=page.text.replace(/\s+/g,' ').trim();
  const {id,term,brand}=m;
@@ -73,7 +106,12 @@ export function parse(m,field,page){
        }
      }
    }
-   if(brand==='LG전자'&&page.options?.includes(term/12+'년')){
+   if(brand==='LG전자'&&lgPlans[id]){
+     const plan=page.plan;
+     if(!plan?.title.split('|').some(x=>x.trim()===id))return {error:'model'};
+     if(plan.months!==String(term)||plan.cycle+'/'+plan.care!==lgPlans[id])return {error:'contract'};
+     price=one(t,/월 구독료\s*([\d,]+) ?원/g);
+   }else if(brand==='LG전자'&&page.options?.includes(term/12+'년')){
      if(id==='WD722RH'&&!page.options.includes('6개월마다'))return {error:'contract'};
      price=one(t,/월 구독료\s*([\d,]+) ?원/g);
      if(id==='WD520AWB'){

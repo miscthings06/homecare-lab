@@ -1,6 +1,6 @@
 import robots from 'robots-parser';
 import {setTimeout as wait} from 'node:timers/promises';
-import {parse} from './rules.mjs';
+import {parse,lgPlan,minixList,minixPrice} from './rules.mjs';
 const agent='HomecareLabPriceCheck';
 const policy=new Map(),pages=new Map(),queues=new Map(),failures=new Map();
 let browser;
@@ -56,14 +56,14 @@ async function request(url,dynamic,redirects=0){
  if(!r.ok)return {error:'http-'+r.status};
  if(!r.headers.get('content-type')?.includes('text/html'))return {error:'content'};
  const html=await r.text();
+ if(url===minixList)return {html};
  const text=html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
    .replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').slice(0,160000);
- return {text};
+ return u.hostname==='www.lge.co.kr'&&u.pathname.includes('/care-solutions/')?{text,plan:lgPlan(html)}:{text};
 }
-export async function read(m,field){
- const url=m[field+'URL'];
+async function load(m,url){
  if(!pages.has(url)){
-   const dynamic=m.brand==='쿠쿠'||m.brand==='삼성전자'||m.brand==='노비타'||(m.brand==='LG전자'&&field==='monthly');
+   const dynamic=m.brand==='쿠쿠'||m.brand==='삼성전자'||m.brand==='노비타'||(m.id==='WD520AWB'&&url===m.monthlyURL);
    const key=m.brand;
    const work=(queues.get(key)??Promise.resolve()).then(async()=>{
      const origin=new URL(url).origin;
@@ -78,6 +78,13 @@ export async function read(m,field){
    queues.set(key,work.then(()=>pause(1500)));
    pages.set(url,work);
  }
- const data=await pages.get(url);
- return data.error?data:parse(m,field,data);
+ return pages.get(url);
+}
+export async function read(m,field){
+ const data=await load(m,m[field+'URL']);
+ const primary=data.error?data:parse(m,field,data);
+ if(m.brand!=='미닉스'||field!=='buy'||!['http-301','http-302','http-404','label','timeout','network'].includes(primary.error))return primary;
+ const list=await load(m,minixList);
+ if(!list.html)return primary;
+ return {...minixPrice(m.id,list.html),primaryError:primary.error};
 }
