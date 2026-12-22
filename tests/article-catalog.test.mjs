@@ -51,7 +51,7 @@ test('featured photos stay distinct and the archive pairs 25 photos with 39 fall
   assert.equal(new Set(featuredPaths).size, 6);
   const home = fs.readFileSync('dist/index.html', 'utf8');
   const homePhotos = [...home.matchAll(/class="cover-link" href="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(homePhotos.length, 3);
+  assert.equal(homePhotos.length, 6);
   for (const href of homePhotos) assert.ok(!featuredPaths.includes(href));
   for (const href of featuredPaths) assert.ok(list.includes(`data-guide-path="${href}"`));
   assert.equal((list.match(/data-guide-path="/g) || []).length, 64);

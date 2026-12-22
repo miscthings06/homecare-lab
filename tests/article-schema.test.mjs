@@ -53,6 +53,7 @@ test('home uses smaller WebP copies while articles retain their original photo c
   const hub = read('dist/guides/index.html');
   const images = [
     ['rental', 'rental-vs-purchase'], ['cheongso', 'aircon-cheongso'], ['isa-junbi', 'pojang-isa'],
+    ['rental','geondogi-rental'], ['cheongso','mattress-cheongso'], ['jeolryak','jesiugi-jeongi'],
   ];
   const homeCovers = Array.from(home.matchAll(/<a class="cover-link"[^>]*><img[^>]*src="([^"]+)"/g), m => m[1]);
   assert.deepEqual(homeCovers, images.map(([, name]) => `/images/covers/${name}-home.webp`));

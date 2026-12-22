@@ -53,6 +53,9 @@ test('home exposes calculation and articles, while calculator retains both compa
   assert.ok(home.includes('href="/calculator/water-purifier/#model-picker"'));
   assert.ok(home.includes('href="/calculator/water-purifier/#model-compare"'));
   assert.ok(home.includes('href="/guides/"'));
+  assert.equal(new Set([...home.matchAll(/data-device="([^"]+)"/g)].map(m=>m[1])).size,9);
+  for(const link of ['/calculator/#ipju','/calculator/#jeongi','#appliances','#calculators'])assert.ok(home.includes('href="'+link+'"'));
+  assert.ok(home.includes('84개 모델')&&home.includes('home-appliances.webp'));
   assert.equal((home.match(/<h1[\s>]/g) || []).length, 1);
   const tool = readFileSync('dist/calculator/water-purifier/index.html', 'utf8');
   for (const id of ['water-form', 'brand-comparison', 'self-care-comparison']) assert.ok(tool.includes(`id="${id}"`));
@@ -62,7 +65,7 @@ test('hub and navigation expose four direct destinations with valid internal lin
     const html = readFileSync(resolve('dist', path), 'utf8');
     const nav = html.match(/<nav class="[^"]*\bcat-nav\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/)[1];
     assert.equal((nav.match(/<a\s/g) || []).length, 4, path);
-    for (const target of ['/calculator/water-purifier/#model-picker', '/calculator/water-purifier/#model-compare', '/guides/', '/about/']) assert.ok(nav.includes(`href="${target}"`));
+    for (const target of ['/#appliances', '/calculator/', '/guides/', '/about/']) assert.ok(nav.includes(`href="${target}"`));
   }
   for (const path of ['index.html', 'guides/index.html', 'about/index.html']) {
     const html = readFileSync(resolve('dist', path), 'utf8');

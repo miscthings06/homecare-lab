@@ -15,10 +15,10 @@ test('home featured cards use equal columns and shared content rows without a sp
   }
 });
 
-test('home preserves all three photo cards, dates and article destinations', { skip: !existsSync('dist/index.html') }, () => {
+test('home shows six photo cards, dates and article destinations', { skip: !existsSync('dist/index.html') }, () => {
   const html = readFileSync('dist/index.html', 'utf8');
   const cards = [...html.matchAll(/<article\b[^>]*data-home-article[^>]*>[\s\S]*?<\/article>/g)].map(match => match[0]);
-  assert.equal(cards.length, 3);
+  assert.equal(cards.length, 6);
   for (const card of cards) {
     assert.match(card, /class="featured-card"/);
     assert.match(card, /class="image-label"[^>]*>AI 이미지/);

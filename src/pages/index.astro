@@ -1,19 +1,17 @@
 ---
-import ApplianceLinks from '../components/ApplianceLinks.astro';
+import HomeDevices from '../components/HomeDevices.astro';
+import { categories } from '../data/appliances.mjs';
+import { comparisonProducts } from '../data/live-water.mjs';
 import Layout from '../layouts/Layout.astro';
-import { buildArticleCatalog, articleTopics } from '../lib/article-catalog.mjs';
+import { buildArticleCatalog, articleTopics, latestPublished } from '../lib/article-catalog.mjs';
 
 const articleSources = {
   ...import.meta.glob('./{cheongso,rental,isa-junbi,jeolryak}/*.astro', { eager: true, query: '?raw', import: 'default' }),
   ...import.meta.glob('./{homeservice-biyong,bumonim-homecare}.astro', { eager: true, query: '?raw', import: 'default' }),
 };
 const articles = buildArticleCatalog(articleSources);
-const picked = ['/rental/rental-vs-purchase/', '/cheongso/aircon-cheongso/', '/isa-junbi/pojang-isa/'].map(href => articles.find(article => article.href === href)!).filter(Boolean);
-const homeThumbnails: Record<string, string> = {
-  '/images/covers/rental-vs-purchase.jpg': '/images/covers/rental-vs-purchase-home.webp',
-  '/images/covers/aircon-cheongso.jpg': '/images/covers/aircon-cheongso-home.webp',
-  '/images/covers/pojang-isa.jpg': '/images/covers/pojang-isa-home.webp',
-};
+const picked = ['/rental/rental-vs-purchase/', '/cheongso/aircon-cheongso/', '/isa-junbi/pojang-isa/', '/rental/geondogi-rental/', '/cheongso/mattress-cheongso/', '/jeolryak/jesiugi-jeongi/'].map(href => articles.find(article => article.href === href)!).filter(Boolean);
+const latest = latestPublished(articles).slice(0,5);
 const topicPicks = {
   '/cheongso/': ['ipju-cheongso-biyong', 'cheongso-gyeonjeok-checklist', 'cheongso-checklist-all'],
   '/rental/': ['jeongsugi-filter-rental', 'rental-haejibiyong', 'gonggi-rental'],
@@ -26,40 +24,45 @@ const sections = articleTopics.filter(topic => topic.key in topicPicks).map(topi
   articles: topicPicks[topic.key].map(slug => articles.find(article => article.href === `${topic.key}${slug}/`)!).filter(Boolean),
 }));
 ---
-<Layout title="홈케어랩 — 생활비 가이드와 정수기 비용 계산기" description="정수기 렌탈·구매 비용은 계산기로, 청소·가전렌탈·이사·생활비 정보는 가이드로 확인하세요. 확인된 가격과 미확인 비용을 나눠 비교합니다.">
+<Layout title="홈케어랩 — 가전 브랜드 비교와 생활비 계산기" description="정수기부터 로봇청소기까지 가전 브랜드별 사양과 3년·6년 렌탈·구매 비용을 비교하세요. 청소 견적과 전기 사용량 계산기, 생활비 가이드도 함께 제공합니다.">
   <section class="home-intro">
-    <div class="container intro-grid">
-      <div class="intro-copy">
-        <p class="eyebrow">HOMECARE LAB · 우리 집 비용 비교 연구소</p>
-        <h1>우리 집 생활비,<br /><span>알고 비교하면 달라집니다.</span></h1>
-        <p class="intro-description">필요한 정보는 한눈에, 내 조건은 계산기로.<br class="desktop-break" /> 청소부터 가전렌탈까지 함께 살펴보세요.</p>
-      </div>
-      <div class="tool-entry" aria-labelledby="home-tool-title">
-        <div class="tool-entry-heading"><span class="tool-icon" aria-hidden="true">＋</span><div><h2 id="home-tool-title">정수기 렌탈 vs 구매</h2><p>월 요금·구매가·관리비를 같은 기간으로</p></div></div>
-        <a class="action-button action-primary calculator-entry" data-home-calculator href="/calculator/water-purifier/#model-picker">정수기 계산기 열기 <span aria-hidden="true">↗</span></a>
-        <a class="action-button action-outline case-entry" href="/rental/rental-vs-purchase/#section-2">정수기 3년·6년 비교 사례 <span aria-hidden="true">→</span></a>
-        <div class="secondary-actions"><a class="action-button action-outline" href="/calculator/water-purifier/#model-compare">브랜드 사양·가격 비교 <span aria-hidden="true">→</span></a><a class="action-button action-outline" href="/calculator/">생활비 계산기 <span aria-hidden="true">→</span></a></div>
-        <p class="tool-note">무료 · 가입 없이 · 입력값 서버 저장 없음</p>
+    <img class="hero-photo" src="/images/home-appliances.webp" fetchpriority="high" alt="" width="1600" height="533" />
+    <div class="container intro-copy">
+      <p class="eyebrow">{categories.length+1}개 품목 · {categories.reduce((sum,c)=>sum+c.models.length,comparisonProducts.length)}개 모델</p>
+      <h1>좋은 가전,<br/><span>가격표 너머까지.</span></h1>
+      <p class="intro-description">브랜드별 성능부터 3년·6년 총비용까지<br/>우리 집에 맞는 가전을 비교해 보세요.</p>
+      <div class="actions">
+        <a class="action-button action-primary" href="#appliances">가전 비교하기 ↓</a>
+        <a class="action-button action-outline" href="#calculators">생활비 계산기 ↓</a>
       </div>
     </div>
+    <span class="image-label">AI 연출 이미지</span>
   </section>
-
-  <section class="container" id="appliances" style="padding-top:24px;scroll-margin-top:90px">
-    <h2>가전 렌탈·구매 비교</h2>
-    <p>모델을 골라 사양과 3년·6년 비용을 비교하세요.</p>
-    <ApplianceLinks/>
+  <HomeDevices/>
+  <section class="container tools" id="calculators" aria-labelledby="home-tool-title">
+    <div class="section-heading"><div><p class="eyebrow">가입 없이 바로 계산</p><h2 id="home-tool-title">생활비 계산기</h2></div><a class="action-button action-outline" href="/calculator/">계산기 모아보기 →</a></div>
+    <div class="tool-list">
+      <a data-home-calculator href="/calculator/water-purifier/#model-picker"><strong>정수기 렌탈 vs 구매</strong><p>모델을 고르고 3년·6년 총비용을 비교하세요.</p><span>정수기 계산기 열기 →</span></a>
+      <a href="/calculator/#ipju"><strong>청소 견적 합산</strong><p>기본 견적에 옵션과 추가 작업비를 더해 보세요.</p><span>견적 합산하기 →</span></a>
+      <a href="/calculator/#jeongi"><strong>전기 사용량</strong><p>가전 소비전력과 사용 시간으로 전력량을 계산하세요.</p><span>사용량 계산하기 →</span></a>
+    </div>
+    <a class="action-button action-outline case-entry" href="/rental/rental-vs-purchase/#section-2">정수기 3년·6년 비교 사례 →</a>
   </section>
   <section class="editorial-section container" aria-labelledby="featured-heading">
     <div class="section-heading"><div><p class="eyebrow">결정 전에 읽어보세요</p><h2 id="featured-heading">지금 필요한 생활비 가이드</h2></div><a class="action-button action-outline all-articles-button" href="/guides/">전체 {articles.length}편 보기 <span aria-hidden="true">→</span></a></div>
     <div class="featured-grid">
       {picked.map(article => <article data-home-article class="featured-card">
-        {article.cover && <a class="cover-link" href={article.href} tabindex="-1" aria-hidden="true"><img src={homeThumbnails[article.cover] ?? article.cover} alt="" width="600" height="315" loading="lazy" /><span class="image-label">AI 이미지</span></a>}
+        {article.cover && <a class="cover-link" href={article.href} tabindex="-1" aria-hidden="true"><img src={article.cover.replace(/\.jpg$/, '-home.webp')} alt="" width="600" height="315" loading="lazy" /><span class="image-label">AI 이미지</span></a>}
         <div class="featured-content"><span class="category-label">{article.categoryLabel}</span><h3><a href={article.href}>{article.title}</a></h3><p class="article-excerpt">{article.excerpt}</p><div class="article-card-footer">{article.reviewDate && <span class="article-date">검토 {article.reviewDate}</span>}<a class="article-read" href={article.href} aria-label={`${article.title} 읽기`}>가이드 읽기 <span aria-hidden="true">→</span></a></div></div>
       </article>)}
     </div>
   </section>
 
   <p class="image-notice container">사진형 표지는 AI로 만든 주제 이미지이며, 실제 시공·제품 촬영 사진이 아닙니다.</p>
+  <section class="recent container" aria-labelledby="latest-heading">
+    <div class="section-heading"><h2 id="latest-heading">최신 글</h2></div>
+    {latest.map(article=><a href={article.href}><span class="category-label">{article.categoryLabel}</span><strong>{article.title}</strong><time datetime={article.publishIso}>{article.publishIso}</time></a>)}
+  </section>
   <section class="topic-news container" aria-labelledby="topic-heading">
     <div class="section-heading"><div><p class="eyebrow">주제별로 골라 읽기</p><h2 id="topic-heading">생활비 정보, 여기서 찾으세요</h2></div><a class="action-button action-outline" href="/guides/#guide-search">제목·키워드 검색 <span aria-hidden="true">⌕</span></a></div>
     <div class="news-columns">{sections.map(topic => <section class="news-category" aria-label={`${topic.label} 가이드`}>
@@ -74,9 +77,42 @@ const sections = articleTopics.filter(topic => topic.key in topicPicks).map(topi
   </section>
 </Layout>
 <style>
-  .action-outline.case-entry { display: flex; margin-top: 8px; background: #f2f7f3; }
   .cover-link{position:relative}.image-label{position:absolute;right:5px;bottom:5px;background:#203d33e8;color:#fff;padding:2px 5px;border-radius:4px;font-size:.6rem;line-height:1.4}.image-notice{font-size:.74rem;color:#617569;margin-top:12px}
-  .home-intro{padding:30px 0;background:#edf3ef;border-bottom:1px solid #d7e3da}.intro-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:42px;align-items:center}.eyebrow{color:#426b59;font-size:.72rem;font-weight:800;letter-spacing:.07em;margin:0 0 8px}h1{color:#203d33;font-size:clamp(1.8rem,3.3vw,2.75rem);line-height:1.3;letter-spacing:-.055em;font-weight:800;word-break:keep-all}h1 span{color:#2b6c55}.intro-description{color:#51695e;font-size:.94rem;line-height:1.8;margin-top:16px}.tool-entry{background:#fff;border:1px solid #bdcfc4;border-radius:16px;box-shadow:0 8px 22px #203d3308;padding:22px}.tool-entry-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}.tool-entry h2{font-size:1.13rem;line-height:1.4;letter-spacing:-.035em}.tool-entry-heading p{color:#5e7167;font-size:.78rem;margin-top:3px}.tool-icon{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;border-radius:12px;background:#e5f0e9;color:#235e50;font-size:1.8rem;font-weight:700}.action-button{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:11px 17px;border-radius:8px;font-size:.87rem;font-weight:700;line-height:1.45;transition:background .15s,border-color .15s;word-break:keep-all}.action-button:hover{text-decoration:none}.action-primary{background:#235e50;border:1px solid #235e50;color:#fff;box-shadow:0 3px 0 #143e33}.action-primary:hover{background:#194b3f;border-color:#194b3f}.action-outline{background:#fff;border:1px solid #b6cbbc;color:#235e50}.action-outline:hover{background:#eaf3ed;border-color:#688e78}.calculator-entry{width:100%;font-size:1rem;min-height:52px}.secondary-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.secondary-actions .action-button{padding:10px 12px;font-size:.78rem}.tool-note{margin-top:11px;text-align:center;color:#65786b;font-size:.7rem}.editorial-section,.topic-news{padding-top:32px;padding-bottom:0}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.section-heading h2{font-size:1.55rem;letter-spacing:-.045em;line-height:1.35;word-break:keep-all}.section-heading .eyebrow{margin-bottom:5px}.section-heading>.action-button{flex-shrink:0}
+  .home-intro{position:relative;isolation:isolate;padding:0;background:#f6f3e8;display:grid;align-items:center;min-height:clamp(335px,34vw,510px)}
+  .hero-photo,.home-intro:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+  .home-intro:after{content:'';background:linear-gradient(90deg,#faf8ebf2,#f7f5eac9 35%,transparent 56%);z-index:-1}
+  .intro-copy{width:100%;padding-block:30px}
+  .eyebrow{color:#165d4d;font-size:.8rem;font-weight:750;margin:0 0 9px}
+  h1{color:#192f2b;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.2;letter-spacing:-.065em;font-weight:850}
+  h1 span{color:#145c4a}
+  .intro-description{color:#344b45;line-height:1.7;margin:14px 0 22px;font-size:clamp(.9rem,1.6vw,1.1rem)}
+  .actions{display:flex;gap:9px;flex-wrap:wrap}
+  .tools,.editorial-section{padding-top:35px;scroll-margin-top:66px}
+  .tool-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tool-list a{display:flex;flex-direction:column;border-radius:14px;padding:20px;background:#e5f2eb;border:1px solid #cfded7;color:#163b32;text-decoration:none}
+  .tool-list a:hover{border-color:#286853}
+  .tool-list strong{font-size:1.1rem}
+  .tool-list p{color:#455d54;font-size:.87rem;line-height:1.65;margin:6px 0 16px;flex:1;word-break:keep-all}
+  .tool-list span{align-self:start;background:#175e4d;color:white;border-radius:7px;font-size:.82rem;font-weight:700;padding:11px 14px}
+  .case-entry{margin-top:12px}
+  .featured-card{margin-bottom:16px}
+  .recent{padding-top:28px}
+  .recent a{display:flex;align-items:center;gap:16px;color:#203d33;font-size:.94rem;font-weight:700;padding:14px 0;border-top:1px solid #d9e3dd}
+  .recent time{margin-left:auto;white-space:nowrap;font-size:.76rem;color:#546b60}
+  @media(min-width:1500px){.hero-photo{object-fit:contain;background:linear-gradient(90deg,#cec7ac,#efe5d2)}}
+  @media(max-width:980px){.hero-photo{object-position:71% center}.intro-copy{padding-block:21px}.home-intro{min-height:298px}.actions .action-button{padding:10px 12px}}
+  @media(max-width:700px){
+    .home-intro{display:block;padding-bottom:60vw}
+    .hero-photo{height:64vw;top:auto;object-position:96% bottom}
+    .home-intro:after{background:linear-gradient(#f7f4e9 calc(100% - 64vw),transparent calc(100% - 55vw))}
+    .intro-copy{padding:24px 5% 0}.intro-description{margin:10px 0 14px;font-size:.88rem}
+    .intro-copy h1{font-size:clamp(1.8rem,8vw,2.25rem)}
+    .actions .action-button{font-size:.8rem;padding:11px 12px}
+    .tool-list{grid-template-columns:1fr;gap:9px}.tool-list a{padding:15px}.tool-list p{margin-bottom:10px}
+    .recent a{flex-wrap:wrap;gap:6px}.recent strong{order:3;width:100%}
+    .featured-card{margin-bottom:0}
+  }
+  .action-button{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:11px 17px;border-radius:8px;font-size:.87rem;font-weight:700;line-height:1.45;transition:background .15s,border-color .15s;word-break:keep-all}.action-button:hover{text-decoration:none}.action-primary{background:#235e50;border:1px solid #235e50;color:#fff;box-shadow:0 3px 0 #143e33}.action-primary:hover{background:#194b3f;border-color:#194b3f}.action-outline{background:#fff;border:1px solid #b6cbbc;color:#235e50}.action-outline:hover{background:#eaf3ed;border-color:#688e78}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.section-heading h2{font-size:1.55rem;letter-spacing:-.045em;line-height:1.35;word-break:keep-all}.section-heading .eyebrow{margin-bottom:5px}.section-heading>.action-button{flex-shrink:0}
   .featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
   .featured-card{min-width:0;background:#fff;border:1px solid #d4ddd5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
   .cover-link{display:block;background:#e8eee9;overflow:hidden}
@@ -100,7 +136,7 @@ const sections = articleTopics.filter(topic => topic.key in topicPicks).map(topi
     }
   }
   .topic-news{padding-top:38px}.news-columns{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.news-category{padding:0;background:#fff;border:1px solid #d4ddd5;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.category-heading{display:flex;justify-content:space-between;align-items:center;background:#f0f5f0;border-bottom:1px solid #d4ddd5;border-top:3px solid #3a7057;padding:14px 16px}.category-heading h3{font-size:1.05rem;letter-spacing:-.035em}.category-heading>span{font-size:.73rem;color:#61756a}.headline-list{padding:0 16px;flex:1}.headline-item{padding:16px 0;border-bottom:1px solid #e5eae5}.headline-item:last-child{border-bottom:0}.headline-item h4{font-size:.95rem;line-height:1.55;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}.headline-item p{font-size:.78rem;color:#68776e;line-height:1.7;margin:7px 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.headline-read{min-height:44px;padding:7px 11px;font-size:.72rem;background:#fff}.category-more{margin:4px 16px 16px;font-size:.76rem;padding:10px 11px}.home-standards{margin-top:34px;margin-bottom:36px;padding-top:22px;padding-bottom:22px;border-top:1px solid #d5ded5;display:flex;align-items:center;justify-content:space-between;gap:24px}.home-standards h2{font-size:1.2rem;margin:8px 0}.home-standards p{font-size:.83rem;color:#617569;line-height:1.8;max-width:720px}.home-standards>.action-button{flex-shrink:0}a:focus-visible{outline:3px solid #29836e;outline-offset:4px}
-  @media(max-width:950px){.intro-grid{gap:24px}.news-columns{grid-template-columns:repeat(2,1fr)}.featured-grid{gap:12px}.featured-content{padding:15px}.featured-card h3{font-size:1.05rem}.article-card-footer{gap:6px}.desktop-break{display:none}}
-  @media(max-width:650px){.home-intro{padding:19px 0 20px}.intro-grid{grid-template-columns:1fr;gap:16px}.intro-copy .eyebrow{font-size:.64rem;margin-bottom:6px}.intro-copy h1{font-size:1.72rem;line-height:1.25}.intro-description{font-size:.8rem;margin-top:8px;line-height:1.6}.tool-entry{padding:14px;border-radius:12px}.tool-entry-heading{display:none}.calculator-entry{min-height:48px;font-size:.96rem}.secondary-actions{margin-top:8px}.secondary-actions .action-button{font-size:.74rem;gap:6px;padding:9px 10px}.tool-note{font-size:.65rem;margin-top:8px}.editorial-section,.topic-news{padding-top:24px}.section-heading{gap:10px;align-items:center;margin-bottom:14px}.section-heading h2{font-size:1.17rem;line-height:1.4}.section-heading .eyebrow{font-size:.64rem;letter-spacing:0}.section-heading>.action-button{font-size:.72rem;padding:9px 10px;gap:6px;max-width:132px}.featured-grid{grid-template-columns:1fr;gap:12px}.featured-card{display:grid;grid-template-columns:minmax(0,1fr) 90px;position:relative}.featured-card .cover-link{grid-column:2;grid-row:1;align-self:start;margin:16px 14px 0 0;border-radius:7px;width:76px;height:76px}.cover-link img{height:76px;width:76px;object-fit:cover}.featured-content{grid-row:1;grid-column:1;padding:15px 12px 15px 16px}.featured-card h3{font-size:1rem;line-height:1.5;margin:7px 0}.article-excerpt{font-size:.77rem;-webkit-line-clamp:2;line-height:1.65}.article-card-footer{padding-top:11px;gap:8px;align-items:center}.article-date{font-size:.62rem}.article-read{font-size:.7rem;min-height:44px;padding:7px 10px;gap:8px}.category-label{font-size:.64rem;padding:3px 6px}.news-columns{grid-template-columns:1fr;gap:16px}.category-heading{padding:13px 16px}.headline-item{position:relative;padding:14px 0;padding-right:0}.headline-item h4{font-size:.95rem}.headline-item p{font-size:.78rem;margin-right:85px;margin-bottom:0}.headline-read{position:absolute;right:0;bottom:14px;min-height:44px;font-size:.68rem;gap:4px;padding:8px}.category-more{margin-top:10px}.home-standards{flex-direction:column;align-items:stretch;gap:15px;margin-top:26px;margin-bottom:22px}.home-standards h2{font-size:1.08rem}.home-standards .action-button{align-self:flex-start}}
+  @media(max-width:950px){.news-columns{grid-template-columns:repeat(2,1fr)}.featured-grid{gap:12px}.featured-content{padding:15px}.featured-card h3{font-size:1.05rem}.article-card-footer{gap:6px}.desktop-break{display:none}}
+  @media(max-width:650px){.editorial-section,.topic-news{padding-top:24px}.section-heading{gap:10px;align-items:center;margin-bottom:14px}.section-heading h2{font-size:1.17rem;line-height:1.4}.section-heading .eyebrow{font-size:.64rem;letter-spacing:0}.section-heading>.action-button{font-size:.72rem;padding:9px 10px;gap:6px;max-width:132px}.featured-grid{grid-template-columns:1fr;gap:12px}.featured-card{display:grid;grid-template-columns:minmax(0,1fr) 90px;position:relative}.featured-card .cover-link{grid-column:2;grid-row:1;align-self:start;margin:16px 14px 0 0;border-radius:7px;width:76px;height:76px}.cover-link img{height:76px;width:76px;object-fit:cover}.featured-content{grid-row:1;grid-column:1;padding:15px 12px 15px 16px}.featured-card h3{font-size:1rem;line-height:1.5;margin:7px 0}.article-excerpt{font-size:.77rem;-webkit-line-clamp:2;line-height:1.65}.article-card-footer{padding-top:11px;gap:8px;align-items:center}.article-date{font-size:.62rem}.article-read{font-size:.7rem;min-height:44px;padding:7px 10px;gap:8px}.category-label{font-size:.64rem;padding:3px 6px}.news-columns{grid-template-columns:1fr;gap:16px}.category-heading{padding:13px 16px}.headline-item{position:relative;padding:14px 0;padding-right:0}.headline-item h4{font-size:.95rem}.headline-item p{font-size:.78rem;margin-right:85px;margin-bottom:0}.headline-read{position:absolute;right:0;bottom:14px;min-height:44px;font-size:.68rem;gap:4px;padding:8px}.category-more{margin-top:10px}.home-standards{flex-direction:column;align-items:stretch;gap:15px;margin-top:26px;margin-bottom:22px}.home-standards h2{font-size:1.08rem}.home-standards .action-button{align-self:flex-start}}
   @media(prefers-reduced-motion:reduce){.action-button{transition:none}}
 </style>

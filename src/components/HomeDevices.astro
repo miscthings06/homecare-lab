@@ -1,0 +1,131 @@
+---
+import { categories } from '../data/appliances.mjs';
+import { comparisonProducts } from '../data/live-water.mjs';
+import RangeDrawing from './RangeDrawing.astro';
+import MoreDrawing from './MoreDrawing.astro';
+import Alternative from './BrandDrawing.astro';
+import Diagram from './ApplianceDiagram.astro';
+import PurifierDrawing from './PurifierDrawing.astro';
+
+const examples = {
+  'water-purifier':['coway-icon3','lg-wd520awb'],
+  air:['AX100DB900UDD','AS305DWWA'], robot:['S10 MaxV Ultra Steam','VR80F01ADG'],
+  bidet:['BA52-A','BD-H510E0'], dish:['DFE6BGE','DW80F75K1USWS'],
+  food:['MNFD-120 시리즈','Reencle Gravity W'], mattress:['CMQ-SP01S','504.700.60'],
+  chair:['BFR-M8080','CGM EMCG-2402'], styler:['DF18CB8600ERA1','SC5MRR42S'],
+};
+const groups = Object.entries(examples).map(([slug,ids])=>{
+  const group = slug==='water-purifier' ? { name:'정수기',models:comparisonProducts } : categories.find(c=>c.slug===slug)!;
+  const pair=ids.map(id=>group.models.find(m=>m.id===id));
+  if(pair.some(m=>!m))throw new Error('Missing home model: '+slug);
+  return {slug,name:group.name,count:group.models.length,brands:new Set(group.models.map(m=>m.brand)).size,pair};
+});
+const money=(price:number|null)=>price==null?'미확인':price.toLocaleString('ko-KR')+'원';
+---
+<section class="catalog container" id="appliances" aria-labelledby="device-heading">
+  <div class="heading"><h2 id="device-heading">어떤 가전을 비교할까요?</h2><span>매일 가격 점검</span></div>
+  <div class="devices">
+    {groups.map(({slug,name,count,brands,pair})=>{
+      const url='/calculator/'+slug+'/#model-compare';
+      return <div class="device" data-device={slug}>
+        <a class="tile" href={url} aria-label={name+' 대표 모델 비교'} aria-controls={'sample-'+slug}>
+          <div class="copy"><h3>{name}</h3><small>{brands}개 브랜드 · {count}개 모델</small><span class="go">비교하기 <span aria-hidden="true">→</span></span></div>
+          <div class="duo" aria-hidden="true">{pair.map((m,i)=>{
+            const id='home-'+slug+i;
+            return slug==='water-purifier'?<PurifierDrawing id={m.id}/>:m.variant?<RangeDrawing id={id} variant={m.variant}/>:m.art?<MoreDrawing art={m.art} id={id}/>:m.alternative?<Alternative slug={slug} variant={m.drawing} id={id}/>:<Diagram slug={slug} i={m.drawing} id={id} area={m.area}/>;
+          })}</div>
+        </a>
+        <section class="sample" id={'sample-'+slug} aria-label={name+' 비교 예시'} hidden>
+          <div class="heading"><h3>{name} 대표 모델 비교</h3><button type="button">닫기 ×</button></div>
+          <div class="pair">{pair.map(m=>{
+            const water=slug==='water-purifier';
+            const monthly=water?m.rental:m.monthly;
+            return <div><strong>{m.brand} {water?m.name:m.title}</strong><small>{water?m.model:m.id}</small>
+              <p>{water?'구매가':m.label??'구매 기준가'} {money(water?m.purchase:m.buy)}</p>
+              <p>{monthly==null?'렌탈료 미확인':'월 '+money(monthly)+' · '+m.term+'개월'}</p>
+            </div>
+          })}</div>
+          <div class="foot"><p>약정 기간과 관리 조건에 따라 총비용이 달라져요. 상세 비교에서 가격 출처와 확인일을 확인하세요.</p>
+          <a href={url}>{name} {count}개 모델 전체 비교 →</a></div>
+        </section>
+      </div>
+    })}
+  </div>
+  <p class="note">제품 그림은 홈케어랩 자체 일러스트입니다. 확인이 어려운 가격은 마지막 확인 금액을 유지합니다.</p>
+</section>
+<script>
+  const devices=document.querySelectorAll<HTMLElement>('[data-device]');
+  function toggle(device:HTMLElement,open:boolean){
+    const link=device.querySelector<HTMLAnchorElement>('.tile')!;
+    const panel=device.querySelector<HTMLElement>('.sample')!;
+    panel.hidden=!open;
+    link.setAttribute('aria-expanded',String(open));
+    link.querySelector('.go')!.textContent=open?'접기 ↑':'비교하기 →';
+  }
+  devices.forEach(device=>{
+    const link=device.querySelector<HTMLAnchorElement>('.tile')!;
+    toggle(device,false);
+    link.addEventListener('click',event=>{
+      if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      const open=link.getAttribute('aria-expanded')!=='true';
+      devices.forEach(item=>toggle(item,open&&item===device));
+      device.querySelector(open?'.sample':'.tile')!.scrollIntoView({block:'nearest'});
+    });
+    device.querySelector('button')!.addEventListener('click',()=>{toggle(device,false);link.focus()});
+  });
+</script>
+<style>
+.catalog{padding-top:32px;scroll-margin-top:70px}
+.heading,.foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.heading{margin-bottom:16px}
+.heading h2{font-size:clamp(1.1rem,2.6vw,1.65rem);letter-spacing:-.05em;line-height:1.4}
+.heading span,.note,.foot p,.copy small,.pair small{font-size:.8rem;color:#526560}
+.heading span{white-space:nowrap}
+.heading span:before{display:inline-block;content:'';width:7px;height:7px;border-radius:50%;background:#39916b;margin-right:6px}
+.devices,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.device{display:contents}
+.tile{position:relative;display:flex;align-items:center;background:linear-gradient(110deg,#fff 42%,#f1f4ef);border:1px solid #dbe2dd;border-radius:15px;min-height:clamp(134px,14vw,156px);color:#1e3035;scroll-margin-top:72px}
+.tile:hover,.tile[aria-expanded=true]{text-decoration:none;border-color:#4d8976;background:#eef6ef}
+.copy{padding-left:6%}
+.copy h3{font-size:clamp(1.05rem,2vw,1.28rem);letter-spacing:-.055em;line-height:1.45}
+.copy small{display:block;margin-top:3px;font-size:clamp(.69rem,1.25vw,.8rem)}
+.go{display:inline-block;background:#e4f2eb;border-radius:7px;padding:6px 11px;color:#155744;font-size:.8rem;font-weight:750;margin-top:14px}
+.duo{position:absolute;right:2%;bottom:9%;height:82%;width:52%}
+.devices .duo :global(svg){width:65%;height:94%;position:absolute;right:0;bottom:7%;background:none;filter:drop-shadow(1px 4px 3px #283b3321)}
+.duo :global(svg:first-child){z-index:1;left:0;bottom:0;height:84%}
+[data-device=mattress] .duo :global(svg:nth-child(2)){bottom:23%}
+[data-device=mattress] .duo :global(svg:first-child){bottom:-9%}
+.note{margin-top:13px;line-height:1.6}
+.sample{grid-column:1/-1;grid-row:var(--after);background:#e7f1eb;border-radius:14px;padding:18px;scroll-margin-top:72px}
+.sample[hidden]{display:none}
+.sample .heading{margin-bottom:8px}
+.sample button{cursor:pointer;background:none;border:0;font:inherit;min-height:44px;color:#245942}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair div{padding:16px;border-radius:10px;background:white;overflow-wrap:anywhere;word-break:keep-all}
+.pair small{display:block;margin-bottom:8px}
+.pair p{font-size:.9rem;color:#155744;font-weight:650}
+.foot{margin-top:12px}
+.foot a{background:#165d4d;color:white;padding:12px 15px;font-weight:700;border-radius:8px;font-size:.86rem;flex-shrink:0}
+.device:nth-child(-n+3){--after:2}
+.device:nth-child(n+4){--after:3}
+.device:nth-child(n+7){--after:4}
+@media(max-width:860px){
+.devices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.device:nth-child(n+3){--after:3}
+.device:nth-child(n+5){--after:4}
+.device:nth-child(n+7){--after:5}
+.device:nth-child(n+9){--after:6}
+}
+@media(max-width:650px){
+.catalog{padding:22px 14px 0}
+.heading span,.note{font-size:.7rem}
+.devices,.pair{gap:8px}
+.tile{flex-direction:column;text-align:center;justify-content:start;padding:10px 3px 13px}
+.copy{padding:0}.copy h3{font-size:1rem}
+.duo{position:relative;order:-1;right:auto;bottom:auto;width:88%;height:clamp(88px,25vw,124px);margin-bottom:6px}
+.go{margin-top:9px}
+.sample{padding:11px}.foot{align-items:stretch;flex-direction:column}.foot a{text-align:center}
+.pair div{padding:10px;font-size:.84rem}.pair p,.pair small{font-size:.76rem}
+}
+</style>
