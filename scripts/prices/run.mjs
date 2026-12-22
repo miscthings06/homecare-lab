@@ -4,6 +4,7 @@ import {comparisonProducts} from '../../src/data/water-range.mjs';
 import {current,quoteKey} from '../../src/data/live-prices.mjs';
 import {assess} from './rules.mjs';
 import {read,close} from './read.mjs';
+import {review} from './notify.mjs';
 const models=[...baseCategories.flatMap(c=>c.models),...comparisonProducts];
 if(models.length!==84||new Set(models.map(m=>m.model??m.id)).size!==84)throw Error('Catalog size or identifiers changed');
 const now=new Date(),date=new Date(now.getTime()+9*3600000).toISOString().slice(0,10);
@@ -45,10 +46,10 @@ async function worker(){
 }
 try{await Promise.all(Array.from({length:8},worker))}finally{await close()}
 rows.sort((a,b)=>a.id.localeCompare(b.id,'en'));
-const problems=rows.filter(row=>Object.values(row.fields).some(f=>f.error));
+const alerts=review(rows,date)?.count??0;
 const changes=rows.filter(row=>Object.values(row.fields).some(f=>f.accepted&&f.observed!==f.before));
 const messages={paused:'판매처 응답 제한으로 보류',policy:'자동 수집 제한',network:'연결 실패',timeout:'시간 초과',model:'모델 불일치',label:'가격 항목 미확인',availability:'판매 상태 확인',contract:'계약 확인 필요',invalid:'금액 오류',threshold:'20% 이상 변동'};
-const summary=['# 홈케어랩 가격 점검 · '+date,'대상 '+rows.length+'개 / 전체 확인 '+(rows.length-problems.length)+'개 / 확인 필요 '+problems.length+'개 / 변경 후보 '+changes.length+'개','',
+const summary=['# 홈케어랩 가격 점검 · '+date,'대상 '+rows.length+'개 / 전체 확인 '+(rows.length-alerts)+'개 / 확인 필요 '+alerts+'개 / 변경 후보 '+changes.length+'개','',
  '|브랜드 · 모델|항목|기존 → 수집 (원)|결과|','|---|---|---|---|'];
 for(const row of rows)for(const [f,v] of Object.entries(row.fields)){
  const url=v.source??(f==='buy'?row.buyURL:row.monthlyURL);
@@ -58,7 +59,7 @@ for(const row of rows)for(const [f,v] of Object.entries(row.fields)){
 }
 console.log(summary.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)writeFileSync(process.env.GITHUB_STEP_SUMMARY,summary.join('\n')+'\n',{flag:'a'});
-if(process.env.GITHUB_OUTPUT)writeFileSync(process.env.GITHUB_OUTPUT,'alerts='+problems.length+'\nchanges='+changes.length+'\n',{flag:'a'});
+if(process.env.GITHUB_OUTPUT)writeFileSync(process.env.GITHUB_OUTPUT,'date='+date+'\nalerts='+alerts+'\nchanges='+changes.length+'\n',{flag:'a'});
 if(process.argv.includes('--apply')){
  mkdirSync('price-history',{recursive:true});
  writeFileSync('price-history/'+date+'.json',JSON.stringify({at:now.toISOString(),rows},null,2)+'\n');

@@ -5,6 +5,7 @@ import {alternate,dealer} from './cuckoo.mjs';
 const agent='HomecareLabPriceCheck';
 const policy=new Map(),pages=new Map(),queues=new Map(),failures=new Map();
 let browser;
+class BrowserSetupError extends Error {}
 const pause=ms=>wait(ms);
 export async function close(){if(browser)await browser.then(b=>b.close(),()=>{})}
 async function permitted(u){
@@ -19,11 +20,14 @@ async function permitted(u){
  return rules.isAllowed(u.href,agent)===true;
 }
 async function render(url){
- if(!browser){
-   const {chromium}=await import('playwright-core');
-   browser??=chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true,timeout:15000});
- }
- const page=await (await browser).newPage({locale:'ko-KR',serviceWorkers:'block',acceptDownloads:false});
+ let page;
+ try{
+   if(!browser){
+     const {chromium}=await import('playwright-core');
+     browser??=chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true,timeout:15000});
+   }
+   page=await (await browser).newPage({locale:'ko-KR',serviceWorkers:'block',acceptDownloads:false});
+ }catch(cause){throw new BrowserSetupError('가격 수집용 브라우저 초기화 실패',{cause})}
  try{
    await page.route('**/*',route=>{
      const r=route.request();
@@ -71,13 +75,15 @@ async function load(m,url){
      const origin=new URL(url).origin;
      const consecutive=failures.get(origin)??0;
      if(consecutive>=3)return {error:'paused'};
-     const result=await request(url,dynamic)
-       .catch(e=>({error:e.message==='policy'?'policy':e.name==='TimeoutError'?'timeout':'network'}));
+     const result=await request(url,dynamic).catch(e=>{
+       if(e instanceof BrowserSetupError)throw e;
+       return {error:e.message==='policy'?'policy':e.name==='TimeoutError'?'timeout':'network'};
+     });
      const unavailable=['network','timeout','http-403','http-503'].includes(result.error);
      failures.set(origin,result.error==='http-429'?3:unavailable?consecutive+1:0);
      return result;
    });
-   queues.set(key,work.then(()=>pause(1500)));
+   queues.set(key,work.then(()=>pause(1500),()=>{}));
    pages.set(url,work);
  }
  return pages.get(url);
