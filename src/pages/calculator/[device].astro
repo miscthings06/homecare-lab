@@ -34,7 +34,7 @@ const brands=[...new Set(items.map(m=>m.brand))].join(' · ');
 {items.map((m,i)=><article data-model-card id={'card-'+m.id} data-area={m.area}>
 {m.variant?<RangeDrawing id={m.id} variant={m.variant}/>:m.art?<MoreDrawing art={m.art} id={m.id}/>:m.alternative?<Alternative slug={c.slug} variant={m.drawing} id={m.id}/>:<Diagram slug={c.slug} i={m.drawing} id={m.id} area={m.area}/>}
 <div class="info"><small class="grade"></small><strong>{m.brand} {m.title}</strong><small>{m.model}</small>
-<p>{m.spec}</p><span>{m.buy==null?'구매가 미확인':(m.label??(m.brand==='이케아'?'판매가':m.brand==='스마트카라'?'소비자가':'구매 기준가'))+' '+money(m.buy)}<br/>{m.monthly==null?'렌탈료 미확인':'월 '+money(m.monthly)+' · '+m.term+'개월'}</span>{m.source?<small class="price-meta">가격 확인 <time datetime={m.priceChecked}>{m.priceChecked}</time>{m.priceNote&&<span>{m.priceNote}</span>}</small>:<small>공식 자료 확인 {m.verified}</small>}</div>
+<p>{m.spec}</p><span>{m.buy==null?'구매가 미확인':(m.label??(m.brand==='이케아'?'판매가':m.brand==='스마트카라'?'소비자가':'구매 기준가'))+' '+money(m.buy)}<br/>{m.monthly==null?'렌탈료 미확인':'월 '+money(m.monthly)+' · '+m.term+'개월'}</span>{m.source?<small class="price-meta">가격 확인 <time datetime={m.buyDate??m.priceChecked}>{m.buyDate??m.priceChecked}</time>{m.priceNote&&<span>{m.priceNote}</span>}</small>:<small>{m.buyDate||m.monthlyDate?<>{m.buy!=null&&<span>구매가 확인 {m.buyDate??m.verified}</span>}{m.monthly!=null&&<span>월 요금 확인 {m.monthlyDate??m.verified}</span>}</>:'공식 자료 확인 '+m.verified}</small>}</div>
 <button data-choice={m.id} aria-pressed={i<2?'true':'false'} aria-label={m.brand+' '+m.title+' 비교'}>{i<2?'✓ 선택됨':'비교 추가'}</button>
 <button data-zoom={m.id} hidden aria-label={m.brand+' '+m.title+' 그림 확대'}>그림 확대</button>
 <div class="sources">
@@ -152,7 +152,7 @@ article{scroll-margin-top:90px}
 .filters,.sources{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
 .sources{justify-content:space-between;margin:0;font-size:.83rem}
 .sources a{display:flex;align-items:center;min-height:44px;padding:6px 0;overflow-wrap:anywhere}
-.price-meta span{display:block;margin-top:5px;line-height:1.5}
+.info small span{display:block;margin-top:5px;line-height:1.5}
 .sources{column-gap:8px;row-gap:0}
 label{display:grid;gap:4px;font-size:.86rem;min-width:0;font-weight:bold}
 input,select,.lab button{background:white;border:1px solid #aec7bb;border-radius:10px;min-height:44px;color:#205948;font-size:16px;padding:7px 9px;min-width:0;width:100%}

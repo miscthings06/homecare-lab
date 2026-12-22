@@ -47,7 +47,7 @@ test('all six refreshed listings carry dated prices into the comparison',()=>{
       assert.equal(compare(m,6).purchase,m.buy);
       if(!existsSync(file))continue;
       const card=readFileSync(file,'utf8').split('<article ').find(s=>s.includes(m.id+'</small>'));
-      for(const value of [m.source,m.priceChecked,m.buy.toLocaleString('ko-KR'),m.purchase.split('&')[0]])assert.ok(card?.includes(value),m.id+' '+value);
+      for(const value of [m.source,m.buyDate??m.priceChecked,m.buy.toLocaleString('ko-KR'),m.purchase.split('&')[0]])assert.ok(card?.includes(value),m.id+' '+value);
     }
   }
 });

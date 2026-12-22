@@ -1,6 +1,6 @@
 ---
-import { products } from '../data/water-products.mjs';
-import { getPriceReview } from '../data/water-price-reviews.mjs';
+import { products } from '../data/live-water.mjs';
+import { getPriceReview } from '../data/live-water.mjs';
 const money = (n) => `${n.toLocaleString('ko-KR')}원`;
 const examples = [...products].sort((a, b) => Number(b.id === 'lg-wd520awb') - Number(a.id === 'lg-wd520awb'));
 ---
@@ -36,8 +36,8 @@ const examples = [...products].sort((a, b) => Number(b.id === 'lg-wd520awb') - N
   <p class="picker-links"><a href="#quote-panel">모델 없이 내 견적 직접 입력</a> · <a href="#official-products">모델 전체 가격표 보기</a></p>
 </section>
 <script>
-  import { products } from '../data/water-products.mjs';
-  import { getPriceReview } from '../data/water-price-reviews.mjs';
+  import { products } from '../data/live-water.mjs';
+  import { getPriceReview } from '../data/live-water.mjs';
   import { modelFields, compareRecordedModel, unconfirmedExitLabel } from '../lib/water-model-comparison.mjs';
   const byId = (id: string) => document.getElementById(id)!;
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-model-pick]')];

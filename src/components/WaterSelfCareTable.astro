@@ -1,6 +1,6 @@
 ---
-import { products, verifiedAt } from '../data/water-products.mjs';
-import { getPriceReview } from '../data/water-price-reviews.mjs';
+import { products, verifiedAt } from '../data/live-water.mjs';
+import { getPriceReview } from '../data/live-water.mjs';
 import { summarizeSelfCare } from '../lib/water-self-care.mjs';
 import { summaryMoney, summarizeProduct } from '../lib/water-brand-summary.mjs';
 const rows = products.map(product => ({ product, result: summarizeSelfCare(product, 72), contractNote: summarizeProduct(product, 72).contractNote }));
@@ -34,7 +34,7 @@ const rows = products.map(product => ({ product, result: summarizeSelfCare(produ
   </ul>
 </section>
 <script>
-  import { products } from '../data/water-products.mjs';
+  import { products } from '../data/live-water.mjs';
   import { summarizeSelfCare } from '../lib/water-self-care.mjs';
   import { summaryMoney, summarizeProduct } from '../lib/water-brand-summary.mjs';
   const period = document.querySelector<HTMLSelectElement>('#brand-months')!;

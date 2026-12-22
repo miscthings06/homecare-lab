@@ -1,5 +1,5 @@
 ---
-import { comparisonProducts as products } from '../data/water-range.mjs';
+import { comparisonProducts as products } from '../data/live-water.mjs';
 import PurifierDrawing from './PurifierDrawing.astro';
 import PurifierGallery from './PurifierGallery.astro';
 import RangeFilter from './RangeFilter.astro';
@@ -81,7 +81,7 @@ const attributes = [
   </div>
 </section>
 <script>
-  import { comparisonProducts as products } from '../data/water-range.mjs';
+  import { comparisonProducts as products } from '../data/live-water.mjs';
   import { compareRecordedModel } from '../lib/water-model-comparison.mjs';
   const root = document.getElementById('model-compare')!;
   const panel = root.querySelector<HTMLElement>('#side-results')!;

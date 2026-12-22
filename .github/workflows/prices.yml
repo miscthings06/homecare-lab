@@ -1,0 +1,54 @@
+name: Homecare daily prices
+on:
+  schedule:
+    - cron: '17 21 * * *' # 06:17 KST
+  workflow_dispatch:
+    inputs:
+      preview:
+        type: boolean
+        description: Check only (no commit)
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: homecare-price-check
+  cancel-in-progress: false
+jobs:
+  prices:
+    if: github.repository == 'miscthings06/homecare-lab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix scripts/prices --ignore-scripts --no-audit --no-fund
+      - name: Collect prices
+        id: check
+        env:
+          PRICE_BROWSER: '1'
+        run: node scripts/prices/run.mjs --apply
+      - name: Verify proposed data and website
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm test
+      - name: Publish verified snapshot and history
+        if: github.event_name == 'schedule' || !inputs.preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- src/data/daily-prices.json price-history/
+          git diff --cached --quiet && exit 0
+          git commit -m 'Daily price check: ${{ steps.check.outputs.changes }} updated, ${{ steps.check.outputs.alerts }} require review'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
+      - name: Notify owner of exceptions
+        if: steps.check.outputs.alerts != '0'
+        run: |
+          echo "::error::${{ steps.check.outputs.alerts }}개 모델 확인 필요 · 실행 요약에서 가격과 실패 사유를 확인하세요."
+          exit 1

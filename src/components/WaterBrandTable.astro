@@ -1,6 +1,6 @@
 ---
-import { products, verifiedAt } from '../data/water-products.mjs';
-import { getPriceReview } from '../data/water-price-reviews.mjs';
+import { products, verifiedAt } from '../data/live-water.mjs';
+import { getPriceReview } from '../data/live-water.mjs';
 import { summarizeProduct, summaryMoney } from '../lib/water-brand-summary.mjs';
 import WaterSelfCareTable from './WaterSelfCareTable.astro';
 const months = 72;
@@ -51,7 +51,7 @@ const rows = products.map(product => ({ product, result: summarizeProduct(produc
   <noscript><p>JavaScript가 꺼져 있어 기본 72개월 표와 코웨이 첫해 필터비 제외 예상값을 표시합니다. 기간·가정 변경은 JavaScript가 필요합니다.</p></noscript>
 </section>
 <script>
-  import { products } from '../data/water-products.mjs';
+  import { products } from '../data/live-water.mjs';
   import { summarizeProduct, summaryMoney } from '../lib/water-brand-summary.mjs';
   const select = document.querySelector<HTMLSelectElement>('#brand-months')!;
   document.querySelectorAll<HTMLButtonElement>('[data-summary-load]').forEach(button => {
