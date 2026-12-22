@@ -623,5 +623,14 @@
       "source": "https://cuckooinspure.com/shop_view/?idx=182",
       "label": "쿠쿠 인스퓨어 판매처 · 일시불"
     }
+  },
+  "AX100DB900UDD": {
+    "key": "[\"AX100DB900UDD\",null,1599000,null,[\"https://www.samsung.com/sec/air-cleaner/air-purifier-ax100db900dd-d2c/AX100DB900UDD/\",\"https://www.samsung.com/sec/air-cleaner/air-purifier-ax100db900dd-d2c/AX100DB900UDD/\"],null,null,null,\"100㎡ · S 필터\"]",
+    "buy": {
+      "price": 1599000,
+      "date": "2026-12-22",
+      "source": "https://www.etlandmall.co.kr/pc/product/product.do?ojakgyo=Y&prdMstCd=S6300110",
+      "label": "전자랜드 · 정상가"
+    }
   }
 }

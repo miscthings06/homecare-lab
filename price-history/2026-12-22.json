@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T06:49:52.411Z",
+  "at": "2026-12-22T06:52:22.378Z",
   "rows": [
     {
       "id": "504.700.60",
@@ -244,9 +244,12 @@
       "fields": {
         "buy": {
           "before": 1599000,
-          "observed": null,
-          "error": "http-504",
-          "accepted": false
+          "observed": 1599000,
+          "error": null,
+          "accepted": true,
+          "primaryError": "label",
+          "source": "https://www.etlandmall.co.kr/pc/product/product.do?ojakgyo=Y&prdMstCd=S6300110",
+          "label": "전자랜드 · 정상가"
         }
       }
     },
@@ -611,7 +614,7 @@
       "monthlyURL": "https://www.cuckoo.co.kr/rental/productView?idx=386",
       "fields": {
         "buy": {
-          "before": 999000,
+          "before": 959000,
           "observed": 959000,
           "error": null,
           "accepted": true,
@@ -678,7 +681,7 @@
       "monthlyURL": "https://www.cuckoo.co.kr/rental/productView?idx=1567",
       "fields": {
         "buy": {
-          "before": 789000,
+          "before": 818000,
           "observed": 818000,
           "error": null,
           "accepted": true,
@@ -838,7 +841,7 @@
           "label": "코웨이24시 · 일시불"
         },
         "monthly": {
-          "before": 49900,
+          "before": 48900,
           "observed": 48900,
           "error": null,
           "accepted": true,
