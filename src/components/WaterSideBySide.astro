@@ -1,17 +1,17 @@
 ---
-import { products } from '../data/water-products.mjs';
+import { comparisonProducts as products } from '../data/water-range.mjs';
 import PurifierDrawing from './PurifierDrawing.astro';
 import PurifierGallery from './PurifierGallery.astro';
-import { waterSpecs } from '../data/water-specs.mjs';
-import { getPriceReview } from '../data/water-price-reviews.mjs';
+import RangeFilter from './RangeFilter.astro';
+import RangeDrawing from './RangeDrawing.astro';
 import { modelFields } from '../lib/water-model-comparison.mjs';
-const models = products.map(p => ({...p, ...waterSpecs[p.id], review:getPriceReview(p.id)}));
+const models = products.map(p=>({...p,buy:p.purchase,monthly:p.rental,spec:p.feature,detail:p.size[0]?'폭 '+p.size[0]+' · 깊이 '+p.size[1]+' · 높이 '+p.size[2]+' mm':p.feature}));
 const currency = n => n.toLocaleString('ko-KR') + '원';
 const attributes = [
   ['약정', p => p.term / 12 + '년'],
-  ['렌탈 월 요금', p => p.promoMonths ? '첫 12개월 ' + currency(p.promo) + ' → ' + currency(p.rental) : currency(p.rental) + ' · 만기까지 5개월 면제'],
+  ['렌탈 월 요금', p => p.promoMonths ? '첫 12개월 ' + currency(p.promo) + ' → ' + currency(p.rental) : currency(p.rental) + (p.rentalTermDiscount?' · 만기까지 5개월 면제':'')],
   ['본체 구매가', p => p.purchase === null ? '미확인' : currency(p.purchase) + (p.review.availability ? ' · 일시품절' : '')],
-  ['폭', p => p.size[0] + ' mm'], ['깊이', p => p.size[1] + ' mm'], ['높이', p => p.size[2] + ' mm'],
+  ['폭', p => p.size[0]?p.size[0] + ' mm':'미확인'], ['깊이', p => p.size[1]?p.size[1] + ' mm':'미확인'], ['높이', p => p.size[2]?p.size[2] + ' mm':'미확인'],
   ['색상', p => p.color], ['주요 특징', p => p.feature], ['위생 관리', p => p.hygiene],
   ['필터', p => p.filter], ['자가 교체 주기', p => p.cycle], ['에너지 효율', p => p.energy],
   ['모델 번호', p => p.model], ['가격 확인일', p => p.review.checkedAt + (p.review.needsReview ? ' · 재확인 필요' : '')],
@@ -20,13 +20,14 @@ const attributes = [
 <section id="model-compare" aria-labelledby="choice-title">
   <h2 id="choice-title">정수기 나란히 비교</h2>
   <p>2~3개를 선택하고 선택한 제품의 ‘그림 확대’를 눌러보세요. 고른 모델끼리 좌우로 넘겨볼 수 있어요.</p>
+  <RangeFilter items={models} slug="water"/>
   <div class="choices" role="group" aria-label="비교 모델 선택">
-    {models.map(p => <div class="item">
+    {models.map(p => <div class="item" data-model-card>
       <button type="button" data-choice={p.id} aria-pressed="false" disabled>
         <span class="sketch" aria-hidden="true">
-          <PurifierDrawing id={p.id} />
+          {p.variant?<RangeDrawing variant={p.variant} id={p.id}/>:<PurifierDrawing id={p.id} />}
         </span>
-        <span class="caption"><small>{p.brand} · 폭 {p.size[0]}mm</small><b>{p.title}</b><small>{p.feature}</small></span>
+        <span class="caption"><small>{p.brand} · <span class="grade"></span></small><b>{p.title}</b><small>{p.feature}</small><small>{p.purchase==null?"구매가 미확인":currency(p.purchase)}<br/>월 {currency(p.rental)} · {p.term}개월</small></span>
         <span class="tick" aria-hidden="true"></span>
       </button>
       <div class="visual-actions">
@@ -35,14 +36,14 @@ const attributes = [
       </div>
     </div>)}
   </div>
-  <PurifierGallery />
+  <PurifierGallery items={models}/>
   <noscript>모델 선택과 계산에는 자바스크립트가 필요합니다.</noscript>
   <div class="controls">
     <span role="status" id="choice-status"></span>
     <button type="button" id="compare-reset">전체 초기화</button>
   </div>
   <div id="side-results" hidden>
-    <p class="notice">모두 냉수·온수·정수, 자가관리 기준입니다. <b>소계</b>에는 아래에 적힌 미확인 비용이 빠져 있습니다.</p>
+    <p class="notice">얼음 모델은 72개월 기준입니다. LG 냉동얼음은 6개월 방문, 쿠쿠 얼음은 반값 종료 후 할인료 기준으로 두 제품의 한시 반값은 제외했습니다. SK매직 MEGA ICE는 첫 12회 반값을 반영했습니다. <b>소계</b>에는 아래에 적힌 미확인 비용이 빠져 있습니다.</p>
     <div class="matrix">
       <div class="line heads">{models.map(p => <strong data-col={p.id}><small>{p.brand}</small>{p.title}</strong>)}</div>
       {[36,72].map(months => <section>
@@ -64,7 +65,7 @@ const attributes = [
         {p.disclosure && <a href={p.disclosure} target="_blank" rel="noopener noreferrer">제품 고시 ↗</a>}
       </div>)}</div>
     </div>
-    <p class="notes">사양 확인 2026-12-21 · 설치 여유 공간은 별도입니다. LG는 세로 설치 기준이며, SK매직은 스펙과 고지의 효율 표기가 달라 등급을 확정하지 않았습니다.</p>
+    <p class="notes">기존 모델 2026-12-21 · 얼음 모델 2026-12-22 · 설치 여유 공간은 별도입니다. LG는 세로 설치 기준이며, SK매직은 스펙과 고지의 효율 표기가 달라 등급을 확정하지 않았습니다.</p>
     <details>
       <summary>미확인 비용 입력 · 총액 다시 계산</summary>
       <p>해지비에는 위약금·회수비·혜택 반환금을 합산하세요. 모르는 금액은 비워두고 무료일 때만 0을 입력하세요. 입력값은 이 표에만 반영됩니다.</p>
@@ -76,11 +77,11 @@ const attributes = [
       </fieldset>)}
       <a href="#side-results">결과로 돌아가기 ↑</a>
     </details>
-    <p class="notes">렌탈은 해당 시점에 종료하는 조건, 구매는 본체와 관리비 합계입니다. 제휴카드 할인·환경별 추가 설치비·별도 수리비는 제외합니다. LG 구매는 확인 당시 일시품절입니다. 쿠쿠는 면제 회차 미확인으로 3년 납부액을 직접 넣어야 합니다.</p>
+    <p class="notes">렌탈은 해당 시점에 종료하는 조건, 구매는 본체와 관리비 합계입니다. 제휴카드 할인·환경별 추가 설치비·별도 수리비는 제외합니다. LG 맞춤 lite 구매는 확인 당시 일시품절입니다. 쿠쿠 인앤아웃은 면제 회차 미확인으로 3년 납부액을 직접 넣어야 합니다.</p>
   </div>
 </section>
 <script>
-  import { products } from '../data/water-products.mjs';
+  import { comparisonProducts as products } from '../data/water-range.mjs';
   import { compareRecordedModel } from '../lib/water-model-comparison.mjs';
   const root = document.getElementById('model-compare')!;
   const panel = root.querySelector<HTMLElement>('#side-results')!;
@@ -143,7 +144,7 @@ const attributes = [
   [hidden]{display:none!important}
   h2{font-size:1.3rem}
   p,.controls{font-size:.9rem;line-height:1.6;margin:10px 0}
-  .choices,.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .choices,.line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .item,.matrix,details{background:white;border:1px solid #c8d9d3;border-radius:12px}
   button,summary{cursor:pointer;font:inherit;color:inherit}
   .item>button{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border:2px solid transparent;border-radius:11px;background:#fff}

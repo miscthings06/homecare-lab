@@ -1,0 +1,110 @@
+---
+const {id,variant:v}=Astro.props;
+const paint=(k:string)=>'url(#'+id+'-'+k+')';
+const palettes={
+ white:['#c5c5c4','#fff','#f8f8f6','#dad9d5','#afaead'],
+ silver:['#8f8e8d','#e4e2df','#c9c6c4','#a09d9a','#757471'],
+ taupe:['#7b6b60','#b1a59c','#9c8c81','#877568','#66564a'],
+ cream:['#c6b6a5','#fef8ed','#eaddd1','#dac7b8','#ab9282'],
+ black:['#121315','#494c50','#303237','#242629','#101113']
+};
+const w=paint('white'),s=paint('silver'),c=paint('cream'),b=paint('black'),t=paint('taupe');
+const seq=Array.from({length:44},(_,i)=>i);
+const ice=['lw','cw','kw'].includes(v);
+---
+<svg viewBox="0 0 160 180" class:list={{ice}} data-illustration={id} aria-hidden="true">
+<defs>
+{Object.entries(palettes).map(([k,stops])=><linearGradient id={id+'-'+k} x2="100%" y2="14%">
+{stops.map((color,i)=><stop offset={[0,.21,.64,.93,1][i]} stop-color={color}/>)}</linearGradient>)}
+<pattern id={id+'-mesh'} width="2.4" height="3" patternUnits="userSpaceOnUse">
+<circle cx=".6" cy=".7" r=".49" fill="#353534"/><circle cx="1.8" cy="2.2" r=".49" fill="#353534"/></pattern>
+<pattern id={id+'-quilt'} width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 5L8 0L16 5L8 10Z" stroke="#c7bdb5" stroke-width=".7" fill="#fffcf7"/></pattern>
+<radialGradient id={id+'-shadow'}><stop stop-opacity=".32"/><stop offset="1" stop-opacity="0"/></radialGradient>
+</defs>
+<g id={'drawing-'+id}>
+<ellipse cx="80" cy={['wm2','cm'].includes(v)?136:157} rx="73" ry="11" fill={paint('shadow')}/>
+{v==='ca'&&<g>
+<path d="M53 30L83 35L107 29V153L83 161L53 155Z" fill={b}/>
+<path d="M53 28L83 33V157L53 151Z" fill={t}/><path d="M83 33L107 28V150L83 157Z" fill="#73655e"/>
+<path d="M53 28L77 24L107 28L83 33Z" fill="#272729"/><rect x="73" y="19" width="13" height="9" fill={b}/>
+<path d="M52 17L78 13L108 17L83 21Z" fill={t}/>
+<path d="M53 79L83 84L107 79M53 104L83 110L107 104" stroke="#675e56" opacity=".45" fill="none"/>
+<path d="M55 29L82 34V156L55 150Z" fill={paint('mesh')} opacity=".38"/></g>}
+{v==='sa'&&<g><rect x="35" y="28" width="90" height="130" rx="6" fill={w}/>
+<rect x="39" y="32" width="82" height="11" rx="3" fill={c}/>
+<rect x="41" y="49" width="78" height="102" rx="1" fill="#aaa8a3"/>
+<rect x="41" y="49" width="78" height="102" fill={paint('mesh')}/>
+<path d="M70 45H90" stroke="#aca79d"/></g>}
+{v==='ka'&&<g><ellipse cx="80" cy="154" rx="34" ry="6" fill={b}/>
+<rect x="44" y="20" width="72" height="136" rx="7" fill={w}/><ellipse cx="80" cy="21" rx="35" ry="4" fill="#eee"/>
+<rect x="46" y="63" width="68" height="89" rx="6" fill={paint('mesh')}/><path d="M80 42v6" stroke="#92d8cf"/></g>}
+{['cb','kb'].includes(v)&&<g>
+<rect x="41" y="21" width="99" height="49" rx={v==='cb'?17:9} fill={w} stroke="#bebdb9"/>
+<rect x="49" y="23" width="83" height="8" rx="3" fill={s}/>
+<path d="M42 36Q88 31 139 36C154 199 26 199 42 36" fill={w} stroke="#bdbdbb" stroke-width="2"/>
+<path d="M44 36Q90 31 137 36C149 191 31 191 44 36Z" fill="#fcfcfb"/>
+<path d="M84 54h13" stroke="#aca9a2" stroke-width="2"/>
+{v==='kb'&&<path d="M33 68h10v14H33" fill={s}/>}
+<rect x="15" y={v==='cb'?61:43} width="21" height={v==='cb'?63:85} rx={v==='cb'?10:4} fill={v==='cb'?t:w} stroke="#b8b8b8"/>
+{seq.slice(0,10).map(i=><circle cx={21+i%2*9} cy={(v==='cb'?74:56)+Math.floor(i/2)*(v==='cb'?10:14)} r="2.4" fill={v==='cb'?'#fffcf3':'#b6b6b8'}/>)}</g>}
+{['rr3','er3','sr'].includes(v)&&<g>
+{v==='rr3'?<g><path d="M19 145Q23 50 41 43Q66 29 113 41Q142 49 142 143Z" fill={w} stroke="#c6c4bc"/>
+<path d="M21 108Q80 115 141 108L142 145H19Z" fill={s}/><path d="M59 40Q90 32 111 43" fill="#ddd"/></g>:
+<g><rect x="29" y={v==='sr'?24:30} width="102" height="124" rx="5" fill={w} stroke="#c9caca"/>
+<path d={v==='sr'?'M30 24H130':'M30 62H130'} stroke={v==='sr'?'#444':'#ddd'} stroke-width={v==='sr'?5:1}/></g>}
+<rect x="32" y="105" width="96" height="42" rx="6" fill={b}/>
+<ellipse cx="80" cy="150" rx="47" ry="12" fill={v==='sr'?b:s}/>
+<rect x="31" y="126" width="98" height="27" rx="10" fill={w}/>
+<ellipse cx="80" cy="126" rx="49" ry="11" fill="#fcfcfa" stroke="#ddd"/>
+{v==='er3'?<path d="M54 120L80 129L106 120M80 129V136" stroke="#b4b7cf" stroke-width="2" fill="none"/>:<ellipse cx="80" cy="121" rx="11" ry="4" fill={v==='sr'?b:w}/>}
+<rect x={v==='sr'?71:68} y="137" width={v==='sr'?18:24} height={v==='sr'?17:11} rx="3" fill={b}/>
+<circle cx="80" cy="142" r="3" fill="#537483"/></g>}
+{['mini','max2','rf'].includes(v)&&<g transform={v==='mini'?'translate(9 26) scale(.88 .83)':''}>
+{v==='rf'&&<rect x="46" y="14" width="74" height="65" rx="15" fill={b} stroke="#555" stroke-width="3"/>}
+<rect x={v==='rf'?34:43} y={v==='rf'?70:43} width={v==='rf'?92:74} height={v==='rf'?89:116} rx="14" fill={v==='rf'?b:w}/>
+<ellipse cx="80" cy={v==='rf'?73:44} rx={v==='rf'?46:37} ry="14" fill={v==='rf'?b:w}/>
+{v==='rf'?<g><ellipse cx="80" cy="72" rx="29" ry="10" fill="#111" stroke="#999"/>
+<path d="M35 93H125" stroke="#777"/><rect x="62" y="89" width="36" height="5" rx="2" fill={s}/></g>:<g>
+<path d="M55 34Q82 22 113 38L103 43L54 38Z" fill="#a8a69f"/>
+{v==='max2'&&<circle cx="64" cy="70" r="5" fill={w} stroke="#aaa"/>}
+<path d="M61 144h10" stroke="#aaa"/></g>}</g>}
+{['cm','wm2'].includes(v)&&<g>
+<path d="M7 80L74 102L153 70V104L74 139L7 115Z" fill={v==='cm'?c:b}/>
+<path d="M74 103V139L7 115V80" fill="#433126" opacity=".2"/>
+<path d="M7 79L88 48L153 70L74 104Z" fill={v==='cm'?paint('quilt'):w} stroke="#e2ded6" stroke-width="3"/>
+<path d="M7 84L74 109L153 75M7 111L74 135L153 102" stroke="#fdf9f5" stroke-width="1.5" fill="none"/>
+{v==='cm'&&<path d="M7 90L74 115L153 81M7 96L74 121L153 87" stroke="#ae9f91" fill="none"/>}
+<path d="M30 98l18 6v11l-18 -6Z" fill="#fdfaf5"/></g>}
+{['bc3','cc','gc'].includes(v)&&<g>
+<path d="M43 125H124L114 152H44Z" fill={v==='gc'?s:b}/>
+<path d="M23 90Q30 15 86 14Q140 8 138 92Q137 157 65 145Z" fill={v==='cc'?b:w}/>
+<path d="M32 76Q53 10 89 20Q125 20 104 78L85 126H39Z" fill={v==='cc'?b:v==='gc'?w:c}/>
+<rect x="55" y="23" width="47" height="28" rx="10" transform="rotate(12 78 37)" fill={v==='cc'?t:v==='gc'?w:c}/>
+<path d="M51 51Q77 59 97 53L85 100L36 91Z" fill={v==='cc'?b:v==='gc'?w:c} stroke="#918579" stroke-width=".6"/>
+<path d="M24 88Q52 80 97 98L89 124L18 117Z" fill={v==='cc'?t:v==='gc'?w:c}/>
+<path d="M75 120Q87 71 125 76Q153 99 111 140L78 142Z" fill={v==='cc'?t:v==='gc'?b:w}/>
+{v==='bc3'&&<path d="M90 109L132 93L107 116L115 131L94 137Z" fill={t}/>}
+{v==='gc'?<rect x="19" y="106" width="62" height="48" rx="22" fill={w} stroke="#bcb7b4"/>:
+[14,48].map(x=><g><rect x={x} y="105" width="34" height="51" rx="8" fill={v==='cc'?b:c}/><rect x={x+7} y="108" width="21" height="33" rx="6" fill={v==='cc'?t:w}/>
+<path d={`M${x+4} 139h26v11h-26Z`} fill={v==='cc'?b:c}/></g>)}</g>}
+{['sd','kd','lg2'].includes(v)&&<g transform={v==='lg2'?'translate(18 0) scale(.78 1)':'translate(0 27) scale(1 .82)'}>
+<rect x="20" y="27" width="120" height="131" rx="3" fill={v==='lg2'?b:w} stroke="#bbb"/>
+<rect x="20" y="27" width="120" height={v==='lg2'?114:107} fill={v==='sd'?c:v==='kd'?w:s}/>
+<path d="M20 134H140" stroke="#242424" stroke-width="1.6"/>
+{v!=='sd'&&<rect x="21" y="37" width="118" height="11" fill={v==='kd'?b:s}/>}
+{seq.slice(0,9).map(i=><circle cx={48+i*8} cy="42" r="1.2" fill={v==='kd'?'white':'#696868'}/>)}
+{v==='lg2'&&<path d="M22 50H138" stroke="#4d4d4d" stroke-width="4"/>}</g>}
+{ice&&<g>
+<path d="M37 27L58 15H122V146L103 158H37Z" fill={v==='kw'?s:w} stroke="#b6b5b2"/>
+<path d="M103 27L122 15V146L103 158Z" fill={v==='kw'?'#747473':'#cdcac5'}/>
+<rect x="37" y="25" width="67" height="132" rx="3" fill={v==='kw'?s:w}/>
+<rect x="40" y="84" width="61" height="65" fill={v==='lw'?c:v==='kw'?s:w}/>
+{v==='lw'&&seq.slice(0,16).map(i=><path d={`M${42+i*3.8} 85V148`} stroke="#90887c" stroke-width=".7"/>)}
+<rect x="48" y="78" width="44" height="8" rx="3" fill={v==='kw'?'#afceff':s}/>
+<rect x="62" y="84" width="16" height="6" rx="2" fill={s}/>
+{v==='lw'?<rect x="56" y="44" width="29" height="15" fill={b}/>:v==='cw'?<circle cx="87" cy="68" r="8" fill={w} stroke="#b3aea2"/>:<rect x="61" y="93" width="18" height="20" fill={s} stroke="#888"/>}
+{seq.slice(0,5).map(i=><circle cx={v==='cw'?88:53+i*9} cy={v==='cw'?31+i*6:52} r="1" fill={v==='cw'?'#b7aca1':'white'}/>)}
+<path d="M40 149H101" stroke="#777" stroke-width="2"/></g>}
+</g>
+</svg>
+<style>svg{display:block;width:100%;height:155px;background:radial-gradient(ellipse at 50% 90%,#fdfbf7,#e9e6df);border-radius:12px}svg.ice{height:100%}</style>

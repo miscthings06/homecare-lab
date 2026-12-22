@@ -1,0 +1,99 @@
+---
+import {notes} from '../data/upgrade-notes.mjs';
+const {items,slug}=Astro.props;
+const brands=[...new Set(items.map(m=>m.brand))];
+const money=n=>n.toLocaleString('ko-KR')+'원';
+const rows=items.map(m=>({brand:m.brand,title:m.title,buy:m.buy,monthly:m.monthly,term:m.term,spec:m.spec}));
+---
+<div class="range" data-range={JSON.stringify(rows)}>
+<div class="selectors">
+<label>브랜드<select id="maker"><option value="">전체 브랜드</option>{brands.map(b=><option>{b}</option>)}</select></label>
+<label>가격 기준<select id="basis"><option value="buy">구매가</option><option value="monthly">월 렌탈료</option></select></label>
+<label>가격대<select id="band"><option value="">전체 가격</option></select></label>
+<button type="button" id="clear-filter">필터 초기화</button>
+</div>
+<small>표시 가격 기준 · 월 요금은 초기 한시 할인 전입니다. 관리 조건과 약정 기간이 다를 수 있어요.</small>
+<div class="count" aria-live="polite"></div>
+<div class="tray"></div>
+<details class="trade">
+<summary>더 비싼 모델, 차액만큼 가치가 있을까요?</summary>
+<small>같은 브랜드의 표시 구매가를 우선 비교합니다. 실속·균형·프리미엄은 서로 다른 가격이 확인된 모델 간 상대 구분이며 성능 순위가 아닙니다.</small>
+{brands.map(b=>{
+ const group=rows.filter(m=>m.brand===b);
+ const key=group.every(m=>m.buy!=null)?'buy':group.every(m=>m.monthly!=null)?'monthly':null;
+ if(key)group.sort((a,b)=>a[key]-b[key]);
+ const diff=key?group.at(-1)[key]-group[0][key]:0;
+ return <div data-note={b}>
+ <b>{b} · {key?(key==='monthly'?'월 ':'구매가 ')+money(diff)+' 차이':'공통 가격 미확인'}</b>
+ {group.map(m=><div class="spec"><strong>{m.title} · {key?(key==='monthly'?'월 ':'')+money(m[key]):'견적 확인'}</strong><br/>{m.spec}{key==='monthly'?' · '+m.term+'개월':''}</div>)}
+ <p>{notes[slug][b]}</p>
+ </div>
+})}
+</details>
+</div>
+<script>
+const root=document.querySelector<HTMLElement>('[data-range]')!;
+const rows=JSON.parse(root.dataset.range!);
+const maker=root.querySelector<HTMLSelectElement>('#maker')!;
+const basis=root.querySelector<HTMLSelectElement>('#basis')!;
+const band=root.querySelector<HTMLSelectElement>('#band')!;
+const choices=Array.from(document.querySelectorAll<HTMLButtonElement>('#model-compare [data-choice]'));
+const cards=choices.map(b=>b.closest<HTMLElement>('[data-model-card]')!);
+const cuts={buy:[500000,1000000,1500000,2000000,3000000],monthly:[20000,30000,40000,50000,70000]};
+function setBands(){
+ const nums=cuts[basis.value];
+ band.replaceChildren(new Option('전체 가격',''));
+ nums.forEach((n,i)=>band.add(new Option((i?nums[i-1]/10000+'만 이상 · ':'')+n/10000+'만원 미만',String(i))));
+ band.add(new Option(nums.at(-1)/10000+'만원 이상',String(nums.length)));
+ band.add(new Option('가격 미확인','unknown'));
+}
+function apply(){
+ const key=basis.value;
+ let count=0;
+ rows.forEach((row,i)=>{
+   const price=row[key];
+   const tier=price==null?'unknown':String(cuts[key].filter(n=>price>=n).length);
+   const show=(!maker.value||maker.value===row.brand)&&(!band.value||band.value===tier);
+   cards[i].hidden=!show;
+   if(show)count++;
+   const prices=[...new Set<number>(rows.filter(r=>r.brand===row.brand&&r[key]!=null).map(r=>r[key]))].sort((a,b)=>a-b);
+   const label=price==null?'가격 미확인':prices.length<2?'단일 가격':prices.indexOf(price)===0?'실속형':price===prices.at(-1)?'프리미엄형':'균형형';
+   cards[i].querySelector('.grade')!.textContent=(key==='buy'?'구매 ':'월 ')+label;
+ });
+ root.querySelectorAll<HTMLElement>('[data-note]').forEach(el=>el.hidden=!!maker.value&&maker.value!==el.dataset.note);
+ root.querySelector('.count')!.textContent=count?count+'개 모델 · 선택한 제품은 필터를 바꿔도 유지됩니다.':'조건에 맞는 모델이 없어요. 가격 기준을 바꿔 보세요.';
+}
+function tray(){
+ const box=root.querySelector('.tray')!;
+ box.replaceChildren();
+ choices.forEach((b,i)=>{
+  if(b.getAttribute('aria-pressed')!=='true')return;
+  const chip=document.createElement('button');
+  chip.type='button';chip.textContent=rows[i].brand+' '+rows[i].title+' ×';
+  chip.disabled=b.disabled;
+  chip.onclick=()=>b.click();
+  box.append(chip);
+ });
+}
+basis.onchange=()=>{setBands();apply()};
+maker.onchange=band.onchange=apply;
+root.querySelector('#clear-filter')!.addEventListener('click',()=>{maker.value='';basis.value='buy';setBands();apply()});
+const observer=new MutationObserver(tray);
+choices.forEach(b=>observer.observe(b,{attributes:true,attributeFilter:['aria-pressed','disabled']}));
+setBands();apply();tray();
+</script>
+<style>
+.range{background:#f3f7f5;border:1px solid #c6d8d1;border-radius:14px;padding:14px;margin:14px 0;font-size:.9rem;color:#21473b;overflow-wrap:anywhere}
+.selectors{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;gap:8px;align-items:end;margin-bottom:8px}
+.selectors label{font-size:.83rem;min-width:0;font-weight:bold}
+.selectors :is(select,button),.tray :global(button){display:block;width:100%;min-width:0;min-height:44px;border:1px solid #b3c8be;color:#164638;background:white;border-radius:9px;padding:6px;font-size:16px;cursor:pointer}
+.tray{display:flex;gap:5px;flex-wrap:wrap}
+.tray :global(button){width:auto;font-size:.82rem;background:#205948;color:white;padding:6px 10px}
+.count{margin:9px 0;font-size:.8rem}
+.trade{margin-top:10px;background:white;padding:10px;border-radius:9px}
+summary{font-weight:bold;cursor:pointer;padding:5px 0}
+[data-note]{margin-top:12px;border-top:1px solid #c4d6ce;padding-top:12px}
+.spec{margin-top:6px;padding:8px;background:#f3f6f4;border-radius:6px}
+.trade p{margin:8px 0;line-height:1.6}
+@media(max-width:680px){.selectors{grid-template-columns:1fr 1fr}.selectors label:nth-child(3){grid-column:1/-1}.selectors button{grid-column:1/-1}}
+</style>

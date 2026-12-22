@@ -363,10 +363,11 @@ const original = [
   }
 ];
 
+import range from './range-models.mjs';
 import more from './more-brands.mjs';
 export const categories = original.map(c=>{
   const base = c.models.map((m,drawing)=>({...m,drawing,verified:'2026-12-21'}));
   const added = options[c.slug].map((m,drawing)=>({...m,drawing,verified:checked,alternative:true}));
-  const extra = (more[c.slug]??[]).map(m=>({...m,verified:checked}));
+  const extra = [...more[c.slug]??[],...range[c.slug]??[]].map(m=>({...m,verified:checked}));
   return {...c, models:[base[0],added[0],...extra,base[1],added[1],base[2]]};
 });

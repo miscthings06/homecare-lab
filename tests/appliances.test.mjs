@@ -9,11 +9,14 @@ test('eight comparisons have distinct products and official pages',()=>{
   const ids=new Set();
   for(const c of categories){
     const expected={air:5,bidet:4,robot:5,food:4,mattress:4,chair:5,styler:2,dish:4};
+    for(const brand of new Set(c.models.map(m=>m.brand))){
+      assert.ok([2,3].includes(c.models.filter(m=>m.brand===brand).length));
+    }
     assert.equal(new Set(c.models.map(m=>m.brand)).size,expected[c.slug]);
     assert.notEqual(c.models[0].brand,c.models[1].brand);
     for(const m of c.models){
       ids.add(m.id);
-      for(const link of [m.photo,m.purchase]) assert.match(link,/^https:\/\/(?:www\.)?(?:(cuckoo|lge|novita|bodyfriend|ceragemmall)\.co\.kr|samsung\.com\/sec|ikea\.com\/kr\/ko|smartcara\.com|(?:coway|(?:qr\.)?skmagic|kr\.roborock|ecovacs|reencle|kyowonwells|cozyma)\.com|minix\.life)\//);
+      for(const link of [m.photo,m.purchase]) assert.match(link,/^https:\/\/(?:www\.)?(?:(cuckoo|lge|novita|bodyfriend|ceragemmall)\.co\.kr|samsung\.com\/sec|ikea\.com\/kr\/ko|smartcara\.com|(?:coway|(?:qr\.)?skmagic|kr\.roborock|ecovacs|(?:m\.)?reencle|kyowonwells|cozyma)\.com|minix\.life)\//);
       assert.ok((m.buy===null||m.buy>0)&&((m.monthly===null&&m.term===null)||(m.monthly>0&&m.term>=36)));
     }
     if(existsSync('dist/sitemap-0.xml')){
@@ -22,7 +25,7 @@ test('eight comparisons have distinct products and official pages',()=>{
       assert.equal(html.match(/data-zoom="/g).length,c.models.length);
     }
   }
-  assert.equal(ids.size,57);
+  assert.equal(ids.size,76);
 });
 test('costs stop at term and unknown inputs prevent verdict',()=>{
   const m={monthly:10000,term:48,buy:500000};
