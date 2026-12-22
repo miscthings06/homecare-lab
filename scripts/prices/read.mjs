@@ -1,6 +1,7 @@
 import robots from 'robots-parser';
 import {setTimeout as wait} from 'node:timers/promises';
 import {parse,lgPlan,minixList,minixPrice} from './rules.mjs';
+import {alternate,dealer} from './cuckoo.mjs';
 const agent='HomecareLabPriceCheck';
 const policy=new Map(),pages=new Map(),queues=new Map(),failures=new Map();
 let browser;
@@ -59,12 +60,13 @@ async function request(url,dynamic,redirects=0){
  if(url===minixList)return {html};
  const text=html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
    .replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').slice(0,160000);
+ if(['xn--220bu3cu10a.store','cuckoo.tncrental.co.kr','onnurishop.co.kr','m.wstore.co.kr','rensense.co.kr'].includes(u.hostname))return {html,text};
  return u.hostname==='www.lge.co.kr'&&u.pathname.includes('/care-solutions/')?{text,plan:lgPlan(html)}:{text};
 }
 async function load(m,url){
  if(!pages.has(url)){
-   const dynamic=m.brand==='쿠쿠'||m.brand==='삼성전자'||m.brand==='노비타'||(m.id==='WD520AWB'&&url===m.monthlyURL);
-   const key=m.brand;
+   const key=new URL(url).origin;
+   const dynamic=key==='https://www.cuckoo.co.kr'||m.brand==='삼성전자'||m.brand==='노비타'||(m.id==='WD520AWB'&&url===m.monthlyURL);
    const work=(queues.get(key)??Promise.resolve()).then(async()=>{
      const origin=new URL(url).origin;
      const consecutive=failures.get(origin)??0;
@@ -83,6 +85,12 @@ async function load(m,url){
 export async function read(m,field){
  const data=await load(m,m[field+'URL']);
  const primary=data.error?data:parse(m,field,data);
+ const source=alternate(m,field);
+ if(source&&['http-403','http-404','http-503','paused','policy','timeout','network','label'].includes(primary.error)){
+   const page=await load(m,source);
+   const result=page.error?page:dealer(m,field,page);
+   return {...result,source,primaryError:primary.error};
+ }
  if(m.brand!=='미닉스'||field!=='buy'||!['http-301','http-302','http-404','label','timeout','network'].includes(primary.error))return primary;
  const list=await load(m,minixList);
  if(!list.html)return primary;

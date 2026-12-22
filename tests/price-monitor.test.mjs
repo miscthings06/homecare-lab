@@ -1,5 +1,33 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {alternate,dealer} from '../scripts/prices/cuckoo.mjs';
+test('Cuckoo requires selected SKU, matching term, ownership, total and self-care fee',()=>{
+ const m={brand:'쿠쿠',id:'AC-11L10FEW(S)',term:60};
+ const page='쿠쿠 | 왜더내 모델 AC-11L10FEW(S) 이 금액 약정 월 요금 의무 기간 총 렌탈료 소유권 5년 약정 20,900 원 1,254,000 원 5년 뒤 고객 소유 렌탈 등록비 100,000원 관리는 어떻게 받나요? 자가관리 방문없음(자가관리) 5년 약정 월 20,900 원';
+ const read=(text,x=m)=>dealer(x,'monthly',{html:text,text});
+ assert.equal(read(page).price,20900);
+ for(const text of [page.replace('1,254','1,240'),page.replace('5년 뒤','6년 뒤'),page.replace('(S)',''),page.replace('자가관리','방문관리'),page.replace('월 20,900','월 18,900')])assert.ok(read(text).error);
+ assert.ok(read(page,{...m,term:48}).error);
+ assert.equal(alternate(m,'buy'),undefined);
+ const water=read(page.replace(m.id,'CP-TS011WS(S)').replaceAll('5년','6년').replace('1,254,000','1,504,800'),{...m,id:'CP-TS011WS(S)',water:true,term:72});
+ assert.equal(water.error,'dealer-only');
+ assert.equal(water.price,undefined);
+});
+test('Cuckoo seller discounts and promotional rentals never replace list prices',()=>{
+ const m={brand:'쿠쿠',id:'CMS-J310BR',term:72,monthly:48900};
+ const data={goods_code:'G043405',vendors:[{brand_name:'쿠쿠',briefing:'일시불 : 2,490,000원 렌탈료 총합 : 6년계약',slots:[{months:72,period:'의무72',con:'계약72개월',price:38900,mtype:'visit',promo:'12개월반값'}]}]};
+ const html='<p class="cmp-modelno"><span>모델명</span> <b>CMS-J310BR</b></p>\nvar CMP = '+JSON.stringify(data)+';';
+ const read=(field,h=html)=>dealer(m,field,{html:h,text:'쿠쿠'});
+ assert.equal(read('buy').price,2490000);
+ assert.ok(read('buy',html.replace('G043405','G043404')).error);
+ const monthly=read('monthly');
+ assert.equal(monthly.offers[0].monthly,38900);
+ assert.equal(assess(m,{monthly}).monthly.accepted,false);
+ const robot={brand:'쿠쿠',id:'CRVC-CAC1620W'};
+ const listing='<title>[쿠쿠] 로봇 CRVC-CAC1620W | WSTORE</title><div class="item_cost">1,650,000원</div><strong class="item_price 4">1,332,900원</strong>';
+ assert.equal(dealer(robot,'buy',{html:listing,text:'쿠쿠'}).price,1650000);
+ assert.ok(dealer(robot,'buy',{html:listing,text:'전시상품'}).error);
+});
 import {assess,check,parse,lgPlan,minixPrice,minixList} from '../scripts/prices/rules.mjs';
 test('LG subscription requires the same plan, care, period and model',()=>{
  const radio=(k,v)=>'<input id="subscription-'+k+'-'+v+'" name="subscription-'+k+'" type="radio" checked="" value="'+v+'"/>';

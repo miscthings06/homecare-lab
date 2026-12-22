@@ -27,13 +27,16 @@ async function worker(){
    const readings={};
    for(const f of ['buy','monthly'])if(m[f]!=null)readings[f]=await read(m,f);
    const fields=assess(m,readings);
-   if(readings.buy?.primaryError)fields.buy.primaryError=readings.buy.primaryError;
-   if(readings.buy?.source)fields.buy.source=readings.buy.source;
+   for(const [field,reading] of Object.entries(readings)){
+     for(const key of ['primaryError','source','label','offers']){
+       if(reading[key]!=null)fields[field][key]=reading[key];
+     }
+   }
    const record={...old,key:quoteKey(raw)};
    for(const [field,v] of Object.entries(fields)){
      if(!v.accepted)continue;
      if(field==='promo')record.promo=v.observed;
-     else record[field]={price:v.observed,date,...(v.source?{source:v.source}:{})};
+     else record[field]={price:v.observed,date,...(v.source?{source:v.source}:{}),...(v.label?{label:v.label}:{})};
    }
    if(record.buy||record.monthly)next[m.id]=record;
    rows.push({id:m.id,brand:m.brand,term:m.term,buyURL:m.buy==null?null:m.buyURL,monthlyURL:m.monthly==null?null:m.monthlyURL,fields});
@@ -50,8 +53,8 @@ const summary=['# 홈케어랩 가격 점검 · '+date,'대상 '+rows.length+'�
 for(const row of rows)for(const [f,v] of Object.entries(row.fields)){
  const url=v.source??(f==='buy'?row.buyURL:row.monthlyURL);
  const label={buy:'구매',monthly:'월 요금',promo:'초기 할인료'}[f];
- const status=v.error?(messages[v.error]??v.error):!v.accepted?'관련 금액 보류':v.before===v.observed?'유지':'변경 후보';
- if(v.error||v.before!==v.observed)summary.push('|['+row.brand+' '+row.id+']('+url+')|'+label+'|'+v.before+' → '+(v.observed??'—')+'|'+status+'|');
+ const status=v.offers?'판매처 요금만 확인 · 기준가 보류':v.error?(messages[v.error]??v.error):!v.accepted?'관련 금액 보류':v.before===v.observed?'유지':'변경 후보';
+ if(v.source||v.error||v.before!==v.observed)summary.push('|['+row.brand+' '+row.id+']('+url+')|'+label+'|'+v.before+' → '+(v.observed??'—')+'|'+status+(v.label?' · '+v.label:'')+'|');
 }
 console.log(summary.join('\n'));
 if(process.env.GITHUB_STEP_SUMMARY)writeFileSync(process.env.GITHUB_STEP_SUMMARY,summary.join('\n')+'\n',{flag:'a'});

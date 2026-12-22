@@ -14,6 +14,7 @@ export function liveAppliance(m) {
   if(!r)return m;
   return {...m,buy:r.buy?.price??m.buy,monthly:r.monthly?.price??m.monthly,
     purchase:r.buy?.source??m.purchase,
+    buySourceLabel:r.buy?.label,monthlySourceLabel:r.monthly?.label,monthlySource:r.monthly?.source,
     buyDate:r.buy?.date,monthlyDate:r.monthly?.date};
 }
 export function liveWater(p) {

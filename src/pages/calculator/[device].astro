@@ -41,7 +41,8 @@ const brands=[...new Set(items.map(m=>m.brand))].join(' · ');
 {m.source?<>{m.photo!==m.purchase&&<a href={m.photo} target="_blank" rel="noopener">제조사 사양 ↗</a>}
 <a href={m.purchase} target="_blank" rel="noopener">가격 출처 · {m.source} ↗</a></>:<>
 <a href={m.photo} target="_blank" rel="noopener">{m.monthly?'공식 사진·렌탈':m.buy==null?'공식 사진·사양':m.purchase===m.photo?'공식 제품·가격':'공식 사진'} ↗</a>
-{m.purchase!==m.photo&&<a href={m.purchase} target="_blank" rel="noopener">구매가 ↗</a>}</>}
+{m.purchase!==m.photo&&<a href={m.purchase} target="_blank" rel="noopener">{m.buySourceLabel??'구매가'} ↗</a>}
+{m.monthlySource&&<a href={m.monthlySource} target="_blank" rel="noopener">월 요금 · {m.monthlySourceLabel} ↗</a>}</>}
 </div>
 </article>)}
 </div>
