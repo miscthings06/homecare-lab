@@ -62,6 +62,7 @@ const attributes = [
       </div>)}
       <div class="line sources">{models.map(p => <div data-col={p.id}>
         <a href={p.sources[0].url} target="_blank" rel="noopener noreferrer">공식몰 ↗</a>
+        {p.dealer && <a href={p.dealer} target="_blank" rel="noopener noreferrer">판매처 · 6색 공통가 ↗</a>}
         {p.disclosure && <a href={p.disclosure} target="_blank" rel="noopener noreferrer">제품 고시 ↗</a>}
       </div>)}</div>
     </div>

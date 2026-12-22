@@ -52,7 +52,7 @@ const messages={paused:'판매처 응답 제한으로 보류',policy:'자동 수
 const summary=['# 홈케어랩 가격 점검 · '+date,'대상 '+rows.length+'개 / 전체 확인 '+(rows.length-alerts)+'개 / 확인 필요 '+alerts+'개 / 변경 후보 '+changes.length+'개','',
  '|브랜드 · 모델|항목|기존 → 수집 (원)|결과|','|---|---|---|---|'];
 for(const row of rows)for(const [f,v] of Object.entries(row.fields)){
- const url=v.source??(f==='buy'?row.buyURL:row.monthlyURL);
+ const url=v.source??(f==='buy'?row.buyURL:row.fields.monthly?.source??row.monthlyURL);
  const label={buy:'구매',monthly:'월 요금',promo:'초기 할인료'}[f];
  const status=v.offers?'판매처 요금만 확인 · 기준가 보류':v.error?(messages[v.error]??v.error):!v.accepted?'관련 금액 보류':v.before===v.observed?'유지':'변경 후보';
  if(v.source||v.error||v.before!==v.observed)summary.push('|['+row.brand+' '+row.id+']('+url+')|'+label+'|'+v.before+' → '+(v.observed??'—')+'|'+status+(v.label?' · '+v.label:'')+'|');

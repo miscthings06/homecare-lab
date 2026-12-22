@@ -16,7 +16,7 @@ const examples = [...products].sort((a, b) => Number(b.id === 'lg-wd520awb') - N
       <small>{getPriceReview(product.id).label}</small>
     </button>)}
   </div>
-  <noscript><p>모델별 계산은 JavaScript를 켜면 사용할 수 있습니다. <a href="#official-products">공식 가격 비교표 읽기</a></p></noscript>
+  <noscript><p>모델별 계산은 JavaScript를 켜면 사용할 수 있습니다. <a href="#official-products">공개 가격 비교표 읽기</a></p></noscript>
   <section id="model-costs" hidden aria-labelledby="model-cost-title">
     <h3 id="model-cost-title" tabindex="-1"></h3>
     <p id="model-cost-context"></p>
@@ -24,11 +24,11 @@ const examples = [...products].sort((a, b) => Number(b.id === 'lg-wd520awb') - N
     <div class="model-result-grid" id="model-result-grid" aria-live="polite"></div>
     <div id="model-input-panel" hidden>
       <h4>내 견적이나 예상 금액으로 비교하기</h4>
-      <p>모르면 비워두세요. 0원은 무료일 때만 입력하세요. 해지 추가비용에는 위약금·회수비·혜택 반환금을 합산합니다. 입력한 값은 공식 가격과 구분해 예상 지출로 표시합니다.</p>
+      <p>모르면 비워두세요. 0원은 무료일 때만 입력하세요. 해지 추가비용에는 위약금·회수비·혜택 반환금을 합산합니다. 입력한 값은 공개 가격과 구분해 예상 지출로 표시합니다.</p>
       <div class="model-missing" id="model-missing"></div>
     </div>
     <details id="model-source-details">
-      <summary>공식 출처와 적용 조건</summary>
+      <summary>가격 출처와 적용 조건</summary>
       <p id="model-notes"></p><ul id="model-sources"></ul>
     </details>
     <a href="#quote-panel" id="model-advanced">선택한 모델로 상세 견적 계산하기</a>
@@ -63,7 +63,7 @@ const examples = [...products].sort((a, b) => Number(b.id === 'lg-wd520awb') - N
       add(costs, 'dt', row.rent === null ? '렌탈 소계' : '렌탈 총비용'); add(costs, 'dd', money(row.rentBase));
       add(costs, 'dt', row.buy === null ? '구매 소계' : '구매 총비용'); add(costs, 'dd', money(row.buyBase));
       const used = ['purchase', 'annual', 'exit'+row.months, 'accrued'+row.months].some(key => inputs[key] != null);
-      add(card, 'small', used ? '내 입력값 반영 · 예상 지출' : '공식 가격 기록 기준');
+      add(card, 'small', used ? '내 입력값 반영 · 예상 지출' : '공개 가격 기록 기준');
       if (review.availability) {
         add(card, 'p', review.availability).classList.add('model-cost-warning');
       }

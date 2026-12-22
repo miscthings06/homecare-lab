@@ -23,6 +23,9 @@ export function liveWater(p) {
   const rental=r.monthly?.price??p.rental;
   const promo=r.promo??p.promo;
   const rentalTotal=promo*p.promoMonths+rental*(p.term-p.promoMonths)-(p.rentalTermDiscount??0);
+  const dealer=r.monthly?.source;
   return {...p,purchase:r.buy?.price??p.purchase,rental,promo,rentalTotal,
+    ...(dealer?{dealer,sources:[...p.sources,{url:dealer,label:r.monthly.label}],
+      notes:'판매처의 6색 공통 가격입니다. 선택 색상 재고와 할인 적용 여부는 계약 전에 확인하세요. '+p.notes}:{}),
     ...(p.review?{review:{...p.review,checkedAt:r.monthly.date}}:{})};
 }

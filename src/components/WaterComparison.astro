@@ -48,23 +48,23 @@ const stages = [
 <section id="compare" class="water-tool" aria-label="정수기 비용 비교 도구">
   <nav class="mode-switch" aria-label="비교 방식 선택">
     <a href="#quote-panel" data-water-mode="quote" aria-controls="quote-panel" aria-current="page"><strong>총비용 계산기</strong><span>내 견적을 입력해 비교</span></a>
-    <a href="#official-products" data-water-mode="brands" aria-controls="official-products"><strong>브랜드 가격 비교</strong><span>공식 가격·관리비 확인</span></a>
+    <a href="#official-products" data-water-mode="brands" aria-controls="official-products"><strong>브랜드 가격 비교</strong><span>공개 가격·관리비 확인</span></a>
   </nav>
   <noscript><p class="privacy-note">JavaScript가 꺼져 있어 두 안내를 모두 표시합니다. 위 링크로 이동하고 접이식 자료를 열어볼 수 있으며, 계산·가격 불러오기는 JavaScript가 필요합니다.</p></noscript>
   <section id="quote-panel" class="quote-panel" aria-labelledby="compare-title">
   <div class="tool-heading"><h2 id="compare-title" tabindex="-1">내 조건 입력</h2><span class="tool-label">무료 · 가입 없음</span></div>
   <details class="quick-load">
-    <summary><span>공식 가격·가상 예시 불러오기</span><b aria-hidden="true">＋</b></summary>
+    <summary><span>공개 가격·가상 예시 불러오기</span><b aria-hidden="true">＋</b></summary>
     <div class="quick-load-body">
     <label for="quote-source">어디서 시작할까요?</label>
     <div><select id="quote-source"><option value="manual">내 견적 직접 입력</option><option value="example" selected>가상 예시로 계산 체험</option>{products.map(product => <option value={product.id}>{product.brand} · {product.name} · {product.model}</option>)}</select><button type="button" id="load-quote" class="secondary-action">불러오기</button></div>
-    <p class="privacy-note">공식 가격은 출발점입니다. 미확인 비용은 직접 확인해야 하며, 제품을 불러오면 비교 기간이 해당 제품의 전체 납부 기간으로 바뀝니다.</p>
+    <p class="privacy-note">공개 가격은 출발점입니다. 미확인 비용은 직접 확인해야 하며, 제품을 불러오면 비교 기간이 해당 제품의 전체 납부 기간으로 바뀝니다.</p>
     </div>
   </details>
   <div class="example-notice" id="quote-mode"><strong>가상 예시가 입력되어 있어요.</strong> 실제 판매가가 아닙니다. 내 견적으로 바꿔 계산하세요.</div>
   <noscript><p class="example-notice">계산하려면 JavaScript를 활성화해주세요. 아래 계산 기준은 JavaScript 없이도 읽을 수 있습니다.</p></noscript>
   <form id="water-form">
-    <div id="product-context" class="product-context" hidden tabindex="-1"><strong id="selected-product-name"></strong><details class="selected-source-details"><summary>선택 모델의 가격 조건·공식 출처</summary><p id="selected-product-notes"></p><p id="selected-product-sources"></p><p>추가 비용 0원은 기본 설치·정상 만기 가정입니다. 실제 설치비·종료 비용을 견적서와 대조하세요. 면제 회차가 미확인인 할인은 만기 총액에만 반영됩니다.</p></details>
+    <div id="product-context" class="product-context" hidden tabindex="-1"><strong id="selected-product-name"></strong><details class="selected-source-details"><summary>선택 모델의 가격 조건·가격 출처</summary><p id="selected-product-notes"></p><p id="selected-product-sources"></p><p>추가 비용 0원은 기본 설치·정상 만기 가정입니다. 실제 설치비·종료 비용을 견적서와 대조하세요. 면제 회차가 미확인인 할인은 만기 총액에만 반영됩니다.</p></details>
       <label><input id="price-confirmed" type="checkbox" /> 과거 가격·미확인 항목을 현재 견적과 대조했고, 선택 옵션·관리비·추가 설치비·종료 비용을 확인했습니다.</label>
     </div>
     <div class="period-row">
@@ -152,19 +152,19 @@ const stages = [
       <li>납부 종료 후에는 입력한 이후 월 요금·관리비를 적용합니다. 기기를 반납하는 계약이라면 계속 사용할 수 없으므로 대체 기기 비용을 별도로 검토하세요.</li>
       <li>카드 할인은 첫 달부터 연속 적용하고, 해당 월 렌탈 요금을 넘지 않도록 제한합니다. 연회비는 할인 적용 기간 동안 12개월마다 한 번 반영합니다.</li>
       <li>전기·수도요금, 물가 상승, 이자, 제품 잔존가치, 미입력 수리비·이전 설치비는 제외합니다. 편의성과 A/S 조건은 금액 외에 따로 비교하세요.</li>
-      <li>기본 입력값은 가상 예시입니다. 공식 가격 불러오기는 표시된 확인일·모델·옵션의 수동 확인 데이터이며 실시간 가격이 아닙니다. 불러온 값도 수정할 수 있으며 결과는 최종 입력값 기준입니다. 확인되지 않은 구매 관리비는 직접 입력해야 합니다.</li>
+      <li>기본 입력값은 가상 예시입니다. 공개 가격 불러오기는 표시된 확인일·모델·옵션의 제조사·판매처 확인 데이터이며 실시간 가격이 아닙니다. 불러온 값도 수정할 수 있으며 결과는 최종 입력값 기준입니다. 확인되지 않은 구매 관리비는 직접 입력해야 합니다.</li>
     </ul></details>
     <p class="method-version">계산 기준 v1.2 · 2026.10.21 · <a href="/contact/">오류·개선 의견 보내기</a></p>
   </section>
   </section>
   <section id="official-products" class="official-products" aria-labelledby="official-title">
     <p class="eyebrow">OFFICIAL PRICE CHECK</p>
-    <h2 id="official-title" tabindex="-1">공식 가격부터, 같은 조건으로</h2>
+    <h2 id="official-title" tabindex="-1">공개 가격부터, 같은 조건으로</h2>
     <p class="tool-intro">{brands.length}개 브랜드 · {products.length}개 모델. 확인한 가격과 미확인 비용을 나눠 보여드립니다.</p>
     <p class="price-date">공식 안내 점검 <time datetime={priceReviewAttemptedAt}>{priceReviewAttemptedAt}</time> · 실시간 가격 아님</p>
     <p id="price-stale" class="warning" hidden={!products.some(product => getPriceReview(product.id).needsReview)}>일부 모델은 과거 가격입니다. 모델별 확인일을 보고 현재 견적과 대조하세요.</p>
     <details class="comparison-intro-details"><summary>가격·비교 기준 자세히</summary>
-      <p>{brands.join('·')} {products.length}개 모델의 공식 가격 확인 기록입니다. 모델별 확인일과 재확인 여부를 구분하며, 미확인 구매가·관리비는 별도로 표시합니다. 카드·결합·선납 할인과 조건부 추가 혜택은 제외합니다.</p>
+      <p>{brands.join('·')} {products.length}개 모델의 공개 가격 확인 기록입니다. 모델별 확인일과 재확인 여부를 구분하며, 미확인 구매가·관리비는 별도로 표시합니다. 카드·결합·선납 할인과 조건부 추가 혜택은 제외합니다.</p>
       <p>현재 조건을 재확인하지 못했거나 가격 확인 후 30일이 지난 모델의 금액은 과거 기록이며, 현재 견적으로 수정한 뒤 비교해주세요. 제품 가격과 필터 가격의 확인일은 서로 다를 수 있습니다.</p>
       <p class="mode-basis">이 화면은 <strong>계약을 유지할 때의 기간 내 납부액</strong>을 비교합니다. 해지비용을 포함한 내 계약 비교는 <a href="#quote-panel" data-water-mode="quote">내 견적 입력</a>에서 확인하세요. 두 화면의 기간은 서로 독립적입니다.</p>
     </details>
@@ -189,7 +189,7 @@ const stages = [
         <button type="button" class="select-product" data-product={product.id} aria-pressed="false">{product.brand} {product.name} {getPriceReview(product.id).needsReview ? '과거 가격 기록' : '확인 가격'} 불러오기</button>
       </article>)}
     </div>
-    <p class="privacy-note">각 카드의 계약 기간이 다르므로 합계만으로 브랜드 순위를 매기지 않습니다. 아래에서 동일 모델의 렌탈과 구매를 비교하세요. 공식 출처 링크는 제휴 추적 링크가 아닙니다.</p>
+    <p class="privacy-note">각 카드의 계약 기간이 다르므로 합계만으로 브랜드 순위를 매기지 않습니다. 아래에서 동일 모델의 렌탈과 구매를 비교하세요. 가격 출처 링크는 제휴 추적 링크가 아닙니다.</p>
     </details>
   </section>
 </section>
@@ -419,7 +419,7 @@ const stages = [
     const output = el('duration-results');
     const source = el('duration-status');
     if (selected && !confirmation.checked) {
-      source.textContent = '공식 가격은 확인일 당시의 기록입니다. 위 ‘선택 모델의 가격 조건’ 아래에서 먼저 현재 견적과 대조했다고 확인해주세요.';
+      source.textContent = '공개 가격은 확인일 당시의 기록입니다. 위 ‘선택 모델의 가격 조건’ 아래에서 먼저 현재 견적과 대조했다고 확인해주세요.';
       revealField(confirmation);
       return;
     }

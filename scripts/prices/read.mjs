@@ -2,6 +2,7 @@ import robots from 'robots-parser';
 import {setTimeout as wait} from 'node:timers/promises';
 import {parse,lgPlan,minixList,minixPrice} from './rules.mjs';
 import {alternate,dealer} from './cuckoo.mjs';
+import {cowaySource,cowayPrice} from './coway.mjs';
 const agent='HomecareLabPriceCheck';
 const policy=new Map(),pages=new Map(),queues=new Map(),failures=new Map();
 let browser;
@@ -91,10 +92,11 @@ async function load(m,url){
 export async function read(m,field){
  const data=await load(m,m[field+'URL']);
  const primary=data.error?data:parse(m,field,data);
- const source=alternate(m,field);
+ const coway=cowaySource(m,field);
+ const source=coway??alternate(m,field);
  if(source&&['http-403','http-404','http-503','paused','policy','timeout','network','label'].includes(primary.error)){
    const page=await load(m,source);
-   const result=page.error?page:dealer(m,field,page);
+   const result=page.error?page:coway?cowayPrice(m,field,page):dealer(m,field,page);
    return {...result,source,primaryError:primary.error};
  }
  if(m.brand!=='미닉스'||field!=='buy'||!['http-301','http-302','http-404','label','timeout','network'].includes(primary.error))return primary;

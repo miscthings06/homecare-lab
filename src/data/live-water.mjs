@@ -11,7 +11,7 @@ export function getPriceReview(id,now=Date.now()){
   const record=current(manual.find(p=>p.id===id));
   if(!record)return prior;
   const checkedAt=record.monthly.date;
-  const comparisonBasis=checkedAt+' 가격 확인';
+  const comparisonBasis=checkedAt+(record.monthly.source?' 판매처 가격 확인':' 가격 확인');
   const needsReview=now-Date.parse(checkedAt+'T00:00:00+09:00')>30*86400000;
   return {...prior,checkedAt,comparisonBasis,needsReview,attemptedAt:checkedAt,label:comparisonBasis+
     (needsReview?' · 현재 조건 재확인 필요':''),note:'가격 자동 확인 · 관리비·재고·면제 조건은 별도 확인하세요. 이전 수동 검토('+prior.checkedAt+'): '+prior.note};
