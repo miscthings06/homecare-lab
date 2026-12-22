@@ -1,6 +1,24 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {alternate,dealer} from '../scripts/prices/cuckoo.mjs';
+import {backupPrice} from '../scripts/prices/extra.mjs';
+test('backup prices isolate the exact product, price basis and service plan',()=>{
+ const m={id:'The Flender mini',brand:'미닉스'};
+ const name='미닉스 음식물처리기 더 플렌더 mini 건조 분쇄';
+ const text='미닉스(MINIX) '+name+' - 29CM '+name+' 찜하기 499,000원 40 % 299,000 원';
+ assert.equal(backupPrice(m,'buy',{text}).price,499000);
+ for(const bad of ['품절 '+text,text.replace('mini','MAX'),text.replace('40 %','10 %'),text+' 품절'])assert.ok(backupPrice(m,'buy',{text:bad}).error);
+ const bed={brand:'코웨이 비렉스',id:'CMQ-SP01S',term:108};
+ const table='코웨이 시그니처 매트리스(퀸) CMQ-SP01S | 정상가 12월 특별 할인가 제휴카드 적용가 약정만족도 9년약정_서비스프리 해당없음 10만원(면제) 면제 48,900 원 48,900 원 22,900 원';
+ assert.equal(backupPrice(bed,'monthly',{text:table}).price,48900);
+ assert.ok(backupPrice(bed,'monthly',{text:table.replace('9년','7년')}).error);
+ const samsung={brand:'삼성전자',id:'DF18CB8600ERA1'};
+ const card={id:samsung.id,text:'기준가 1,605,400 원 구매하기'};
+ const read=s=>parse(samsung,'buy',{text:'',samsung:s});
+ assert.equal(read([{...card,id:'other'},card]).price,1605400);
+ assert.ok(read([card,card]).error);
+ assert.ok(read([{...card,text:'혜택가 100만원 구매하기'}]).error);
+});
 test('Cuckoo requires selected SKU, matching term, ownership, total and self-care fee',()=>{
  const m={brand:'쿠쿠',id:'AC-11L10FEW(S)',term:60};
  const page='쿠쿠 | 왜더내 모델 AC-11L10FEW(S) 이 금액 약정 월 요금 의무 기간 총 렌탈료 소유권 5년 약정 20,900 원 1,254,000 원 5년 뒤 고객 소유 렌탈 등록비 100,000원 관리는 어떻게 받나요? 자가관리 방문없음(자가관리) 5년 약정 월 20,900 원';
@@ -20,8 +38,11 @@ test('Cuckoo seller discounts and promotional rentals never replace list prices'
  const read=(field,h=html)=>dealer(m,field,{html:h,text:'쿠쿠'});
  assert.equal(read('buy').price,2490000);
  assert.ok(read('buy',html.replace('G043405','G043404')).error);
- const monthly=read('monthly');
- assert.equal(monthly.offers[0].monthly,38900);
+ assert.ok(read('monthly').error);
+ const page='쿠쿠 | 왜더내 모델 CMS-J310BR 이 금액 약정 월 요금 의무 기간 총 렌탈료 소유권 6년 약정 48,900 원 3,520,800 원 6년 뒤 고객 소유 렌탈 등록비 관리는 어떻게 받나요? 방문관리 방문 관리 6년 약정 월 48,900 원';
+ assert.equal(dealer(m,'monthly',{text:page,html:page}).price,48900);
+ const monthly=dealer(m,'monthly',{text:page.replace('방문관리','자가관리'),html:page});
+ assert.equal(monthly.error,'contract');
  assert.equal(assess(m,{monthly}).monthly.accepted,false);
  const robot={brand:'쿠쿠',id:'CRVC-CAC1620W'};
  const listing='<title>[쿠쿠] 로봇 CRVC-CAC1620W | WSTORE</title><div class="item_cost">1,650,000원</div><strong class="item_price 4">1,332,900원</strong>';

@@ -14,6 +14,7 @@ export function liveAppliance(m) {
   if(!r)return m;
   return {...m,buy:r.buy?.price??m.buy,monthly:r.monthly?.price??m.monthly,
     purchase:r.buy?.source??m.purchase,
+    ...(m.source&&r.buy?.label?{source:r.buy.label,label:r.buy.label.endsWith('할인 전')?'할인 전 가격':'판매가',priceNote:undefined}:{}),
     buySourceLabel:r.buy?.label,monthlySourceLabel:r.monthly?.label,monthlySource:r.monthly?.source,
     buyDate:r.buy?.date,monthlyDate:r.monthly?.date};
 }

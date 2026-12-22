@@ -3,6 +3,7 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {parse,lgPlan,minixList,minixPrice} from './rules.mjs';
 import {alternate,dealer} from './cuckoo.mjs';
 import {cowaySource,cowayPrice} from './coway.mjs';
+import {backupSource,backupPrice} from './extra.mjs';
 const agent='HomecareLabPriceCheck';
 const policy=new Map(),pages=new Map(),queues=new Map(),failures=new Map();
 let browser;
@@ -45,6 +46,10 @@ async function render(url){
    }
    return await page.evaluate(options=>({
      text:document.body.innerText.slice(0,160000),
+     ...(location.hostname==='www.samsung.com'?{samsung:[...document.querySelectorAll('.pf-product-card__item')].map(el=>({
+       id:el.querySelector('.pf-product-card__prd-code')?.textContent.trim(),
+       text:el.textContent.replace(/\s+/g,' ').slice(0,4500)
+     }))}:{}),
      options:options.join(' '),
      ...(/searchWord/.test(location.pathname)?{cards:[...document.querySelectorAll('li')].filter(x=>x.innerText.length<450).map(x=>x.innerText)}:{})
    }),options);
@@ -66,6 +71,7 @@ async function request(url,dynamic,redirects=0){
  const text=html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
    .replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').slice(0,160000);
  if(['xn--220bu3cu10a.store','cuckoo.tncrental.co.kr','onnurishop.co.kr','m.wstore.co.kr','rensense.co.kr'].includes(u.hostname))return {html,text};
+ if(u.hostname==='kr.roborock.com')return {html,text};
  return u.hostname==='www.lge.co.kr'&&u.pathname.includes('/care-solutions/')?{text,plan:lgPlan(html)}:{text};
 }
 async function load(m,url){
@@ -89,7 +95,7 @@ async function load(m,url){
  }
  return pages.get(url);
 }
-export async function read(m,field){
+async function primaryReading(m,field){
  const data=await load(m,m[field+'URL']);
  const primary=data.error?data:parse(m,field,data);
  const coway=cowaySource(m,field);
@@ -103,4 +109,13 @@ export async function read(m,field){
  const list=await load(m,minixList);
  if(!list.html)return primary;
  return {...minixPrice(m.id,list.html),primaryError:primary.error};
+}
+export async function read(m,field){
+ const first=await primaryReading(m,field);
+ const source=backupSource(m,field);
+ if(!source||!['policy','http-301','http-302','http-403','http-404','http-503','paused','network','timeout','label','dealer-only'].includes(first.error))return first;
+ const page=await load(m,source);
+ const result=page.error?page:backupPrice(m,field,page);
+ if(result.error&&first.offers)return first;
+ return {...result,source,primaryError:first.error};
 }

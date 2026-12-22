@@ -48,6 +48,14 @@ export function minixPrice(id,html){
 export function parse(m,field,page){
  const t=page.text.replace(/\s+/g,' ').trim();
  const {id,term,brand}=m;
+ if(brand==='삼성전자'&&field==='buy'&&['DF18CB8600ERA1','DF24CB9900CRA1','AX100DB900UDD'].includes(id)&&page.samsung?.length){
+   const cards=page.samsung.filter(c=>c.id===id);
+   if(cards.length!==1)return {error:'model'};
+   const card=cards[0].text;
+   if(!card.includes('구매하기')||/판매 종료|품절|재입고 알림|상품 정보 확인만/.test(card))return {error:'availability'};
+   const price=one(card,/기준가\s*([\d,]+)\s*원/g);
+   return price?{price}:{error:'label'};
+ }
  const model=aliases[id]??id;
  if(!clean(t).includes(clean(model)))return {error:'model'};
  if(/현재 판매중인 상품이 아닙니다|판매 종료된 상품|판매가 종료된|일시품절입니다|현재 품절된 상품/.test(t))return {error:'availability'};

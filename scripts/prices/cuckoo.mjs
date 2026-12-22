@@ -1,5 +1,8 @@
 // Reviewed public listings only. Never infer a variant from a similar SKU.
 const plans={
+ 'CMS-J310BR':['massage-chair-cms-j310br',72],
+ 'CMS-K310WB':['massage-chair-cms-k310wb',72],
+ 'CMS-L310GG':['massage-chair-cms-l310gg',72],
  'CP-SS011WSV(S)':['water-purifier-cp-ss011wsv-s',72],
  'CP-TS011WS(S)':['water-purifier-cp-ts011ws-s',72],
  'AC-11L10FEW(S)':['air-purifier-ac-11l10few-s',60],
@@ -45,10 +48,12 @@ export function dealer(m,field,{html,text}){
    const matches=[...table.matchAll(/(\d+)년 약정 ([\d,]+) 원 ([\d,]+) 원 (\d+)년 뒤 고객 소유/g)].filter(x=>Number(x[1])===years);
    if(term!==plans[id][1]||matches.length!==1)return {error:'contract'};
    const [, ,fee,total,owner]=matches[0];
+   const chair=id.startsWith('CMS-');
+   const care=chair?'방문관리 방문 관리':'자가관리 방문없음(자가관리)';
    if(Number(owner)!==years||money(fee)*term!==money(total)||
-      !text.includes('관리는 어떻게 받나요? 자가관리 방문없음(자가관리) '+years+'년 약정 월 '+fee+' 원'))return {error:'contract'};
+      !text.includes('관리는 어떻게 받나요? '+care+' '+years+'년 약정 월 '+fee+' 원'))return {error:'contract'};
    if(m.water||id.startsWith('CP-'))return {source,error:'dealer-only',offers:[{monthly:money(fee),care:'자가관리 · 면제 및 할인 미적용'}]};
-   return {source,price:money(fee),label:'왜더내 · 자가관리'};
+   return {source,price:money(fee),label:chair?'왜더내 · 방문관리':'왜더내 · 자가관리'};
  }
  if(tnc[id]){
    if(markup.match(/class="cmp-modelno">\s*<span>모델명<\/span>\s*<b>([^<]+)<\/b>/)?.[1]!==id)return {error:'model'};

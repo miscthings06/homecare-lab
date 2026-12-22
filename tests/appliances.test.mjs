@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {categories} from '../src/data/appliances.mjs';
 import {alternate} from '../scripts/prices/cuckoo.mjs';
 import {cowaySource} from '../scripts/prices/coway.mjs';
+import {backupSource} from '../scripts/prices/extra.mjs';
 import {compare,matches} from '../src/lib/appliance-cost.mjs';
 import {readFileSync,existsSync} from 'node:fs';
 
@@ -20,11 +21,16 @@ test('eight comparisons have distinct products and documented sources',()=>{
       ids.add(m.id);
       if(m.monthlySource){
         assert.ok(m.monthlySourceLabel&&m.monthlyDate);
-        assert.equal(m.monthlySource,cowaySource(m,'monthly')??alternate(m,'monthly'));
-        assert.equal(new URL(m.monthlySource).hostname,m.id==='AP-2026B'?'www.cowayrental.net':'xn--220bu3cu10a.store');
+        const backup=backupSource(m,'monthly');
+        assert.equal(m.monthlySource,backup??cowaySource(m,'monthly')??alternate(m,'monthly'));
+        if(!backup)assert.equal(new URL(m.monthlySource).hostname,m.id==='AP-2026B'?'www.cowayrental.net':'xn--220bu3cu10a.store');
       }
       for(const link of [m.photo,m.purchase]) {
         if(m.buySourceLabel&&link===m.purchase){
+          if(link===backupSource(m,'buy')){
+            assert.ok(m.buyDate&&(!m.source||m.source===m.buySourceLabel));
+            continue;
+          }
           assert.ok(m.buyDate&&m.photo!==link);
           assert.equal(link,cowaySource(m,'buy')??alternate(m,'buy'));
           assert.ok(['CBT-IS1031RW','CMS-J310BR','CRVC-BAC1010TNW','CRVC-CAC1620W','AP-2026B','AP-4025D','BA52-A','BAS37-D','CMQ-SP01S','CMQ-ST01EH'].includes(m.id));
