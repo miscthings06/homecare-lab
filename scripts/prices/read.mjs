@@ -116,10 +116,11 @@ async function primaryReading(m,field){
  if(!list.html)return primary;
  return {...minixPrice(m.id,list.html),primaryError:primary.error};
 }
+export const canTryRetail=error=>['http-403','http-404','http-500','http-502','http-503','http-504','policy','network','timeout','paused','label','dealer-only'].includes(error);
 export async function read(m,field){
  const first=await primaryReading(m,field);
  const retailer=retailSource(m,field);
- if(retailer&&['http-403','http-404','http-503','policy','network','timeout','paused','label','dealer-only'].includes(first.error)){
+ if(retailer&&canTryRetail(first.error)){
    const page=await load(m,retailer);
    const result=page.error?page:retailPrice(m,field,page,first);
    if(!result.error)return {...result,primaryError:first.error};

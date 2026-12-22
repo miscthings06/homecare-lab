@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import {alternate,dealer} from '../scripts/prices/cuckoo.mjs';
 import {backupPrice} from '../scripts/prices/extra.mjs';
 import {retailPrice} from '../scripts/prices/retail.mjs';
+import {canTryRetail} from '../scripts/prices/read.mjs';
+test('gateway failures allow retail lookup but product mismatches do not',()=>{
+ assert.ok(canTryRetail('http-504'));
+ for(const reason of ['availability','model','contract',undefined])assert.equal(canTryRetail(reason),false);
+});
 test('retail fallback excludes coupons, conflicting totals and unrelated SKUs',()=>{
  const m={brand:'삼성전자',id:'AX100DB900UDD'};
  const text='삼성 BESPOKE 큐브 공기청정기 AX100DB900UDD 총 상품금액 981,000 원 구매하기 장바구니 할인 · 혜택 모두보기 팝업 닫기 정상가 1,599,000원 즉시할인 618,000원 할인가 981,000원';
