@@ -10,6 +10,7 @@ const modified = new Map(guides.map(({ path }) => [
   path.replace(/^src\/pages/, '').replace(/\.astro$/, '/'), '2026-12-20',
 ]));
 modified.set('/calculator/water-purifier/', '2026-12-21');
+modified.set('/rental/', '2026-12-27');
 for (const {slug} of categories) modified.set('/calculator/'+slug+'/', checked);
 for (const page of ['about', 'contact', 'privacy', 'terms', 'affiliate-disclosure', 'disclaimer', 'sitemap']) {
   modified.set(`/${page}/`, '2026-12-21');

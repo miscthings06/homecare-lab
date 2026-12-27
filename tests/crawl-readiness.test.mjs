@@ -44,7 +44,19 @@ test('sitemap dates reflect substantive guide and calculator changes, not deploy
     assert.equal(dates.get(path), '2026-12-20', path);
   }
   assert.equal(dates.get('/about/'), '2026-12-21');
+  assert.equal(dates.get('/rental/'), '2026-12-27');
   assert.ok(!dates.has('/calculator/'));
+});
+
+test('rental hub and comparison tools link to each other without JavaScript', built, () => {
+  const hub = readFileSync('dist/rental/index.html', 'utf8');
+  assert.ok(hub.includes(`rel="canonical" href="${origin}/rental/"`));
+  assert.match(hub, /name="robots" content="index, follow/);
+  const links = [...hub.matchAll(/href="(\/calculator\/[\w-]+\/)(?:#[^"]*)?"/g)];
+  assert.ok(new Set(links.map(m => m[1])).size >= 9);
+  for (const [, path] of links) {
+    assert.match(readFileSync(join('dist', path, 'index.html'), 'utf8'), /<a [^>]*href="\/rental\/"/, path);
+  }
 });
 
 test('error template remains explicitly noindex and omits active Google ads', built, () => {
