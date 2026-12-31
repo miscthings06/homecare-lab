@@ -16,6 +16,9 @@ for (const page of ['about', 'contact', 'privacy', 'terms', 'affiliate-disclosur
   modified.set(`/${page}/`, '2026-12-21');
 }
 
+modified.set('/privacy/', '2026-12-31');
+modified.set('/', '2026-12-31');
+
 export default defineConfig({
   site: 'https://www.homecare-lab.co.kr',
   integrations: [sitemap({
@@ -23,7 +26,7 @@ export default defineConfig({
       const lastmod = modified.get(new URL(item.url).pathname);
       return lastmod ? { ...item, lastmod } : item;
     },
-    filter: (page) => ![
+    filter: (page) => !new URL(page).pathname.startsWith('/newsletter/') && ![
       'https://www.homecare-lab.co.kr/jeolryak/tv-jeongi/',
       'https://www.homecare-lab.co.kr/jeolryak/naengjangg-jeongi/',
       'https://www.homecare-lab.co.kr/jeolryak/saetakgi-jeongi/',

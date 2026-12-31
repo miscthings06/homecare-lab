@@ -1,0 +1,109 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import MoreDrawing from '../../components/MoreDrawing.astro';
+import BrandDrawing from '../../components/BrandDrawing.astro';
+import PurifierDrawing from '../../components/PurifierDrawing.astro';
+
+export function getStaticPaths() {
+  return ['compare','deals'].map(edition => ({ params:{ edition } }));
+}
+const { edition } = Astro.params;
+const deals = edition === 'deals';
+const title = deals ? '가전 특가레터' : '가전 비교레터';
+const won = (n:number) => n.toLocaleString('ko-KR') + '원';
+const examples = [
+  {slug:'food', name:'미닉스 더 플렌더 PRO', category:'음식물처리기', base:639000, rate:35},
+  {slug:'dish', name:'LG 디오스 프리스탠딩', category:'식기세척기', base:2290000, rate:25},
+  {slug:'air', name:'LG 퓨리케어 AI 플러스', category:'공기청정기', base:1319000, rate:20},
+  {slug:'styler', name:'삼성 에어드레서', category:'의류관리기', base:1600000, rate:15},
+];
+---
+<Layout title={title+' 미리보기'} noindex description="홈케어랩의 가전 비교레터와 특가레터를 구독 전에 미리 읽어보세요.">
+  <div class="preview">
+    <a class="back" href="/#newsletter">← 홈 구독 안내</a>
+    <article>
+      <h1>{title} <span>미리보기　/　VOL. 01</span></h1>
+      {deals ? <>
+        <p class="caution">가상 특가 예시입니다. 실제 판매 가격이나 할인 행사가 아닙니다.</p>
+        <div class="hero">
+          <small>이달의 가전</small>
+          <h2>청소는 로봇에게 맡기세요.</h2>
+          <div class="stage"><MoreDrawing art="rr" id="lead" /><b>30%</b></div>
+        </div>
+        <div class="lead">
+          <small>로보락 · 로봇청소기</small>
+          <h3>S10 MaxV 울트라 스팀</h3>
+          <del>1,690,000원</del>
+          <strong><b>30%</b> 1,183,000원</strong>
+          <small>예시 기준가보다 507,000원 절약</small>
+          <a class="cta" href="/calculator/robot/#model-compare">로봇청소기 가격 비교하기 →</a>
+        </div>
+        <div class="content">
+          <h3>함께 볼 특가 4선 · 예시</h3>
+          {examples.map(({slug,name,category,base,rate}) => (
+            <a class="line" href={'/calculator/'+slug+'/#model-compare'}>
+              <div class="tile">{slug==='food' ? <MoreDrawing id="food" art="mf"/> : <BrandDrawing slug={slug} id={slug} variant={slug==='air'?1:0}/>}</div>
+              <div><small>{category}</small><h4>{name}</h4><del>{won(base)}</del><strong><b>{rate}%</b> {won(base*(100-rate)/100)}</strong></div>
+            </a>
+          ))}
+          <p class="note">모든 가격과 할인율은 가상 예시입니다. 상품을 누르면 실제 품목별 비교 화면이 열립니다.</p>
+        </div>
+      </> : <>
+        <div class="hero">
+          <small>이달의 비교 · 공기청정기</small>
+          <h2>같은 100㎡, 구매가는<br/>28만 원 차이.</h2>
+          <div class="pair">
+            <div><MoreDrawing id="samsung" art="sa"/><h4>삼성 인피니트 AI</h4><small>AX100DB900UDD</small><strong>1,599,000원</strong></div>
+            <div><BrandDrawing id="lg" slug="air" variant={1}/><h4>LG 퓨리케어 AI 플러스</h4><small>AS305DWWA</small><strong>1,319,000원</strong></div>
+          </div>
+          <p class="note">2026.12.27 당시 전자랜드(삼성)·LG전자 판매가 기록</p>
+        </div>
+        <div class="content">
+          <h3>5년 쓴다면, 필터값 차이는 얼마까지?</h3>
+          <div class="math">280,000원 ÷ 5년 = 연 56,000원</div>
+          <p>LG의 필터값이 삼성보다 매년 56,000원 더 든다고 가정하면, 5년 뒤 두 제품의 구매비와 필터비 합계는 같아져요.</p>
+          <p>이 금액은 실제 필터값이 아니라 비교 기준이에요. 견적을 받을 땐 필터 한 개가 아니라 <b>1년에 필요한 필터 세트의 총액</b>을 물어보세요.</p>
+          <p class="note">전기료와 카드 할인은 제외했어요. 현재 판매가는 달라질 수 있어요.</p>
+          <a class="cta" href="/calculator/air/#model-compare">공기청정기 가격 비교하기 →</a>
+          <a class="line" href="/calculator/water-purifier/"><div class="tile"><PurifierDrawing id="coway-icon3"/></div><div><small>정수기 3년·6년 계산기</small><h4>매달 빌릴까, 한 번에 살까?</h4></div></a>
+          <a class="line" href="/calculator/robot/"><div class="tile"><MoreDrawing id="robot" art="rr"/></div><div><small>로봇청소기 비교</small><h4>예산에 맞는 모델 찾기</h4></div></a>
+        </div>
+      </>}
+      <p class="art">제품 이미지는 홈케어랩 자체 일러스트입니다.</p>
+    </article>
+  </div>
+  <Newsletter current={edition}/>
+</Layout>
+<style>
+  .preview{max-width:640px;margin:auto;color:#172d31;letter-spacing:-.035em;word-break:keep-all}
+  .back{display:inline-flex;align-items:center;padding:12px 16px;color:#115d4b;font-weight:700}
+  article{background:white;box-shadow:0 8px 36px #1835290d}
+  h1{display:flex;align-items:center;justify-content:space-between;background:#1f2d3d;color:white;padding:14px 5%;font-size:20px}
+  h1 span{font-size:12px;color:#b5f1da}
+  .caution,.art,.math{text-align:center;font-size:13px;padding:10px;background:#fff1d9;color:#754013;font-weight:650}
+  .hero{text-align:center;background:linear-gradient(135deg,#e0f2e8,#faf6e8);padding:24px 10px 16px}
+  h2{font-size:clamp(23px,6.5vw,33px);line-height:1.3;letter-spacing:-.055em}
+  .stage{position:relative;width:min(78%,300px);margin:auto}
+  .stage :global(svg){height:clamp(176px,50vw,245px);display:block;margin:auto}
+  .stage b{position:absolute;right:0;top:10%;background:#d93e2d;color:white;display:grid;place-items:center;border-radius:50%;width:66px;height:66px;font-size:23px;transform:rotate(8deg)}
+  .lead,.content{padding:20px 5%}
+  .lead{text-align:center;border-bottom:8px solid #edf3ef}
+  h3{font-size:clamp(18px,5vw,23px);letter-spacing:-.05em;line-height:1.45}
+  small,del,.note{display:block;font-size:13px;color:#566c64}
+  strong{display:block;color:#105945;line-height:1.4;font-size:clamp(18px,5vw,23px);font-weight:850}
+  strong b{color:#d53621;margin-right:4px}
+  .lead strong{font-size:clamp(25px,7vw,34px)}
+  .cta{display:block;background:#145d4c;border-radius:9px;color:white;padding:13px;text-align:center;font-weight:700;margin:16px 0 4px}
+  .line{display:flex;gap:5%;align-items:center;border-top:1px solid #dae5df;margin-top:16px;padding-top:16px}
+  .tile{width:28%;max-width:122px;flex:none;background:#f2f6f2;border-radius:10px}
+  .tile :global(svg){display:block;width:100%}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0}
+  .pair :global(svg){display:block;width:90%;max-height:170px;margin:auto}
+  h4{line-height:1.5;font-size:clamp(14px,3.6vw,18px)}
+  .pair small{font-size:12px}
+  .content p{margin-top:12px}
+  .math,.art{background:#edf5ef;color:#124f3b}
+  .math{font-size:16px;margin-top:15px;border-radius:8px}
+  @media(max-width:370px){.pair h4{font-size:12px}h1{font-size:17px}.line{gap:10px}}
+</style>
